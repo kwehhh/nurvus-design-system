@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modal and Sheet · contentKey (React) · one window, a new thing in it</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+</head>
+<body>
+<div id="app"></div>
+<script>
+  // The repo's own React (17), or with ?react18 React 18 and its createRoot.
+  const V = new URLSearchParams(location.search).has('react18') ? '-18' : '';
+  document.write('<script src="/vendor/react' + V + '/react.production.min.js"><\/script><script src="/vendor/react-dom' + V + '/react-dom.production.min.js"><\/script>');
+</script>
+<script>window.react = window.React; window['react-dom'] = window.ReactDOM; // the names dist/index.js asks for</script>
+<script src="/dist/index.js"></script>
+<script src="/pages/window-swap.js"></script>
+<script>
+  // As window-swap.html, with the React Modal and Sheet. ?part=modal | sheet, ?rtl, ?swap=none, ?focus: the app puts
+  // the keyboard on the new content's button itself (in an effect), and the window leaves it there.
+  const h = React.createElement;
+  const N = window.ui;
+  const Q = new URLSearchParams(location.search);
+  const PART = Q.get('part') || 'modal';
+  if (Q.has('rtl')) document.documentElement.dir = 'rtl';
+  window.nvCloses = 0; window.nvClosed = 0;
+  // A counter with state of its own: the pane that leaves keeps what it had while it plays out.
+  function Note({ note }) {
+    const button = React.useRef(null);
+    React.useEffect(() => { if (Q.has('focus') && button.current) button.current.focus(); }, []);
+    return note.lines.map((line, i) => h('p', { key: i, style: { margin: '0 0 8px' } }, line, i === 0 ? ' ' : null, i === 0 ? h('button', { ref: button, id: `in-${note.id}` }, 'A button in it') : null));
+  }
+  function App() {
+    const [open, setOpen] = React.useState(false);
+    const [at, setAt] = React.useState({ n: 0, from: 'end' });
+    React.useEffect(() => { window.go = (n, from) => setAt({ n, from: from || 'end' }); window.shut = () => setOpen(false); }, []);
+    const note = NOTES[at.n];
+    const Frame = PART === 'sheet' ? N.Sheet : N.Modal;
+    const close = () => { window.nvCloses += 1; setOpen(false); };
+    return h(React.Fragment, null,
+      h('button', { id: 'opener', onClick: () => setOpen(true) }, 'Open'),
+      h(Frame, {
+        visible: open, onClose: close, onClosed: () => { window.nvClosed += 1; }, title: note.title, contentKey: note.id, swapFrom: at.from, swap: Q.get('swap') || undefined,
+        ...(PART === 'modal' ? { size: note.size } : null),
+        footer: note.footer ? h(React.Fragment, null, h(N.Button, { type: 'secondary', onClick: close }, 'Cancel'), h(N.Button, null, 'Save')) : undefined,
+      }, h(Note, { note })));
+  }
+  const el = document.getElementById('app');
+  if (ReactDOM.createRoot) ReactDOM.createRoot(el).render(h(App)); else ReactDOM.render(h(App), el);
+</script>
+</body>
+</html>

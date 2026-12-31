@@ -628,5 +628,30 @@
       "ms": 1500,
       "easing": "linear"
     }
+  },
+  "windowSwap": {
+    "about": "A window whose content is swapped (Modal and Sheet, contentKey; src/windowSwap.ts): one window and one dimmed page, a new thing in it. What it held slides out one way as it fades while what comes slides in from the other, each 40% of its own width (share, a Modal's own 40% turned on its side), in 0.25s on the curve a Sidebar slides on; the two fades add up to one, so the window is never empty. The box goes from the old size to the new over the same time on the same curve, its width and its height. The dimmed page does not change at all. Going back runs the other way (swapFrom). When the device asks for less motion the new content is there at once. A React Native window keeps these numbers.",
+    "docs": {
+      "name": "Window swap",
+      "used": [
+        "Modal",
+        "Sheet"
+      ],
+      "moves": "What the window held slides out one way as it fades; what comes slides in from the other, each 40% of its own width; the box goes from the old size to the new. The dimmed page stays exactly as it is.",
+      "reduced": "The new content is there at once."
+    },
+    "slide": {
+      "ms": 250,
+      "easing": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
+      "from": {
+        "opacity": 0,
+        "translateX": 0.4
+      }
+    }
   }
 }

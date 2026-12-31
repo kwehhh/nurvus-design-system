@@ -8,6 +8,8 @@ import { dialogKeydown } from '../../dialog';
 import { useFieldId } from '../../useFieldId';
 import { useFooterStack } from '../../useFooterStack';
 import { markScrolled, sheetClosed, sheetDrag, sheetOpened } from './behaviour';
+import { leavingPane, useWindowSwap } from '../../useWindowSwap';
+import type { SwapFrom, SwapMotion } from '../../windowSwap';
 import metrics from './metrics.json';
 import './Sheet.scss';
 
@@ -53,10 +55,52 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
    * side they stack, full width, the action on top (first for Tab too). Always in reach, the keyboard up too. Patterns › Actions.
    */
   footer?: React.ReactNode;
+  /**
+   * Says which thing it is showing (a note's id). Change it while the sheet is open, with the new title, content and
+   * footer, and the sheet swaps one for the other: what it held slides out one way as the new slides in from the other,
+   * the sheet goes from the old height to the new, and the dimmed page behind does not change. One window, a new thing
+   * in it, as a Modal's. The keyboard goes into the new content and its title is said. Left out, a change of content is
+   * drawn at once.
+   */
+  contentKey?: string | number;
+  /** How a change of contentKey is drawn: slide (the default), or none, the new content at once. Less motion asked for: at once either way. */
+  swap?: SwapMotion;
+  /** With contentKey, the side the new content comes in from: end (the default: forward, to the next thing) or start (back to the one before). */
+  swapFrom?: SwapFrom;
   /** Its id; the title gets "<id>-title". */
   id?: string;
   /** Custom class name. */
   className?: string;
+}
+
+interface SheetContentProps {
+  title?: React.ReactNode;
+  titleId?: string;
+  side: SheetSide;
+  children?: React.ReactNode;
+  footer?: React.ReactNode;
+  onClose?: () => void;
+}
+
+/** What a sheet holds under its handle: its head, what scrolls and its footer. Drawn once, or once in each pane while the content is swapped (contentKey). */
+function SheetContent({ title, titleId, side, children, footer, onClose }: SheetContentProps) {
+  const foot = useFooterStack(footer);
+  return (
+    <>
+      { /* A Close you can see, beside its title (Patterns › Actions, rule 8). A sheet from the foot with no title
+           draws no head at all: an empty row holding only a Close took a line from a short list of actions, which
+           holds its own way out (a Cancel row) and still closes by Esc, a click behind and a swipe down. A side
+           sheet keeps its Close either way: it has no handle to swipe. */ }
+      { title || side === 'right' ? (
+        <div className="sheet-head">
+          { title ? <Title level={ 2 } id={ titleId } className="sheet-title">{ title }</Title> : <span /> }
+          <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } flush={ CLOSE.flush } aria-label={ CLOSE.label } onClick={ () => onClose?.() } />
+        </div>
+      ) : null }
+      <div className="sheet-body" onScroll={ (e) => markScrolled(e.currentTarget) }>{ children }</div>
+      { footer ? <div ref={ foot.ref } className="sheet-footer" data-stacked={ foot.stacked ? 'true' : undefined }>{ foot.buttons }</div> : null }
+    </>
+  );
 }
 
 /**
@@ -70,6 +114,8 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
  * (Cancel, then the action) stays at its foot while the rest scrolls. A bottom
  * sheet swipes down to close (behaviour.ts, sheetDrag): from its handle and
  * title, or from what it holds at its top; it calls onClose, as Esc does.
+ * With a contentKey, what it holds can be swapped for another thing of the
+ * same kind while the sheet and the dimmed page stay, as a Modal's.
  */
 export default function Sheet({
   visible = false,
@@ -81,6 +127,9 @@ export default function Sheet({
   side = 'bottom',
   children,
   footer,
+  contentKey,
+  swap = 'slide',
+  swapFrom = 'end',
   id,
   className,
   onKeyDown,
@@ -109,7 +158,8 @@ export default function Sheet({
     return sheetClosed(ref.current, () => closedRef.current?.());
   }, [visible]);
 
-  const foot = useFooterStack(footer);
+  // contentKey: what it holds is drawn in a pane, and the pane it held before plays its way out (src/windowSwap.ts).
+  const leaving = useWindowSwap(ref, contentKey, { title, children, footer }, visible, swap, swapFrom, label);
 
   const titleId = `${sheetId}-title`;
   const sheet = (
@@ -128,18 +178,23 @@ export default function Sheet({
         onKeyDown={ (e) => { dialogKeydown(e.nativeEvent, e.currentTarget, onClose); onKeyDown?.(e); } }
       >
         { side === 'right' ? null : <div className="sheet-handle" aria-hidden="true" /> }
-        { /* A Close you can see, beside its title (Patterns › Actions, rule 8). A sheet from the foot with no title
-             draws no head at all: an empty row holding only a Close took a line from a short list of actions, which
-             holds its own way out (a Cancel row) and still closes by Esc, a click behind and a swipe down. A side
-             sheet keeps its Close either way: it has no handle to swipe. */ }
-        { title || side === 'right' ? (
-          <div className="sheet-head">
-            { title ? <Title level={ 2 } id={ titleId } className="sheet-title">{ title }</Title> : <span /> }
-            <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } flush={ CLOSE.flush } aria-label={ CLOSE.label } onClick={ () => onClose?.() } />
-          </div>
-        ) : null }
-        <div className="sheet-body" onScroll={ (e) => markScrolled(e.currentTarget) }>{ children }</div>
-        { footer ? <div ref={ foot.ref } className="sheet-footer" data-stacked={ foot.stacked ? 'true' : undefined }>{ foot.buttons }</div> : null }
+        { contentKey === undefined ? (
+          <SheetContent title={ title } titleId={ titleId } side={ side } footer={ footer } onClose={ onClose }>{ children }</SheetContent>
+        ) : (
+          <>
+            { /* What it held, playing its way out: out of the keyboard's and a screen reader's reach, and its title has no id (the one coming has it). */ }
+            { leaving ? (
+              <div key={ `pane-${leaving.key}` } ref={ leavingPane } className="sheet-pane" data-pane="out" aria-hidden="true">
+                <SheetContent title={ leaving.content.title } side={ side } footer={ leaving.content.footer }>{ leaving.content.children }</SheetContent>
+              </div>
+            ) : null }
+            <div key={ `pane-${contentKey}` } className="sheet-pane" data-pane="in">
+              <SheetContent title={ title } titleId={ titleId } side={ side } footer={ footer } onClose={ onClose }>{ children }</SheetContent>
+            </div>
+            { /* Says the new content's name when the keyboard did not have to move (src/windowSwap.ts, swapFocus). */ }
+            <div className="window-live" role="status" aria-live="polite" />
+          </>
+        ) }
       </div>
     </div>
   );

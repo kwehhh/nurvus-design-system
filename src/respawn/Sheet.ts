@@ -5,6 +5,7 @@ import { dialogKeydown } from '../dialog';
 import { markScrolled, sheetClosed, sheetDrag, sheetOpened } from '../components/Sheet/behaviour';
 import metrics from '../components/Sheet/metrics.json';
 import { restackFooter, watchFooter } from '../stackFooter';
+import { swapFocus, swapMeasure, swapStill, swapWindow, SwapFrom, SwapMotion, SwapRun } from '../windowSwap';
 import Button from './Button';
 import Title from './Title';
 import { spawn, Child, ElementProps } from './spawn';
@@ -38,6 +39,16 @@ export interface SheetProps extends ElementProps {
    * keyboard up too. Patterns › Actions.
    */
   footer?: Child;
+  /**
+   * Says which thing it is showing (a note's id). update({ contentKey, title, children, footer }) while it is open swaps
+   * one for the other: what it held slides out one way as the new slides in from the other, the sheet goes from the old
+   * height to the new, and the dimmed page behind does not change. As the React Sheet's.
+   */
+  contentKey?: string | number;
+  /** How a change of contentKey is drawn: slide (the default), or none, the new content at once. */
+  swap?: SwapMotion;
+  /** With contentKey, the side the new content comes in from: end (the default) or start (going back). */
+  swapFrom?: SwapFrom;
   /** Appends it to this element when it is made, e.g. document.body. */
   mountEl?: Element;
   /** Its id; the title gets "<id>-title". */
@@ -71,8 +82,19 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
   const body = (children: Child) => ({ className: 'sheet-body', events: { scroll: (_event: Event, node: HTMLElement) => markScrolled(node) }, children });
 
   const build = () => {
-    const { title, label, children, footer, className, visible: _visible, variant: _variant, side, onClose: _onClose, onClosed: _onClosed, id: _id, events, ...rest } = current;
+    const { title, label, children, footer, className, visible: _visible, variant: _variant, side, onClose: _onClose, onClosed: _onClosed, id: _id, contentKey, swap: _swap, swapFrom: _swapFrom, events, ...rest } = current;
     const titleId = `${sheetId}-title`;
+    const content = [
+      !title && side !== 'right' ? null : {
+        className: 'sheet-head',
+        children: [
+          title ? Title({ level: 2, id: titleId, className: 'sheet-title', children: title }) : { tag: 'span' },
+          Button({ type: CLOSE.type, tone: CLOSE.tone, size: CLOSE.size, icon: CLOSE.icon, flush: CLOSE.flush, 'aria-label': CLOSE.label, onClick: () => current.onClose?.() }),
+        ],
+      },
+      body(children),
+      footer ? { className: 'sheet-footer', children: footer } : null,
+    ];
     return spawn<HTMLDivElement>({
       ...rest,
       id: sheetId,
@@ -91,17 +113,14 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
       },
       // A Close you can see, beside its title (Patterns › Actions, rule 8). A sheet from the foot with no title draws
       // no head at all, as the React Sheet; a side sheet keeps its Close either way.
+      // contentKey: what it holds under its handle is in a pane, so it can be swapped (as the React Sheet), with a
+      // line that says the new content's name to a screen reader.
       children: [
         side === 'right' ? null : { className: 'sheet-handle', 'aria-hidden': 'true' },
-        !title && side !== 'right' ? null : {
-          className: 'sheet-head',
-          children: [
-            title ? Title({ level: 2, id: titleId, className: 'sheet-title', children: title }) : { tag: 'span' },
-            Button({ type: CLOSE.type, tone: CLOSE.tone, size: CLOSE.size, icon: CLOSE.icon, flush: CLOSE.flush, 'aria-label': CLOSE.label, onClick: () => current.onClose?.() }),
-          ],
-        },
-        body(children),
-        footer ? { className: 'sheet-footer', children: footer } : null,
+        ...(contentKey === undefined ? content : [
+          { className: 'sheet-pane', 'data-pane': 'in', children: content },
+          { className: 'window-live', role: 'status', 'aria-live': 'polite' },
+        ]),
       ],
     });
   };
@@ -116,7 +135,7 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
   let unwatch: (() => void) | null = null;
   const watch = () => {
     unwatch?.();
-    const foot = sheet.querySelector<HTMLElement>(':scope > .sheet-footer');
+    const foot = sheet.querySelector<HTMLElement>(':scope > .sheet-footer, :scope > [data-pane="in"] > .sheet-footer');
     unwatch = foot ? watchFooter(foot, () => restackFooter(foot)) : null;
     if (foot?.isConnected) restackFooter(foot);
   };
@@ -130,14 +149,39 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
   };
   sync();
 
+  // contentKey changed while it is open: the pane it held is put in the new sheet to play its way out (src/windowSwap.ts).
+  let swapRun: SwapRun | null = null;
   portal.update = (changes) => {
     const was = Boolean(current.visible);
+    const keyWas = current.contentKey;
     current = { ...current, ...changes };
     if (Object.keys(changes).some((key) => key !== 'visible')) {
+      const swaps = was && current.contentKey !== undefined && keyWas !== undefined && current.contentKey !== keyWas;
+      swapRun?.cancel();
+      swapRun = null;
+      sheet.querySelector(':scope > [data-pane="out"]')?.remove();
+      const paneWas = swaps ? sheet.querySelector<HTMLElement>(':scope > [data-pane="in"]') : null;
+      const before = paneWas ? swapMeasure(sheet, paneWas) : null;
       const next = build();
       sheet.replaceWith(next);
       sheet = next;
       watch();
+      // Its size and footer are said on the portal: before the new box is measured.
+      sync();
+      const arriving = sheet.querySelector<HTMLElement>(':scope > [data-pane="in"]');
+      if (swaps && arriving) {
+        if (paneWas && before && (current.swap ?? 'slide') !== 'none' && !swapStill()) {
+          // Out of the keyboard's and a screen reader's reach, and no id is in the page twice.
+          paneWas.setAttribute('data-pane', 'out');
+          paneWas.setAttribute('aria-hidden', 'true');
+          paneWas.setAttribute('inert', '');
+          paneWas.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
+          arriving.before(paneWas);
+          swapRun = swapWindow(sheet, paneWas, arriving, before, current.swapFrom ?? 'end', () => { paneWas.remove(); swapRun = null; });
+        }
+        const titleEl = arriving.querySelector('.sheet-title');
+        swapFocus(sheet, arriving, sheet.querySelector<HTMLElement>(':scope > .window-live'), (titleEl && titleEl.textContent) || current.label || '');
+      }
     }
     sync();
     const visible = Boolean(current.visible);

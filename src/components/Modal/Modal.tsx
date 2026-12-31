@@ -9,6 +9,8 @@ import { useFieldId } from '../../useFieldId';
 import { useFooterStack } from '../../useFooterStack';
 import { MODAL_CLOSE_MS, ModalState } from './behaviour';
 import { expandFrom, originOf, showOrigin, ExpandAnchor, ExpandFlight, ExpandOrigin } from '../../expandFrom';
+import { leavingPane, useWindowSwap } from '../../useWindowSwap';
+import type { SwapFrom, SwapMotion } from '../../windowSwap';
 import './Modal.scss';
 
 export type ModalSize = 'small' | 'medium' | 'large';
@@ -18,6 +20,11 @@ export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   visible?: boolean;
   /** Called on Esc, on its Close and on a click on the page behind it. Set visible to false in it. */
   onClose?: () => void;
+  /**
+   * Called once it has finished closing and is gone: the moment to drop what it held, or to open what comes next. After
+   * its leaving time (0.2s), as a Sheet's.
+   */
+  onClosed?: () => void;
   /** A heading at its top, with a Close beside it; the modal is named by it. */
   title?: React.ReactNode;
   /** Its name for screen readers when it has no title ("Your account"). Or pass aria-labelledby, for words in it. */
@@ -40,10 +47,47 @@ export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   openFrom?: ExpandOrigin;
   /** With openFrom, what keeps its place while the rest fades: pairs of CSS selectors, one in the thing pressed and one in the modal (a picture both show, a title both show), in order of choice. */
   openFromAnchors?: ExpandAnchor[];
+  /**
+   * Says which thing it is showing (a note's id). Change it while the modal is open, with the new title, content and
+   * footer, and the modal swaps one for the other: what it held slides out one way as the new slides in from the other,
+   * the box goes from the old size to the new, and the dimmed page behind does not change. One window, a new thing in
+   * it: for moving between things of one kind without leaving the window (a linked note, the next photo's details).
+   * The keyboard goes into the new content and its title is said. Left out, a change of content is drawn at once.
+   */
+  contentKey?: string | number;
+  /** How a change of contentKey is drawn: slide (the default), or none, the new content at once. Less motion asked for: at once either way. */
+  swap?: SwapMotion;
+  /** With contentKey, the side the new content comes in from: end (the default: forward, to the next thing) or start (back to the one before). */
+  swapFrom?: SwapFrom;
   /** Its id; the title gets "<id>-title". */
   id?: string;
   /** Custom class name. */
   className?: string;
+}
+
+interface ModalContentProps {
+  title?: React.ReactNode;
+  titleId?: string;
+  children?: React.ReactNode;
+  footer?: React.ReactNode;
+  onClose?: () => void;
+}
+
+/** What a modal holds: its head, what scrolls and its footer. Drawn once, or once in each pane while the content is swapped (contentKey). */
+function ModalContent({ title, titleId, children, footer, onClose }: ModalContentProps) {
+  const foot = useFooterStack(footer);
+  return (
+    <>
+      { title ? (
+        <div className="modal-head">
+          <Title level={ 2 } id={ titleId } className="modal-title">{ title }</Title>
+          <Button type="ghost" tone="muted" icon="close" flush="end" aria-label="Close" onClick={ () => onClose?.() } />
+        </div>
+      ) : null }
+      <div className="modal-body" onScroll={ (e) => markScrolled(e.currentTarget) }>{ children }</div>
+      { footer ? <div ref={ foot.ref } className="modal-footer" data-stacked={ foot.stacked ? 'true' : undefined }>{ foot.buttons }</div> : null }
+    </>
+  );
 }
 
 /**
@@ -53,10 +97,13 @@ export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
  * it. The page behind stops scrolling. It opens by growing from 60% of its size, starting 40% of its own height lower,
  * in 0.3s, and leaves in 0.2s (a fade alone when the device asks for less motion). On a phone it takes the screen's
  * width, 16 from each edge. A footer (Cancel, then the action) stays at its foot while the rest scrolls, as a Sheet's.
+ * With a contentKey, what it holds can be swapped for another thing of the same kind while the window and the dimmed
+ * page stay: the old slides out, the new slides in, the box goes from one size to the other.
  */
 export default function Modal({
   visible = false,
   onClose,
+  onClosed,
   title,
   label,
   size = 'medium',
@@ -64,6 +111,9 @@ export default function Modal({
   footer,
   openFrom,
   openFromAnchors,
+  contentKey,
+  swap = 'slide',
+  swapFrom = 'end',
   id,
   className,
   onKeyDown,
@@ -79,9 +129,12 @@ export default function Modal({
     setWas(visible);
     setState(visible ? 'open' : 'closing');
   }
+  // onClosed: once a modal that was open has left (the newest one, read when the leaving ends).
+  const closedRef = React.useRef(onClosed);
+  closedRef.current = onClosed;
   React.useEffect(() => {
     if (state !== 'closing') return undefined;
-    const timer = setTimeout(() => setState('closed'), MODAL_CLOSE_MS);
+    const timer = setTimeout(() => { setState('closed'); closedRef.current?.(); }, MODAL_CLOSE_MS);
     return () => clearTimeout(timer);
   }, [state]);
   React.useEffect(() => {
@@ -110,7 +163,8 @@ export default function Modal({
   }, [state]);
   React.useEffect(() => () => { flight.current?.move.clear(); showOrigin(flight.current?.origin); }, []);
 
-  const foot = useFooterStack(footer);
+  // contentKey: what it holds is drawn in a pane, and the pane it held before plays its way out (src/windowSwap.ts).
+  const leaving = useWindowSwap(ref, contentKey, { title, children, footer }, state === 'open', swap, swapFrom, label);
 
   const titleId = `${modalId}-title`;
   const modal = (
@@ -128,14 +182,23 @@ export default function Modal({
         { ...restProps }
         onKeyDown={ (e) => { dialogKeydown(e.nativeEvent, e.currentTarget, onClose); onKeyDown?.(e); } }
       >
-        { title ? (
-          <div className="modal-head">
-            <Title level={ 2 } id={ titleId } className="modal-title">{ title }</Title>
-            <Button type="ghost" tone="muted" icon="close" flush="end" aria-label="Close" onClick={ () => onClose?.() } />
-          </div>
-        ) : null }
-        <div className="modal-body" onScroll={ (e) => markScrolled(e.currentTarget) }>{ children }</div>
-        { footer ? <div ref={ foot.ref } className="modal-footer" data-stacked={ foot.stacked ? 'true' : undefined }>{ foot.buttons }</div> : null }
+        { contentKey === undefined ? (
+          <ModalContent title={ title } titleId={ titleId } footer={ footer } onClose={ onClose }>{ children }</ModalContent>
+        ) : (
+          <>
+            { /* What it held, playing its way out: out of the keyboard's and a screen reader's reach, and its title has no id (the one coming has it). */ }
+            { leaving ? (
+              <div key={ `pane-${leaving.key}` } ref={ leavingPane } className="modal-pane" data-pane="out" data-footer={ leaving.content.footer ? 'true' : undefined } aria-hidden="true">
+                <ModalContent title={ leaving.content.title } footer={ leaving.content.footer }>{ leaving.content.children }</ModalContent>
+              </div>
+            ) : null }
+            <div key={ `pane-${contentKey}` } className="modal-pane" data-pane="in" data-footer={ footer ? 'true' : undefined }>
+              <ModalContent title={ title } titleId={ titleId } footer={ footer } onClose={ onClose }>{ children }</ModalContent>
+            </div>
+            { /* Says the new content's name when the keyboard did not have to move (src/windowSwap.ts, swapFocus). */ }
+            <div className="window-live" role="status" aria-live="polite" />
+          </>
+        ) }
       </div>
     </div>
   );

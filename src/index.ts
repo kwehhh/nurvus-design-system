@@ -105,6 +105,8 @@ export type { SummaryRowProps } from './components/SummaryRow/SummaryRow';
 export { addRecentColor, colorSwatchHex, COLOR_SWATCH_RECENT } from './colorSwatch';
 export { expandFrom, showOrigin, EXPAND_MS, SHRINK_MS } from './expandFrom';
 export type { ExpandAnchor, ExpandOrigin, ExpandOptions, ExpandFlight } from './expandFrom';
+export { WINDOW_SWAP } from './windowSwap';
+export type { SwapMotion, SwapFrom } from './windowSwap';
 export { default as CopyField } from './components/CopyField/CopyField';
 export type { CopyFieldProps } from './components/CopyField/CopyField';
 export { copyText, COPIED_MS } from './copyField';

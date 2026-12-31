@@ -36,6 +36,14 @@ The measurements go in the report beside each test (`longest: frame … ms, time
 
 ## What is covered
 
+- `stress/window-swap.spec.mjs` (pages `window-swap.html`, the Respawn Modal and Sheet, and `window-swap-react.html`,
+  the React ones on the repo's React and on React 18): a window's content swapped by `contentKey`. Every frame is read:
+  one dimmed page at 0.3 in all of them, no frame with no content (the panes' opacities add up to one), the box from the
+  old size to the new with no step over 45% of the change, about 0.25 s. Then: one pane left, no style of the swap's, the
+  keyboard on the window; Esc mid-swap closes and `onClosed` comes once; `swapFrom="start"` and right to left come
+  from the other side; four swaps 90 ms apart end on the last; a field the app focused keeps the keyboard and the name is
+  in the live line; the pane leaving is inert. Its twins: `swap="none"` and less motion asked for show no frame of a
+  swap (the old height, then the new).
 - `stress/image-viewer-light.spec.mjs`: each picture opened, its lighter copy made and drawn; Firefox's copy the same
   to the last px as the worker's way; the calibration (Firefox made to use the worker's way: 206–212 ms).
   - Measured, 4 runs each, this Mac: Firefox 14–22 ms; Chrome 38–46 ms (close to the line);

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modal and Sheet · contentKey (Respawn) · one window, a new thing in it</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+</head>
+<body>
+<div id="app"><button id="opener">Open</button></div>
+<script src="/dist/respawn.js"></script>
+<script src="/pages/window-swap.js"></script>
+<script>
+  // ?part=modal | sheet. ?rtl: right to left. ?swap=none. Three notes of different lengths (and the third in a wider
+  // window, for a Modal): window.go(n, from) makes note n the window's content; window.watch() times every frame.
+  const r = nurvusRespawn;
+  const Q = new URLSearchParams(location.search);
+  const PART = Q.get('part') || 'modal';
+  if (Q.has('rtl')) document.documentElement.dir = 'rtl';
+  const Frame = PART === 'sheet' ? r.Sheet : r.Modal;
+  window.nvCloses = 0; window.nvClosed = 0;
+  const content = (n) => {
+    const note = NOTES[n];
+    return {
+      contentKey: note.id,
+      title: note.title,
+      ...(PART === 'modal' ? { size: note.size } : null),
+      children: note.lines.map((line, i) => r.spawn({ tag: 'p', style: { margin: '0 0 8px' }, children: i === 0 ? [line, ' ', r.spawn({ tag: 'button', id: `in-${note.id}`, children: 'A button in it' })] : line })),
+      footer: note.footer ? [r.Button({ type: 'secondary', children: 'Cancel', onClick: () => frame.update({ visible: false }) }), r.Button({ children: 'Save' })] : undefined,
+    };
+  };
+  const frame = Frame({
+    visible: false, mountEl: document.body, swap: Q.get('swap') || undefined,
+    onClose: () => { window.nvCloses += 1; frame.update({ visible: false }); },
+    onClosed: () => { window.nvClosed += 1; },
+    ...content(0),
+  });
+  window.frame = frame;
+  document.getElementById('opener').addEventListener('click', () => frame.update({ visible: true }));
+  window.go = (n, from) => frame.update({ ...content(n), swapFrom: from || 'end' });
+</script>
+</body>
+</html>

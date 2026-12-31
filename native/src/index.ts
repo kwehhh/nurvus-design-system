@@ -56,6 +56,8 @@ export { default as Sheet, sheetOwnDrag } from './Sheet';
 export type { SheetProps, SheetSide, SheetVariant } from './Sheet';
 export { default as Modal } from './Modal';
 export type { ModalProps, ModalSize } from './Modal';
+export { WINDOW_SWAP } from './windowSwap';
+export type { SwapMotion, SwapFrom } from './windowSwap';
 export { default as Callout, CALLOUT_ICON } from './Callout';
 export type { CalloutProps, CalloutTone } from './Callout';
 export { default as Link } from './Link';

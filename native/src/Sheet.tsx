@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Keyboard, KeyboardAvoidingView, Modal, PanResponder, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type PanResponderGestureState, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, I18nManager, Keyboard, KeyboardAvoidingView, Modal, PanResponder, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type PanResponderGestureState, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Button from './Button';
 import CutLine from './CutLine';
@@ -9,6 +9,7 @@ import shadows from './shared/shadows.json';
 import sheetMetrics from './shared/sheetMetrics.json';
 import { FlushMax } from './Bevel';
 import { corner, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { useWindowSwap, type SwapFrom, type SwapMotion } from './windowSwap';
 
 export type SheetVariant = 'modal' | 'action';
 export type SheetSide = 'bottom' | 'right';
@@ -49,6 +50,17 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
    * side they stack, full width, the action on top (first for a screen reader too). Always in reach, the keyboard up too. Patterns › Actions.
    */
   footer?: React.ReactNode;
+  /**
+   * Says which thing it is showing (a note's id). Change it while the sheet is open, with the new title, content and
+   * footer, and the sheet swaps one for the other: what it held slides out one way as the new slides in from the other,
+   * the sheet goes from the old height to the new, and the dimmed page behind does not change. One window, a new thing
+   * in it, as a Modal's. Its title is said to a screen reader. Left out, a change of content is drawn at once.
+   */
+  contentKey?: string | number;
+  /** How a change of contentKey is drawn: slide (the default), or none, the new content at once. Less motion asked for: at once either way. */
+  swap?: SwapMotion;
+  /** With contentKey, the side the new content comes in from: end (the default: forward, to the next thing) or start (back to the one before). */
+  swapFrom?: SwapFrom;
   /** Its id; the title gets "<id>-title". */
   id?: string;
   /** React Native styles for the sheet, after NURVUS's. */
@@ -131,7 +143,7 @@ const WIDE_SHEET = { ...sheetMetrics, paddingX: sheetMetrics.paddingXWide, handl
 const CLOSE = sheetMetrics.close as { type: 'ghost'; tone: 'muted'; size: 'medium'; icon: 'close'; flush: 'end'; label: string };
 
 export default function Sheet({ visible = false, onClose,
-  onClosed, title, label, variant = 'modal', side = 'bottom', children, footer, id, style, ...restProps }: SheetProps) {
+  onClosed, title, label, variant = 'modal', side = 'bottom', children, footer, contentKey, swap = 'slide', swapFrom = 'end', id, style, ...restProps }: SheetProps) {
   const { colors, look: themeLook } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width, height } = useWindowDimensions();
@@ -152,7 +164,7 @@ export default function Sheet({ visible = false, onClose,
   const scrollY = useRef(0);
   const still = useRef(false);
   const at = useRef(0); // where the swipe has it
-  const parts = useRef({ body: 0, foot: 0 }); // the tops of what scrolls and of the footer (0: none), in the sheet
+  const parts = useRef({ body: 0, foot: 0, pane: 0 }); // the tops of what scrolls and of the footer (0: none), in the sheet; in a pane (contentKey), the pane's top is added
   const live = useRef({ visible, onClose, tall, side, high: room });
   // `high`: where its foot stands, the keyboard's top while that is up.
   live.current = { visible, onClose, tall, side, high: room };
@@ -185,8 +197,8 @@ export default function Sheet({ visible = false, onClose,
       if (now.side === 'right' || !now.visible || ownDrag) return false;
       // Where the press started, in the sheet (at the screen's foot, `tall` high; dy counts from the press).
       const y = g.moveY - g.dy - (now.high - now.tall + at.current);
-      if (parts.current.foot && y >= parts.current.foot) return false;
-      const fromBody = y >= parts.current.body;
+      if (parts.current.foot && y >= parts.current.pane + parts.current.foot) return false;
+      const fromBody = y >= parts.current.pane + parts.current.body;
       return (!fromBody || scrollY.current <= 0) && swipes(g, fromBody);
     },
     onPanResponderGrant: () => drag.stopAnimation(),
@@ -217,15 +229,53 @@ export default function Sheet({ visible = false, onClose,
   // Modal's). With no head (a sheet from the foot with no title), as Sheet.scss: what it holds starts 16 under the handle,
   // and the line is as far under the handle as the sheet's top is over it (paddingTop), so only the rest of that 16 is
   // inside what scrolls.
-  const cutBelow = title || right ? M.headBelow : M.handleBelow - M.paddingTop;
-  const heading = title ? (
-    <RNText id={ id ? `${id}-title` : undefined } accessibilityRole="header" { ...({ 'aria-level': 2 } as object) } style={ [titleType, { color: colors.text }, { flex: 1, marginVertical: over }] }>{ title }</RNText>
-  ) : null;
+  const cutBelowOf = (words: React.ReactNode) => (words || right ? M.headBelow : M.handleBelow - M.paddingTop);
+  const headingOf = (words: React.ReactNode, live: boolean) => (words ? (
+    <RNText id={ live && id ? `${id}-title` : undefined } accessibilityRole="header" { ...({ 'aria-level': 2 } as object) } style={ [titleType, { color: colors.text }, { flex: 1, marginVertical: over }] }>{ words }</RNText>
+  ) : null);
   const move = right
     ? { translateX: shown.interpolate({ inputRange: [0, 1], outputRange: [width, 0] }) }
     : { translateY: Animated.add(shown.interpolate({ inputRange: [0, 1], outputRange: [height, 0] }), drag) };
   // The dimmed page lightens as the sheet goes down.
   const dim = right ? shown : Animated.multiply(shown, drag.interpolate({ inputRange: [0, tall], outputRange: [1, 0], extrapolate: 'clamp' }));
+
+  // contentKey: what it holds under its handle is drawn in a pane, and the pane it held before plays its way out
+  // (windowSwap.tsx). The room its panes do not take: its padding, its 1 edge and, from the foot, its handle.
+  const paneTop = right ? M.sidePadding + insets.top : M.paddingTop + M.handleHeight + M.handleBelow;
+  const paneSide = right ? M.sidePadding : M.paddingX;
+  const swapping = useWindowSwap(contentKey, { title, children, footer }, visible, swap, swapFrom, {
+    frameY: paneTop + 1 + (right ? 1 : 0) + (footer ? (right ? M.sidePadding : M.footerBelow) + under : 0), frameX: 2 * paneSide + (right ? 1 : 2),
+    most: right ? height : room * 0.92,
+    rtl: I18nManager.isRTL,
+  }, named);
+  // Its head, what scrolls and its footer: once, or once in each pane while the content is swapped. `live`: the one
+  // that takes a press, a swipe and the ids; the one leaving is only drawn.
+  const content = (c: { title?: React.ReactNode; children?: React.ReactNode; footer?: React.ReactNode }, live: boolean) => (
+    <>
+        { /* A Close you can see, beside its title (Patterns › Actions, rule 8). A sheet from the foot with no title
+           draws no head at all, as on the web: what it holds starts 16 under the handle. A side sheet keeps its Close either way: it has no handle to swipe. */ }
+        { headingOf(c.title, live) || right ? (
+          <View testID={ live ? 'nurvus-sheet-head' : undefined } style={ { flexDirection: 'row', alignItems: 'flex-start', gap: M.headGap, minHeight: M.headHeight + 2 * over, marginTop: -over, marginBottom: M.headBelow - over, zIndex: 1 } }>
+            { headingOf(c.title, live) ?? <View style={ { flex: 1 } } /> }
+            { /* On a phone the sheet is 8 in, less than the Close's hang: its square stays inside the sheet, 1 short of its edge. */ }
+            <FlushMax.Provider value={ (right ? M.sidePadding : M.paddingX) - 1 }>
+              <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } flush={ CLOSE.flush } accessibilityLabel={ CLOSE.label } onPress={ () => onClose?.() } />
+            </FlushMax.Provider>
+          </View>
+        ) : null }
+        { /* A hairline where what scrolls is cut, once it has scrolled (CutLine: the one rule, a Modal's too): it takes the
+           room under the head (headBelow), so it sits at the head's foot, in from each side as the content is, right on the cut, no
+           space under it; clear at the top. What scrolls starts that room less the line's 1 under it. */ }
+        <CutLine testID={ live ? 'nurvus-sheet-line' : undefined } shown={ live && scrolled } style={ { marginTop: -cutBelowOf(c.title) } } />
+        { /* From edge to edge of the sheet, its content 16 in, so a focus ring or a row's fill at the side isn't cut. */ }
+        { /* A swipe from here too, once it is scrolled to its top: so scrolling a long list never closes it. */ }
+        <ScrollView keyboardShouldPersistTaps="handled" onLayout={ live ? (e) => { parts.current.body = e.nativeEvent.layout.y; } : undefined } onScroll={ live ? (e) => { scrollY.current = e.nativeEvent.contentOffset.y; setScrolled(e.nativeEvent.contentOffset.y > 0); } : undefined } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -M.paddingX, marginBottom: c.footer ? -4 : 0 }] } contentContainerStyle={ { paddingHorizontal: M.paddingX, paddingTop: cutBelowOf(c.title) - 1, paddingBottom: c.footer ? M.bodyBelowFooter + 4 : (right ? M.sidePadding : M.bodyBelow) + under } }>{ c.children }</ScrollView>
+        { /* The footer: pinned under what scrolls, a hairline across the sheet above it; its buttons share the width, or stack when they don't fit (footer.tsx). */ }
+        { c.footer ? (
+          <Footer testID={ live ? 'nurvus-sheet-footer' : 'nurvus-sheet-footer-leaving' } onLayout={ live ? (e) => { parts.current.foot = e.nativeEvent.layout.y; } : undefined } footer={ c.footer } gap={ M.footerGap } pad={ M.paddingX } style={ { marginHorizontal: -M.paddingX, paddingHorizontal: M.paddingX, paddingTop: M.footerAbove, borderTopWidth: 1, borderColor: colors.border } } />
+        ) : null }
+    </>
+  );
 
   return (
     // The Modal is the dialog (on the web, react-native-web draws it as role="dialog", aria-modal, and closes it on Esc):
@@ -239,13 +289,14 @@ export default function Sheet({ visible = false, onClose,
           tabIndex={ -1 }
           accessibilityViewIsModal
           onAccessibilityEscape={ () => onClose?.() }
-          onLayout={ (e) => setTall(Math.max(1, e.nativeEvent.layout.height)) }
+          onLayout={ (e) => { setTall(Math.max(1, e.nativeEvent.layout.height)); swapping.onBoxLayout(e); } }
           { ...swipe }
           style={ [
             { zIndex: 1, width: '100%', backgroundColor: colors.bg, borderColor: colors.border, borderWidth: 1, boxShadow: shadows.xl, transform: [move] } as ViewStyle,
             right
               ? { maxWidth: M.sideMaxWidth, height: '100%', paddingTop: M.sidePadding + insets.top, paddingHorizontal: M.sidePadding, paddingBottom: footer ? M.sidePadding + under : 0, borderRightWidth: 0, borderTopLeftRadius: corner(M.radius, themeLook), borderBottomLeftRadius: corner(M.radius, themeLook) }
               : { maxWidth: M.maxWidth, maxHeight: room * 0.92, paddingTop: M.paddingTop, paddingHorizontal: M.paddingX, paddingBottom: footer ? M.footerBelow + under : 0, borderBottomWidth: 0, borderTopLeftRadius: corner(M.radius, themeLook), borderTopRightRadius: corner(M.radius, themeLook) },
+            swapping.boxStyle,
             style,
           ] }
           { ...restProps }
@@ -254,28 +305,19 @@ export default function Sheet({ visible = false, onClose,
             // Says "this is a sheet", and where a swipe down starts (with the title).
             <View testID="nurvus-sheet-handle" importantForAccessibility="no" accessibilityElementsHidden style={ { width: M.handleWidth, height: M.handleHeight, marginBottom: M.handleBelow, alignSelf: 'center', borderRadius: 9999, backgroundColor: colors['border-strong'] } } />
           ) }
-          { /* A Close you can see, beside its title (Patterns › Actions, rule 8). A sheet from the foot with no title
-             draws no head at all, as on the web: what it holds starts 16 under the handle. A side sheet keeps its Close either way: it has no handle to swipe. */ }
-          { heading || right ? (
-            <View testID="nurvus-sheet-head" style={ { flexDirection: 'row', alignItems: 'flex-start', gap: M.headGap, minHeight: M.headHeight + 2 * over, marginTop: -over, marginBottom: M.headBelow - over, zIndex: 1 } }>
-              { heading ?? <View style={ { flex: 1 } } /> }
-              { /* On a phone the sheet is 8 in, less than the Close's hang: its square stays inside the sheet, 1 short of its edge. */ }
-              <FlushMax.Provider value={ (right ? M.sidePadding : M.paddingX) - 1 }>
-                <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } flush={ CLOSE.flush } accessibilityLabel={ CLOSE.label } onPress={ () => onClose?.() } />
-              </FlushMax.Provider>
-            </View>
-          ) : null }
-          { /* A hairline where what scrolls is cut, once it has scrolled (CutLine: the one rule, a Modal's too): it takes the
-             room under the head (headBelow), so it sits at the head's foot, in from each side as the content is, right on the cut, no
-             space under it; clear at the top. What scrolls starts that room less the line's 1 under it. */ }
-          <CutLine testID="nurvus-sheet-line" shown={ scrolled } style={ { marginTop: -cutBelow } } />
-          { /* From edge to edge of the sheet, its content 16 in, so a focus ring or a row's fill at the side isn't cut. */ }
-          { /* A swipe from here too, once it is scrolled to its top: so scrolling a long list never closes it. */ }
-          <ScrollView keyboardShouldPersistTaps="handled" onLayout={ (e) => { parts.current.body = e.nativeEvent.layout.y; } } onScroll={ (e) => { scrollY.current = e.nativeEvent.contentOffset.y; setScrolled(e.nativeEvent.contentOffset.y > 0); } } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -M.paddingX, marginBottom: footer ? -4 : 0 }] } contentContainerStyle={ { paddingHorizontal: M.paddingX, paddingTop: cutBelow - 1, paddingBottom: footer ? M.bodyBelowFooter + 4 : (right ? M.sidePadding : M.bodyBelow) + under } }>{ children }</ScrollView>
-          { /* The footer: pinned under what scrolls, a hairline across the sheet above it; its buttons share the width, or stack when they don't fit (footer.tsx). */ }
-          { footer ? (
-            <Footer testID="nurvus-sheet-footer" onLayout={ (e) => { parts.current.foot = e.nativeEvent.layout.y; } } footer={ footer } gap={ M.footerGap } pad={ M.paddingX } style={ { marginHorizontal: -M.paddingX, paddingHorizontal: M.paddingX, paddingTop: M.footerAbove, borderTopWidth: 1, borderColor: colors.border } } />
-          ) : null }
+          { contentKey === undefined ? content({ title, children, footer }, true) : (
+            <>
+              { /* What it held, playing its way out: over the sheet, at the size it had, out of a press's and a screen reader's reach. */ }
+              { swapping.leaving ? (
+                <Animated.View key={ `pane-${swapping.leaving.key}` } aria-hidden importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={ [swapping.leavingStyle, { top: paneTop - 1 }] }>
+                  <View style={ swapping.leavingSize }>{ content(swapping.leaving.content, false) }</View>
+                </Animated.View>
+              ) : null }
+              <Animated.View key={ `pane-${contentKey}` } testID="nurvus-sheet-pane" onLayout={ (e) => { parts.current.pane = e.nativeEvent.layout.y; swapping.onPaneLayout(e); } } style={ [{ flexShrink: 1, minHeight: 0 }, right ? { flex: 1 } : null, swapping.arrivingStyle] }>
+                <View style={ [{ flexShrink: 1, minHeight: 0 }, right ? { flex: 1 } : null] }>{ content({ title, children, footer }, true) }</View>
+              </Animated.View>
+            </>
+          ) }
           { /* Pulled up past its rest it gives a little: the page colour carries on under its foot (below the screen at rest). */ }
           { right ? null : <View importantForAccessibility="no" accessibilityElementsHidden style={ { pointerEvents: 'none', position: 'absolute', top: '100%', left: -1, right: -1, height: DRAG.resistPx, borderLeftWidth: 1, borderRightWidth: 1, borderColor: colors.border, backgroundColor: colors.bg } } /> }
         </Animated.View>

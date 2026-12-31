@@ -55,6 +55,7 @@ const place = (at) => {
   const bits = [];
   if (at.opacity !== undefined) bits.push(at.opacity === 0 ? 'see-through' : `${at.opacity * 100}% solid`);
   if (at.translateY) bits.push(`${+(Math.abs(at.translateY) * 100).toFixed(2)}% of its height ${at.translateY > 0 ? 'lower' : 'higher'}`);
+  if (at.translateX) bits.push(`${+(Math.abs(at.translateX) * 100).toFixed(2)}% of its width to the side`);
   if (at.translatePx) bits.push(`${Math.abs(at.translatePx)}px ${at.translatePx > 0 ? 'lower' : 'higher'}`);
   if (at.scale !== undefined) bits.push(`${+(at.scale * 100).toFixed(2)}% of its size`);
   return bits.join(', ');
@@ -69,10 +70,10 @@ const change = (phase) => {
   return bits.length ? bits.join(', ').replace(/^./, (c) => c.toUpperCase()) : 'In this time, on this curve';
 };
 
-const REST = { opacity: 1, transform: 'translateY(0) scale(1) rotate(0deg)' };
+const REST = { opacity: 1, transform: 'translateX(0%) translateY(0) scale(1) rotate(0deg)' };
 const at = (o) => ({
   opacity: o.opacity === undefined ? 1 : o.opacity,
-  transform: `translateY(calc(${(o.translateY || 0) * 100}% + ${o.translatePx || 0}px)) scale(${o.scale === undefined ? 1 : o.scale}) rotate(${o.rotate || 0}deg)`,
+  transform: `translateX(${(o.translateX || 0) * 100}%) translateY(calc(${(o.translateY || 0) * 100}% + ${o.translatePx || 0}px)) scale(${o.scale === undefined ? 1 : o.scale}) rotate(${o.rotate || 0}deg)`,
 });
 /** What the demo's square does for a phase, from its numbers alone. `travel`: it has only a time and a curve, so it crosses the track on them. */
 const framesOf = (phase) => {
@@ -166,6 +167,7 @@ export default function Motion() {
         <li><T><strong>Fast to start, slow to settle.</strong> Most parts share one curve, so the page moves as one thing.</T></li>
         <li><T><strong>Only the part moves.</strong> It is drawn over the page, or keeps its box, so nothing beside it shifts.</T></li>
         <li><T><strong>Less motion is honored.</strong> When the device asks for less motion, a part fades in place or shows at once. Each part says which, below.</T></li>
+        <li><T><strong>One window, a new thing in it.</strong> Moving between things of one kind inside a window (from a note to a note it links to, to the next photo&apos;s details) swaps what the window holds: the old slides out one way, the new slides in from the other, the box goes from the old size to the new, and the dimmed page behind stays exactly as it is. Never close a window to open another like it: the page behind flashes between them. Going back runs the other way. A different kind of thing (a confirm over a form) is a window of its own. A <a href={ href('Components', 'Modal') }>Modal</a> and a <a href={ href('Components', 'Sheet') }>Sheet</a> do it with <code>contentKey</code>; the numbers are under Window swap, below.</T></li>
       </ul>
 
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span><T>Every Motion</T></h2>

@@ -210,6 +210,24 @@
   }
 
   [data-footer="true"] > & .modal-body { padding-bottom: var(--nurvus-modal-body-below-footer); }
+
+  // contentKey: what it holds is in a pane, so it can be swapped for another thing while the window and the dimmed page
+  // stay (src/windowSwap.ts; motion.json, windowSwap). The pane lays its head, what scrolls and its footer out as the
+  // box does. The pane it held before is out of the flow while it slides away: the swap gives it the size and place it
+  // had, and the box cuts both panes at its edge as they pass. Each pane keeps the room over a footer of its own.
+  .modal-pane {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+
+    &[data-pane="out"] { position: absolute; pointer-events: none; }
+    &:not([data-footer]) > .modal-body { padding-bottom: 0; }
+    &[data-footer="true"] > .modal-body { padding-bottom: var(--nurvus-modal-body-below-footer); }
+  }
+
+  @include window-live;
 }
 
 // Less motion: a fade alone, 0.15s in and 0.1s out; it neither grows nor moves.

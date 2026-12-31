@@ -5,6 +5,7 @@ import { dialogKeydown, markScrolled, modalOpened } from '../dialog';
 import { MODAL_CLOSE_MS, ModalState } from '../components/Modal/behaviour';
 import { expandFrom, originOf, showOrigin, ExpandAnchor, ExpandFlight, ExpandOrigin } from '../expandFrom';
 import { restackFooter, watchFooter } from '../stackFooter';
+import { swapFocus, swapMeasure, swapStill, swapWindow, SwapFrom, SwapMotion, SwapRun } from '../windowSwap';
 import Button from './Button';
 import Title from './Title';
 import { spawn, Child, ElementProps } from './spawn';
@@ -16,6 +17,8 @@ export interface ModalProps extends ElementProps {
   visible?: boolean;
   /** Called on Esc, on its Close and on a click on the page behind it. Hide it in it: modal.update({ visible: false }). */
   onClose?: () => void;
+  /** Called once it has finished closing and is gone (after its leaving time, 0.2s), as a Sheet's. */
+  onClosed?: () => void;
   /** A heading at its top, with a Close beside it; the modal is named by it. */
   title?: Child;
   /** Its name for screen readers when it has no title. Or pass 'aria-labelledby', for words in it. */
@@ -35,6 +38,16 @@ export interface ModalProps extends ElementProps {
   openFrom?: ExpandOrigin;
   /** With openFrom, what keeps its place while the rest fades: pairs of CSS selectors, one in the thing pressed and one in the modal. */
   openFromAnchors?: ExpandAnchor[];
+  /**
+   * Says which thing it is showing (a note's id). update({ contentKey, title, children, footer }) while it is open swaps
+   * one for the other: what it held slides out one way as the new slides in from the other, the box goes from the old
+   * size to the new, and the dimmed page behind does not change. As the React Modal's.
+   */
+  contentKey?: string | number;
+  /** How a change of contentKey is drawn: slide (the default), or none, the new content at once. */
+  swap?: SwapMotion;
+  /** With contentKey, the side the new content comes in from: end (the default) or start (going back). */
+  swapFrom?: SwapFrom;
   /** Appends it to this element when it is made, e.g. document.body. */
   mountEl?: Element;
   /** Its id; the title gets "<id>-title". */
@@ -63,8 +76,22 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
   const scrim = spawn({ className: classNames('modal-scrim', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', onClick: () => current.onClose?.() });
 
   const build = () => {
-    const { title, label, children, footer, className, visible: _visible, size: _size, onClose: _onClose, id: _id, openFrom: _openFrom, openFromAnchors: _anchors, events, ...rest } = current;
+    const { title, label, children, footer, className, visible: _visible, size: _size, onClose: _onClose, onClosed: _onClosed, id: _id, openFrom: _openFrom, openFromAnchors: _anchors, contentKey, swap: _swap, swapFrom: _swapFrom, events, ...rest } = current;
     const titleId = `${modalId}-title`;
+    const content = [
+      title
+        ? {
+          className: 'modal-head',
+          children: [
+            Title({ level: 2, id: titleId, className: 'modal-title', children: title }),
+            Button({ type: 'ghost', tone: 'muted', icon: 'close', flush: 'end', 'aria-label': 'Close', onClick: () => current.onClose?.() }),
+          ],
+        }
+        : null,
+      // Its body says when it has scrolled, so the line where its rows are cut shows (as the React Modal).
+      { className: 'modal-body', events: { scroll: (_event: Event, node: HTMLElement) => markScrolled(node) }, children },
+      footer ? { className: 'modal-footer', children: footer } : null,
+    ];
     return spawn<HTMLDivElement>({
       id: modalId,
       className: classNames(className, 'modal-box', CONSTANT.CLASS_PREFIX),
@@ -81,19 +108,11 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
           if (events && (events as any).keydown) (events as any).keydown(event, node);
         },
       },
-      children: [
-        title
-          ? {
-            className: 'modal-head',
-            children: [
-              Title({ level: 2, id: titleId, className: 'modal-title', children: title }),
-              Button({ type: 'ghost', tone: 'muted', icon: 'close', flush: 'end', 'aria-label': 'Close', onClick: () => current.onClose?.() }),
-            ],
-          }
-          : null,
-        // Its body says when it has scrolled, so the line where its rows are cut shows (as the React Modal).
-        { className: 'modal-body', events: { scroll: (_event: Event, node: HTMLElement) => markScrolled(node) }, children },
-        footer ? { className: 'modal-footer', children: footer } : null,
+      // contentKey: what it holds is in a pane, so it can be swapped (as the React Modal), with a line that says the
+      // new content's name to a screen reader.
+      children: contentKey === undefined ? content : [
+        { className: 'modal-pane', 'data-pane': 'in', 'data-footer': footer ? 'true' : undefined, children: content },
+        { className: 'window-live', role: 'status', 'aria-live': 'polite' },
       ],
     });
   };
@@ -106,7 +125,7 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
   let unwatch: (() => void) | null = null;
   const watch = () => {
     unwatch?.();
-    const foot = box.querySelector<HTMLElement>(':scope > .modal-footer');
+    const foot = box.querySelector<HTMLElement>(':scope > .modal-footer, :scope > [data-pane="in"] > .modal-footer');
     unwatch = foot ? watchFooter(foot, () => restackFooter(foot)) : null;
     if (foot?.isConnected) restackFooter(foot);
   };
@@ -133,20 +152,45 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
     flight = { move, origin: move.ran ? origin : null };
   };
 
+  // contentKey changed while it is open: the pane it held is put in the new box to play its way out (src/windowSwap.ts).
+  let swapRun: SwapRun | null = null;
   portal.update = (changes) => {
     const was = Boolean(current.visible);
+    const keyWas = current.contentKey;
     current = { ...current, ...changes };
     if (Object.keys(changes).some((key) => key !== 'visible')) {
+      const swaps = was && state === 'open' && current.contentKey !== undefined && keyWas !== undefined && current.contentKey !== keyWas;
+      swapRun?.cancel();
+      swapRun = null;
+      box.querySelector(':scope > [data-pane="out"]')?.remove();
+      const paneWas = swaps ? box.querySelector<HTMLElement>(':scope > [data-pane="in"]') : null;
+      const before = paneWas ? swapMeasure(box, paneWas) : null;
       const next = build();
       box.replaceWith(next);
       box = next;
       watch();
+      // Its size and footer are said on the portal: before the new box is measured.
+      sync();
+      const arriving = box.querySelector<HTMLElement>(':scope > [data-pane="in"]');
+      if (swaps && arriving) {
+        if (paneWas && before && (current.swap ?? 'slide') !== 'none' && !swapStill()) {
+          // Out of the keyboard's and a screen reader's reach, and no id is in the page twice.
+          paneWas.setAttribute('data-pane', 'out');
+          paneWas.setAttribute('aria-hidden', 'true');
+          paneWas.setAttribute('inert', '');
+          paneWas.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
+          box.prepend(paneWas);
+          swapRun = swapWindow(box, paneWas, arriving, before, current.swapFrom ?? 'end', () => { paneWas.remove(); swapRun = null; });
+        }
+        const titleEl = arriving.querySelector('.modal-title');
+        swapFocus(box, arriving, box.querySelector<HTMLElement>(':scope > .window-live'), (titleEl && titleEl.textContent) || current.label || '');
+      }
     }
     const visible = Boolean(current.visible);
     if (visible !== was) {
       if (timer) { clearTimeout(timer); timer = null; }
       state = visible ? 'open' : 'closing';
-      if (!visible) timer = setTimeout(() => { timer = null; state = 'closed'; sync(); land(); }, MODAL_CLOSE_MS);
+      if (!visible) timer = setTimeout(() => { timer = null; state = 'closed'; sync(); land(); current.onClosed?.(); }, MODAL_CLOSE_MS);
     }
     sync();
     if (visible !== was) fly(visible);

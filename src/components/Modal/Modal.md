@@ -497,3 +497,98 @@ document.getElementById('app').append(Layout({
   }),
 }));
 ```
+
+### One Window, a New Thing in It
+`contentKey` says which thing the modal is showing. Change it while the modal is open, with the new title, content and footer, and the modal swaps one for the other: what it held slides out one way as it fades, the new slides in from the other, and the box goes from the old size to the new, in 0.25s. The dimmed page behind does not change, so nothing flickers: closing one modal to open another like it would flash the page between them. `swapFrom="start"` brings the new content in from the other side, for going back. Use it to move between things of one kind without leaving the window: a linked note, the next photo's details. A different kind of thing (a confirm over a form) is a Modal of its own, and a change inside the same thing (a row added) needs no key. The keyboard goes to the window and a screen reader hears the new title; Esc and Close work mid-swap. With less motion asked for, or `swap="none"`, the new content is there at once. The rule and its numbers: [Motion](#/Foundations/Motion).
+```jsx
+import React from 'react';
+import { Button, Layout, Modal, Text } from '@nurvus/ui';
+
+const NOTES = [
+  { id: 'trip', title: 'Trip in March', text: 'Book the train before the 12th. Window seats.', links: ['lake', 'list'] },
+  { id: 'lake', title: 'By the lake', text: 'Swim before breakfast. Bring the red canoe, ask Dana about the cabin, charge the camera, leave by nine and pick up bread on the way. Call when we arrive.', links: ['trip'] },
+  { id: 'list', title: 'Packing list', text: 'Boots. A good umbrella.', links: ['trip', 'lake'] },
+];
+const byId = (id) => NOTES.find((n) => n.id === id);
+
+function LinkedNotes() {
+  const [open, setOpen] = React.useState(false);
+  // The notes opened, in order: the last one is showing. Going back comes in from the start.
+  const [trail, setTrail] = React.useState(['trip']);
+  const [from, setFrom] = React.useState('end');
+  const note = byId(trail[trail.length - 1]);
+  const go = (id) => { setFrom('end'); setTrail((t) => [...t, id]); };
+  const back = () => { setFrom('start'); setTrail((t) => t.slice(0, -1)); };
+  return (
+    <>
+      <Button type="secondary" onClick={ () => { setTrail(['trip']); setOpen(true); } }>Open a Note</Button>
+      <Modal
+        visible={ open }
+        onClose={ () => setOpen(false) }
+        title={ note.title }
+        contentKey={ note.id }
+        swapFrom={ from }
+        footer={ <>{ trail.length > 1 ? <Button type="secondary" onClick={ back }>Back</Button> : null }<Button onClick={ () => setOpen(false) }>Done</Button></> }
+      >
+        <Layout display="flex" flexDirection="column" itemSpacing={ 12 }>
+          <Text>{ note.text }</Text>
+          <Layout display="flex" itemSpacing={ 8 } style={ { flexWrap: 'wrap' } }>
+            { note.links.map((id) => <Button key={ id } type="secondary" size="small" icon="link" onClick={ () => go(id) }>{ byId(id).title }</Button>) }
+          </Layout>
+        </Layout>
+      </Modal>
+    </>
+  );
+}
+
+<LinkedNotes />
+```
+
+```js respawn
+import { Button, Layout, Modal, Text } from '@nurvus/ui/respawn';
+
+const NOTES = [
+  { id: 'trip', title: 'Trip in March', text: 'Book the train before the 12th. Window seats.', links: ['lake', 'list'] },
+  { id: 'lake', title: 'By the lake', text: 'Swim before breakfast. Bring the red canoe, ask Dana about the cabin, charge the camera, leave by nine and pick up bread on the way. Call when we arrive.', links: ['trip'] },
+  { id: 'list', title: 'Packing list', text: 'Boots. A good umbrella.', links: ['trip', 'lake'] },
+];
+const byId = (id) => NOTES.find((n) => n.id === id);
+
+// The notes opened, in order: the last one is showing.
+let trail = ['trip'];
+const close = () => modal.update({ visible: false });
+// What the modal holds for the note showing: a new contentKey swaps it in, from the side asked for.
+const content = (swapFrom) => {
+  const note = byId(trail[trail.length - 1]);
+  return {
+    contentKey: note.id,
+    swapFrom,
+    title: note.title,
+    children: Layout({
+      display: 'flex',
+      flexDirection: 'column',
+      itemSpacing: 12,
+      children: [
+        Text({ children: note.text }),
+        Layout({
+          display: 'flex',
+          itemSpacing: 8,
+          style: { flexWrap: 'wrap' },
+          children: note.links.map((id) => Button({ type: 'secondary', size: 'small', icon: 'link', children: byId(id).title, onClick: () => { trail = [...trail, id]; modal.update(content('end')); } })),
+        }),
+      ],
+    }),
+    footer: [
+      trail.length > 1 ? Button({ type: 'secondary', children: 'Back', onClick: () => { trail = trail.slice(0, -1); modal.update(content('start')); } }) : null,
+      Button({ children: 'Done', onClick: close }),
+    ],
+  };
+};
+const modal = Modal({ mountEl: document.body, onClose: close, ...content('end') });
+
+document.getElementById('app').append(Button({
+  type: 'secondary',
+  children: 'Open a Note',
+  onClick: () => { trail = ['trip']; modal.update(content('end')); modal.update({ visible: true }); },
+}));
+```

@@ -158,3 +158,8 @@ $motion-float-up-view-bottom-margin-percent: 8;
 // copyField
 $motion-copy-field-copied-duration: 1.5s;
 $motion-copy-field-copied-easing: linear;
+// windowSwap
+$motion-window-swap-slide-duration: 0.25s;
+$motion-window-swap-slide-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+$motion-window-swap-slide-from-opacity: 0;
+$motion-window-swap-slide-from-translate-x: 0.4;
