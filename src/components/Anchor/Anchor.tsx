@@ -105,6 +105,9 @@ export default function Anchor({
     return undefined;
   }, [along, marker, rows]);
   React.useEffect(() => () => rest.current?.stop(), []);
+  // Another list (a new page under the same Anchor): arriving there is no glow.
+  const listed = items.map((item) => item.href).join('|');
+  React.useLayoutEffect(() => { rest.current?.again(); }, [listed]);
 
   const list = React.useRef(items);
   list.current = items;

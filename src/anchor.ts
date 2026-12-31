@@ -229,7 +229,7 @@ export function anchorSettle(target: HTMLElement, still: boolean): void {
  */
 export const ANCHOR_REST_MS = 150;
 export const ANCHOR_GLOW_MS = 500;
-export interface AnchorRest { at: (along: number, ready: boolean) => void; stop: () => void }
+export interface AnchorRest { at: (along: number, ready: boolean) => void; again: () => void; stop: () => void }
 export function anchorRest(glow: () => void): AnchorRest {
   let last: number | null = null; let wait = 0;
   return {
@@ -240,6 +240,8 @@ export function anchorRest(glow: () => void): AnchorRest {
       if (last === null) { wait = window.setTimeout(() => { last = along; }, ANCHOR_REST_MS); return; }
       wait = window.setTimeout(() => { if (Math.abs(along - (last as number)) > 0.5) { last = along; glow(); } }, ANCHOR_REST_MS);
     },
+    /** Start over (the list is another one: a new page): where it next comes to rest is where it starts. */
+    again() { clearTimeout(wait); last = null; },
     stop() { clearTimeout(wait); },
   };
 }
