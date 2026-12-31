@@ -28,7 +28,7 @@
     "CopyField": ["copy link", "copy to clipboard", "share link", "copy button", "clipboard", "read-only field"],
     "RollingNumber": ["animated number", "counter", "odometer", "number ticker", "count up", "digit roll", "animated count"],
     "TransferCard": ["upload card", "download card", "upload progress", "download progress", "file transfer", "progress card", "snackbar", "toast"],
-    "ImageViewer": ["lightbox", "gallery", "photo viewer", "zoom", "carousel", "slideshow", "overlay"],
+    "ImageViewer": ["lightbox", "gallery", "photo viewer", "zoom", "carousel", "slideshow", "overlay", "rulers", "guides", "measure"],
     "Island": ["floating bar", "action bar", "sticky footer", "floating toolbar", "bottom bar", "dock"],
     "Kbd": ["keyboard key", "shortcut", "hotkey", "key cap", "keybinding"],
     "LanguageSwitcher": ["locale picker", "language picker", "language select", "translate", "i18n"],
