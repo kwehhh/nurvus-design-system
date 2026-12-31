@@ -1,0 +1,141 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+@import "../../styles/metrics.scss";
+
+// A map of things joined by lines, drawn on one canvas. Sizes from metrics.json (the one copy).
+//
+// The map is a box of its own: as wide as the room it is given and `height` tall (--node-map-height, 480 if the app
+// gives none), with the page's colour behind it (--node-map-bg) and a Panel's corners. The stage fills it and takes
+// the pointer and the keys; the canvas fills the stage. The buttons sit over its bottom corner, 8 in, and a pressed
+// node's Panel is fixed to the window, so the map's own edge never cuts it.
+.#{$cls-prefix}.node-map {
+  --node-map-bg: var(--nv-bg);
+  --node-map-height: #{$node-map-height};
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  // In a row or a grid it takes the room it is given.
+  min-width: 0;
+  max-width: 100%;
+  height: var(--node-map-height);
+  min-height: $node-map-min-height;
+  border-radius: corner($node-map-radius);
+  background: var(--node-map-bg);
+  color: var(--nv-text);
+
+  .node-map-stage {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    // A finger on the map moves the map, not the page; two zoom the map, not the page.
+    touch-action: none;
+    cursor: grab;
+    // No blue flash under a finger, and a drag selects nothing.
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+
+    &[data-over="true"] { cursor: pointer; }
+    &[data-dragging="true"] { cursor: grabbing; }
+
+    // The ring is drawn round the node the keyboard is on, in the canvas: the stage itself shows a hairline in the
+    // accent, inside its edge, so it is clear the keys are the map's while no node is in view.
+    &:focus { outline: none; }
+    &:focus-visible { box-shadow: inset 0 0 0 2px var(--nv-accent); }
+  }
+
+  // The canvas reads its colours from these (src/nodeMapStage.ts): they draw nothing here, the canvas has no edge,
+  // no outline and no words of its own. Text, a link and a dot's ring, a faded title, a card, the keyboard's ring,
+  // the map's own colour (round a title's letters), and a card's hairline.
+  .node-map-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0 solid;
+    color: var(--nv-text);
+    border-top-color: var(--nv-border-strong);
+    border-right-color: var(--nv-text-muted);
+    border-bottom-color: var(--nv-surface);
+    border-left-color: var(--nv-accent);
+    outline: 0 none var(--node-map-bg);
+    text-decoration-color: var(--nv-border);
+    font-family: inherit;
+  }
+
+  // Kept on the node the keyboard is on, or the one whose Panel is open: the Panel is placed beside it.
+  .node-map-anchor {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  // What the keys do, and the node the keyboard is on, for a screen reader only.
+  .node-map-live,
+  .node-map-keys {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  // Pause, − and +, Fit: 8 from the map's bottom corner at the end of the line, 4 apart.
+  .node-map-controls {
+    position: absolute;
+    inset-block-end: $node-map-controls-inset;
+    inset-inline-end: $node-map-controls-inset;
+    display: flex;
+    align-items: center;
+    gap: $node-map-controls-gap;
+  }
+
+  // The plain-DOM twin hides its Pause button and its Loader with the hidden attribute, which a display of their own
+  // would undo.
+  .node-map-controls [hidden],
+  .node-map-settling[hidden] {
+    display: none;
+  }
+
+  // Settling that has taken longer than a blink: a Loader in the map's top corner, out of the nodes' way.
+  .node-map-settling {
+    position: absolute;
+    inset-block-start: $node-map-controls-inset;
+    inset-inline-start: $node-map-controls-inset;
+    display: flex;
+    color: var(--nv-text-muted);
+    pointer-events: none;
+  }
+
+  // No nodes: what the app says instead, in the map's middle.
+  .node-map-empty {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: $--space--16;
+  }
+
+  // A pressed node's Panel: fixed to the window and placed by the one placer (src/float.ts), 8 from the node, so
+  // only the window bounds it. As wide as its words up to 240, and never wider than the window less 8 at each side.
+  .node-map-panel {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    width: max-content;
+    min-width: min(#{$node-map-panel-width}, calc(100vw - 2 * #{$--space--8}));
+    max-width: min(#{$node-map-panel-width}, calc(100vw - 2 * #{$--space--8}));
+    border-radius: corner(0.75rem);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.24);
+
+    &:focus { outline: none; }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+  }
+  .node-map-panel[data-wrap] { width: var(--float-width); }
+}

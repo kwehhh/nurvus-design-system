@@ -119,3 +119,11 @@ export { flushPull } from './shared/iconLook';
 // ImageViewer's rules (a native viewer is to come): where a picture sits at Fit, a zoom about a point, the point of the picture under a press.
 export { picturePoint, fitPicture, zoomAt, clampView, stepZoom, zoomLimits, clickZoomTo, wheelScale, pictureScaleOf, zoomPercentText, MIN_ZOOM, MAX_ZOOM, ZOOM_STEPS, pinchOf, pinchView, pictureViewOf, zoomSliderRange, zoomSliderAt, zoomOfSlider, percentOf, parseZoomPercent, zoomReadoutText, realScaleOf } from './shared/imageViewer';
 export type { ImageView, ZoomLimits, Pinch, PictureView, ZoomSliderRange } from './shared/imageViewer';
+// NodeMap's rules and numbers (a native NodeMap is to come: it needs a drawing layer the package does not ask for yet, see the README): the
+// layout, the drift, Fit, the zoom, which node a press means, which titles are drawn. And the props it will take.
+export {
+  NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapLayout, nodeMapSettle, nodeMapDrift, nodeMapPush, nodeMapFollow, nodeMapFit, nodeMapPad, nodeMapRoom,
+  nodeMapLimits, nodeMapZoomAt, nodeMapStepZoom, nodeMapPinch, nodeMapNearest, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles, nodeMapDegrees,
+} from './shared/nodeMap';
+export type { NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapView, NodeMapLayout, NodeMapLayoutOptions, NodeMapMotionName } from './shared/nodeMap';
+export type { NodeMapProps, NodeMapNodeStyle } from './nodeMapProps';

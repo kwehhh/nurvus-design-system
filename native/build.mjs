@@ -34,6 +34,9 @@
  *   ../src/colorSwatch.ts                      ->  src/shared/colorSwatch.ts (ColorSwatch: the arrow keys' moves, the tick's ink, its sizes)
  *   ../src/components/CardStrip/metrics.json   ->  src/shared/cardStripMetrics.json (CardStrip's card, gap, padding, lines and ring room)
  *   ../src/cardStrip.ts                        ->  src/shared/cardStrip.ts (CardStrip: its sizes, the keys' moves, the room at its sides)
+ *   ../src/components/NodeMap/metrics.json     ->  src/shared/nodeMapMetrics.json (NodeMap's sizes, layout, titles, zoom and motion numbers)
+ *   ../src/nodeMap.ts                          ->  src/shared/nodeMap.ts (NodeMap: the layout, the drift and the pointer's push, Fit, the zoom, which
+ *                                                 node a press or a key means, which titles are drawn. The rules only: no native NodeMap draws them yet)
  *   ../src/components/Calendar/month.ts        ->  src/shared/month.ts     (DateField: a day as YYYY-MM-DD, its month's weeks,
  *                                                 the first day of the week, the names; DateField's calendar.ts's date math)
  *   ../src/components/TimeField/time.ts        ->  src/shared/time.ts     (TimeField: a time as HH:MM, the list of times every
@@ -196,6 +199,8 @@ const outputs = [
   { file: 'colorSwatch.ts', text: () => header('src/colorSwatch.ts') + read('src/colorSwatch.ts') },
   { file: 'cardStripMetrics.json', text: () => read('src/components/CardStrip/metrics.json') },
   { file: 'cardStrip.ts', text: () => pointed('src/cardStrip.ts', { './components/CardStrip/metrics.json': './cardStripMetrics.json' }) },
+  { file: 'nodeMapMetrics.json', text: () => read('src/components/NodeMap/metrics.json') },
+  { file: 'nodeMap.ts', text: () => pointed('src/nodeMap.ts', { './components/NodeMap/metrics.json': './nodeMapMetrics.json' }) },
   { file: 'month.ts', text: () => header('src/components/Calendar/month.ts') + read('src/components/Calendar/month.ts') },
   { file: 'time.ts', text: () => header('src/components/TimeField/time.ts') + read('src/components/TimeField/time.ts') },
   { file: 'iconSize.ts', text: () => header('src/iconSize.ts') + read('src/iconSize.ts') },

@@ -57,6 +57,13 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   ring whole; Delete hands the focus to the card in its place; an arrow only at an end with more (none under a
   finger); 200 cards walked end to end with the page's own code never held up over 50 ms. Its twin, the list showing
   what passes its edge, makes the page 3,000 px wider than the window.
+- `stress/node-map.spec.mjs` (page `node-map.html`, the Respawn NodeMap): 60 nodes in a window 320, 390 and 1440
+  wide leave the page as wide as the window; nothing is drawn while the map is still, and a drift stops under Pause,
+  off the screen and with less motion asked for; one Tab stop whose arrows reach a node, read it out and open it; a
+  press, a drag, the wheel about the pointer and Fit; the pointer pushes the nodes near it and not the one under it,
+  and nothing under a finger; a pressed node's Panel whole in the window. 500 nodes settle in 57 to 81 ms and 2,000 in
+  413 to 759 ms with the page's own code never held up over 50 ms (26 at the most, on a quiet machine), then drift with the longest frame 10 to 20 ms.
+  Its twin, the whole layout in one go, holds the page 377 to 535 ms.
 
 ## Known, to be found out
 

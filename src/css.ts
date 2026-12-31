@@ -60,6 +60,7 @@ import './components/BarList/BarList.scss';
 import './components/ThemeSwatch/ThemeSwatch.scss';
 import './components/ColorSwatch/ColorSwatch.scss';
 import './components/CardStrip/CardStrip.scss';
+import './components/NodeMap/NodeMap.scss';
 import './components/StatTile/StatTile.scss';
 import './components/LineChart/LineChart.scss';
 import './components/SunburstChart/SunburstChart.scss';

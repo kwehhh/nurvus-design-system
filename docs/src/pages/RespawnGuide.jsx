@@ -189,6 +189,24 @@ app.append(CardStrip({
 }));`,
   },
   {
+    name: 'NodeMap',
+    about: 'A map of things joined by lines, drawn on one canvas: it lays itself out, drifts gently, and a press on a node opens it.',
+    code: `import { NodeMap } from '@nurvus/ui/respawn';
+
+app.append(NodeMap({
+  label: 'Map of 4 notes and 3 links. The list under it shows the same notes.',
+  height: 280,
+  nodes: [
+    { id: 'trip', title: 'Trip ideas', color: '#FFD02D' },
+    { id: 'lake', title: 'By the lake', color: '#008CFF' },
+    { id: 'packing', title: 'Packing list' },
+    { id: 'hotel', title: 'Hotel', color: '#00BF6E' },
+  ],
+  links: [{ from: 'trip', to: 'lake' }, { from: 'trip', to: 'packing' }, { from: 'trip', to: 'hotel', style: 'dashed' }],
+  onOpen: (id) => console.log(id),
+}));`,
+  },
+  {
     name: 'ColorSwatch',
     about: 'One colour from a few, as round dots: a radio group, the chosen one marked by a tick and a ring. The arrow keys move the choice.',
     code: `import { ColorSwatch } from '@nurvus/ui/respawn';
@@ -1185,10 +1203,11 @@ export const RETURNS = {
   WorldMap: '<div> (an <svg aria-hidden> of the countries, an <ol role="list"> naming the lit ones, a <ul> key, a <details> table)',
   SunburstChart: '<div> (an <svg aria-hidden> of arcs, an <ol role="list"> naming them, a <ul> legend, a <details> table)',
   RadarChart: '<div> (an <svg aria-hidden> of rings and the shape, its dots and labels hidden too, an <ol role="list"> of the points in words, a <details> table)',
-  Avatar: '<span>', ThemeSwatch: '<span>', RollingNumber: '<span>', CopyField: '<div> holding a TextField', ColorSwatch: '<div role="radiogroup"> of <button role="radio">s', CardStrip: '<div> (a <ul role="list"> of <button>s, and two arrow Buttons)', ImageFallback: '<span role="img">', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Heatmap: '<div> (a <table role="grid"> for each month)', ColumnChart: '<div> (an <ol role="list"> of columns, a <details> table)', BarList: '<div> (an <ol role="list">, ranked, or a <ul role="list"> in the order given, and a "Show all" <button> with a limit)', StatTile: '<div> (its parts in <p>s)', LineChart: '<div> (an <ol role="list"> of points over an <svg aria-hidden>, a <details> table; with series, a <ul> legend first)', PageHeader: '<div> (its title an <h1>, or the level given)', SegmentedControl: '<div role="group"> of <button aria-pressed>s', Slider: '<div> (an <input type="range"> inside, unseen over the drawn track)', Checkbox: '<label>', Switch: '<label>', DateField: '<div>', TimeField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', Modal: '<div class="modal-portal"> (mount it on <body>)', Skeleton: '<span aria-hidden="true">', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DownloadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
+  Avatar: '<span>', ThemeSwatch: '<span>', RollingNumber: '<span>', CopyField: '<div> holding a TextField', ColorSwatch: '<div role="radiogroup"> of <button role="radio">s', CardStrip: '<div> (a <ul role="list"> of <button>s, and two arrow Buttons)', NodeMap: '<div> (a <div role="img"> holding the <canvas>, a live <p>, and the Pause, zoom and Fit Buttons)', ImageFallback: '<span role="img">', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Heatmap: '<div> (a <table role="grid"> for each month)', ColumnChart: '<div> (an <ol role="list"> of columns, a <details> table)', BarList: '<div> (an <ol role="list">, ranked, or a <ul role="list"> in the order given, and a "Show all" <button> with a limit)', StatTile: '<div> (its parts in <p>s)', LineChart: '<div> (an <ol role="list"> of points over an <svg aria-hidden>, a <details> table; with series, a <ul> legend first)', PageHeader: '<div> (its title an <h1>, or the level given)', SegmentedControl: '<div role="group"> of <button aria-pressed>s', Slider: '<div> (an <input type="range"> inside, unseen over the drawn track)', Checkbox: '<label>', Switch: '<label>', DateField: '<div>', TimeField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', Modal: '<div class="modal-portal"> (mount it on <body>)', Skeleton: '<span aria-hidden="true">', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DownloadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
   LanguageSwitcher: '<nav> (a <ul role="list"> of links, the current one aria-current="page")', Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', ImageViewer: '<div role="dialog">', NavToggle: '<button>', ThemeToggle: '<button role="switch">', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Island: '<section aria-label> (a region)', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {
+  NodeMap: 'update() with new nodes, links, places or motion changes the map in place: nothing on it moves, only new nodes are placed, and where it was moved and zoomed to is kept. update() with another className, style or height builds it again, with every node where it was.',
   CardStrip: 'It keeps the Tab stop itself: the arrow keys move it along the cards in place, without a rebuild, and the two arrows show and hide in place. update() rebuilds it where it was slid to, on the same Tab stop; after onRemove the focus goes to the card in the removed one\'s place.',
   WorldMap: 'The keys move the tab stop along the lit places in place, without a rebuild, and the tooltip opens and closes in place. update() rebuilds it, and the tab stop goes back to the largest.',
   Table: 'A sortable column\'s header is a button: a press rebuilds the table in place with the next sort (its column, turned round, then the order given), keeps it in sort, calls onSortChange(sort), and the focus stays on that header.',

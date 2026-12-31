@@ -151,6 +151,23 @@ Put the space above the content inside it (its own padding), not between it and 
 | A `Table` sizes each column by its words; any other column prop goes on its `<th>` and `<td>`s | columns share the room equally, or take a column's `style` (`{ width: 96 }`, `{ flex: 2 }`); a table wider than the screen goes in a sideways ScrollView of the app's; `aria-label` names it |
 | A `Heatmap`'s tooltip under the pointer; a sideways slide of a finger along its days | the tooltip shows over the day a finger pressed and stays there; a press chooses the day (no slide); on the web the same pointer, keys and one tab stop; `locale` left out is the phone's own |
 
+## NodeMap: the rules are here, the drawing is not
+
+The web's `NodeMap` (a map of things joined by lines) draws on a 2D canvas. Its rules and numbers are in this package,
+copied by machine as every part's are, and exported: `nodeMapLayout` (seeded start places and the force layout, run a
+slice at a time, so it needs no worker), `nodeMapDrift`, `nodeMapFit`, `nodeMapZoomAt`, `nodeMapPinch`,
+`nodeMapNearest` (which node a press means: 22 round a dot under a finger), `nodeMapTitleCap`, `nodeMapTitles`,
+`NODE_MAP` and `NODE_MAP_MOTION`, and the props the part will take (`NodeMapProps`).
+
+There is no `NodeMap` component yet, on purpose. Drawing 2,000 dots that move every frame with `react-native-svg`,
+the one drawing library this package asks an app for, is too slow to ship as the same part, and the layer that is
+fast enough (`@shopify/react-native-skia`) is a native module every app would have to install, with its own web
+build, which the package does not ask for today. That is a decision for the package, not for one part. Until it is
+made, a phone app shows the same things as a list, or draws the map itself from the rules above.
+
+What is left for the native part: the drawing (dots or cards, links in one path a look, titles up to the cap), the
+drag and two-finger zoom, the Fit and Pause buttons, the pressed node's Panel, and the screen reader's sentence.
+
 ## A phone's spacing
 
 On a phone (a window under 640 wide) the screen's edges and windows keep 16, and cards take 8 where a wider window

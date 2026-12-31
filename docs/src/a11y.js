@@ -232,6 +232,24 @@ export const COMPONENT_A11Y = {
     },
     note: 'As it is, it takes no pointer and no focus: it reports, and nothing on it can be pressed. Stop or Try Again belongs on the page, unless a failed card is given onRetry or onDismiss (TransferCard\'s Try now and Dismiss buttons); a failed one stays on the card (status="failed"), saying why, until the page takes it away.',
   },
+  NodeMap: {
+    meets: {
+      '1.1.1': 'The map is a picture (role="img") named by the sentence the app gives, which says what it shows and where the list of the same things is; the canvas inside it is hidden.',
+      '1.3.1': 'A drawing has no order to read in, so the app pairs the map with a real list of the same things (Pair It with a List); the map says so in its name.',
+      '1.4.1': 'The current node has a ring as well as its colour, a dashed link is dashed, and a node\'s colour is the app\'s extra, never its only sign.',
+      '1.4.3': 'A title is the theme\'s text on the page, with the page\'s colour round its letters, and on a card tinted 20% with the node\'s colour: 4.5 to 1 in every theme, checked by tools/contrast.mjs.',
+      '1.4.11': 'A link and a dot\'s ring are the theme\'s strong border, 3 to 1 on the page in every theme; the keyboard\'s ring is the accent.',
+      '2.1.1': 'One Tab stop: the arrow keys move a ring to the nearest node that way, Enter or Space opens it, plus and minus zoom, 0 fits. Pause, the zoom and Fit are buttons.',
+      '2.2.2': 'The drift has a Pause button, and stops while the tab is hidden or the map is off the screen.',
+      '2.3.3': 'With prefers-reduced-motion nothing drifts, nothing eases and nothing moves into place: the map is drawn once, settled.',
+      '2.4.3': 'A Panel opened with Enter takes the focus to its first control; Escape closes it and hands the focus back to the map, on the same node.',
+      '2.4.7': 'The node the keyboard is on has NURVUS\'s ring, 2 wide and 2 out, and is brought into view; the map itself shows an inset line while it has the focus.',
+      '2.5.8': 'A press counts within 22 of a dot\'s middle under a finger, a 44 target; the buttons are 32.',
+      '4.1.2': 'The node the keyboard is on is read through a live line (its label, or its title); the Panel is a dialog named by its node.',
+      '4.1.3': 'Moving from node to node is said without moving the focus (aria-live="polite").',
+    },
+    note: 'The keys are for a keyboard user who sees the map. A screen reader user is served by the list the app gives beside it, which the map\'s sentence names: give that list always. Say what solid and dashed mean in words beside the map.',
+  },
   OptionCard: {
     meets: {
       '1.3.1': 'A real <input type="radio"> inside its <label>: the card\'s words are its name.',

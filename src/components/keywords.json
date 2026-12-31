@@ -40,6 +40,7 @@
     "Menu": ["navigation list", "nav", "list", "sidebar links", "rows", "vertical menu"],
     "Modal": ["dialog", "popup", "overlay", "lightbox", "alert dialog", "confirm", "window"],
     "NavToggle": ["hamburger", "menu button", "burger", "sidebar toggle", "drawer button"],
+    "NodeMap": ["graph", "network", "mind map", "node graph", "force layout", "constellation", "mesh", "linked items", "knowledge graph", "canvas"],
     "OptionCard": ["radio card", "radio button", "choice card", "selectable card", "radio group", "plan picker"],
     "PageHeader": ["page title", "hero", "heading", "title bar", "masthead"],
     "Panel": ["card", "box", "surface", "container", "tile", "section"],

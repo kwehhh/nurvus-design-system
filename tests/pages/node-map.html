@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NodeMap: many nodes, drifting, in a narrow window</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+<style>
+  body { margin: 0; }
+  /* The map's home: a page with 16 at its sides, as a phone's. */
+  .home { padding: 16px; }
+  .tall { height: 1600px; }
+</style>
+</head>
+<body>
+<div class="home" id="home"></div>
+<div class="tall"></div>
+<script src="/dist/respawn.js"></script>
+<script>
+  // ?count= nodes (60), ?style=card, ?drift= and ?pointer= (0.25 each), ?panel=1 (a press opens a Panel),
+  // ?places=saved (every node's place is worked out first and handed in), ?height= px (360), ?whole=1 (the old
+  // way: the whole layout in one go before the map is made, for the comparison).
+  const r = nurvusRespawn;
+  const q = new URLSearchParams(location.search);
+  const count = Number(q.get('count') || 60);
+  const num = (name, or) => (q.get(name) === null ? or : Number(q.get(name)));
+  // The same run of numbers every time (mulberry32), so every run draws the same map.
+  let a = 7;
+  const rnd = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const COLOURS = ['#FFD02D', '#008CFF', '#00BF6E', '#FF3C78', '#8A4DFF', undefined];
+  const nodes = Array.from({ length: count }, (_, i) => ({ id: `n${i}`, title: `Note ${i + 1}`, text: 'A line', color: COLOURS[i % 6], current: i === 0, faded: i % 17 === 16 }));
+  const links = [];
+  for (let i = 1; i < count; i += 1) links.push({ from: `n${i}`, to: `n${Math.floor(rnd() * Math.min(i, 40)) + Math.max(0, i - 40)}`, style: i % 4 === 3 ? 'dashed' : 'solid' });
+  for (let i = 0; i < count / 3; i += 1) links.push({ from: `n${Math.floor(rnd() * count)}`, to: `n${Math.floor(rnd() * count)}`, style: 'dashed' });
+  window.opened = [];
+  window.placed = 0;
+  window.held = 0;
+  let places;
+  const from = performance.now();
+  if (q.get('places') === 'saved' || q.get('whole')) {
+    places = r.nodeMapSettle(r.nodeMapLayout(nodes, links)).places();
+    window.held = Math.round(performance.now() - from);
+  }
+  const map = r.NodeMap({
+    label: `Map of ${count} notes and ${links.length} links. The list shows the same notes.`,
+    height: num('height', 360),
+    nodeStyle: q.get('style') === 'card' ? 'card' : 'dot',
+    drift: num('drift', 0.25),
+    pointer: num('pointer', 0.25),
+    nodes,
+    links,
+    places,
+    onOpen: (id) => { window.opened.push(id); },
+    onPlacesChange: (all) => { window.placed = Object.keys(all).length; window.settledIn = Math.round(performance.now() - made); },
+    panel: q.get('panel') ? (node, close) => r.Layout({ display: 'flex', flexDirection: 'column', itemSpacing: 8, children: [
+      r.Text({ variant: 'caption', tone: 'muted', children: node.text }),
+      r.Button({ size: 'small', id: 'open', children: 'Open', onClick: () => { window.opened.push(node.id); close(); } }),
+    ] }) : undefined,
+  });
+  const made = performance.now();
+  document.getElementById('home').appendChild(map);
+  window.map = map;
+  // What a test reads: the page's and the window's widths, what the stage says of itself, the node the keyboard or
+  // the Panel is on and where it is in the window, the live line, the Panel's box, the buttons.
+  window.read = () => {
+    const root = document.querySelector('.node-map');
+    const stage = root.querySelector('.node-map-stage');
+    const canvas = root.querySelector('.node-map-canvas');
+    const anchor = root.querySelector('.node-map-anchor');
+    const panel = root.querySelector('.node-map-panel');
+    const box = stage.getBoundingClientRect();
+    const at = anchor && !anchor.hidden && anchor.dataset.at ? anchor.dataset.at.split(',').map(Number) : null;
+    const p = panel ? panel.getBoundingClientRect() : null;
+    return {
+      page: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+      window: window.innerWidth,
+      windowHeight: window.innerHeight,
+      stage: [Math.round(box.width), Math.round(box.height)],
+      canvas: [canvas.width, canvas.height, Math.round(canvas.getBoundingClientRect().width)],
+      ratio: Math.min(2, window.devicePixelRatio || 1),
+      nodes: Number(stage.dataset.nodes),
+      settled: stage.dataset.settled === 'true',
+      running: stage.dataset.running === 'true',
+      drawn: stage.nodeMapDrawn || 0,
+      titles: Number(stage.dataset.titles || 0),
+      zoom: Number(stage.dataset.zoom || 0),
+      node: at ? anchor.dataset.node : null,
+      // Where that node is, in the window.
+      at: at ? [Math.round(box.left + at[0]), Math.round(box.top + at[1])] : null,
+      live: root.querySelector('.node-map-live').textContent,
+      label: stage.getAttribute('aria-label'),
+      role: stage.getAttribute('role'),
+      focus: document.activeElement === stage ? 'stage' : document.activeElement && document.activeElement.id === 'open' ? 'open' : document.activeElement ? document.activeElement.textContent.trim() || document.activeElement.getAttribute('aria-label') || document.activeElement.localName : '',
+      panel: p ? { left: Math.round(p.left), top: Math.round(p.top), right: Math.round(p.right), bottom: Math.round(p.bottom), title: panel.querySelector('.panel-title') ? panel.querySelector('.panel-title').textContent : '' } : null,
+      buttons: [...root.querySelectorAll('.node-map-controls button')].filter((b) => getComputedStyle(b).display !== 'none').map((b) => b.textContent.trim() || b.getAttribute('aria-label')).join(' | '),
+      loader: getComputedStyle(root.querySelector('.node-map-settling')).display !== 'none',
+      settledIn: window.settledIn === undefined ? null : window.settledIn,
+      held: window.held,
+    };
+  };
+</script>
+</body>
+</html>

@@ -128,6 +128,8 @@ export { cardGridColumns, cardGridPlaces, cardGridRange, cardGridGoldenMax, CARD
 export type { CardGridOptions, CardGridColumns, CardPlace } from '../cardGrid';
 export { PHONE, isPhone, phoneSpace, pageFrame } from '../phone';
 export { CARD_STRIP, cardStripStep, cardStripMove, cardStripStops, cardStripControl, cardStripPinned, cardStripPage, cardStripPad } from '../cardStrip';
+export { NODE_MAP, NODE_MAP_MOTION, nodeMapLayout, nodeMapSettle, nodeMapDegrees } from '../nodeMap';
+export type { NodeMapLayout, NodeMapLayoutOptions } from '../nodeMap';
 export { floatUp, floatUpStep, FLOAT_UP } from '../floatUp';
 export type { FloatUpOptions } from '../floatUp';
 export { default as RollingNumber } from './RollingNumber';
@@ -161,6 +163,8 @@ export { default as ColorSwatch } from './ColorSwatch';
 export type { ColorSwatchProps, ColorSwatchOption } from './ColorSwatch';
 export { default as CardStrip } from './CardStrip';
 export type { CardStripProps, CardStripItem, CardStripAction } from './CardStrip';
+export { default as NodeMap } from './NodeMap';
+export type { NodeMapProps, NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapNodeStyle, NodeMapMotionName } from './NodeMap';
 export { default as StatTile } from './StatTile';
 export type { StatTileProps, StatTileUpIs, StatTileVariant } from './StatTile';
 export { default as LineChart } from './LineChart';

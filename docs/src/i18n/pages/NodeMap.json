@@ -1,0 +1,327 @@
+{
+  "description": {
+    "en": "A map of things joined by lines: each a dot with its title, or a small card, that drifts gently and moves a\nlittle from the pointer. Drag moves it, the wheel or two fingers zoom it, Fit shows all of it, and a press on a\nnode opens it or a small Panel the app fills. It is drawn on one canvas and lays itself out, so 2,000 nodes stay\nsmooth; places can be saved and handed back, so the map is the same on the next visit. To a screen reader it is\na picture with your sentence, so pair it with a real list of the same things.",
+    "enLede": "A map of things joined by lines, that drifts gently and answers the pointer.",
+    "ja": {
+      "lede": "線で結ばれたものが、ゆるやかに漂い、ポインターに反応するマップです。",
+      "rest": "ドラッグで動かし、ホイールまたは 2 本の指でズームし、Fit で全体を表示します。ノードを押すと、そのノードが開くか、アプリが中身を入れる小さな Panel が開きます。1 つのキャンバスに描かれ、自分でレイアウトするので、2,000 個のノードでもなめらかに動きます。位置は保存して渡し直せるので、次に訪れたときもマップは同じです。スクリーンリーダーには、アプリが書いた 1 文の付いた画像として伝わるので、同じものを並べた実際のリストと組み合わせてください。"
+    },
+    "tr": {
+      "lede": "Çizgilerle birbirine bağlı şeylerin, hafifçe süzülen ve imlece karşılık veren bir haritası.",
+      "rest": "Sürüklemek onu taşır, tekerlek ya da iki parmak yakınlaştırır, Fit tamamını gösterir; bir düğüme basmak ise onu ya da uygulamanın doldurduğu küçük bir Panel'i açar. Tek bir tuvale çizilir ve kendi kendini yerleştirir, bu yüzden 2.000 düğüm akıcı kalır; yerler kaydedilip geri verilebilir, böylece harita bir sonraki ziyarette aynıdır. Ekran okuyucu için sizin cümlenizi taşıyan bir resimdir; bu yüzden onu aynı şeylerin gerçek bir listesiyle birlikte kullanın."
+    },
+    "ru": {
+      "lede": "Карта вещей, соединённых линиями, которая плавно дрейфует и откликается на указатель.",
+      "rest": "Перетаскивание двигает её, колесо или два пальца масштабируют, Fit показывает её целиком, а нажатие на узел открывает его или небольшую Panel, которую заполняет приложение. Она рисуется на одном холсте и раскладывает себя сама, поэтому 2000 узлов остаются плавными; места можно сохранить и передать обратно, поэтому при следующем посещении карта та же. Для программы чтения с экрана это изображение с вашим предложением, поэтому ставьте рядом с ней настоящий список тех же вещей."
+    },
+    "zh": {
+      "lede": "一张用线把事物连起来的地图，缓缓漂移，并对指针作出回应。",
+      "rest": "拖动可移动它，滚轮或两根手指可缩放它，Fit 显示它的全部，按下一个节点会打开它，或者打开一个由应用填充内容的小 Panel。它绘制在一块画布上，并自行布局，所以 2,000 个节点也保持流畅；位置可以保存并交还给它，所以下次访问时地图还是原样。对屏幕阅读器来说，它是一张带有你写的一句话的图片，所以请为它配上一个包含同样事物的真正列表。"
+    },
+    "pt": {
+      "lede": "Um mapa de coisas ligadas por linhas, que flutua de leve e responde ao ponteiro.",
+      "rest": "Arrastar o move, a roda do mouse ou dois dedos dão zoom, Fit o mostra inteiro, e pressionar um nó o abre, ou abre um Panel pequeno que o app preenche. Ele é desenhado em um único canvas e se organiza sozinho, de modo que 2.000 nós continuam fluidos; os lugares podem ser salvos e devolvidos, para que o mapa seja o mesmo na próxima visita. Para um leitor de tela, ele é uma imagem com a sua frase, então acompanhe-o de uma lista de verdade com as mesmas coisas."
+    }
+  },
+  "sections": {
+    "A Map of Linked Things": {
+      "en": "`nodes` are the things and `links` the lines, each from one node's `id` to another's. The map places them itself: linked nodes come to rest near one another, and nothing sits on anything else. A link is solid, or dashed with `style: 'dashed'`, and the app says what each means. `color` gives a node the app's own colour, `current` rings the one that is open now, and `faded` draws one that is on its way out. A press on a node calls `onOpen` with its id.",
+      "ja": {
+        "title": "リンクでつながったもののマップ",
+        "text": "`nodes` がもので、`links` が線です。線はそれぞれ、あるノードの `id` から別のノードのそれへ引かれます。マップはそれらを自分で配置します。リンクされたノードは互いの近くに落ち着き、何かがほかのものに重なることはありません。リンクは実線か、`style: 'dashed'` を指定した破線で、それぞれの意味はアプリが伝えます。`color` はノードにアプリ独自の色を付け、`current` はいま開いているものをリングで囲み、`faded` はなくなる途中のものを描きます。ノードを押すと、その id を渡して `onOpen` が呼ばれます。"
+      },
+      "tr": {
+        "title": "Bağlı Şeylerin Haritası",
+        "text": "`nodes` şeylerdir, `links` de çizgiler; her çizgi bir düğümün `id`'sinden bir başkasınınkine gider. Harita onları kendisi yerleştirir: bağlı düğümler birbirinin yakınında durur ve hiçbir şey bir başkasının üzerine binmez. Bir bağlantı düzdür ya da `style: 'dashed'` ile kesiklidir; her birinin ne anlama geldiğini uygulama söyler. `color` düğüme uygulamanın kendi rengini verir, `current` şu anda açık olanın çevresine bir halka çizer, `faded` ise gitmekte olanı soluk çizer. Bir düğüme basmak, `onOpen`'ı düğümün id'siyle çağırır."
+      },
+      "ru": {
+        "title": "Карта связанных вещей",
+        "text": "`nodes` — это вещи, а `links` — линии, каждая от `id` одного узла к другому. Карта расставляет их сама: связанные узлы останавливаются рядом друг с другом, и ничто ни на чём не лежит. Связь сплошная или пунктирная, с `style: 'dashed'`, а что означает каждая, говорит приложение. `color` задаёт узлу собственный цвет приложения, `current` обводит кольцом тот, что открыт сейчас, а `faded` рисует тот, который скоро исчезнет. Нажатие на узел вызывает `onOpen` с его id."
+      },
+      "zh": {
+        "title": "一张关联事物的地图",
+        "text": "`nodes` 是事物，`links` 是连线，每条连线从一个节点的 `id` 连到另一个节点的。地图自己安排它们的位置：相连的节点会停在彼此附近，任何东西都不会压在别的东西上。连线是实线，用 `style: 'dashed'` 则是虚线，两者各表示什么由应用来说明。`color` 给节点换上应用自己的颜色，`current` 给当前打开的那个加上一个环，`faded` 绘制一个即将移除的节点。按下节点会以它的 id 调用 `onOpen`。"
+      },
+      "pt": {
+        "title": "Um Mapa de Coisas Ligadas",
+        "text": "`nodes` são as coisas e `links` as linhas, cada uma do `id` de um nó ao de outro. O próprio mapa os posiciona: nós ligados vêm parar perto uns dos outros, e nada fica em cima de nada. Uma ligação é contínua, ou tracejada com `style: 'dashed'`, e o app diz o que cada uma significa. `color` dá a um nó a cor do próprio app, `current` põe um anel no que está aberto agora, e `faded` desenha um que está de saída. Pressionar um nó chama `onOpen` com o id dele."
+      }
+    },
+    "A Panel for a Pressed Node": {
+      "en": "With `panel`, a press opens a small [Panel](#/Components/Panel) beside the node in place of calling `onOpen`: the node's title, and under it what the app gives, a line and a button. It is placed by the window alone, never cut by the map's own edge, and it goes above the node where there is no room under it. Escape, a press anywhere else, or moving the map closes it. `panel` is called with the node and a function that closes the Panel.",
+      "ja": {
+        "title": "押されたノードの Panel",
+        "text": "`panel` を指定すると、ノードを押したときに `onOpen` を呼ぶ代わりに、ノードの横に小さな [Panel](#/Components/Panel) が開きます。ノードのタイトルと、その下にアプリが渡すもの（1 行の文とボタン）が入ります。位置はウィンドウだけを基準に決まり、マップ自身の端で切れることは決してありません。ノードの下に余地がなければ、上に出ます。Escape、ほかの場所を押すこと、またはマップを動かすことで閉じます。`panel` は、ノードと、Panel を閉じる関数を渡して呼ばれます。"
+      },
+      "tr": {
+        "title": "Basılan Düğüm İçin Bir Panel",
+        "text": "`panel` ile, basmak `onOpen`'ı çağırmak yerine düğümün yanında küçük bir [Panel](#/Components/Panel) açar: düğümün başlığı ve altında uygulamanın verdikleri, yani bir satır ve bir düğme. Yalnızca pencereye göre yerleştirilir, haritanın kendi kenarı onu asla kesmez; altında yer yoksa düğümün üstüne geçer. Escape, başka bir yere basmak ya da haritayı taşımak onu kapatır. `panel`, düğümle ve Panel'i kapatan bir işlevle çağrılır."
+      },
+      "ru": {
+        "title": "Panel для нажатого узла",
+        "text": "С `panel` нажатие открывает рядом с узлом небольшую [Panel](#/Components/Panel) вместо вызова `onOpen`: заголовок узла, а под ним то, что даёт приложение, строка и кнопка. Её место ограничено только окном, край самой карты её никогда не обрезает, и она встаёт над узлом там, где под ним нет места. Её закрывает Escape, нажатие в любом другом месте или перемещение карты. `panel` вызывается с узлом и функцией, которая закрывает Panel."
+      },
+      "zh": {
+        "title": "按下节点时的 Panel",
+        "text": "设置了 `panel` 时，按下节点不再调用 `onOpen`，而是在节点旁边打开一个小 [Panel](#/Components/Panel)：里面是节点的标题，标题下方是应用提供的内容，比如一行文字和一个按钮。它的位置只受窗口限制，绝不会被地图自身的边缘截断；节点下方放不下时，它会移到节点上方。按 Escape、按下其他任何地方或移动地图都会关闭它。调用 `panel` 时会传入该节点和一个用来关闭 Panel 的函数。"
+      },
+      "pt": {
+        "title": "Um Panel para o Nó Pressionado",
+        "text": "Com `panel`, pressionar um nó abre um [Panel](#/Components/Panel) pequeno ao lado dele, no lugar de chamar `onOpen`: o título do nó e, abaixo dele, o que o app fornece, uma linha e um botão. Ele é posicionado só pela janela, nunca cortado pela borda do próprio mapa, e vai para cima do nó quando não há espaço abaixo. Escape, pressionar em qualquer outro lugar ou mover o mapa o fecha. `panel` é chamado com o nó e uma função que fecha o Panel."
+      }
+    },
+    "Dots or Small Cards": {
+      "en": "`nodeStyle=\"card\"` draws each node as its title in a small card, tinted with the node's colour: the title is what is pressed, and a map of a few dozen reads like a board of notes. Dots, the default, take less room, so more of a big map fits. Either way a title wider than 160 is cut by the map, and a node with no room for its title is drawn as a dot.",
+      "ja": {
+        "title": "点か、小さなカードか",
+        "text": "`nodeStyle=\"card\"` は、各ノードを、タイトルを入れた小さなカードとして描き、ノードの色で色味を付けます。押す対象はタイトルで、数十個のマップはノートを並べたボードのように読めます。既定の点は場所を取らないので、大きなマップをより多く収められます。どちらの場合も、幅が 160 を超えるタイトルはマップが切り詰め、タイトルを置く余地のないノードは点として描かれます。"
+      },
+      "tr": {
+        "title": "Noktalar ya da Küçük Kartlar",
+        "text": "`nodeStyle=\"card\"` her düğümü, düğümün rengiyle hafifçe renklendirilmiş küçük bir kartın içinde başlığıyla çizer: basılan şey başlıktır ve birkaç düzine düğümlük bir harita bir not panosu gibi okunur. Varsayılan olan noktalar daha az yer kaplar, böylece büyük bir haritanın daha fazlası sığar. Her iki durumda da 160'tan geniş bir başlığı harita keser ve başlığına yer olmayan bir düğüm nokta olarak çizilir."
+      },
+      "ru": {
+        "title": "Точки или небольшие карточки",
+        "text": "`nodeStyle=\"card\"` рисует каждый узел как его заголовок в небольшой карточке, тонированной цветом узла: нажимают на заголовок, и карта из нескольких десятков узлов читается как доска с заметками. Точки, вариант по умолчанию, занимают меньше места, поэтому большая карта помещается полнее. В обоих случаях заголовок шире 160 карта обрезает, а узел, заголовку которого нет места, рисуется точкой."
+      },
+      "zh": {
+        "title": "圆点或小卡片",
+        "text": "`nodeStyle=\"card\"` 把每个节点绘制成一张写着标题的小卡片，并染上节点的颜色：按下的就是标题本身，几十个节点的地图读起来像一块便签板。圆点是默认样式，占的地方更小，所以大地图能显示出更多内容。无论哪种样式，宽度超过 160 的标题都由地图截短，标题没有地方放的节点则绘制成圆点。"
+      },
+      "pt": {
+        "title": "Pontos ou Cartões Pequenos",
+        "text": "`nodeStyle=\"card\"` desenha cada nó como o seu título em um cartão pequeno, tingido com a cor do nó: o título é o que se pressiona, e um mapa de algumas dezenas é lido como um quadro de notas. Os pontos, o padrão, ocupam menos espaço, então cabe mais de um mapa grande. Nos dois casos, um título com mais de 160 de largura é cortado pelo mapa, e um nó sem espaço para o título é desenhado como um ponto."
+      }
+    },
+    "How Much It Moves": {
+      "en": "The nodes drift: each wanders slowly round its place, on its own path, and the lines follow. `drift` says how far, from 0 (still) to 1; calm, the default, is 0.25, a node never more than 6 from its place. `pointer` says how far the nodes near a mouse move away from it, from 0 to 1; calm is 6 at the most, for a node half way out of the 120 round the pointer, and nothing for the node under it, so what is pointed at holds still to be pressed. `NODE_MAP_MOTION` names three settings: calm, medium and lively.\n\nThe drift has a Pause button, and stops by itself while the tab is hidden or the map is off the screen. With less motion asked for nothing moves: the map is one still picture, drawn settled, and the Pause button is not drawn. Under a finger there is no pointer to answer, only the drift.",
+      "ja": {
+        "title": "どれだけ動くか",
+        "text": "ノードは漂います。それぞれが自分の位置のまわりを、自分だけの経路でゆっくりさまよい、線がそれに付いていきます。`drift` はその距離を 0（静止）から 1 までで指定します。既定の calm は 0.25 で、ノードが自分の位置から 6 より遠くへ離れることはありません。`pointer` は、マウスの近くのノードがそこからどれだけ離れるかを 0 から 1 までで指定します。calm では最大 6 で、これはポインターのまわり 120 の範囲の半ばにあるノードの場合です。ポインターの真下のノードはまったく動かないので、指しているものは止まったままで押せます。`NODE_MAP_MOTION` は、calm、medium、lively の 3 つの設定に名前を付けています。\n\n漂う動きには Pause ボタンがあり、タブが隠れている間やマップが画面の外にある間は自動で止まります。動きを減らす設定では何も動きません。マップは落ち着いた状態で描かれた 1 枚の静止画になり、Pause ボタンは描かれません。指で操作するときは反応すべきポインターがないので、漂う動きだけになります。"
+      },
+      "tr": {
+        "title": "Ne Kadar Hareket Eder",
+        "text": "Düğümler süzülür: her biri kendi yolunda, yerinin çevresinde yavaşça dolaşır ve çizgiler onu izler. `drift` bunun ne kadar uzağa olacağını söyler, 0'dan (hareketsiz) 1'e kadar; varsayılan olan sakin ayar 0,25'tir ve bir düğüm yerinden asla 6'dan fazla uzaklaşmaz. `pointer`, farenin yakınındaki düğümlerin ondan ne kadar uzaklaştığını söyler, 0'dan 1'e kadar; sakin ayarda bu en fazla 6'dır, imlecin çevresindeki 120'nin yarısında duran bir düğüm için; imlecin altındaki düğüm ise hiç kıpırdamaz, böylece üzerine gelinen şey basılabilmek için yerinde durur. `NODE_MAP_MOTION` üç ayarı adlandırır: sakin, orta ve canlı.\n\nSüzülmenin bir Pause düğmesi vardır; sekme gizliyken ya da harita ekranın dışındayken süzülme kendiliğinden durur. Daha az hareket istendiğinde hiçbir şey kıpırdamaz: harita, yerine oturmuş olarak çizilen tek bir durağan resimdir ve Pause düğmesi çizilmez. Parmağın altında karşılık verilecek bir imleç yoktur, yalnızca süzülme vardır."
+      },
+      "ru": {
+        "title": "Насколько она движется",
+        "text": "Узлы дрейфуют: каждый медленно блуждает вокруг своего места по собственному пути, а линии следуют за ними. `drift` говорит, насколько далеко, от 0 (неподвижно) до 1; спокойный вариант, по умолчанию, это 0,25: узел никогда не уходит от своего места дальше чем на 6. `pointer` говорит, насколько узлы рядом с мышью отодвигаются от неё, от 0 до 1; в спокойном варианте это самое большее 6, для узла на полпути к краю круга в 120 вокруг указателя, и ничего для узла под ним: то, на что указывают, стоит на месте, чтобы на него можно было нажать. `NODE_MAP_MOTION` называет три настройки: спокойную, среднюю и живую.\n\nУ дрейфа есть кнопка Pause, и он сам останавливается, пока вкладка скрыта или карта находится за пределами экрана. Когда запрошено уменьшение движения, не движется ничего: карта — одно неподвижное изображение, нарисованное уже разложенным, а кнопка Pause не рисуется. Под пальцем нет указателя, на который можно откликнуться, есть только дрейф."
+      },
+      "zh": {
+        "title": "移动的幅度",
+        "text": "节点会漂移：每个节点沿着自己的路径，绕着自己的位置慢慢游走，连线随之移动。`drift` 表示漂移多远，从 0（静止）到 1；默认的平静设置是 0.25，节点离自己的位置绝不超过 6。`pointer` 表示鼠标附近的节点避开它多远，从 0 到 1；平静设置下最多为 6，出现在指针周围 120 范围内半程处的节点上，而指针正下方的节点完全不动，所以指着的东西会停住，等你按下。`NODE_MAP_MOTION` 提供了三种设置：平静、中等和活泼。\n\n漂移有一个 Pause 按钮，在标签页被隐藏或地图不在屏幕上时会自行停止。在要求减少动态效果时，一切都不移动：地图是一张静止的图片，绘制时就已稳定，也不绘制 Pause 按钮。用手指操作时没有指针可以回应，只有漂移。"
+      },
+      "pt": {
+        "title": "Quanto Ele se Move",
+        "text": "Os nós flutuam: cada um vagueia devagar em volta do seu lugar, no próprio caminho, e as linhas acompanham. `drift` diz até onde, de 0 (parado) a 1; calmo, o padrão, é 0,25, um nó nunca a mais de 6 do seu lugar. `pointer` diz quanto os nós perto do mouse se afastam dele, de 0 a 1; calmo é 6 no máximo, para um nó a meio caminho dos 120 em volta do ponteiro, e nada para o nó sob ele, de modo que aquilo para que se aponta fica parado para ser pressionado. `NODE_MAP_MOTION` dá nome a três ajustes: calmo, médio e animado.\n\nA flutuação tem um botão Pause, e para sozinha enquanto a aba está oculta ou o mapa está fora da tela. Quando se pede menos movimento, nada se move: o mapa é uma única imagem parada, desenhada já assentada, e o botão Pause não é desenhado. Sob um dedo não há ponteiro a que responder, só a flutuação."
+      }
+    },
+    "Many Nodes": {
+      "en": "The map lays itself out with its own sums, in slices of 8 ms at the most, so the page is never held: 50 nodes are placed before the first frame, 500 settle within a second, and 2,000 within two. It draws on one canvas, only what is on the stage, and nothing at all while the map is still.\n\nNot every title is drawn on a big map. Up to 60 nodes each has its title; over that, 60 at the most, and 40 over 500 nodes: the current node first, then those with the most links, and never one over another. The node under the pointer and the one the keyboard is on always say their title. Zoomed out under 50% a map of more than 60 nodes is dots alone. A [Loader](#/Components/Loader) shows only when settling passes 200 ms.",
+      "ja": {
+        "title": "多数のノード",
+        "text": "マップは自前の計算でレイアウトします。計算は最大 8 ms ずつに区切って進めるので、ページが止まることはありません。50 個のノードは最初のフレームの前に配置され、500 個は 1 秒以内、2,000 個は 2 秒以内に落ち着きます。1 つのキャンバスに、ステージ上にあるものだけを描き、マップが止まっている間は何も描きません。\n\n大きなマップでは、すべてのタイトルを描くわけではありません。60 個までは各ノードにタイトルが付きます。それを超えると最大 60 個、500 個を超えると 40 個です。現在のノードが最初で、次にリンクの多いものの順に選び、タイトル同士が重なることは決してありません。ポインターの下のノードと、キーボードが載っているノードは、常にタイトルを表示します。50% 未満にズームアウトすると、60 個を超えるマップは点だけになります。[Loader](#/Components/Loader) は、落ち着くまでに 200 ms を超えたときだけ表示されます。"
+      },
+      "tr": {
+        "title": "Çok Sayıda Düğüm",
+        "text": "Harita kendini kendi hesaplarıyla yerleştirir, en fazla 8 ms'lik dilimlerle; bu yüzden sayfa asla bekletilmez: 50 düğüm ilk kareden önce yerleştirilir, 500 düğüm bir saniye içinde, 2.000 düğüm de iki saniye içinde yerine oturur. Tek bir tuvale, yalnızca sahnede olanı çizer; harita durağanken ise hiçbir şey çizmez.\n\nBüyük bir haritada her başlık çizilmez. 60 düğüme kadar her birinin başlığı vardır; bunun üzerinde en fazla 60, 500 düğümün üzerinde ise 40 başlık çizilir: önce geçerli düğüm, sonra en çok bağlantısı olanlar; hiçbiri de bir başkasının üzerine gelmez. İmlecin altındaki düğüm ile klavyenin üzerinde olduğu düğüm başlığını her zaman söyler. %50'nin altına uzaklaştırıldığında, 60'tan fazla düğümü olan bir harita yalnızca noktalardan oluşur. Bir [Loader](#/Components/Loader) yalnızca yerine oturma 200 ms'yi geçtiğinde görünür."
+      },
+      "ru": {
+        "title": "Много узлов",
+        "text": "Карта раскладывает себя собственными вычислениями, отрезками не больше 8 мс, поэтому страница никогда не задерживается: 50 узлов расставлены до первого кадра, 500 успокаиваются за секунду, а 2000 — за две. Она рисует на одном холсте, только то, что находится на сцене, и не рисует вообще ничего, пока карта неподвижна.\n\nНа большой карте рисуется не каждый заголовок. До 60 узлов заголовок есть у каждого; свыше — не больше 60, а при более чем 500 узлах — 40: сначала текущий узел, затем те, у которых больше всего связей, и никогда один поверх другого. Узел под указателем и тот, на котором стоит клавиатура, всегда показывают свой заголовок. При масштабе меньше 50% карта, в которой больше 60 узлов, состоит из одних точек. [Loader](#/Components/Loader) показывается, только когда раскладка длится дольше 200 мс."
+      },
+      "zh": {
+        "title": "大量节点",
+        "text": "地图用自己的计算完成布局，每个时间片最多 8 ms，所以页面绝不会被卡住：50 个节点在第一帧之前就已放好，500 个在一秒内稳定下来，2,000 个在两秒内稳定下来。它绘制在一块画布上，只绘制舞台上看得到的部分，地图静止时则完全不绘制。\n\n在大地图上，并不是每个标题都会绘制。不超过 60 个节点时，每个节点都有标题；超过之后，最多绘制 60 个，超过 500 个节点时最多 40 个：先是当前节点，然后是连线最多的节点，而且标题绝不互相重叠。指针下方的节点和键盘所在的节点始终显示标题。缩小到 50% 以下时，超过 60 个节点的地图只有圆点。只有当稳定过程超过 200 ms 时，才会显示 [Loader](#/Components/Loader)。"
+      },
+      "pt": {
+        "title": "Muitos Nós",
+        "text": "O mapa se organiza com as próprias contas, em fatias de no máximo 8 ms, de modo que a página nunca fica travada: 50 nós são posicionados antes do primeiro quadro, 500 se assentam em um segundo, e 2.000 em dois. Ele desenha em um único canvas, só o que está em cena, e absolutamente nada enquanto o mapa está parado.\n\nNem todo título é desenhado em um mapa grande. Até 60 nós, cada um tem o seu título; acima disso, 60 no máximo, e 40 acima de 500 nós: primeiro o nó atual, depois os que têm mais ligações, e nunca um sobre o outro. O nó sob o ponteiro e aquele em que o teclado está sempre dizem o título. Com o zoom abaixo de 50%, um mapa de mais de 60 nós é só pontos. Um [Loader](#/Components/Loader) aparece apenas quando o assentamento passa de 200 ms."
+      }
+    },
+    "Saving the Places": {
+      "en": "A map that is laid out again on every visit puts things somewhere new each time, and what was learned of it is lost. `onPlacesChange` is called with every node's place once new nodes have settled: save it on the device, and hand it back as `places`. Nodes with a place are drawn there at once and never moved; only new nodes are placed, beside what they are linked to. The places are the map's own measure, px at 100%, so they hold at any size and zoom.",
+      "ja": {
+        "title": "位置を保存する",
+        "text": "訪れるたびにレイアウトし直すマップは、毎回ものを新しい場所に置くので、それまでに覚えたことが失われます。新しいノードが落ち着くと、すべてのノードの位置を渡して `onPlacesChange` が呼ばれます。それをデバイスに保存し、`places` として渡し直してください。位置のあるノードはすぐにそこへ描かれ、動かされることはありません。配置されるのは新しいノードだけで、リンク先の横に置かれます。位置はマップ自身の単位、つまり 100% での px なので、どのサイズやズームでも変わりません。"
+      },
+      "tr": {
+        "title": "Yerleri Kaydetmek",
+        "text": "Her ziyarette yeniden yerleştirilen bir harita, şeyleri her seferinde yeni bir yere koyar ve onun hakkında öğrenilenler kaybolur. Yeni düğümler yerine oturduğunda `onPlacesChange` her düğümün yeriyle çağrılır: bunu cihaza kaydedin ve `places` olarak geri verin. Yeri olan düğümler hemen orada çizilir ve asla taşınmaz; yalnızca yeni düğümler, bağlı oldukları şeylerin yanına yerleştirilir. Yerler haritanın kendi ölçüsündedir, %100'de px; bu yüzden her boyutta ve her yakınlaştırmada geçerli kalır."
+      },
+      "ru": {
+        "title": "Сохранение мест",
+        "text": "Карта, которая раскладывается заново при каждом посещении, каждый раз ставит вещи в новые места, и то, что человек успел о ней запомнить, теряется. `onPlacesChange` вызывается с местом каждого узла, как только новые узлы успокоились: сохраните его на устройстве и передайте обратно как `places`. Узлы, у которых есть место, рисуются там сразу и никогда не сдвигаются; расставляются только новые узлы, рядом с тем, с чем они связаны. Места заданы в собственной мере карты, px при 100%, поэтому они верны при любом размере и масштабе."
+      },
+      "zh": {
+        "title": "保存位置",
+        "text": "如果地图每次访问都重新布局，东西每次都会出现在新的地方，人们对它的熟悉也就白费了。新节点稳定下来之后，会以每个节点的位置调用 `onPlacesChange`：把它保存在设备上，再作为 `places` 交还给地图。有位置的节点会立即绘制在那里，并且绝不会被移动；只有新节点才需要安排位置，放在与它们相连的节点旁边。位置用的是地图自己的度量，即 100% 时的 px，所以在任何尺寸和缩放下都有效。"
+      },
+      "pt": {
+        "title": "Salvar os Lugares",
+        "text": "Um mapa que é organizado de novo a cada visita põe as coisas em um lugar novo toda vez, e o que se aprendeu sobre ele se perde. `onPlacesChange` é chamado com o lugar de cada nó assim que os nós novos se assentam: salve isso no dispositivo e devolva como `places`. Os nós que têm lugar são desenhados ali de imediato e nunca são movidos; só os nós novos são posicionados, ao lado daquilo a que estão ligados. Os lugares estão na medida do próprio mapa, px em 100%, de modo que valem em qualquer tamanho e zoom."
+      }
+    },
+    "Pair It with a List": {
+      "en": "A drawing of dots cannot be read by a screen reader, and 2,000 dots cannot be walked one by one with a keyboard. So the map is never the only way in: the app gives the same things as a real list, and a [SegmentedControl](#/Components/SegmentedControl) that picks Map or List. The map's `label` is a sentence that says what is drawn and where the list is. The app owns the switch and the list, because only the app knows what a row of its list holds.",
+      "ja": {
+        "title": "リストと組み合わせる",
+        "text": "点の絵はスクリーンリーダーでは読めず、2,000 個の点をキーボードで 1 つずつたどることもできません。そのため、マップが唯一の入口になることは決してありません。アプリは同じものを実際のリストとしても用意し、Map か List かを選ぶ [SegmentedControl](#/Components/SegmentedControl) を置きます。マップの `label` は、何が描かれていて、リストがどこにあるかを伝える 1 文です。切り替えとリストはアプリが持ちます。リストの行に何が入るかを知っているのはアプリだけだからです。"
+      },
+      "tr": {
+        "title": "Bir Listeyle Birlikte Kullanın",
+        "text": "Noktalardan oluşan bir çizimi ekran okuyucu okuyamaz ve 2.000 nokta klavyeyle tek tek gezilemez. Bu yüzden harita asla tek giriş yolu değildir: uygulama aynı şeyleri gerçek bir liste olarak ve Harita ya da Liste seçen bir [SegmentedControl](#/Components/SegmentedControl) ile verir. Haritanın `label`'ı, neyin çizildiğini ve listenin nerede olduğunu söyleyen bir cümledir. Geçiş ve liste uygulamaya aittir, çünkü listesindeki bir satırın ne taşıdığını yalnızca uygulama bilir."
+      },
+      "ru": {
+        "title": "Ставьте рядом список",
+        "text": "Рисунок из точек программа чтения с экрана прочитать не может, а 2000 точек нельзя обойти одну за другой с клавиатуры. Поэтому карта никогда не бывает единственным входом: приложение даёт те же вещи в виде настоящего списка и [SegmentedControl](#/Components/SegmentedControl), который выбирает Map или List. `label` карты — это предложение, которое говорит, что нарисовано и где находится список. Переключатель и список принадлежат приложению, потому что только оно знает, что содержит строка его списка."
+      },
+      "zh": {
+        "title": "与列表搭配使用",
+        "text": "由圆点组成的图画无法被屏幕阅读器读出，2,000 个圆点也无法用键盘一个一个走完。所以地图绝不是唯一的入口：应用要把同样的事物以真正的列表提供出来，并用一个 [SegmentedControl](#/Components/SegmentedControl) 在 Map 和 List 之间选择。地图的 `label` 是一句话，说明画的是什么、列表在哪里。切换控件和列表都归应用所有，因为只有应用知道它的列表里一行包含什么。"
+      },
+      "pt": {
+        "title": "Acompanhe-o de uma Lista",
+        "text": "Um desenho de pontos não pode ser lido por um leitor de tela, e 2.000 pontos não podem ser percorridos um a um com o teclado. Por isso o mapa nunca é o único caminho: o app oferece as mesmas coisas como uma lista de verdade, e um [SegmentedControl](#/Components/SegmentedControl) que escolhe entre Map e List. O `label` do mapa é uma frase que diz o que está desenhado e onde está a lista. O seletor e a lista são do app, porque só o app sabe o que uma linha da sua lista contém."
+      }
+    },
+    "No Nodes": {
+      "en": "With no nodes the map draws what `empty` holds in its middle: the app's [EmptyState](#/Components/EmptyState), which says what would be here and how to make the first one. No canvas and no buttons are drawn.",
+      "ja": {
+        "title": "ノードがないとき",
+        "text": "ノードがないとき、マップは `empty` の中身を中央に描きます。アプリの [EmptyState](#/Components/EmptyState) で、ここに何が入るのか、最初の 1 つをどう作るのかを伝えます。キャンバスもボタンも描かれません。"
+      },
+      "tr": {
+        "title": "Düğüm Yokken",
+        "text": "Düğüm yokken harita, `empty` içinde ne varsa onu ortasına çizer: uygulamanın, burada ne olacağını ve ilkinin nasıl oluşturulacağını söyleyen [EmptyState](#/Components/EmptyState) bileşeni. Tuval de düğmeler de çizilmez."
+      },
+      "ru": {
+        "title": "Нет узлов",
+        "text": "Когда узлов нет, карта рисует в своей середине то, что лежит в `empty`: [EmptyState](#/Components/EmptyState) приложения, который говорит, что здесь было бы и как создать первый узел. Ни холст, ни кнопки не рисуются."
+      },
+      "zh": {
+        "title": "没有节点时",
+        "text": "没有节点时，地图会在正中绘制 `empty` 里的内容：应用的 [EmptyState](#/Components/EmptyState)，它说明这里本来会有什么，以及如何创建第一个。不绘制画布，也不绘制按钮。"
+      },
+      "pt": {
+        "title": "Sem Nós",
+        "text": "Sem nós, o mapa desenha no meio o que `empty` contém: o [EmptyState](#/Components/EmptyState) do app, que diz o que estaria aqui e como criar o primeiro. Nenhum canvas e nenhum botão são desenhados."
+      }
+    },
+    "Moving, Zooming and Fit": {
+      "en": "Drag the map to move it, with a mouse or a finger. The wheel zooms about the pointer, and two fingers zoom about their middle, from 10% to 400%; the − and + buttons and keys go 1.5 times further or closer. Fit shows every node again, with 24 round them (16 in a map under 640 wide), and never closer than 100%. A map that has not been moved keeps itself fitted as its box changes size.\n\nIn a page that scrolls, `wheelNeedsKey` leaves a plain wheel to the page: the map then zooms with ⌘ or Alt and the wheel, or a pinch. A map that is the whole page takes the wheel itself. Under a finger the map takes the drag, so a page with a map taller than the window needs room beside or under it to scroll the page by.",
+      "ja": {
+        "title": "移動、ズーム、Fit",
+        "text": "マップは、マウスでも指でも、ドラッグして動かします。ホイールはポインターの位置を中心に、2 本の指はその中間を中心にズームし、範囲は 10% から 400% までです。− と + のボタンとキーは、1.5 倍ずつ遠ざけたり近づけたりします。Fit はすべてのノードをもう一度表示します。まわりに 24（幅 640 未満のマップでは 16）を取り、100% より近づくことはありません。動かしていないマップは、ボックスのサイズが変わっても、収まった状態を保ちます。\n\nスクロールするページでは、`wheelNeedsKey` を指定すると、キーを伴わないホイールはページのものになります。そのときマップは、⌘ または Alt を押しながらのホイールか、ピンチでズームします。ページ全体を占めるマップは、ホイールを自分で受け取ります。指ではマップがドラッグを受け取るので、ウィンドウより背の高いマップがあるページには、ページをスクロールするための余地がマップの横か下に必要です。"
+      },
+      "tr": {
+        "title": "Taşıma, Yakınlaştırma ve Fit",
+        "text": "Haritayı taşımak için fareyle ya da parmakla sürükleyin. Tekerlek imlecin çevresinde, iki parmak da ortalarının çevresinde yakınlaştırır, %10'dan %400'e kadar; − ve + düğmeleri ile tuşları 1,5 kat uzaklaştırır ya da yakınlaştırır. Fit, çevrelerinde 24 (640'tan dar bir haritada 16) boşlukla bütün düğümleri yeniden gösterir ve asla %100'den fazla yakınlaşmaz. Taşınmamış bir harita, kutusunun boyutu değiştikçe kendini sığmış halde tutar.\n\nKaydırılan bir sayfada `wheelNeedsKey` yalın tekerleği sayfaya bırakır: harita o zaman ⌘ ya da Alt ile birlikte tekerlekle ya da iki parmakla kıstırarak yakınlaşır. Sayfanın tamamı olan bir harita tekerleği kendisi alır. Parmağın altında sürüklemeyi harita alır; bu yüzden pencereden uzun bir haritası olan sayfanın, sayfayı kaydırabilmek için haritanın yanında ya da altında yere ihtiyacı vardır."
+      },
+      "ru": {
+        "title": "Перемещение, масштаб и Fit",
+        "text": "Перетаскивайте карту, чтобы перемещать её, мышью или пальцем. Колесо масштабирует вокруг указателя, а два пальца — вокруг точки посередине между ними, от 10% до 400%; кнопки и клавиши − и + отдаляют или приближают в 1,5 раза. Fit снова показывает все узлы, с 24 вокруг них (16 в карте уже 640), и никогда не ближе 100%. Карта, которую не двигали, сама остаётся вписанной, когда её блок меняет размер.\n\nНа странице, которая прокручивается, `wheelNeedsKey` оставляет обычное колесо странице: тогда карта масштабируется колесом с ⌘ или Alt или щипком. Карта, занимающая всю страницу, берёт колесо себе. Под пальцем перетаскивание достаётся карте, поэтому странице с картой выше окна нужно место рядом с ней или под ней, за которое страницу можно прокрутить."
+      },
+      "zh": {
+        "title": "移动、缩放与 Fit",
+        "text": "用鼠标或手指拖动地图即可移动它。滚轮以指针所在的位置为中心缩放，两根手指以它们的中点为中心缩放，范围从 10% 到 400%；− 和 + 按钮与按键每次拉远或拉近 1.5 倍。Fit 重新显示所有节点，四周留出 24（宽度不足 640 的地图留 16），并且绝不会比 100% 更近。没有被移动过的地图，在它的盒子改变尺寸时会始终保持适配。\n\n在可滚动的页面里，`wheelNeedsKey` 把单纯的滚轮留给页面：这时地图用 ⌘ 或 Alt 加滚轮来缩放，或者用捏合。占据整个页面的地图则自己接管滚轮。用手指操作时，拖动归地图所有，所以如果页面上的地图比窗口还高，就需要在它旁边或下方留出空间，供人滚动页面。"
+      },
+      "pt": {
+        "title": "Mover, Dar Zoom e Fit",
+        "text": "Arraste o mapa para movê-lo, com o mouse ou com um dedo. A roda do mouse dá zoom em torno do ponteiro, e dois dedos dão zoom em torno do meio deles, de 10% a 400%; os botões e as teclas − e + vão 1,5 vez mais longe ou mais perto. Fit mostra todos os nós de novo, com 24 em volta deles (16 em um mapa com menos de 640 de largura), e nunca mais perto que 100%. Um mapa que não foi movido se mantém ajustado enquanto a sua caixa muda de tamanho.\n\nEm uma página que rola, `wheelNeedsKey` deixa a roda sozinha para a página: o mapa então dá zoom com ⌘ ou Alt e a roda, ou com uma pinça. Um mapa que é a página inteira fica com a roda para si. Sob um dedo, o mapa fica com o arrasto, então uma página com um mapa mais alto que a janela precisa de espaço ao lado ou abaixo dele por onde rolar a página."
+      }
+    },
+    "Its Sizes": {
+      "en": "The numbers are in `metrics.json` (`@nurvus/ui/metrics/node-map.json`), the one copy the stylesheet, the canvas, Respawn and React Native read.\n\n- **A dot is 8** across, the current node's **12**, with a ring 2 wide in the text colour round it. A press counts within **12** of a dot's middle with a mouse and **22** under a finger, so a dot is a 44 target.\n- **A title is 12 on a 16 line** at 600, **4** under its dot, cut at **160** wide. The page's colour is drawn round its letters, so a link behind a title does not run through it.\n- **A card is 24 tall**: the title's line with **4** above and below and **8** at its sides inside a hairline, corners **6**. Its fill is the theme's surface with the node's colour mixed in at **20%**, so the title keeps 4.5 to 1 on any colour in every theme.\n- **A link is 1 wide**, in the theme's strong border colour (3 to 1 on the page); a dashed one is **4** drawn and **4** not.\n- **The keyboard's ring** is 2 wide and 2 out, in the accent.\n- **The map is 480 tall** if the app gives no `height`, never under **240**, with corners **12**, a Panel's.\n- **The buttons** are small outline Buttons, **8** from the map's bottom corner and **4** apart.\n- **The Panel** is **240** wide at the most and **8** from its node.\n- **The layout** makes a link about **72** long at 100% in a small map (longer in a crowded one), and stands nodes **1.5** times further apart across than down, because a title is wider than tall (as far apart across as down in a map taller than it is wide, so a phone held upright uses its height).\n- **The motion**: at `drift` 1 a node goes **24** from its place at the most, round in about **12** seconds; at `pointer` 1 a node is moved **24** at the most, within **120** of the pointer, easing over **180** ms. Calm is a quarter of each, medium a half.",
+      "ja": {
+        "title": "サイズ",
+        "text": "数値は `metrics.json`（`@nurvus/ui/metrics/node-map.json`）にあります。スタイルシート、キャンバス、Respawn、React Native が読む唯一のコピーです。\n\n- **点の直径は 8**、現在のノードは **12** で、そのまわりに文字色の幅 2 のリングが付きます。押下は、マウスでは点の中心から **12** 以内、指では **22** 以内で数えるので、点は 44 のターゲットになります。\n- **タイトルは 16 の行に 12**、太さ 600 で、点の下 **4** に置き、幅 **160** で切り詰めます。文字のまわりにページの色を描くので、タイトルの後ろのリンクが文字を横切ることはありません。\n- **カードの高さは 24**：タイトルの行の上下に **4**、左右に **8** を取り、極細の線で囲みます。角丸は **6** です。塗りはテーマのサーフェスにノードの色を **20%** 混ぜたものなので、どのテーマのどの色でも、タイトルは 4.5:1 を保ちます。\n- **リンクの幅は 1** で、テーマの強いボーダーカラーです（ページに対して 3:1）。破線は **4** 描いて **4** 空けます。\n- **キーボードのリング**は幅 2、外側へ 2 で、アクセントカラーです。\n- **マップの高さは 480**：アプリが `height` を渡さない場合の値で、**240** を下回ることはなく、角丸は Panel と同じ **12** です。\n- **ボタン**は小さなアウトラインの Button で、マップの下の角から **8**、ボタン同士は **4** 離します。\n- **Panel** は幅が最大 **240** で、ノードから **8** 離れます。\n- **レイアウト**は、小さなマップではリンクを 100% で約 **72** の長さにし（込み合ったマップでは長くなります）、ノード同士の間隔を縦より横に **1.5** 倍広く取ります。タイトルは高さより幅のほうが大きいからです（幅より高さのあるマップでは縦横を同じ間隔にするので、縦に持ったスマートフォンでは高さを生かせます）。\n- **動き**：`drift` が 1 のとき、ノードは自分の位置から最大 **24** 離れ、約 **12** 秒で一周します。`pointer` が 1 のとき、ノードはポインターから **120** 以内で最大 **24** 動かされ、**180** ms かけてなめらかに動きます。calm はそれぞれの 4 分の 1、medium は半分です。"
+      },
+      "tr": {
+        "title": "Boyutları",
+        "text": "Sayılar `metrics.json` içindedir (`@nurvus/ui/metrics/node-map.json`); stil sayfasının, tuvalin, Respawn'ın ve React Native'in okuduğu tek kopya.\n\n- **Bir nokta 8** genişliğindedir, geçerli düğümünki **12**; çevresinde metin renginde 2 kalınlığında bir halka vardır. Bir basış, fareyle noktanın ortasına **12**, parmakla **22** uzaklığa kadar sayılır; yani bir nokta 44'lük bir hedeftir.\n- **Bir başlık 16'lık satırda 12'dir**, 600 kalınlığında, noktasının **4** altında, **160** genişlikte kesilir. Harflerinin çevresine sayfanın rengi çizilir, böylece başlığın arkasındaki bir bağlantı içinden geçmez.\n- **Bir kart 24 yüksekliğindedir**: ince bir kenarlığın içinde, üstünde ve altında **4**, yanlarında **8** ile başlığın satırı; köşeler **6**. Dolgusu, içine **%20** oranında düğümün rengi karıştırılmış tema yüzeyidir; böylece başlık her temada, her renk üzerinde 4,5:1'i korur.\n- **Bir bağlantı 1 kalınlığındadır**, temanın güçlü kenarlık renginde (sayfa üzerinde 3:1); kesikli olanı **4** çizili, **4** boştur.\n- **Klavyenin halkası** 2 kalınlığında ve 2 dışarıdadır, vurgu renginde.\n- **Harita 480 yüksekliğindedir**, uygulama bir `height` vermezse; asla **240**'ın altına inmez, köşeleri bir Panel'inki gibi **12**'dir.\n- **Düğmeler** küçük, çerçeveli (outline) Button'lardır; haritanın alt köşesinden **8** uzakta ve birbirinden **4** aralıklı.\n- **Panel** en fazla **240** genişliğindedir ve düğümünden **8** uzaktadır.\n- **Yerleşim**, küçük bir haritada %100'de bir bağlantıyı yaklaşık **72** uzunluğunda yapar (kalabalık bir haritada daha uzun) ve düğümleri yatayda dikeydekinin **1,5** katı aralıkla dizer, çünkü bir başlık yüksekliğinden daha geniştir (eninden uzun bir haritada enine de boyuna da aynı aralıkla durur; böylece dik tutulan bir telefon yüksekliğini kullanır).\n- **Hareket**: `drift` 1 iken bir düğüm yerinden en fazla **24** uzaklaşır ve yaklaşık **12** saniyede bir tur atar; `pointer` 1 iken bir düğüm, imlecin **120** yakınındayken en fazla **24** itilir ve **180** ms içinde yumuşayarak yerini alır. Sakin ayar her birinin çeyreği, orta ayar yarısıdır."
+      },
+      "ru": {
+        "title": "Её размеры",
+        "text": "Числа хранятся в `metrics.json` (`@nurvus/ui/metrics/node-map.json`): это единственная копия, которую читают таблица стилей, холст, Respawn и React Native.\n\n- **Точка шириной 8**, у текущего узла — **12**, с кольцом шириной 2 цвета текста вокруг неё. Нажатие засчитывается в пределах **12** от середины точки для мыши и **22** под пальцем, поэтому точка — это цель размером 44.\n- **Заголовок размером 12 в строке 16** с насыщенностью 600, на **4** ниже своей точки, обрезается при ширине **160**. Вокруг его букв рисуется цвет страницы, поэтому связь позади заголовка не проходит сквозь него.\n- **Карточка высотой 24**: строка заголовка с **4** сверху и снизу и **8** по бокам внутри волосяной линии, скругление **6**. Её заливка — поверхность темы, в которую на **20%** подмешан цвет узла, поэтому заголовок сохраняет 4,5 к 1 на любом цвете в каждой теме.\n- **Связь шириной 1**, цвета сильной границы темы (3 к 1 на странице); у пунктирной **4** нарисовано и **4** пропущено.\n- **Кольцо клавиатуры** шириной 2 и с отступом 2, акцентного цвета.\n- **Карта высотой 480**, если приложение не задаёт `height`, никогда не ниже **240**, со скруглением **12**, как у Panel.\n- **Кнопки** — небольшие контурные Button, на **8** от нижнего угла карты и на **4** друг от друга.\n- **Panel** шириной не больше **240** и на **8** от своего узла.\n- **Раскладка** делает связь длиной около **72** при 100% в небольшой карте (длиннее в тесной) и ставит узлы в **1,5** раза дальше друг от друга по горизонтали, чем по вертикали, потому что заголовок шире, чем выше (в карте, которая выше своей ширины, — на одинаковом расстоянии по горизонтали и по вертикали, чтобы телефон в вертикальном положении использовал свою высоту).\n- **Движение**: при `drift` 1 узел уходит от своего места самое большее на **24**, делая круг примерно за **12** секунд; при `pointer` 1 узел сдвигается самое большее на **24**, в пределах **120** от указателя, плавно, за **180** мс. Спокойная настройка — четверть каждого значения, средняя — половина."
+      },
+      "zh": {
+        "title": "它的尺寸",
+        "text": "这些数字在 `metrics.json`（`@nurvus/ui/metrics/node-map.json`）中，样式表、画布、Respawn 和 React Native 读取的是同一份。\n\n- **圆点直径 8**，当前节点的为 **12**，外面有一个宽 2 的文字颜色的环。用鼠标时，按在圆点中心 **12** 以内就算按中，用手指时是 **22** 以内，所以一个圆点就是一个 44 的点击目标。\n- **标题字号 12、行高 16**，字重 600，位于圆点下方 **4** 处，宽度超过 **160** 时截短。文字四周描有页面的颜色，所以标题后面的连线不会从字里穿过。\n- **卡片高 24**：标题这一行，上下各留 **4**，两侧各留 **8**，外面是一圈细线，圆角 **6**。它的填充是主题的表面色混入 **20%** 的节点颜色，所以在每个主题下，不论什么颜色，标题都保持 4.5:1 的对比度。\n- **连线宽 1**，用主题的强边框颜色（与页面的对比度为 3:1）；虚线是画 **4** 空 **4**。\n- **键盘的焦点环**宽 2，向外 2，用强调色。\n- 应用没有给出 `height` 时，**地图高 480**，绝不低于 **240**，圆角 **12**，与 Panel 的相同。\n- **按钮**是小号描边 Button，距地图的底角 **8**，彼此相隔 **4**。\n- **Panel** 最宽 **240**，距它的节点 **8**。\n- **布局**让连线在 100% 时在小地图里长约 **72**（拥挤的地图里会更长），并让节点之间的横向间距是纵向的 **1.5** 倍，因为标题的宽度大于高度（在高大于宽的地图中，横向与纵向间距相同，这样竖着拿的手机能用上它的高度）。\n- **动效**：`drift` 为 1 时，节点最多离开自己的位置 **24**，约 **12** 秒绕一圈；`pointer` 为 1 时，节点最多被推开 **24**，范围是指针周围 **120** 以内，在 **180** ms 内缓动完成。平静设置是各项的四分之一，中等是一半。"
+      },
+      "pt": {
+        "title": "Seus Tamanhos",
+        "text": "Os números estão em `metrics.json` (`@nurvus/ui/metrics/node-map.json`), a cópia única que a folha de estilos, o canvas, o Respawn e o React Native leem.\n\n- **Um ponto tem 8** de diâmetro, o do nó atual **12**, com um anel de 2 de largura na cor do texto em volta dele. Pressionar conta a até **12** do meio de um ponto com o mouse e **22** sob um dedo, de modo que um ponto é um alvo de 44.\n- **Um título tem 12 em uma linha de 16**, com peso 600, **4** abaixo do seu ponto, cortado em **160** de largura. A cor da página é desenhada em volta das letras, de modo que uma ligação atrás de um título não o atravessa.\n- **Um cartão tem 24 de altura**: a linha do título com **4** acima e abaixo e **8** nas laterais, dentro de uma borda finíssima, cantos de **6**. Seu preenchimento é a superfície do tema com a cor do nó misturada a **20%**, de modo que o título mantém 4,5 para 1 sobre qualquer cor, em todos os temas.\n- **Uma ligação tem 1 de largura**, na cor de borda forte do tema (3 para 1 sobre a página); uma tracejada tem **4** desenhados e **4** não.\n- **O anel do teclado** tem 2 de largura e fica 2 para fora, na cor de destaque.\n- **O mapa tem 480 de altura** se o app não der `height`, nunca menos de **240**, com cantos de **12**, os de um Panel.\n- **Os botões** são Buttons pequenos de contorno, a **8** do canto inferior do mapa e a **4** um do outro.\n- **O Panel** tem no máximo **240** de largura e fica a **8** do seu nó.\n- **O layout** faz uma ligação ter cerca de **72** de comprimento em 100% em um mapa pequeno (mais em um mapa cheio), e põe os nós **1,5** vez mais afastados na horizontal do que na vertical, porque um título é mais largo do que alto (em um mapa mais alto do que largo, a mesma distância na horizontal e na vertical, para que um celular na vertical aproveite a altura).\n- **O movimento**: com `drift` em 1, um nó vai no máximo a **24** do seu lugar, dando a volta em cerca de **12** segundos; com `pointer` em 1, um nó é deslocado no máximo **24**, a até **120** do ponteiro, suavizando ao longo de **180** ms. Calmo é um quarto de cada, médio a metade."
+      }
+    },
+    "Keys and Screen Readers": {
+      "en": "The map is a picture (`role=\"img\"`) named by `label`, and the canvas inside it is hidden from screen readers. A drawing of dots has no order to read in and may hold thousands, so a tree, a grid or a list of 2,000 hidden buttons would give a screen reader something slower and worse than the list the app already has. A picture with a sentence that says what it shows and where the list is, is the honest name for it.\n\nThe keys are for a keyboard user who sees the map. It is one Tab stop: the arrow keys move a ring to the nearest node that way, starting from the current node or the one nearest the middle, and the map moves to keep it in view. Enter or Space opens the node, + and − zoom about it, 0 fits, and Escape closes the Panel. Each node the ring lands on is read out through a live line: its `label`, or its title. What the keys do is the map's description (`keysLabel`). The Pause, zoom and Fit buttons come next in the Tab order, each a real button with a name.\n\nA Panel opened with Enter takes the focus to its first control and is a dialog named by the node; Escape closes it and hands the focus back to the map, on the same node.\n\nThe drift is motion that starts by itself and goes on, so it has a Pause button beside the zoom, and with `prefers-reduced-motion` nothing moves and nothing eases: the map is drawn once, settled. A title on the page and on a tinted card keeps 4.5 to 1, and a link and a dot's ring 3 to 1, in every theme: `tools/contrast.mjs` checks them in the unit tests. Colour is never the only sign: the current node has a ring, a dashed link is dashed, and a faded node needs its reason said in the list or the Panel.",
+      "ja": {
+        "title": "キーとスクリーンリーダー",
+        "text": "マップは画像（`role=\"img\"`）で、`label` が名前になり、中のキャンバスはスクリーンリーダーから隠されます。点の絵には読み上げる順序がなく、数千個になることもあります。ツリーやグリッド、あるいは 2,000 個の隠れたボタンのリストにすると、スクリーンリーダーには、アプリがすでに持っているリストより遅くて劣るものを渡すことになります。何を表していて、リストがどこにあるかを伝える 1 文の付いた画像が、これにふさわしい正直な名前です。\n\nキーは、マップが見えているキーボードユーザーのためのものです。Tab の停止位置は 1 つです。矢印キーは、その方向で最も近いノードへリングを動かします。始まりは現在のノードか、中央に最も近いノードで、マップはリングが見えるように動きます。Enter または Space でノードを開き、+ と − でそのノードを中心にズームし、0 で全体を収め、Escape で Panel を閉じます。リングが載ったノードは、ライブの行を通してそのつど読み上げられます。読み上げるのはノードの `label`、なければタイトルです。キーの働きは、マップの説明（`keysLabel`）になります。Pause、ズーム、Fit のボタンは Tab の順序でその次に来て、どれも名前のある実際のボタンです。\n\nEnter で開いた Panel は、最初のコントロールにフォーカスを移し、ノードを名前とするダイアログになります。Escape で閉じると、フォーカスはマップの同じノードに戻ります。\n\n漂う動きは、自動で始まって続く動きです。そのため、ズームの横に Pause ボタンがあり、`prefers-reduced-motion` のときは何も動かず、なめらかな変化もありません。マップは落ち着いた状態で 1 度だけ描かれます。ページ上のタイトルと色味の付いたカード上のタイトルは 4.5:1 を、リンクと点のリングは 3:1 を、すべてのテーマで保ちます。`tools/contrast.mjs` がユニットテストでそれを確認します。色が唯一の手がかりになることは決してありません。現在のノードにはリングがあり、破線のリンクは破線で、薄く表示したノードは、その理由をリストか Panel で伝える必要があります。"
+      },
+      "tr": {
+        "title": "Tuşlar ve Ekran Okuyucular",
+        "text": "Harita bir resimdir (`role=\"img\"`), adını `label`'dan alır ve içindeki tuval ekran okuyuculardan gizlenir. Noktalardan oluşan bir çizimin okunacak bir sırası yoktur ve binlerce nokta taşıyabilir; bu yüzden bir ağaç, bir ızgara ya da 2.000 gizli düğmeden oluşan bir liste, ekran okuyucuya uygulamanın zaten sahip olduğu listeden daha yavaş ve daha kötü bir şey verirdi. Ne gösterdiğini ve listenin nerede olduğunu söyleyen bir cümlesi olan bir resim, onun için dürüst addır.\n\nTuşlar, haritayı gören klavye kullanıcısı içindir. Harita tek bir Tab durağıdır: ok tuşları bir halkayı o yöndeki en yakın düğüme taşır, geçerli düğümden ya da ortaya en yakın olandan başlayarak; harita da onu görünür tutmak için kayar. Enter ya da Space düğümü açar, + ve − onun çevresinde yakınlaştırır, 0 sığdırır, Escape ise Panel'i kapatır. Halkanın geldiği her düğüm canlı bir satır aracılığıyla okunur: `label`'ı ya da başlığı. Tuşların ne yaptığı haritanın açıklamasıdır (`keysLabel`). Pause, yakınlaştırma ve Fit düğmeleri Tab sırasında ondan sonra gelir; her biri adı olan gerçek bir düğmedir.\n\nEnter ile açılan bir Panel odağı ilk denetimine taşır ve düğümün adını taşıyan bir iletişim kutusudur; Escape onu kapatır ve odağı haritaya, aynı düğüme geri verir.\n\nSüzülme kendiliğinden başlayan ve süren bir harekettir; bu yüzden yakınlaştırmanın yanında bir Pause düğmesi vardır ve `prefers-reduced-motion` ile hiçbir şey kıpırdamaz, hiçbir şey yumuşayarak geçmez: harita bir kez, yerine oturmuş olarak çizilir. Sayfa üzerindeki ve renklendirilmiş bir kart üzerindeki başlık 4,5:1'i, bir bağlantı ile bir noktanın halkası da 3:1'i her temada korur: `tools/contrast.mjs` bunları birim testlerinde denetler. Renk asla tek işaret değildir: geçerli düğümün bir halkası vardır, kesikli bağlantı kesiklidir ve soluk bir düğümün nedeni listede ya da Panel'de söylenmelidir."
+      },
+      "ru": {
+        "title": "Клавиши и программы чтения с экрана",
+        "text": "Карта — это изображение (`role=\"img\"`), названное через `label`, а холст внутри неё скрыт от программ чтения с экрана. У рисунка из точек нет порядка, в котором его читать, и точек могут быть тысячи, поэтому дерево, сетка или список из 2000 скрытых кнопок дали бы программе чтения с экрана нечто более медленное и худшее, чем список, который у приложения уже есть. Изображение с предложением о том, что на нём показано и где находится список, — честное для него название.\n\nКлавиши предназначены для того, кто работает с клавиатурой и видит карту. Это одна остановка Tab: клавиши со стрелками переводят кольцо к ближайшему узлу в эту сторону, начиная с текущего узла или с ближайшего к середине, а карта сдвигается, чтобы он оставался на виду. Enter или Space открывает узел, + и − масштабируют вокруг него, 0 вписывает карту, а Escape закрывает Panel. Каждый узел, на который встаёт кольцо, зачитывается через живую строку: его `label` или его заголовок. То, что делают клавиши, — это описание карты (`keysLabel`). Следующими в порядке Tab идут кнопки Pause, масштаба и Fit, каждая — настоящая кнопка с именем.\n\nPanel, открытая клавишей Enter, переводит фокус на свой первый элемент управления и является диалогом, названным по узлу; Escape закрывает её и возвращает фокус карте, на тот же узел.\n\nДрейф — это движение, которое начинается само и продолжается, поэтому рядом с масштабом у него есть кнопка Pause, а с `prefers-reduced-motion` ничто не движется и ничто не меняется плавно: карта рисуется один раз, уже разложенной. Заголовок на странице и на тонированной карточке сохраняет 4,5 к 1, а связь и кольцо точки — 3 к 1, в каждой теме: `tools/contrast.mjs` проверяет их в модульных тестах. Цвет никогда не бывает единственным признаком: у текущего узла есть кольцо, пунктирная связь нарисована пунктиром, а причину приглушённого узла нужно назвать в списке или в Panel."
+      },
+      "zh": {
+        "title": "按键与屏幕阅读器",
+        "text": "地图是一张图片（`role=\"img\"`），由 `label` 命名，其中的画布对屏幕阅读器隐藏。由圆点组成的图画没有可供朗读的顺序，而且可能有成千上万个，所以无论做成树、网格，还是 2,000 个隐藏按钮的列表，给屏幕阅读器的都会比应用已有的列表更慢、更差。一张图片，配上一句说明画的是什么、列表在哪里的话，才是对它如实的称呼。\n\n按键是给看得见地图的键盘用户用的。它只有一个 Tab 停靠点：方向键把一个环移到那个方向上最近的节点，从当前节点或离中心最近的节点开始，地图也会随之移动，让它留在视野里。Enter 或 Space 打开节点，+ 和 − 以它为中心缩放，0 回到适配，Escape 关闭 Panel。环落到的每个节点都会通过一条实时播报的文字读出来：它的 `label`，或者它的标题。按键的作用写在地图的描述里（`keysLabel`）。Pause、缩放和 Fit 按钮在 Tab 顺序中紧随其后，每个都是有名称的真正按钮。\n\n用 Enter 打开的 Panel 会把焦点移到它的第一个控件上，它是一个以节点命名的对话框；Escape 关闭它，并把焦点交还给地图，回到同一个节点上。\n\n漂移是自行开始并持续进行的动态效果，所以缩放按钮旁边有一个 Pause 按钮；在 `prefers-reduced-motion` 下，一切都不移动，也不缓动：地图只绘制一次，绘制时就已稳定。在每个主题下，页面上和染色卡片上的标题都保持 4.5:1，连线和圆点的环保持 3:1：`tools/contrast.mjs` 在单元测试中检查它们。颜色绝不是唯一的标志：当前节点有一个环，虚线就画成虚线，淡化的节点则需要在列表或 Panel 里说明原因。"
+      },
+      "pt": {
+        "title": "Teclas e Leitores de Tela",
+        "text": "O mapa é uma imagem (`role=\"img\"`) nomeada por `label`, e o canvas dentro dele fica oculto dos leitores de tela. Um desenho de pontos não tem ordem de leitura e pode conter milhares deles, então uma árvore, uma grade ou uma lista de 2.000 botões ocultos daria a um leitor de tela algo mais lento e pior do que a lista que o app já tem. Uma imagem com uma frase que diz o que ela mostra e onde está a lista é o nome honesto para isso.\n\nAs teclas são para quem usa o teclado e vê o mapa. Ele é uma única parada de Tab: as teclas de seta movem um anel para o nó mais próximo naquela direção, começando pelo nó atual ou pelo mais próximo do meio, e o mapa se move para mantê-lo à vista. Enter ou Space abre o nó, + e − dão zoom em torno dele, 0 ajusta, e Escape fecha o Panel. Cada nó em que o anel para é lido em voz alta por uma linha viva: o seu `label`, ou o seu título. O que as teclas fazem é a descrição do mapa (`keysLabel`). Os botões Pause, de zoom e Fit vêm em seguida na ordem de Tab, cada um um botão de verdade com nome.\n\nUm Panel aberto com Enter leva o foco para o seu primeiro controle e é um diálogo nomeado pelo nó; Escape o fecha e devolve o foco ao mapa, no mesmo nó.\n\nA flutuação é um movimento que começa sozinho e continua, por isso tem um botão Pause ao lado do zoom, e com `prefers-reduced-motion` nada se move e nada suaviza: o mapa é desenhado uma vez, assentado. Um título sobre a página e sobre um cartão tingido mantém 4,5 para 1, e uma ligação e o anel de um ponto 3 para 1, em todos os temas: `tools/contrast.mjs` os verifica nos testes unitários. A cor nunca é o único sinal: o nó atual tem um anel, uma ligação tracejada é tracejada, e um nó esmaecido precisa ter o motivo dito na lista ou no Panel."
+      }
+    },
+    "When to Use It, and When Not": {
+      "en": "- **Use it for links, not for amounts.** How many, how much and how it changed are charts.\n- **Always give the list too.** The map is for seeing the whole; the list is for reading, searching and screen readers.\n- **Leave out what has no links**, or offer it behind a switch: a hundred loose dots say nothing and push the linked ones apart.\n- **Say what solid and dashed mean** beside the map, in words.\n- **Save the places.** A map that moves between visits has to be learned again each time.\n- **Keep it calm.** Calm is the default for a reason: a map that is worked in all day should move less than a home page.\n- **Do not put the only way to open a thing on the map.** A node is a small target and may have no title drawn.\n- **Do not end a title with dots.** The map cuts a long title itself.",
+      "ja": {
+        "title": "使うとき、使わないとき",
+        "text": "- **量ではなく、つながりに使います**。いくつあるか、どれだけあるか、どう変わったかはチャートの役目です。\n- **必ずリストも用意します**。マップは全体を見るためのもので、リストは読むこと、検索すること、スクリーンリーダーのためのものです。\n- **リンクのないものは省きます**。または切り替えの先に置きます。ばらばらの点が百個あっても何も伝わらず、リンクされたものを押し離してしまいます。\n- マップの横で、**実線と破線の意味を言葉で伝えます**。\n- **位置を保存します**。訪れるたびに動くマップは、毎回覚え直すことになります。\n- **穏やかに保ちます**。calm が既定なのには理由があります。一日中その中で作業するマップは、ホームページより動きを少なくすべきです。\n- **ものを開く唯一の手段をマップに置かないでください**。ノードは小さなターゲットで、タイトルが描かれないこともあります。\n- **タイトルを点で終わらせないでください**。長いタイトルはマップ自身が切り詰めます。"
+      },
+      "tr": {
+        "title": "Ne Zaman Kullanılır, Ne Zaman Kullanılmaz",
+        "text": "- **Miktarlar için değil, bağlantılar için kullanın.** Kaç tane, ne kadar ve nasıl değiştiği grafiklerin işidir.\n- **Listeyi de her zaman verin.** Harita bütünü görmek içindir; liste okumak, aramak ve ekran okuyucular içindir.\n- **Bağlantısı olmayanı dışarıda bırakın** ya da bir anahtarın arkasında sunun: yüz başıboş nokta hiçbir şey söylemez ve bağlı olanları birbirinden uzaklaştırır.\n- **Düz ve kesikli çizginin ne anlama geldiğini** haritanın yanında, sözcüklerle söyleyin.\n- **Yerleri kaydedin.** Ziyaretler arasında yer değiştiren bir haritanın her seferinde yeniden öğrenilmesi gerekir.\n- **Sakin tutun.** Sakin ayarın varsayılan olmasının bir nedeni var: gün boyu içinde çalışılan bir harita, bir ana sayfadan daha az hareket etmelidir.\n- **Bir şeyi açmanın tek yolunu haritaya koymayın.** Düğüm küçük bir hedeftir ve başlığı çizilmemiş olabilir.\n- **Başlığı noktalarla bitirmeyin.** Uzun bir başlığı harita kendisi keser."
+      },
+      "ru": {
+        "title": "Когда использовать, а когда нет",
+        "text": "- **Используйте её для связей, а не для количеств.** Сколько, как много и как это менялось — это графики.\n- **Всегда давайте и список.** Карта нужна, чтобы увидеть целое; список — чтобы читать, искать и для программ чтения с экрана.\n- **Не показывайте то, у чего нет связей**, или предлагайте это за переключателем: сотня отдельных точек ни о чём не говорит и раздвигает связанные.\n- **Скажите, что означают сплошная и пунктирная линии**, рядом с картой, словами.\n- **Сохраняйте места.** Карту, которая меняется между посещениями, приходится каждый раз изучать заново.\n- **Пусть она будет спокойной.** Спокойная настройка стоит по умолчанию не случайно: карта, в которой работают весь день, должна двигаться меньше, чем главная страница.\n- **Не делайте карту единственным способом что-то открыть.** Узел — маленькая цель, и его заголовок может быть не нарисован.\n- **Не заканчивайте заголовок точками.** Длинный заголовок карта обрезает сама."
+      },
+      "zh": {
+        "title": "何时使用，何时不用",
+        "text": "- **用它表示关联，而不是数量。**有多少、是多少、怎样变化，这些该用图表。\n- **一定要同时提供列表。**地图用来看全貌；列表用来阅读、搜索，也供屏幕阅读器使用。\n- **去掉没有连线的东西**，或者把它们放在一个开关后面：一百个零散的圆点什么也说明不了，还会把相连的节点挤开。\n- 在地图旁边用文字**说明实线和虚线各表示什么**。\n- **保存位置。**每次访问都会变动的地图，每次都得重新熟悉。\n- **让它保持平静。**平静是默认设置，这是有原因的：一张要整天在里面工作的地图，动得应该比首页少。\n- **不要把打开某样东西的唯一途径放在地图上。**节点是很小的点击目标，而且可能没有绘制标题。\n- **不要在标题末尾加省略号。**长标题由地图自己截短。"
+      },
+      "pt": {
+        "title": "Quando Usar e Quando Não",
+        "text": "- **Use-o para ligações, não para quantidades.** Quantos, quanto e como mudou são gráficos.\n- **Ofereça sempre a lista também.** O mapa é para ver o todo; a lista é para ler, buscar e para leitores de tela.\n- **Deixe de fora o que não tem ligações**, ou ofereça isso atrás de um seletor: cem pontos soltos não dizem nada e afastam os que estão ligados.\n- **Diga o que contínua e tracejada significam** ao lado do mapa, em palavras.\n- **Salve os lugares.** Um mapa que muda entre as visitas precisa ser aprendido de novo a cada vez.\n- **Mantenha-o calmo.** Calmo é o padrão por um motivo: um mapa em que se trabalha o dia inteiro deve se mover menos que uma página inicial.\n- **Não ponha no mapa o único jeito de abrir uma coisa.** Um nó é um alvo pequeno e pode não ter o título desenhado.\n- **Não termine um título com pontos.** O próprio mapa corta um título longo."
+      }
+    },
+    "On a Phone": {
+      "en": "`@nurvus/native` has the map's rules and numbers, copied by machine as every part's are: the layout, the drift, Fit, the zoom, which node a press means, which titles are drawn, and `metrics.json`. It has no `NodeMap` to draw them yet. A phone has no 2D canvas of its own, and drawing 2,000 moving dots with `react-native-svg`, the one drawing library the package asks for, is too slow to ship as the same part; the drawing needs Skia, which the package does not ask an app to install today. Until that is decided, a phone app shows the list, or draws the map itself from the same rules (`nodeMapLayout`, `nodeMapFit`, `nodeMapDrift` and the rest are exported).",
+      "ja": {
+        "title": "スマートフォンで",
+        "text": "`@nurvus/native` には、マップのルールと数値があります。ほかのすべての部品と同じく機械的にコピーされたもので、レイアウト、漂う動き、Fit、ズーム、押下がどのノードを指すか、どのタイトルを描くか、そして `metrics.json` です。それらを描く `NodeMap` はまだありません。スマートフォンには独自の 2D キャンバスがなく、パッケージが求める唯一の描画ライブラリである `react-native-svg` で 2,000 個の動く点を描くのは、同じ部品として出すには遅すぎます。描画には Skia が必要ですが、パッケージは現在、アプリにそのインストールを求めていません。それが決まるまで、スマートフォンのアプリはリストを表示するか、同じルールを使って自分でマップを描きます（`nodeMapLayout`、`nodeMapFit`、`nodeMapDrift` などがエクスポートされています）。"
+      },
+      "tr": {
+        "title": "Telefonda",
+        "text": "`@nurvus/native`, her parçanınkiler gibi makineyle kopyalanmış olarak haritanın kurallarını ve sayılarını taşır: yerleşim, süzülme, Fit, yakınlaştırma, bir basışın hangi düğümü kastettiği, hangi başlıkların çizildiği ve `metrics.json`. Bunları çizecek bir `NodeMap`'i henüz yoktur. Telefonun kendine ait bir 2D tuvali yoktur ve hareket eden 2.000 noktayı, paketin istediği tek çizim kitaplığı olan `react-native-svg` ile çizmek, aynı parça olarak yayımlanamayacak kadar yavaştır; çizim için Skia gerekir, paket ise bugün bir uygulamadan onu kurmasını istemez. Bu karara bağlanana kadar bir telefon uygulaması listeyi gösterir ya da haritayı aynı kurallardan kendisi çizer (`nodeMapLayout`, `nodeMapFit`, `nodeMapDrift` ve diğerleri dışa aktarılır)."
+      },
+      "ru": {
+        "title": "На телефоне",
+        "text": "В `@nurvus/native` есть правила и числа карты, скопированные автоматически, как у каждой части: раскладка, дрейф, Fit, масштаб, то, какой узел означает нажатие, какие заголовки рисуются, и `metrics.json`. Самого `NodeMap`, который бы их рисовал, там пока нет. У телефона нет собственного 2D-холста, а рисовать 2000 движущихся точек через `react-native-svg`, единственную библиотеку для рисования, которую требует пакет, слишком медленно, чтобы выпускать это как ту же часть; для рисования нужна Skia, установки которой пакет сегодня от приложения не требует. Пока это не решено, приложение для телефона показывает список или рисует карту само по тем же правилам (`nodeMapLayout`, `nodeMapFit`, `nodeMapDrift` и остальные экспортируются)."
+      },
+      "zh": {
+        "title": "在手机上",
+        "text": "`@nurvus/native` 里有地图的规则和数字，和每个组件的一样由机器复制过去：布局、漂移、Fit、缩放、一次按下指的是哪个节点、绘制哪些标题，以及 `metrics.json`。它还没有用来绘制这些的 `NodeMap`。手机没有自带的 2D 画布，而用 `react-native-svg`（这个包唯一要求的绘图库）绘制 2,000 个移动的圆点太慢，无法作为同一个组件发布；绘制需要 Skia，而这个包目前并不要求应用安装它。在这件事定下来之前，手机应用显示列表，或者按同样的规则自己绘制地图（`nodeMapLayout`、`nodeMapFit`、`nodeMapDrift` 等都已导出）。"
+      },
+      "pt": {
+        "title": "Em um Celular",
+        "text": "`@nurvus/native` tem as regras e os números do mapa, copiados por máquina como os de todas as partes: o layout, a flutuação, Fit, o zoom, qual nó um toque indica, quais títulos são desenhados, e `metrics.json`. Ele ainda não tem um `NodeMap` para desenhá-los. Um celular não tem um canvas 2D próprio, e desenhar 2.000 pontos em movimento com `react-native-svg`, a única biblioteca de desenho que o pacote pede, é lento demais para ser entregue como a mesma parte; o desenho precisa do Skia, que o pacote hoje não pede que um app instale. Até que isso seja decidido, um app de celular mostra a lista, ou desenha o mapa por conta própria a partir das mesmas regras (`nodeMapLayout`, `nodeMapFit`, `nodeMapDrift` e as demais são exportadas)."
+      }
+    }
+  }
+}
