@@ -66,6 +66,7 @@ function sections(framework) {
         // The page skeleton, at once, at least 400 ms, a 300 ms fade.
         { name: 'Loading', href: href('Patterns', 'Loading'), hint: 'A page skeleton at once, kept 400 ms, then the page fades in; or a big Loader' },
         { name: 'Add Slot', href: href('Patterns', 'Add slot'), hint: 'A dashed + the size of a thumbnail, right after the pictures it adds to' },
+        { name: 'Picking Several from a List', href: href('Patterns', 'Picking several from a list'), hint: 'A search, a row with a tick box for each thing, one action that says what it will do' },
         { name: 'Press and Hold', href: href('Patterns', 'Press and hold'), hint: 'A second action on the same button, held 1 s: a ring fills round it; never the only way' },
         { name: 'Copy Field', href: href('Patterns', 'Copy field'), hint: 'A link or code to take away: read-only, the copy button inside the field, Copied for 1.5 s' },
         { name: 'Expand from Origin', href: href('Patterns', 'Expand from origin'), hint: 'A panel grows out of the card that was pressed and shrinks back into it' },

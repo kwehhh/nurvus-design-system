@@ -155,6 +155,7 @@ try {
     ['actions', 'Actions', 'Actions', ['Patterns', 'Actions'], 'Where buttons go: the way out first, the action at the end; removes, confirms, sheets; 8 between buttons in a row'],
     ['loading', 'Loading', 'Loading', ['Patterns', 'Loading'], 'A page skeleton at once, kept 400 ms, then the page fades in; or a big Loader'],
     ['add-slot', 'Add Slot', 'AddSlot', ['Patterns', 'Add slot'], 'A dashed + the size of a thumbnail, right after the pictures it adds to'],
+    ['picking-several-from-a-list', 'Picking Several from a List', 'PickList', ['Patterns', 'Picking several from a list'], 'A search, a row with a tick box for each thing (Checkbox with hint and trailing), what is ticked first, 50 rows at most, one action that says what it will do with the count; arrows, Space, Enter'],
     // A page file that holds several pages names the one it means after a #.
     ['copy-field', 'Copy Field', 'MotionPatterns#CopyFieldPattern', ['Patterns', 'Copy field'], 'A link or code to take away: read-only, the copy button inside the field, Copied for 1.5 s'],
     ['expand-from-origin', 'Expand from Origin', 'MotionPatterns#ExpandFromOrigin', ['Patterns', 'Expand from origin'], 'A panel grows out of the card that was pressed and shrinks back into it (Modal and ImageViewer openFrom)'],

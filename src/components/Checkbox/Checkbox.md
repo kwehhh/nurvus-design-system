@@ -106,3 +106,138 @@ document.getElementById('app').append(Panel({
 }));
 ```
 
+
+### A Tag After the Label
+`trailing` puts a small [Tag](#/Components/Tag) after the label, on its line and 8 from the words: something about the row that is not its name, such as that it is linked already, or in Trash. When the label wraps, the Tag keeps its place at the top line and the words take the room that is left. Screen readers hear it after the name, before the hint ("By the lake, checkbox, checked, Linked, Swim before breakfast."). A press on it ticks the box as the rest of the row does, so put nothing to press in it.
+```jsx
+import { Checkbox, Layout, Tag } from '@nurvus/ui';
+
+<Layout display="flex" flexDirection="column" itemSpacing={ 4 } style={ { maxWidth: 360 } }>
+  <Checkbox label="By the lake" hint="Swim before breakfast. Bring the red canoe." trailing={ <Tag size="small">Linked</Tag> } defaultChecked />
+  <Checkbox label="Packing list" hint="Boots. A good umbrella." />
+  <Checkbox label="Things to ask the landlord before we sign anything at all" hint="Is the heating included?" trailing={ <Tag size="small">In Trash</Tag> } />
+</Layout>
+```
+
+### A List to Pick Several From
+Rows of checkboxes under a search, and one action that says what it will do: the rules are [Picking Several from a List](#/Patterns/Picking%20several%20from%20a%20list). The rows are 4 apart and the search 12 above them (`PICK_LIST`); `pickListOrder` puts what is ticked already first, once, when the list opens; `pickListShown` keeps it to 50 rows; `pickListKey` on the list's `keydown` makes Down and Up go from row to row and Enter apply. Space ticks, as on any checkbox.
+```jsx
+import React from 'react';
+import { Button, Checkbox, EmptyState, Layout, PICK_LIST, Tag, Text, TextField, pickListKey, pickListOrder, pickListShown } from '@nurvus/ui';
+
+const NOTES = [
+  { id: 'trip', title: 'Trip in March', text: 'Book the train before the 12th.' },
+  { id: 'lake', title: 'By the lake', text: 'Swim before breakfast.', linked: true },
+  { id: 'list', title: 'Packing list', text: 'Boots. A good umbrella.' },
+  { id: 'ask', title: 'Things to ask the landlord', text: 'Is the heating included?', linked: true },
+  { id: 'gift', title: 'Gift ideas', text: 'A film camera. The blue scarf.' },
+];
+// Ticked ones first, in the order made once: a row does not jump when it is ticked.
+const ORDER = pickListOrder(NOTES, (n) => !!n.linked);
+
+function Example() {
+  const [query, setQuery] = React.useState('');
+  const [ticked, setTicked] = React.useState(() => NOTES.filter((n) => n.linked).map((n) => n.id));
+  const [done, setDone] = React.useState('');
+  const list = React.useRef(null);
+  const add = ticked.filter((id) => !NOTES.find((n) => n.id === id).linked).length;
+  const remove = NOTES.filter((n) => n.linked && !ticked.includes(n.id)).length;
+  const words = add && remove ? `Link ${add}, Remove ${remove}` : remove ? `Remove ${remove} ${remove > 1 ? 'Links' : 'Link'}` : add ? `Link ${add} ${add > 1 ? 'Notes' : 'Note'}` : 'Link a Note';
+  const apply = () => { if (add || remove) setDone(`Done: ${words}.`); };
+  const shown = pickListShown(ORDER.filter((n) => n.title.toLowerCase().includes(query.trim().toLowerCase())));
+  return (
+    <div ref={ list } style={ { maxWidth: 360 } } onKeyDown={ (e) => pickListKey(e, list.current, apply) }>
+      <Layout display="flex" flexDirection="column" itemSpacing={ PICK_LIST.searchGap }>
+        <TextField label="Search notes" hideLabel icon="search" placeholder="Search notes" value={ query } onChange={ (e) => setQuery(e.target.value) } />
+        { shown.rows.length ? (
+          <Layout display="flex" flexDirection="column" itemSpacing={ PICK_LIST.rowGap } role="group" aria-label="Notes">
+            { shown.rows.map((n) => (
+              <Checkbox
+                key={ n.id }
+                label={ n.title }
+                hint={ n.text }
+                trailing={ n.linked ? <Tag size="small">Linked</Tag> : undefined }
+                checked={ ticked.includes(n.id) }
+                onChange={ (on) => setTicked((was) => (on ? [...was, n.id] : was.filter((id) => id !== n.id))) }
+              />
+            )) }
+          </Layout>
+        ) : <EmptyState icon="search" title="No notes match" /> }
+        <Layout display="flex" itemSpacing={ 8 } justifyContent="flex-end">
+          <Button type="secondary" onClick={ () => { setTicked(NOTES.filter((n) => n.linked).map((n) => n.id)); setDone(''); } }>Cancel</Button>
+          <Button type={ remove ? 'danger' : 'primary' } disabled={ !add && !remove } onClick={ apply }>{ words }</Button>
+        </Layout>
+        <Text tone="muted" role="status">{ done }</Text>
+      </Layout>
+    </div>
+  );
+}
+
+<Example />
+```
+```js respawn
+import { Button, Checkbox, EmptyState, Layout, PICK_LIST, Tag, Text, TextField, pickListKey, pickListOrder, pickListShown } from '@nurvus/ui/respawn';
+
+const NOTES = [
+  { id: 'trip', title: 'Trip in March', text: 'Book the train before the 12th.' },
+  { id: 'lake', title: 'By the lake', text: 'Swim before breakfast.', linked: true },
+  { id: 'list', title: 'Packing list', text: 'Boots. A good umbrella.' },
+  { id: 'ask', title: 'Things to ask the landlord', text: 'Is the heating included?', linked: true },
+  { id: 'gift', title: 'Gift ideas', text: 'A film camera. The blue scarf.' },
+];
+// Ticked ones first, in the order made once: a row does not jump when it is ticked.
+const ORDER = pickListOrder(NOTES, (n) => !!n.linked);
+const linked = () => NOTES.filter((n) => n.linked).map((n) => n.id);
+
+let query = '';
+let ticked = linked();
+const counts = () => ({
+  add: ticked.filter((id) => !NOTES.find((n) => n.id === id).linked).length,
+  remove: NOTES.filter((n) => n.linked && !ticked.includes(n.id)).length,
+});
+const words = ({ add, remove }) => (add && remove ? `Link ${add}, Remove ${remove}` : remove ? `Remove ${remove} ${remove > 1 ? 'Links' : 'Link'}` : add ? `Link ${add} ${add > 1 ? 'Notes' : 'Note'}` : 'Link a Note');
+
+const done = Text({ tone: 'muted', role: 'status', children: '' });
+const apply = () => { const c = counts(); if (c.add || c.remove) done.textContent = `Done: ${words(c)}.`; };
+let action = Button({ disabled: true, children: 'Link a Note', onClick: apply });
+// The action says what it will do, and is red as soon as it removes.
+const said = () => { const c = counts(); action = action.update({ type: c.remove ? 'danger' : 'primary', disabled: !c.add && !c.remove, children: words(c) }); };
+
+const rows = document.createElement('div');
+const draw = () => {
+  const shown = pickListShown(ORDER.filter((n) => n.title.toLowerCase().includes(query.trim().toLowerCase())));
+  rows.replaceChildren(shown.rows.length ? Layout({
+    display: 'flex',
+    flexDirection: 'column',
+    itemSpacing: PICK_LIST.rowGap,
+    role: 'group',
+    'aria-label': 'Notes',
+    children: shown.rows.map((n) => Checkbox({
+      label: n.title,
+      hint: n.text,
+      trailing: n.linked ? Tag({ size: 'small', children: 'Linked' }) : undefined,
+      checked: ticked.includes(n.id),
+      onChange: (on) => { ticked = on ? [...ticked, n.id] : ticked.filter((id) => id !== n.id); said(); },
+    })),
+  }) : EmptyState({ icon: 'search', title: 'No notes match' }));
+};
+draw();
+
+const list = Layout({
+  display: 'flex',
+  flexDirection: 'column',
+  itemSpacing: PICK_LIST.searchGap,
+  style: { maxWidth: '360px' },
+  children: [
+    TextField({ label: 'Search notes', hideLabel: true, icon: 'search', placeholder: 'Search notes', onInput: (e) => { query = e.target.value; draw(); } }),
+    rows,
+    Layout({ display: 'flex', itemSpacing: 8, justifyContent: 'flex-end', children: [
+      Button({ type: 'secondary', children: 'Cancel', onClick: () => { ticked = linked(); done.textContent = ''; draw(); said(); } }),
+      action,
+    ] }),
+    done,
+  ],
+});
+list.addEventListener('keydown', (e) => pickListKey(e, list, apply));
+document.getElementById('app').append(list);
+```

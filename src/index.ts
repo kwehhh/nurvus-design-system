@@ -148,6 +148,8 @@ export { default as ColorSwatch } from './components/ColorSwatch/ColorSwatch';
 export type { ColorSwatchProps, ColorSwatchOption } from './components/ColorSwatch/ColorSwatch';
 export { default as CardStrip } from './components/CardStrip/CardStrip';
 export type { CardStripProps, CardStripItem, CardStripAction } from './components/CardStrip/CardStrip';
+export { PICK_LIST, pickListOrder, pickListShown } from './pickList';
+export { pickListStops, pickListKey } from './pickListKeys';
 export { CARD_STRIP, cardStripStep, cardStripMove, cardStripStops, cardStripControl, cardStripPinned, cardStripPage, cardStripPad } from './cardStrip';
 export { default as NodeMap } from './components/NodeMap/NodeMap';
 export type { NodeMapProps, NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapNodeStyle, NodeMapDriftStyle, NodeMapMotionName } from './components/NodeMap/NodeMap';

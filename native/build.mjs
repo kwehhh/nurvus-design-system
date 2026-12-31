@@ -34,6 +34,7 @@
  *   ../src/select.ts                           ->  src/shared/select.ts    (Select: the options' order under their groups, the one it opens on)
  *   ../src/colorSwatch.ts                      ->  src/shared/colorSwatch.ts (ColorSwatch: the arrow keys' moves, the tick's ink, its sizes)
  *   ../src/components/CardStrip/metrics.json   ->  src/shared/cardStripMetrics.json (CardStrip's card, gap, padding, lines and ring room)
+ *   ../src/pickList.ts                         ->  src/shared/pickList.ts (a list to pick several from: its numbers, its rows' order, its 50 rows)
  *   ../src/cardStrip.ts                        ->  src/shared/cardStrip.ts (CardStrip: its sizes, the keys' moves, the room at its sides)
  *   ../src/components/NodeMap/metrics.json     ->  src/shared/nodeMapMetrics.json (NodeMap's sizes, layout, titles, zoom and motion numbers)
  *   ../src/nodeMap.ts                          ->  src/shared/nodeMap.ts (NodeMap: the layout, the drift and the pointer's push, Fit, the zoom, which
@@ -200,6 +201,7 @@ const outputs = [
   { file: 'select.ts', text: () => header('src/select.ts') + read('src/select.ts') },
   { file: 'colorSwatch.ts', text: () => header('src/colorSwatch.ts') + read('src/colorSwatch.ts') },
   { file: 'cardStripMetrics.json', text: () => read('src/components/CardStrip/metrics.json') },
+  { file: 'pickList.ts', text: () => pointed('src/pickList.ts', { './components/Checkbox/metrics.json': './checkboxMetrics.json' }) },
   { file: 'cardStrip.ts', text: () => pointed('src/cardStrip.ts', { './components/CardStrip/metrics.json': './cardStripMetrics.json' }) },
   { file: 'nodeMapMetrics.json', text: () => read('src/components/NodeMap/metrics.json') },
   { file: 'nodeMap.ts', text: () => pointed('src/nodeMap.ts', { './components/NodeMap/metrics.json': './nodeMapMetrics.json' }) },

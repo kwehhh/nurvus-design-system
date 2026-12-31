@@ -13,6 +13,8 @@ export interface CheckboxProps extends ElementProps {
   label: Child;
   /** A quieter line under the label. Screen readers hear it once, as the description: the label alone is the name. Clicking it ticks the box too. */
   hint?: string;
+  /** What follows the label on its line, 8 from the words: a small Tag that says something about the row ("Linked"). Screen readers hear it after the name, before the hint. */
+  trailing?: Child;
   /** Ticked or not. */
   checked?: boolean;
   /** Neither: some of what it stands for is ticked. */
@@ -27,17 +29,17 @@ export interface CheckboxProps extends ElementProps {
 
 /** A real checkbox, drawn, as plain DOM: the same markup as the React Checkbox. Other props go on the <input>. */
 export default function Checkbox(props: CheckboxProps): NurvusElement<HTMLLabelElement, CheckboxProps> {
-  return updatable(({ label, hint, checked, indeterminate = false, seeThrough = false, size = 'medium', onChange, className, id, disabled, ...rest }: CheckboxProps, keep) => {
+  return updatable(({ label, hint, trailing, checked, indeterminate = false, seeThrough = false, size = 'medium', onChange, className, id, disabled, ...rest }: CheckboxProps, keep) => {
     const fid = fieldId(id as string | undefined, 'checkbox');
     const input = spawn<HTMLInputElement>({
       // With a hint, the name is the label alone and the hint the description (as React does).
-      'aria-labelledby': hint ? `${fid}-label` : undefined,
+      'aria-labelledby': hint || trailing ? `${fid}-label` : undefined,
       ...rest,
       tag: 'input',
       type: 'checkbox',
       id: fid,
       className: classNames('checkbox-input', CONSTANT.CLASS_PREFIX),
-      'aria-describedby': hint ? `${fid}-hint` : undefined,
+      'aria-describedby': [trailing ? `${fid}-trailing` : '', hint ? `${fid}-hint` : ''].filter(Boolean).join(' ') || undefined,
       disabled,
     });
     // The attribute as well as the state, as React writes it (checked=""): form.reset() and [checked] agree.
@@ -57,7 +59,7 @@ export default function Checkbox(props: CheckboxProps): NurvusElement<HTMLLabelE
       children: [
         input,
         { tag: 'span', className: classNames('checkbox-box', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', children: [Icon({ name: 'check', className: 'checkbox-check', strokeWidth: 3 }), Icon({ name: 'remove', className: 'checkbox-dash', strokeWidth: 3 })] },
-        { tag: 'span', className: classNames('checkbox-text', CONSTANT.CLASS_PREFIX), children: [{ tag: 'span', className: 'checkbox-label', id: hint ? `${fid}-label` : undefined, children: label }, hint ? { tag: 'span', className: 'checkbox-hint', id: `${fid}-hint`, children: hint } : null] },
+        { tag: 'span', className: classNames('checkbox-text', CONSTANT.CLASS_PREFIX), children: [trailing ? { tag: 'span', className: 'checkbox-line', children: [{ tag: 'span', className: 'checkbox-label', id: `${fid}-label`, children: label }, { tag: 'span', className: 'checkbox-trailing', id: `${fid}-trailing`, children: trailing }] } : { tag: 'span', className: 'checkbox-label', id: hint ? `${fid}-label` : undefined, children: label }, hint ? { tag: 'span', className: 'checkbox-hint', id: `${fid}-hint`, children: hint } : null] },
       ],
     });
   }, props);

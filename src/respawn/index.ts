@@ -129,6 +129,8 @@ export { copyText, COPIED_MS } from '../copyField';
 export { cardGridColumns, cardGridPlaces, cardGridRange, cardGridGoldenMax, CARD_GRID, GOLDEN_RATIO } from '../cardGrid';
 export type { CardGridOptions, CardGridColumns, CardPlace } from '../cardGrid';
 export { PHONE, isPhone, phoneSpace, pageFrame } from '../phone';
+export { PICK_LIST, pickListOrder, pickListShown } from '../pickList';
+export { pickListStops, pickListKey } from '../pickListKeys';
 export { CARD_STRIP, cardStripStep, cardStripMove, cardStripStops, cardStripControl, cardStripPinned, cardStripPage, cardStripPad } from '../cardStrip';
 export { NODE_MAP, NODE_MAP_MOTION, nodeMapLayout, nodeMapSettle, nodeMapDegrees } from '../nodeMap';
 export type { NodeMapLayout, NodeMapLayoutOptions } from '../nodeMap';

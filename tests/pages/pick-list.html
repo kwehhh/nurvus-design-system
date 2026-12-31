@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picking several from a list · Checkbox trailing, PICK_LIST, pickListKey</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+</head>
+<body>
+<div id="app" style="max-width: 360px; padding: 16px"></div>
+<script>
+  // ?react: the React parts (the repo's own React; ?react18 React 18), else the Respawn ones. ?n=126: that many notes.
+  // Notes 2 and 4 are linked already. window.applied: what the action did, each time.
+  const Q = new URLSearchParams(location.search);
+  const V = Q.has('react18') ? '-18' : '';
+  if (Q.has('react') || Q.has('react18')) document.write('<script src="/vendor/react' + V + '/react.production.min.js"><\/script><script src="/vendor/react-dom' + V + '/react-dom.production.min.js"><\/script><script>window.react = window.React; window["react-dom"] = window.ReactDOM;<\/script><script src="/dist/index.js"><\/script>');
+  else document.write('<script src="/dist/respawn.js"><\/script>');
+</script>
+<script>
+  const N = Number(Q.get('n') || 6);
+  const NOTES = Array.from({ length: N }, (_, i) => ({ id: `n${i + 1}`, title: i === 3 ? 'Note 4, with a name long enough to wrap onto a second line here' : `Note ${i + 1}`, text: `The words of note ${i + 1}.`, linked: i === 1 || i === 3 }));
+  window.applied = [];
+  const app = document.getElementById('app');
+  const lib = window.React ? window.ui : nurvusRespawn;
+  const ORDER = lib.pickListOrder(NOTES, (n) => n.linked);
+  const counts = (ticked) => ({ add: ticked.filter((id) => !NOTES.find((n) => n.id === id).linked).length, remove: NOTES.filter((n) => n.linked && !ticked.includes(n.id)).length });
+  const words = ({ add, remove }) => (add && remove ? `Link ${add}, Remove ${remove}` : remove ? `Remove ${remove}` : add ? `Link ${add}` : 'Link a Note');
+  const match = (query) => lib.pickListShown(ORDER.filter((n) => n.title.toLowerCase().includes(query.trim().toLowerCase())));
+  if (window.React) {
+    const h = React.createElement;
+    function Page() {
+      const [query, setQuery] = React.useState('');
+      const [ticked, setTicked] = React.useState(NOTES.filter((n) => n.linked).map((n) => n.id));
+      const list = React.useRef(null);
+      const c = counts(ticked);
+      const apply = () => { if (c.add || c.remove) window.applied.push(words(c)); };
+      const shown = match(query);
+      return h('div', { id: 'list', ref: list, onKeyDown: (e) => lib.pickListKey(e, list.current, apply) },
+        h(lib.Layout, { display: 'flex', flexDirection: 'column', itemSpacing: lib.PICK_LIST.searchGap },
+          h(lib.TextField, { label: 'Search notes', hideLabel: true, icon: 'search', placeholder: 'Search notes', value: query, onChange: (e) => setQuery(e.target.value) }),
+          h(lib.Layout, { display: 'flex', flexDirection: 'column', itemSpacing: lib.PICK_LIST.rowGap, role: 'group', 'aria-label': 'Notes', id: 'rows' },
+            shown.rows.map((n) => h(lib.Checkbox, { key: n.id, label: n.title, hint: n.text, trailing: n.linked ? h(lib.Tag, { size: 'small' }, 'Linked') : undefined, checked: ticked.includes(n.id), onChange: (on) => setTicked((was) => (on ? [...was, n.id] : was.filter((id) => id !== n.id))) }))),
+          shown.more ? h('p', { id: 'more' }, `Showing ${shown.rows.length} of ${shown.rows.length + shown.more}`) : null,
+          h(lib.Button, { id: 'action', type: c.remove ? 'danger' : 'primary', disabled: !c.add && !c.remove, onClick: apply }, words(c))));
+    }
+    if (ReactDOM.createRoot) ReactDOM.createRoot(app).render(h(Page)); else ReactDOM.render(h(Page), app);
+  } else {
+    const r = lib;
+    let query = ''; let ticked = NOTES.filter((n) => n.linked).map((n) => n.id);
+    const apply = () => { const c = counts(ticked); if (c.add || c.remove) window.applied.push(words(c)); };
+    let action = r.Button({ id: 'action', disabled: true, children: 'Link a Note', onClick: apply });
+    const said = () => { const c = counts(ticked); action = action.update({ type: c.remove ? 'danger' : 'primary', disabled: !c.add && !c.remove, children: words(c) }); };
+    const rows = r.spawn({ id: 'rows-box' });
+    const more = r.spawn({ tag: 'p', id: 'more' });
+    const draw = () => {
+      const shown = match(query);
+      rows.replaceChildren(r.Layout({ display: 'flex', flexDirection: 'column', itemSpacing: r.PICK_LIST.rowGap, role: 'group', 'aria-label': 'Notes', id: 'rows', children: shown.rows.map((n) => r.Checkbox({ label: n.title, hint: n.text, trailing: n.linked ? r.Tag({ size: 'small', children: 'Linked' }) : undefined, checked: ticked.includes(n.id), onChange: (on) => { ticked = on ? [...ticked, n.id] : ticked.filter((id) => id !== n.id); said(); } })) }));
+      more.textContent = shown.more ? `Showing ${shown.rows.length} of ${shown.rows.length + shown.more}` : '';
+      more.hidden = !shown.more;
+    };
+    draw();
+    const list = r.Layout({ id: 'list', display: 'flex', flexDirection: 'column', itemSpacing: r.PICK_LIST.searchGap, children: [
+      r.TextField({ label: 'Search notes', hideLabel: true, icon: 'search', placeholder: 'Search notes', onInput: (e) => { query = e.target.value; draw(); } }),
+      rows, more, action,
+    ] });
+    list.addEventListener('keydown', (e) => r.pickListKey(e, list, apply));
+    app.append(list);
+  }
+</script>
+</body>
+</html>

@@ -189,6 +189,13 @@
     "zh": "添加占位",
     "pt": "Espaço para Adicionar"
   },
+  "Picking Several from a List": {
+    "ja": "リストから複数を選ぶ",
+    "tr": "Listeden Birkaçını Seçme",
+    "ru": "Выбор нескольких из списка",
+    "zh": "从列表中多选",
+    "pt": "Escolher Vários de uma Lista"
+  },
   "Press and Hold": {
     "ja": "長押し",
     "tr": "Basılı Tutma",

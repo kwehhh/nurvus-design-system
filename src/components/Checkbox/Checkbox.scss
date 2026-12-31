@@ -84,6 +84,13 @@
   }
 
   .checkbox-text { display: flex; flex-direction: column; gap: $--space--4; }
+
+  // trailing: what follows the label on its line (a Tag), 8 from the words. It stays whole at the top of the line when
+  // the label wraps, and the words take the room that is left.
+  .checkbox-line { display: flex; align-items: flex-start; gap: $checkbox-trailing-gap; }
+  .checkbox-line > .checkbox-label { min-width: 0; }
+  .checkbox-trailing { display: inline-flex; flex: none; align-items: center; min-height: $checkbox-line; }
+
   .checkbox-hint { color: var(--nv-text-muted); font-size: var(--nv-type-hint-size); line-height: var(--nv-type-hint-line); }
 
   &[data-disabled] { cursor: not-allowed; opacity: $disabled-opacity; }

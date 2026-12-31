@@ -280,6 +280,7 @@ const CASES = [
   ['Checkbox ticked', (L) => <L.Checkbox label="Email me a copy" checked onChange={ () => {} } />],
   ['Checkbox neither', (L) => <L.Checkbox label="Some shots chosen" indeterminate />],
   ['Checkbox with a hint', (L) => <L.Checkbox label="Email me a copy" hint="Sent to the address on your account." />],
+  ['Checkbox with a Tag after the label', (L) => <L.Checkbox label="By the lake" hint="Swim before breakfast." trailing={ <L.Tag size="small">Linked</L.Tag> } checked onChange={ () => {} } />],
   ['Checkbox disabled', (L) => <L.Checkbox label="Can't change this one" checked disabled onChange={ () => {} } />],
   ['Checkbox see-through', (L) => <L.Panel title="Groceries"><L.Layout display="flex" flexDirection="column"><L.Checkbox label="Bread" seeThrough /></L.Layout></L.Panel>],
   ['Panel with a title', (L) => <L.Panel title="Field photos"><L.Text { ...para(L) } variant="body">12 shots from today.</L.Text></L.Panel>],

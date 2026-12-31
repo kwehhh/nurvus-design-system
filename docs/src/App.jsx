@@ -19,6 +19,7 @@ import Corners from './pages/Corners';
 import Writing from './pages/Writing';
 import Actions from './pages/Actions';
 import AddSlot from './pages/AddSlot';
+import PickList from './pages/PickList';
 import PressHold from './pages/PressHold';
 import { CopyFieldPattern, ExpandFromOrigin, FloatUpPattern, PopFromButton } from './pages/MotionPatterns';
 import ChooseTheme from './pages/ChooseTheme';
@@ -73,6 +74,7 @@ function resolve(route) {
   // Loading: the page skeleton, at once, at least 400 ms, a 300 ms fade (FieldRun's run page needs it).
   if (section === 'Patterns' && name === 'Loading' && !kind) return { page: <Loading />, title: name, current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Add slot' && !kind) return { page: <AddSlot />, title: 'Add Slot', current: href('Patterns', name) };
+  if (section === 'Patterns' && name === 'Picking several from a list' && !kind) return { page: <PickList />, title: 'Picking Several from a List', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Press and hold' && !kind) return { page: <PressHold />, title: 'Press and Hold', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Copy field' && !kind) return { page: <CopyFieldPattern />, title: 'Copy Field', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Expand from origin' && !kind) return { page: <ExpandFromOrigin />, title: 'Expand from Origin', current: href('Patterns', name) };

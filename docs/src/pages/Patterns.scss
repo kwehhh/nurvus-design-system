@@ -115,3 +115,13 @@
 @media (max-width: 760px) {
   .pt-do { grid-template-columns: 1fr; }
 }
+
+// A status line for screen readers only (Picking Several from a List: what the ticks will do): in the page, unseen.
+.pt-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

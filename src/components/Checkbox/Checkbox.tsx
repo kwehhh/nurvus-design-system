@@ -12,6 +12,12 @@ export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputE
   label: React.ReactNode;
   /** A quieter line under the label. Screen readers hear it once, as the description: the label alone is the name. Clicking it ticks the box too. */
   hint?: string;
+  /**
+   * What follows the label on its line, 8 from the words: a small Tag that says something about the row ("Linked",
+   * "In Trash"). It keeps its place at the line's start when the label wraps. Screen readers hear it after the name,
+   * as the description, before the hint. Clicking it ticks the box too, so put nothing to press in it.
+   */
+  trailing?: React.ReactNode;
   /** Ticked or not, when you hold the value (pair with onChange). */
   checked?: boolean;
   /** Neither: some of the things it stands for are ticked ("Select all" when some are). */
@@ -34,6 +40,7 @@ export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputE
 export default function Checkbox({
   label,
   hint,
+  trailing,
   indeterminate = false,
   seeThrough = false,
   size = 'medium',
@@ -59,8 +66,9 @@ export default function Checkbox({
         className={ classNames('checkbox-input', CONSTANT.CLASS_PREFIX) }
         // With a hint, the name is the label alone and the hint the description: inside the
         // <label>, the hint would be read twice (in the name, then again as the description).
-        aria-labelledby={ hint ? `${fieldId}-label` : undefined }
-        aria-describedby={ hint ? `${fieldId}-hint` : undefined }
+        // What follows the label (trailing) is described too, first.
+        aria-labelledby={ hint || trailing ? `${fieldId}-label` : undefined }
+        aria-describedby={ [trailing ? `${fieldId}-trailing` : '', hint ? `${fieldId}-hint` : ''].filter(Boolean).join(' ') || undefined }
         disabled={ disabled }
         onChange={ (e) => onChange?.(e.target.checked, e) }
         { ...restProps }
@@ -70,7 +78,12 @@ export default function Checkbox({
         <Icon name="remove" className="checkbox-dash" strokeWidth={ 3 } />
       </span>
       <span className={ classNames('checkbox-text', CONSTANT.CLASS_PREFIX) }>
-        <span className="checkbox-label" id={ hint ? `${fieldId}-label` : undefined }>{ label }</span>
+        { trailing ? (
+          <span className="checkbox-line">
+            <span className="checkbox-label" id={ `${fieldId}-label` }>{ label }</span>
+            <span className="checkbox-trailing" id={ `${fieldId}-trailing` }>{ trailing }</span>
+          </span>
+        ) : <span className="checkbox-label" id={ hint ? `${fieldId}-label` : undefined }>{ label }</span> }
         { hint ? <span className="checkbox-hint" id={ `${fieldId}-hint` }>{ hint }</span> : null }
       </span>
     </label>

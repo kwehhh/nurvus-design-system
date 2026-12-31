@@ -113,6 +113,7 @@ The props are the web's, except where a phone has no such thing:
 | A `Sheet`'s `onClosed`, after it has dropped away | the same; at once with Reduce Motion |
 | A `Modal`'s and a `Sheet`'s `contentKey`: what it holds slides out as the new slides in, the box from the old size to the new, the dimmed page as it is; the keyboard goes to the window, which says the new title | the same motion from the same numbers (`windowSwap` in `shared/motion.json`), one or two frames later (the new content is measured first); the new title is announced (`announceForAccessibility`); a phone has no keyboard focus to move; at once with Reduce Motion |
 | A `Modal`'s `onClosed`, after its 0.2s leaving | the same |
+| A `Checkbox`'s `trailing`: in the description (`aria-describedby`), before the hint | its words (a string, or a Tag's) are said with the hint (`accessibilityHint`); `pickListKey` (arrow keys between rows) is the web's only |
 | A `Divider`'s dashed rule: a gradient, dashes 4 long and 4 apart | small boxes 4 long and 4 apart in a row, cut at the rule's end: the same picture |
 | A `Divider` with `collapsible`: the section folds by CSS (a grid row to nothing), hidden once shut | `Collapse`, on the same 0.3s and the same curve (`fold.section`); shut, the section leaves the screen; the button answers a press 44 tall always (`hitSlop`), the web only on a touch screen |
 | A `TextField`'s `labelAction` and `trailing` | the same; the label's button reaches 44 to a finger |

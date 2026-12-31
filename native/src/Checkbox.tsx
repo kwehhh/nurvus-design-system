@@ -14,6 +14,12 @@ export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style'
   label: React.ReactNode;
   /** A quieter line under the label. Screen readers hear it once, as the description: the label alone is the name. Pressing it ticks the box too. */
   hint?: string;
+  /**
+   * What follows the label on its line, 8 from the words: a small Tag that says something about the row ("Linked",
+   * "In Trash"). It keeps its place at the line's start when the label wraps. Screen readers hear its words (a string,
+   * or an element whose children are words, as a Tag's) after the name, before the hint. Pressing it ticks the box too.
+   */
+  trailing?: React.ReactNode;
   /** Ticked or not, when you hold the value (pair with onChange). */
   checked?: boolean;
   /** Neither: some of the things it stands for are ticked ("Select all" when some are). */
@@ -40,7 +46,7 @@ export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style'
  * press anywhere on it ticks the box. Screen readers hear a checkbox named by
  * its label, with the hint as its description, and "mixed" when it is neither.
  */
-export default function Checkbox({ label, hint, checked, indeterminate = false, seeThrough = false, size = 'medium', onChange, disabled, style, ...restProps }: CheckboxProps) {
+export default function Checkbox({ label, hint, trailing, checked, indeterminate = false, seeThrough = false, size = 'medium', onChange, disabled, style, ...restProps }: CheckboxProps) {
   const { colors, look: themeLook, bevelShadows } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
@@ -53,6 +59,9 @@ export default function Checkbox({ label, hint, checked, indeterminate = false, 
   // Words are set in the label's type. Anything else (a row with a picture, words beside a Tag) is drawn as it is: a
   // View inside a Text does not draw on a phone, and what has its own type keeps it.
   const plain = typeof label === 'string' || typeof label === 'number';
+  // What follows the label, in words, for a screen reader: its own when it is words, a Tag's when it is one.
+  const after = typeof trailing === 'string' ? trailing : React.isValidElement(trailing) && typeof (trailing.props as { children?: unknown }).children === 'string' ? (trailing.props as { children: string }).children : '';
+  const told = [after, hint].filter(Boolean).join('. ');
   return (
     <Pressable
       accessibilityRole="checkbox"
@@ -62,7 +71,7 @@ export default function Checkbox({ label, hint, checked, indeterminate = false, 
       aria-checked={ indeterminate ? 'mixed' : on }
       aria-disabled={ !!disabled }
       { ...(typeof label === 'string' ? { accessibilityLabel: label } : null) }
-      { ...(hint ? { accessibilityHint: hint } : null) }
+      { ...(told ? { accessibilityHint: told } : null) }
       disabled={ disabled }
       onPress={ (e) => {
         if (checked === undefined) setOwn(!on);
@@ -87,7 +96,12 @@ export default function Checkbox({ label, hint, checked, indeterminate = false, 
               { filled ? <Icon name={ indeterminate ? 'remove' : 'check' } size={ tick } strokeWidth={ 3 } color={ colors['on-accent'] } /> : null }
             </View>
             <View testID="nurvus-checkbox-words" style={ [{ flexShrink: 1, gap: 4 }, plain ? null : { flexGrow: 1 }] }>
-              { plain ? <RNText style={ [words, { color: colors.text }] }>{ label }</RNText> : label }
+              { trailing ? (
+                <View testID="nurvus-checkbox-line" style={ { flexDirection: 'row', alignItems: 'flex-start', gap: checkboxMetrics.trailingGap } }>
+                  { plain ? <RNText style={ [words, { color: colors.text, flexShrink: 1 }] }>{ label }</RNText> : label }
+                  <View style={ { flexShrink: 0, minHeight: checkboxMetrics.line, justifyContent: 'center' } }>{ trailing }</View>
+                </View>
+              ) : plain ? <RNText style={ [words, { color: colors.text }] }>{ label }</RNText> : label }
               { hint ? <RNText style={ [typeStyle('hint', 0, fonts), { color: colors['text-muted'] }] }>{ hint }</RNText> : null }
             </View>
           </>
