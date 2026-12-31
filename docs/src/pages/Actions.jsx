@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Layout, Sheet, Text } from '@nurvus/ui';
+import { Button, Layout, Sheet, Text, ToastHost, toast } from '@nurvus/ui';
 import { href } from '../router';
 import { t } from '../i18n';
 import T, { tx } from '../i18n/T';
@@ -137,6 +137,43 @@ function RemoveDemo() {
   );
 }
 
+/**
+ * Rule 3's one remove that does not ask, live: a linked note's × takes the link away at once, and the toast's Undo
+ * puts it back in its place. The rows keep their order (what is gone is left out of the same list), so Undo restores
+ * exactly what was there. The page's one ToastHost is here.
+ */
+const LINKED = ['Groceries', 'Trip to Lisbon', 'Reading List'];
+function UnlinkDemo() {
+  const [gone, setGone] = React.useState([]);
+  const unlink = (note) => {
+    setGone((list) => [...list, note]);
+    toast.success(`Link to ${note} removed`, { action: { label: 'Undo', onPress: () => setGone((list) => list.filter((n) => n !== note)) } });
+  };
+  const shown = LINKED.filter((note) => !gone.includes(note));
+  return (
+    <div className="pt-demos">
+      <figure className="pt-demo">
+        <div className="pt-demo-stage">
+          <ul className="pt-people">
+            { shown.map((note) => (
+              <li key={ note }>
+                <Text>{ note }</Text>
+                <Button type="ghost" tone="muted" size="small" icon="close" aria-label={ `Remove link to ${note}` } onClick={ () => unlink(note) } />
+              </li>
+            )) }
+          </ul>
+          { shown.length === 0 && <Text tone="muted">No linked notes.</Text> }
+          { gone.length > 0 && (
+            <div className="pt-people-reset"><Button type="secondary" size="small" onClick={ () => setGone([]) }>Link Them Again</Button></div>
+          ) }
+        </div>
+        <figcaption><T>Press a linked note&apos;s ×: the link goes at once, with no question; for 8 seconds the toast&apos;s Undo puts it back where it was. No note is deleted</T></figcaption>
+      </figure>
+      <ToastHost />
+    </div>
+  );
+}
+
 // What the rules turned up, in NURVUS and in FieldRun.
 const FINDINGS = [
   ['NURVUS’s Sheet, from the foot', 'had no Close: only Esc and a click behind it, which nobody sees, and a phone has neither.', 'A Close beside its title on every sheet that has one, as the side sheet and Modal had (rule 8). FieldRun’s Sheet the same.'],
@@ -241,6 +278,7 @@ export default function Actions() {
         if some removes ask and others don&apos;t, nobody can know which are safe to touch. The confirm is rule 4&apos;s:
         it names what goes, then Keep It, then the red go-ahead, in one row. A × that only closes or hides something
         (a sheet&apos;s Close, a notification&apos;s Dismiss, clearing a search box) removes nothing, so it doesn&apos;t ask.
+        One remove may skip the question, and only one: a remove that deletes nothing and that Undo puts back (below).
       </T></p>
       <RemoveDemo />
       <p className="gd-p"><T>
@@ -250,8 +288,26 @@ export default function Actions() {
         and they can&apos;t tell from the button whether the thing itself went with it. So the question says what stays
         (&ldquo;The note itself is kept&rdquo;). Because nothing was deleted, it can be put back: when it is done, say so
         with an Undo (<a href={ href('Components', 'Toast') }>Toast</a>), which a delete can&apos;t offer. The Undo comes
-        after the question, not in place of it: an Undo that has gone by the time the slip is noticed is no help.
+        after the question, not in place of it, but for the one case below.
       </T></p>
+      <p className="gd-p"><T>
+        <strong>One remove may skip the question: it deletes nothing, and Undo puts it back.</strong> The small × on a
+        thing that is only linked (a linked note&apos;s card, a tag on a photo, a note in a folder) may take the link away
+        at once, with no confirm, when all three of these hold. Nothing is deleted: only the link, the tag or the
+        membership goes, and both things it joined are still there, whole. One press undoes it: a toast says what went
+        and carries Undo (<a href={ href('Components', 'ToastHost') }>ToastHost</a>), and it stays at least 8 seconds
+        (<code>TOAST_ACTION_MS</code>), longer while a pointer or the keyboard is on it. And Undo puts back exactly what
+        was there: the same link, in the same place in its list, with nothing else changed. If any one of the three
+        fails, it asks, as every other remove does: something is deleted; an email went out or someone lost their
+        access, which Undo can&apos;t take back; the page leaves before the toast can be pressed. The question is there
+        so that a slip costs nothing. Here a slip already costs only one press within 8 seconds, and a question on every
+        × of a row of cards costs every press, which teaches people to press through questions. What it looks like
+        stays the same: the × is the quiet one, a small muted <code>ghost</code> Button with the close icon and a name
+        that says what it takes away (Remove link to Groceries), not red, as a row&apos;s × is not. Red stays on a button
+        that says Remove in words, on anything that deletes, and on the go-ahead of a confirm. The toast is never the
+        only way back: the link can be made again where links are made.
+      </T></p>
+      <UnlinkDemo />
       <p className="gd-p"><T>
         <strong>A button that only removes is red; one that adds and removes is Save Changes, under a line that says both.</strong> In
         a list where ticking adds and unticking takes away (<a href={ href('Patterns', 'Picking several from a list') }>Picking Several from a List</a>),
