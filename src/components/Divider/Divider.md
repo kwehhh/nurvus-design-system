@@ -63,7 +63,7 @@ import { Divider, Panel, Text } from '@nurvus/ui';
 ```
 
 ### Dashed
-`variant="dashed"` is a lighter break: for a part that belongs to the thing above it and is not a section of its own, such as what a note links to, under the note. The dashes are 4 long and 4 apart, the same in every browser and on a phone. Use the solid rule between sections; two kinds of rule on one screen should mean two kinds of break.
+`variant="dashed"` is a lighter break: for a part that belongs to the thing above it and is not a section of its own, such as what a note links to, under the note. The dashes are 4 long and 4 apart, the same in every browser and on a phone. They are drawn from the words' own color (muted text) at 80%, not the border color: dashes hold half a hairline's ink, and the border color is a faint 1.2:1 on its ground, so dashes in it could not be seen on a tinted card. From the words' color they are at least 3:1 wherever the words can be read. Use the solid rule between sections; two kinds of rule on one screen should mean two kinds of break.
 ```jsx
 import { Divider, Text } from '@nurvus/ui';
 

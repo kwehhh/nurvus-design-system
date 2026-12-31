@@ -7,6 +7,7 @@ import metrics from './shared/dividerMetrics.json';
 import motion from './shared/motion.json';
 import Wings from './Wings';
 import { byKeys } from './byKeys';
+import { seeThrough } from './color';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type DividerSpacing = 16 | 32;
@@ -108,9 +109,11 @@ export default function Divider({
   const shown = open ?? own;
   const room = spacing === 16 ? 16 : 32;
   const dashed = variant === 'dashed';
+  // Dashes are drawn from the words' colour at 80% (dividerMetrics.json, dashInk), a hairline in the border colour.
+  const ruleInk = dashed ? seeThrough(colors['text-muted'], metrics.dashInk / 100) : colors.border;
   if (label) {
-    const rule = <Rule dashed={ dashed } color={ colors.border } />;
-    const before = labelAlign === 'center' ? rule : labelAlign === 'inset' ? <Rule dashed={ dashed } color={ colors.border } width={ metrics.inset } /> : null;
+    const rule = <Rule dashed={ dashed } color={ ruleInk } />;
+    const before = labelAlign === 'center' ? rule : labelAlign === 'inset' ? <Rule dashed={ dashed } color={ ruleInk } width={ metrics.inset } /> : null;
     const ink = collapsible && hovered ? colors.text : colors['text-muted'];
     const picture = icon ? (
       <View aria-hidden style={ { flexShrink: 0, alignItems: 'center', justifyContent: 'center' } }>
@@ -172,7 +175,7 @@ export default function Divider({
   if (dashed) {
     return (
       <View role="separator" testID="nurvus-divider" style={ [{ alignSelf: 'stretch', flexDirection: 'row', height: 1, marginVertical: room }, style] } { ...restProps }>
-        <Rule dashed color={ colors.border } />
+        <Rule dashed color={ ruleInk } />
       </View>
     );
   }

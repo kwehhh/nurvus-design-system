@@ -1,11 +1,12 @@
 {
-  "about": "Divider's sizes, in px: the one copy. tools/build-tokens.js writes them into src/styles/metrics.scss for Divider.scss; React Native copies the file by machine (native/build.mjs). labelGap: 12 from the words to the rule. inset: with labelAlign=\"inset\", the short piece of rule before the words, 24, so the words are set into the line. iconSize: a leading icon is 16, iconGap 8 from the words (things that work together). dash and dashGap: a dashed rule's dashes are 4 long and 4 apart, drawn the same in every browser and on a phone. Folding (collapsible): the chevron is the wings (styles/wings.scss) in a box chevronBox 16 wide, chevronGap 8 after the words; contentAbove: what folds starts 12 under the line; fingerTarget: on a touch screen the button answers a press 44 tall, reaching into the room above and below the line, which is at least 16.",
+  "about": "Divider's sizes, in px: the one copy. tools/build-tokens.js writes them into src/styles/metrics.scss for Divider.scss; React Native copies the file by machine (native/build.mjs). labelGap: 12 from the words to the rule. inset: with labelAlign=\"inset\", the short piece of rule before the words, 24, so the words are set into the line. iconSize: a leading icon is 16, iconGap 8 from the words (things that work together). dash and dashGap: a dashed rule's dashes are 4 long and 4 apart, drawn the same in every browser and on a phone. dashInk: dashes are drawn from the words' own colour (muted text) at 80%, not the border colour: a hairline in the border colour is about 1.2:1 on its ground, and dashes hold half its ink; at 80% of muted text they are at least 4.1:1 on every theme's page and surface and 3.1:1 on a ground washed with a quarter of any tone, so a dashed rule can still be seen on a tinted card. Folding (collapsible): the chevron is the wings (styles/wings.scss) in a box chevronBox 16 wide, chevronGap 8 after the words; contentAbove: what folds starts 12 under the line; fingerTarget: on a touch screen the button answers a press 44 tall, reaching into the room above and below the line, which is at least 16.",
   "labelGap": 12,
   "inset": 24,
   "iconSize": 16,
   "iconGap": 8,
   "dash": 4,
   "dashGap": 4,
+  "dashInk": 80,
   "chevronBox": 16,
   "chevronGap": 8,
   "contentAbove": 12,

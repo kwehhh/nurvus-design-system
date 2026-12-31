@@ -34,3 +34,42 @@ test('the stylesheet reads them: no number of its own for the fold, the dashes o
   const menu = fs.readFileSync('src/components/Menu/Menu.scss', 'utf8');
   assert.match(menu, /\$menu-speed: \$motion-fold-section-duration;/);
 });
+
+// Round 91: dashes are drawn from the words' colour at a share (dashInk), not the border colour, and the short piece
+// of rule before inset words is dashes too (it was a solid hairline under the dashes on a Divider that folds).
+test('dashes are drawn from muted text at 80%, on the web and on a phone', () => {
+  assert.equal(metrics.dashInk, 80);
+  assert.equal(nativeMetrics.dashInk, 80);
+  const css = fs.readFileSync('src/components/Divider/Divider.scss', 'utf8');
+  assert.match(css, /color-mix\(in srgb, var\(--nurvus-divider-dash, var\(--nv-text-muted\)\) #\{\$divider-dash-ink \* 1%\}, transparent\)/);
+  assert.match(fs.readFileSync('native/src/Divider.tsx', 'utf8'), /seeThrough\(colors\['text-muted'\], metrics\.dashInk \/ 100\)/);
+});
+
+test('at that share the dashes are 3:1 on every theme\'s page and surface, and on a ground washed with a quarter of any tone', () => {
+  const lum = (hex: string) => { const c = [0, 2, 4].map((i) => parseInt(hex.slice(1 + i, 3 + i), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const ratio = (a: string, b: string) => { const x = lum(a); const y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const blend = (top: string, under: string, share: number) => '#' + [0, 2, 4].map((i) => Math.round(parseInt(top.slice(1 + i, 3 + i), 16) * share + parseInt(under.slice(1 + i, 3 + i), 16) * (1 - share)).toString(16).padStart(2, '0')).join('');
+  const hex = (v: unknown): v is string => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+  let checked = 0;
+  for (const file of fs.readdirSync('src/themes').filter((f) => f.endsWith('.json') && !/^(look|roles)\./.test(f))) {
+    const c = JSON.parse(fs.readFileSync('src/themes/' + file, 'utf8')).colors as Record<string, string>;
+    for (const ground of ['bg', 'surface']) {
+      if (!hex(c[ground]) || !hex(c['text-muted'])) continue;
+      assert.ok(ratio(blend(c['text-muted'], c[ground], 0.8), c[ground]) >= 3, file + ' ' + ground);
+      for (const tone of ['accent', 'danger', 'success', 'warning', 'info']) {
+        if (!hex(c[tone])) continue;
+        const tint = blend(c[tone], c[ground], 0.24);
+        assert.ok(ratio(blend(c['text-muted'], tint, 0.8), tint) >= 3, file + ' ' + ground + ' ' + tone);
+        checked += 1;
+      }
+    }
+  }
+  assert.ok(checked >= 50);
+});
+
+test('dashed and inset on a Divider that folds: the short piece is dashes, set after the line\'s own rule', () => {
+  const css = fs.readFileSync('src/components/Divider/Divider.scss', 'utf8');
+  const line = css.indexOf('.divider-line { @include divider-labelled; }');
+  const dashes = css.indexOf('&[data-variant="dashed"] > .divider-line[data-label]::before');
+  assert.ok(line > 0 && dashes > line);
+});

@@ -5,7 +5,9 @@
 @import "../../styles/metrics.scss";
 
 // A piece of rule: a hairline, or dashes 4 long and 4 apart drawn the same in every browser (a browser's own dashed
-// border is as long as it likes).
+// border is as long as it likes). Dashes are drawn from the words' own colour (muted text) at 80% (metrics.json,
+// dashInk), not the border colour: they hold half a hairline's ink, and the border colour is about 1.2:1 on its
+// ground and can vanish on a tinted one. From the words' colour they follow whatever ground the words can be read on.
 @mixin divider-rule {
   border-top: 1px solid var(--nv-border);
 
@@ -16,7 +18,8 @@
 @mixin divider-dashes {
   height: 1px;
   border-top: 0;
-  background: repeating-linear-gradient(to right, var(--nv-border) 0, var(--nv-border) #{$divider-dash}, transparent #{$divider-dash}, transparent #{$divider-dash + $divider-dash-gap});
+  $ink: color-mix(in srgb, var(--nurvus-divider-dash, var(--nv-text-muted)) #{$divider-dash-ink * 1%}, transparent);
+  background: repeating-linear-gradient(to right, $ink 0, $ink #{$divider-dash}, transparent #{$divider-dash}, transparent #{$divider-dash + $divider-dash-gap});
 }
 
 // The words in a caption, medium, muted, and the rule running on after them, 12 between: a labelled Divider's own
@@ -72,11 +75,6 @@
     @include divider-labelled;
   }
 
-  &[data-variant="dashed"][data-label]::before,
-  &[data-variant="dashed"][data-label]::after,
-  &[data-variant="dashed"] > .divider-line::before,
-  &[data-variant="dashed"] > .divider-line::after { @include divider-dashes; }
-
   .divider-label { flex: none; }
 
   // icon: before the words, 16, 8 from them (the row's 12 less 4).
@@ -97,6 +95,13 @@
   }
 
   .divider-line { @include divider-labelled; }
+
+  // Dashed: every piece of the rule is dashes, the short piece before inset words too. After the line's own rules,
+  // and one step more specific, so a solid piece never shows under the dashes.
+  &[data-variant="dashed"][data-label]::before,
+  &[data-variant="dashed"][data-label]::after,
+  &[data-variant="dashed"] > .divider-line[data-label]::before,
+  &[data-variant="dashed"] > .divider-line[data-label]::after { @include divider-dashes; }
 
   // The button: the picture, the words and the chevron, with no box of its own, so the words start on the content's
   // line. Under the pointer its words take the text colour. On a touch screen it answers a press 44 tall, reaching into
