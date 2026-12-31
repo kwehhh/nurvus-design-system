@@ -4,12 +4,14 @@
 // be typed, and so the native part, when it comes, changes nothing in the app.
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import type { NodeMapLink, NodeMapNode, NodeMapPlaces } from './shared/nodeMap';
+import type { NodeMapDotSizes, NodeMapLink, NodeMapNode, NodeMapPlaces, NodeMapUnravelTiming } from './shared/nodeMap';
 
 /** How a node is drawn: by the zoom ("auto": dots, dots with titles, small cards, the app's full cards), or always a dot or a small card. */
 export type NodeMapNodeStyle = 'auto' | 'dot' | 'card';
-/** How a drift moves the nodes: one slow wave through the whole map, or each node on its own path. */
-export type NodeMapDriftStyle = 'swell' | 'wander';
+/** Where a body is drawn: at the middle of its nodes, or on its lead node. */
+export type NodeMapClustersAt = 'middle' | 'lead';
+/** Which nodes are full cards at the closest zoom: those with room, the active one alone, or the 12 nearest the middle. */
+export type NodeMapFullCards = 'apart' | 'active' | 'all';
 
 export interface NodeMapProps {
   /** The things on the map. */
@@ -22,16 +24,18 @@ export interface NodeMapProps {
   nodeStyle?: NodeMapNodeStyle;
   /** How far the nodes move by themselves, from 0 (the default: nothing moves by itself) to 1. */
   drift?: number;
-  /** How a drift moves: "swell" (the default) or "wander". */
-  driftStyle?: NodeMapDriftStyle;
   /** Nodes too near each other to tell apart are one body with their count. On if you leave it out. */
   clusters?: boolean;
   /** What a screen reader hears for a body of several nodes. */
   clusterLabel?: (count: number) => string;
-  /** A map that places its own nodes opens from a ball of them, once. On if you leave it out. */
-  unravel?: boolean;
-  /** A dot grows with how many links its node has, from 8 to 16. */
-  sizeByLinks?: boolean;
+  /** Where a body is drawn: its nodes' middle (the default) or its lead node. */
+  clustersAt?: NodeMapClustersAt;
+  /** A map that places its own nodes opens from a ball of them, once. On if you leave it out; an object gives its timing in ms. */
+  unravel?: boolean | NodeMapUnravelTiming;
+  /** A dot grows with how many links its node has: true is 8 to 16 at 8 links; an object gives the sizes. */
+  sizeByLinks?: boolean | NodeMapDotSizes;
+  /** Which nodes are full cards at the closest zoom. "apart" if you leave it out. */
+  fullCards?: NodeMapFullCards;
   /** Your own full card for a node, from 300% zoom. `active`: it is the one being used. */
   renderNode?: (node: NodeMapNode, state: { active: boolean }) => ReactNode;
   /** Places the app saved (from onPlacesChange), by node id: only the other nodes are placed. */

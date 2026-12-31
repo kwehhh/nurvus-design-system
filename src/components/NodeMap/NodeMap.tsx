@@ -10,11 +10,13 @@ import { placeFloat, followFloat } from '../../float';
 import { NODE_MAP, NODE_MAP_MOTION } from '../../nodeMap';
 import type { NodeMapLink, NodeMapNode, NodeMapPlaces } from '../../nodeMap';
 import { nodeMapStage } from '../../nodeMapStage';
-import type { NodeMapDriftStyle, NodeMapNodeStyle, NodeMapStage, NodeMapStageProps } from '../../nodeMapStage';
+import type { NodeMapClustersAt, NodeMapFullCards, NodeMapNodeStyle, NodeMapStage, NodeMapStageProps } from '../../nodeMapStage';
 import './NodeMap.scss';
 
 export type { NodeMapNode, NodeMapLink, NodeMapPlaces, NodeMapPlace, NodeMapMotionName } from '../../nodeMap';
-export type { NodeMapNodeStyle, NodeMapDriftStyle } from '../../nodeMapStage';
+export type { NodeMapNodeStyle, NodeMapClustersAt, NodeMapFullCards } from '../../nodeMapStage';
+export type { NodeMapDotSizes, NodeMapUnravelTiming } from '../../nodeMap';
+import type { NodeMapDotSizes, NodeMapUnravelTiming } from '../../nodeMap';
 
 export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
   /** The things on the map. */
@@ -27,18 +29,20 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   nodeStyle?: NodeMapNodeStyle;
   /** How far the nodes move by themselves, from 0 (the default: nothing moves by itself) to 1. `NODE_MAP_MOTION.ocean` is the slow swell, 8 at the most. With a drift the map shows a Pause button. */
   drift?: number;
-  /** How a drift moves: "swell" (the default), one slow wave through the whole map so nodes side by side move together, or "wander", each node on its own path. */
-  driftStyle?: NodeMapDriftStyle;
   /** How far the nodes near a mouse ease away from it, from 0 (not at all) to 1: 0.5 if you leave it out, 12 at the most. Under 0 they lean towards it. A finger does not hover, so a phone has none. */
   pointer?: number;
   /** Nodes too near each other to tell apart at a zoom are drawn as one body with their count; zooming in, or a press on it, opens it. On if you leave it out. */
   clusters?: boolean;
   /** What a screen reader hears for a body of several nodes: `(count) => \`${count} notes\``. "12 items" if you leave it out. */
   clusterLabel?: (count: number) => string;
-  /** A map that places its own nodes opens from a ball of them, once, in under a second. On if you leave it out; never with saved `places` for every node, and never with less motion asked for. */
-  unravel?: boolean;
-  /** A dot grows with how many links its node has, from 8 to 16 at 8 links or more. */
-  sizeByLinks?: boolean;
+  /** Where a body is drawn: at the middle of its nodes (the default), or "lead", on its lead node (the current one, else the one with the most links), so the bodies of a crowded map do not stand in rows. */
+  clustersAt?: NodeMapClustersAt;
+  /** A map that places its own nodes opens from a ball of them, once: the ball sits for 1.5 s, then the nodes leave in turn and travel to their places, all there after 3 s. On if you leave it out; `{ hold, stagger, travel }` (ms) gives your own timing. Never with saved `places` for every node, and never with less motion asked for. */
+  unravel?: boolean | NodeMapUnravelTiming;
+  /** A dot grows with how many links its node has: `true` is from 8 to 16 at 8 links or more, by the links' root; `{ from, to, links, curve }` gives your own sizes (`curve` "root" or "line"). A press reaches the whole of a big dot. */
+  sizeByLinks?: boolean | NodeMapDotSizes;
+  /** Which nodes are full cards at the closest zoom: "apart" (the default), those with room, so no card lies over another and one with no room stays a small card until it is chosen; "active", the active one alone; "all", the 12 nearest the middle whether they overlap or not. */
+  fullCards?: NodeMapFullCards;
   /** Your own full card for a node, drawn in the page over the map from 300% zoom: real elements, so its buttons and fields work. 240 wide, 320 tall at the most, 12 at once at the most. `active`: it is the one the keys or the pointer are on. */
   renderNode?: (node: NodeMapNode, state: { active: boolean }) => React.ReactNode;
   /** Places the app saved (from `onPlacesChange`), by node id: those nodes are drawn there at once, and only the others are placed. */
@@ -110,10 +114,11 @@ export default function NodeMap({
   label,
   nodeStyle = 'auto',
   drift = NODE_MAP_MOTION.pointer.drift,
-  driftStyle = 'swell',
   pointer = NODE_MAP_MOTION.pointer.pointer,
   clusters = true,
   clusterLabel = TOGETHER,
+  clustersAt = 'middle',
+  fullCards = 'apart',
   unravel = true,
   sizeByLinks = false,
   renderNode,
@@ -165,7 +170,7 @@ export default function NodeMap({
   }, []);
 
   const stageProps: NodeMapStageProps = {
-    nodes, links, nodeStyle, drift, driftStyle, pointer, clusters, unravel, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held,
+    nodes, links, nodeStyle, drift, pointer, clusters, clustersAt, unravel, sizeByLinks, fullCards, full: !!renderNode, places, seed, wheelNeedsKey, paused, held,
     onPress: (id, by) => {
       if (id === null) { setOpen(null); return; }
       if (latest.current.panel) setOpen((was) => (was && was.id === id ? null : { id, by }));

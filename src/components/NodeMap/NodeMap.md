@@ -64,7 +64,7 @@ import { Button, Layout, NodeMap, Text } from '@nurvus/ui';
 ### What Is Drawn Follows the Zoom
 A map shows more of each node the closer it is. Under 50% a node is a dot; from 50% it has its title under it; from 150% it is its title in a small card, tinted with the node's colour; and from 300% it is your own full card, if you give `renderNode` (see Full Cards Close Up). One look fades into the next over 160 ms, and a zoom that rests on a line does not flicker between two: a level is left only 8% under where it begins. This is `nodeStyle="auto"`, the default.
 
-`nodeStyle="dot"` and `nodeStyle="card"` keep one look at every zoom, for a map that is a diagram more than a place to move in. Either way a title wider than 160 is cut by the map, and a node with no room for its title is drawn as a dot. `sizeByLinks` grows a dot with its links, from 8 to 16 at 8 links or more, so the nodes many lead to read as the bigger bodies.
+`nodeStyle="dot"` and `nodeStyle="card"` keep one look at every zoom, for a map that is a diagram more than a place to move in. Either way a title wider than 160 is cut by the map, and a node with no room for its title is drawn as a dot. `sizeByLinks` grows a dot with its links, from 8 to 16 at 8 links or more, so the nodes many lead to read as the bigger ones; `sizeByLinks={ { from: 4, to: 24, links: 16 } }` gives your own sizes, and `curve: 'line'` adds the same for each link where the default, `'root'`, lets the first links count for most. A press reaches the whole of a big dot, its title sits under it, and a body stays apart from it by its look: pale, with its count, where a node is its own colour with no number.
 ```jsx
 import React from 'react';
 import { Layout, NodeMap, SegmentedControl } from '@nurvus/ui';
@@ -157,9 +157,11 @@ document.getElementById('app').append(Layout({
 ```
 
 ### Full Cards Close Up
-From 300% the map is a table with the app's own cards laid out on it. `renderNode` gives a node's full card: real elements in the page, placed over the map on their nodes, so a card's own buttons, links and fields work. A card is 240 wide and 320 tall at the most (what is taller is cut), and 12 are in the page at once at the most, the nearest the middle; a node past that stays a small card until it comes nearer.
+From 300% the map is a table with the app's own cards laid out on it. `renderNode` gives a node's full card: real elements in the page, placed over the map on their nodes, so a card's own buttons, links and fields work. A card is 240 wide and 320 tall at the most (what is taller is cut), and 12 are in the page at once at the most, the nearest the middle.
 
-One card is the active one: the one the pointer is on, or the one the arrow keys chose. It alone takes presses and the Tab key; the others are pictures until the pointer or the keys reach them, so twelve cards do not put twelve cards' buttons in the Tab order. An arrow key makes the nearest card that way the active one and the view glides to it; Enter calls `onOpen`; Escape steps back out a level. A press on a card that is not the active one makes it so and brings it to the middle. The nodes hold still here, whatever `drift` and `pointer` say: a card is there to be used.
+No card lies over another. A node whose card would is left as a small card, 8 clear of the full ones, until it is chosen: press it, or go to it with the arrow keys, and it is the active card, whole, and a neighbour gives way. The cards already shown keep their place while the map moves, so nothing swaps under the eye. `fullCards="active"` shows the active card alone, and `fullCards="all"` the 12 nearest the middle whether they overlap or not.
+
+One card is the active one: the one the pointer is on, or the one the arrow keys chose. It alone takes presses and the Tab key; the others are pictures until the pointer or the keys reach them, so twelve cards do not put twelve cards' buttons in the Tab order. An arrow key makes the nearest card that way the active one and the view glides to it; Enter calls `onOpen`; Escape steps back out a level. A press on a card that is not the active one makes it so and brings it to the middle: it chooses the card, and does not open it. So give a card its own way in, a button that says so, as the example's Open does. The nodes hold still here, whatever `drift` and `pointer` say: a card is there to be used.
 ```jsx
 import { Button, Layout, NodeMap, Text } from '@nurvus/ui';
 
@@ -181,7 +183,8 @@ import { Button, Layout, NodeMap, Text } from '@nurvus/ui';
     <Layout display="flex" flexDirection="column" itemSpacing={ 8 } style={ { padding: 12 } }>
       <Text variant="label">{ node.title }</Text>
       <Text variant="caption" tone="muted">{ node.text }</Text>
-      <Button size="small" type="secondary" onClick={ () => console.log('open', node.id) }>Open</Button>
+      { /* A press on the card only chooses it: this button is the way into the note. */ }
+      <Button size="small" onClick={ () => console.log('open', node.id) }>Open Note</Button>
     </Layout>
   ) }
 />
@@ -189,6 +192,8 @@ import { Button, Layout, NodeMap, Text } from '@nurvus/ui';
 
 ### Nodes Too Near to Tell Apart
 Zoomed out, the nodes of a big map lie over one another. Nodes in the same square of a grid 24 wide are drawn as one body with their count, a round 16 across for two and up to 28 for many. The grid is the map's own and its squares halve each time the zoom doubles, so zooming in only ever opens a body and zooming out only joins bodies: nothing regroups, and nothing changes when the map is only moved. A press on a body, or Enter on it, zooms to where its nodes come apart; a body opens and closes over 240 ms. The arrow keys treat a body as one stop, and a screen reader hears what `clusterLabel` gives for its count. `clusters={ false }` draws every node by itself at every zoom.
+
+A body is drawn at the middle of its nodes. On a crowded map the middles of full squares are nearly the squares' own, so the bodies stand in rows; they hardly touch. `clustersAt="lead"` draws each body on its lead node instead (the current one, else the one with the most links): no rows, and about three times as many bodies touching.
 ```jsx
 import { NodeMap } from '@nurvus/ui';
 
@@ -210,7 +215,7 @@ const LINKS = NODES.slice(1).map((node, i) => ({ from: node.id, to: NODES[Math.f
 ### How Much It Moves
 As it comes, nothing on the map moves by itself. `pointer` says how far the nodes near a mouse ease away from it, from 0 (not at all) to 1: the default, 0.5, is 12 at the most, for a node half way out of the 120 round the pointer, and nothing for the node under it, so what is pointed at holds still to be pressed. When the pointer leaves, they settle back. A map that is worked in all day should not move in the corner of the eye, which is why this is the default.
 
-`drift` adds motion of the map's own, from 0 to 1, for a home page or a map that is looked at more than worked in. It is a swell: one slow wave passes through the whole map and a smaller, slower one crosses it, so nodes side by side move together, as floats on water do, and no node wobbles by itself. At `drift` 1 a node goes 16 from its place at the most, and a wave takes 24 seconds to pass; `NODE_MAP_MOTION.ocean` is half that, 8. `driftStyle="wander"` is the other drift, each node on its own path. `NODE_MAP_MOTION` names the settings: `pointer` (the default), `ocean` and `still`, and `calm`, `medium` and `lively`.
+`drift` adds motion of the map's own, from 0 to 1, for a home page or a map that is looked at more than worked in. It is a swell: one slow wave passes through the whole map and a smaller, slower one crosses it, so nodes side by side move together, as floats on water do, and no node wobbles by itself. At `drift` 1 a node goes 16 from its place at the most, and a wave takes 24 seconds to pass; `NODE_MAP_MOTION.ocean` is half that, 8. `NODE_MAP_MOTION` names the settings: `pointer` (the default), `ocean` and `still`, and `calm`, `medium` and `lively`.
 
 A drift is motion that starts by itself and goes on, so a map with one has a Pause button, and stops by itself while the tab is hidden or the map is off the screen. A map with no drift has no Pause button: there is nothing to pause. With less motion asked for nothing moves: the map is one still picture, drawn settled. Under a finger there is no pointer to answer.
 ```jsx
@@ -280,7 +285,7 @@ document.getElementById('app').append(Layout({
 ### Many Nodes
 The map lays itself out with its own sums, in slices of 8 ms at the most, so the page is never held: 50 nodes are placed before the first frame, 500 settle within a second, and 2,000 within two. It draws on one canvas, only what is on the stage, and nothing at all while the map is still.
 
-A map that places its own nodes opens from a ball of them: gathered in the map's middle and turning while the sums run, then each node leaves in its turn and travels to its place, slow at both ends, all there 920 ms after the sums are done. It happens once. A map whose `places` were all given has none, because it is simply where it was left; nor has one with less motion asked for. `unravel={ false }` turns it off.
+A map that places its own nodes opens from a ball of them: gathered in the map's middle and turning while the sums run, sitting there for a second and a half, then each node leaves in its turn and travels to its place, starting and ending at rest, all there 3 seconds after the ball was first shown (a map whose sums take longer than the ball sits opens as soon as they are done). It happens once. `unravel={ { hold: 1000, stagger: 500, travel: 700 } }` gives your own timing, in ms. A map whose `places` were all given has none, because it is simply where it was left; nor has one with less motion asked for. `unravel={ false }` turns it off.
 
 Not every title is drawn on a big map. Up to 60 nodes each has its title; over that, 60 at the most, and 40 over 500 nodes: the current node first, then those with the most links, and never one over another. The node under the pointer and the one the keyboard is on always say their title. Zoomed out under 50% a map is dots and bodies alone. A [Loader](#/Components/Loader) shows only when settling passes 200 ms.
 ```jsx
@@ -507,7 +512,7 @@ A map that is the main thing on its page takes a plain wheel. In a page that scr
 ### Its Sizes
 The numbers are in `metrics.json` (`@nurvus/ui/metrics/node-map.json`), the one copy the stylesheet, the canvas, Respawn and React Native read.
 
-- **A dot is 8** across (up to **16** with `sizeByLinks`), the current node's **12**, with a ring 2 wide in the text colour round it. Under the pointer it has a round wash **24** across in the theme's hover colour, darker while pressed; a card's fill turns to the same wash. A press counts within **12** of a dot's middle with a mouse and **22** under a finger, so a dot is a 44 target.
+- **A dot is 8** across (up to **16** with `sizeByLinks`, or the sizes you give it), the current node's **12**, with a ring 2 wide in the text colour round it. Under the pointer it has a round wash **24** across in the theme's hover colour, darker while pressed; a card's fill turns to the same wash. A press counts within **12** of a dot's middle with a mouse and **22** under a finger, so a dot is a 44 target; a dot bigger than that answers over the whole of itself.
 - **A title is 12 on a 16 line** at 600, **4** under its dot, cut at **160** wide. The page's colour is drawn round its letters, so a link behind a title does not run through it.
 - **A card is 24 tall**: the title's line with **4** above and below and **8** at its sides inside a hairline, corners **6**. Its fill is the theme's surface with the node's colour mixed in at **20%**, so the title keeps 4.5 to 1 on any colour in every theme.
 - **A link is 1 wide**, in the theme's strong border colour (3 to 1 on the page); a dashed one is **4** drawn and **4** not.
@@ -515,12 +520,12 @@ The numbers are in `metrics.json` (`@nurvus/ui/metrics/node-map.json`), the one 
 - **The map is 480 tall** if the app gives no `height`, never under **240**, with corners **12**, a Panel's.
 - **The buttons** are small outline Buttons, **8** from the map's bottom corner and **4** apart.
 - **The Panel** is **240** wide at the most and **8** from its node.
-- **A full card** is **240** wide and **320** tall at the most, corners **8**, with a hairline that turns to the text colour on the active one; **12** at once at the most.
+- **A full card** is **240** wide and **320** tall at the most, corners **8**, with a hairline that turns to the text colour on the active one; **12** at once at the most, each **8** clear of the others.
 - **A body** is **16** across for two nodes and grows with the root of its count to **28**; its number is **11**. Its grid is **24** wide at 100%, so 17 to 34 on the screen at any zoom.
 - **The levels** begin at **50%**, **150%** and **300%**, are left **8%** under, and fade over **160** ms.
-- **The ball** a fresh map opens from is **96** across, up to **160** for many nodes, and opens in **920** ms.
+- **The ball** a fresh map opens from is **96** across, up to **160** for many nodes. It sits for **1,500** ms, its nodes leave over **600** ms and each travels for **900** ms.
 - **The layout** makes a link about **72** long at 100% in a small map (longer in a crowded one), and stands nodes **1.5** times further apart across than down, because a title is wider than tall (as far apart across as down in a map taller than it is wide, so a phone held upright uses its height).
-- **The motion**: at `pointer` 1 a node is moved **24** at the most, within **120** of the pointer, easing over **240** ms; the default is half that. At `drift` 1 the swell takes a node **16** from its place at the most, a wave **640** long passing in **24** seconds; the wander, **24**, round in about **12** seconds.
+- **The motion**: at `pointer` 1 a node is moved **24** at the most, within **120** of the pointer, easing over **240** ms; the default is half that. At `drift` 1 the swell takes a node **16** from its place at the most, a wave **640** long passing in **24** seconds.
 
 ### Keys and Screen Readers
 The map is a picture (`role="img"`) named by `label`, and the canvas inside it is hidden from screen readers. A drawing of dots has no order to read in and may hold thousands, so a tree, a grid or a list of 2,000 hidden buttons would give a screen reader something slower and worse than the list the app already has. A picture with a sentence that says what it shows and where the list is, is the honest name for it.
@@ -531,7 +536,7 @@ A Panel opened with Enter takes the focus to its first control and is a dialog n
 
 The full cards are real elements, so they are not inside the picture: they are a layer beside it, each a group named by its node. The map is still one Tab stop. Every card but the active one is `inert`, so after the map the Tab key meets the active card's own controls and then the map's buttons, never twelve cards' worth; the arrow keys, on the map, choose which card that is, and Escape inside a card hands the keys back to the map on that card's node. The live line reads each card the arrows reach.
 
-A drift is motion that starts by itself and goes on, so a map with one has a Pause button beside the zoom; the ball a fresh map opens from is over in a second and happens once. With `prefers-reduced-motion` nothing moves and nothing eases: there is no ball, no drift and no push, a zoom lands at once, and the map is drawn once, settled. A title on the page and on a tinted card keeps 4.5 to 1, and a link and a dot's ring 3 to 1, in every theme: `tools/contrast.mjs` checks them in the unit tests. Colour is never the only sign: the current node has a ring, a dashed link is dashed, and a faded node needs its reason said in the list or the Panel.
+A drift is motion that starts by itself and goes on, so a map with one has a Pause button beside the zoom; the ball a fresh map opens from is over in three seconds and happens once. With `prefers-reduced-motion` nothing moves and nothing eases: there is no ball, no drift and no push, a zoom lands at once, and the map is drawn once, settled. A title on the page and on a tinted card keeps 4.5 to 1, and a link and a dot's ring 3 to 1, in every theme: `tools/contrast.mjs` checks them in the unit tests. Colour is never the only sign: the current node has a ring, a dashed link is dashed, and a faded node needs its reason said in the list or the Panel.
 
 ### When to Use It, and When Not
 - **Use it for links, not for amounts.** How many, how much and how it changed are charts.
@@ -545,4 +550,4 @@ A drift is motion that starts by itself and goes on, so a map with one has a Pau
 - **Do not end a title with dots.** The map cuts a long title itself.
 
 ### On a Phone
-`@nurvus/native` has the map's rules and numbers, copied by machine as every part's are: the layout, the swell and the wander, the pointer's push, Fit, the zoom, the levels, the bodies, the ball, which node a press means, which titles are drawn, and `metrics.json`. It has no `NodeMap` to draw them yet. A phone has no 2D canvas of its own, and drawing 2,000 moving dots with `react-native-svg`, the one drawing library the package asks for, is too slow to ship as the same part; the drawing needs Skia, which the package does not ask an app to install today. Until that is decided, a phone app shows the list, or draws the map itself from the same rules (`nodeMapLayout`, `nodeMapFit`, `nodeMapLevel`, `nodeMapClusters` and the rest are exported).
+`@nurvus/native` has the map's rules and numbers, copied by machine as every part's are: the layout, the swell, the pointer's push, Fit, the zoom, the levels, the bodies, the ball, which node a press means, which titles are drawn, and `metrics.json`. It has no `NodeMap` to draw them yet. A phone has no 2D canvas of its own, and drawing 2,000 moving dots with `react-native-svg`, the one drawing library the package asks for, is too slow to ship as the same part; the drawing needs Skia, which the package does not ask an app to install today. Until that is decided, a phone app shows the list, or draws the map itself from the same rules (`nodeMapLayout`, `nodeMapFit`, `nodeMapLevel`, `nodeMapClusters` and the rest are exported).

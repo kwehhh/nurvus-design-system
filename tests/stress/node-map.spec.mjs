@@ -352,18 +352,33 @@ test('the swell: with a drift the map is drawn every frame and has its Pause; a 
   expect(span, 'slow: in 1.5 s it has gone a few px at the most').toBeLessThanOrEqual(8);
 });
 
-test('a fresh map opens from a ball, once, in about a second; saved places and less motion have none', async ({ page, isMobile }) => {
+test('a fresh map opens from a ball, once: it sits for a second and a half and is open in three; a timing of the app\'s own is kept; saved places and less motion have none', async ({ page, isMobile }, info) => {
   if (!isMobile) await page.setViewportSize({ width: 1440, height: 760 });
   await page.goto('/pages/node-map.html?defaults=1&count=60');
   await page.waitForFunction(() => typeof window.read === 'function' && window.read().drawn > 0);
   const from = Date.now();
-  expect((await read(page)).unravel, 'the ball is up').toBe(true);
+  const up = await read(page);
+  expect(up.unravel, 'the ball is up').toBe(true);
+  // While it sits every node is on the ball, in the map's middle (160 across at the most, and a dot's own size).
+  await page.waitForTimeout(700);
+  const sitting = await read(page);
+  expect(sitting.unravel).toBe(true);
   await page.waitForFunction(() => !window.read().unravel);
-  expect(Date.now() - from, 'open within a second and a half of the first drawing').toBeLessThanOrEqual(1500);
+  const took = Date.now() - from;
+  note(info, 'measured', `the ball: open ${took} ms after the first drawing`);
+  expect(took, 'not before the ball has sat and its last node has travelled').toBeGreaterThanOrEqual(2700);
+  expect(took, 'open three seconds after the first drawing, and a little for the frames').toBeLessThanOrEqual(3600);
   await rest(page);
   const open = await read(page);
   await page.waitForTimeout(300);
   expect((await read(page)).drawn, 'and then it is still').toBe(open.drawn);
+  // A timing of the app's own: half a second on the ball, then 500 ms more.
+  await page.goto('/pages/node-map.html?defaults=1&count=60&hold=500&stagger=200&travel=300');
+  await page.waitForFunction(() => typeof window.read === 'function' && window.read().drawn > 0);
+  const quick = Date.now();
+  await page.waitForFunction(() => !window.read().unravel);
+  expect(Date.now() - quick).toBeGreaterThanOrEqual(800);
+  expect(Date.now() - quick).toBeLessThanOrEqual(1600);
   // Saved places: the map is simply there.
   await page.goto('/pages/node-map.html?defaults=1&count=60&places=saved');
   await page.waitForFunction(() => typeof window.read === 'function' && window.read().drawn > 0);
@@ -560,10 +575,96 @@ test('the bodies do not flicker: resting at any zoom nothing is drawn, and a slo
   expect((await read(page)).drawn, 'at rest nothing is drawn').toBe(end.drawn);
 });
 
+// Round three (31 Dec 2026, r87).
+test('full cards never lie over each other: one with no room stays a small card until it is chosen; "all" is the twin that does overlap', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a phone\'s map is narrower than two cards: one shows at a time, by the same rule');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const overlaps = (cards) => { let n = 0; cards.forEach((a, i) => cards.slice(i + 1).forEach((b) => { if (Math.abs(a.box[0] - b.box[0]) < (a.box[2] + b.box[2]) / 2 && Math.abs(a.box[1] - b.box[1]) < (a.box[3] + b.box[3]) / 2) n += 1; })); return n; };
+  const close = async (query) => {
+    await page.goto(`/pages/node-map.html?defaults=1&count=500&height=700&full=1${query}`);
+    await page.waitForFunction(() => typeof window.read === 'function' && window.read().settled && !window.read().unravel, null, { timeout: 30_000 });
+    for (let i = 0; i < 14 && (await read(page)).zoom < 400; i += 1) { await page.getByRole('button', { name: 'Zoom In' }).click(); await frames(page, 6); await rest(page); }
+    await rest(page);
+    return read(page);
+  };
+  // The twin first: round two's rule, the 12 nearest the middle, does put cards over each other on this map.
+  const all = await close('&cards=all');
+  expect(all.level).toBe(3);
+  expect(all.cards.length).toBe(12);
+  expect(overlaps(all.cards), 'with "all" some cards lie over others (so this check can see it)').toBeGreaterThan(0);
+  const apart = await close('');
+  expect(apart.level).toBe(3);
+  expect(apart.cards.length).toBeGreaterThan(1);
+  expect(apart.cards.length).toBeLessThanOrEqual(12);
+  expect(overlaps(apart.cards), 'no card over another').toBe(0);
+  // Moving the map keeps it so, at every stop.
+  const box = await page.locator('.node-map-stage').boundingBox();
+  for (const [dx, dy] of [[-180, 40], [120, -160], [-60, 220], [260, 90]]) {
+    await page.mouse.move(box.x + 20, box.y + 20);
+    await page.mouse.down(); await page.mouse.move(box.x + 20 + dx, box.y + 20 + dy, { steps: 6 }); await page.mouse.up();
+    await rest(page);
+    const now = await read(page);
+    expect(overlaps(now.cards), `after a drag of ${dx}, ${dy}`).toBe(0);
+    expect(now.cards.filter((c) => !c.inert).length).toBeLessThanOrEqual(1);
+  }
+  // The arrow keys reach a note that had no room: it becomes the active card, whole, and still none overlap.
+  await page.locator('.node-map-stage').focus();
+  const seen = new Set();
+  for (const key of ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowLeft', 'ArrowUp', 'ArrowRight']) {
+    await page.keyboard.press(key);
+    await rest(page);
+    const now = await read(page);
+    seen.add(now.node);
+    const active = now.cards.filter((c) => c.active);
+    expect(active.map((c) => c.id), 'the note the keys are on is the active card').toEqual([now.node]);
+    expect(overlaps(now.cards)).toBe(0);
+  }
+  expect(seen.size).toBeGreaterThan(2);
+  // Only the active one, when asked.
+  const one = await close('&cards=active');
+  expect(one.cards.length).toBe(1);
+});
+
+test('a dot sized by its links: the press reaches the whole of a big dot, its title sits under it, and a plain dot is as it was', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a finger\'s reach (22) is wider than the biggest dot\'s half');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const report = [];
+  const press = async (query, away) => {
+    await page.goto(`/pages/node-map.html?defaults=1&count=12&height=600${query}`);
+    await page.waitForFunction(() => typeof window.read === 'function' && window.read().settled && !window.read().unravel, null, { timeout: 30_000 });
+    await rest(page);
+    await page.locator('.node-map-stage').focus();
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(() => window.read().node !== null);
+    await rest(page);
+    await page.evaluate(() => { window.opened.length = 0; });
+    // The pointer comes to the spot first and the map comes to rest (the push has moved what it will), then the press.
+    const first = await read(page);
+    await page.mouse.move(first.at[0] + away, first.at[1]);
+    await frames(page, 30);
+    await rest(page);
+    const on = await read(page);
+    report.push(`${query || 'plain'} ${away}: the dot ${on.at[0] - first.at[0]}, ${on.at[1] - first.at[1]} from where it was`);
+    await page.mouse.down(); await page.mouse.up();
+    await rest(page);
+    return { opened: await page.evaluate(() => window.opened.slice()), node: on.node };
+  };
+  // With "big" every dot is 32 across. 13 from a dot's middle is inside it (the pointer's push moves the dot a px or
+  // so further off, still under its 16), and past a plain dot's reach (12).
+  const big = await press('&sizes=big', 13);
+  expect(big.opened, `a press inside the big dot opens it (${report.join('; ')})`).toEqual([big.node]);
+  const plain = await press('', 13);
+  expect(plain.opened, 'the same press on a plain dot is past its reach').toEqual([]);
+  const near = await press('', 10);
+  expect(near.opened, report.join('; ')).toEqual([near.node]);
+});
+
 for (const count of [50, 500, 2000]) {
   test(`${count} nodes as it comes: settled and open in time, then a zoom from Fit to 400% and back without holding the page`, async ({ page, isMobile }, info) => {
     if (!isMobile) await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(`/pages/node-map.html?defaults=1&count=${count}&height=${isMobile ? 480 : 700}&full=1`);
+    // NODE_MAP_WITH adds to the address, to time a twin of the part beside it: "&cards=all" (full cards that may
+    // overlap, as round two) or "&at=lead" (bodies on their lead node).
+    await page.goto(`/pages/node-map.html?defaults=1&count=${count}&height=${isMobile ? 480 : 700}&full=1${process.env.NODE_MAP_WITH || ''}`);
     await page.waitForFunction(() => typeof window.read === 'function');
     const from = Date.now();
     const opening = await watchFrames(page);
@@ -573,7 +674,8 @@ for (const count of [50, 500, 2000]) {
     await rest(page);
     const at = await read(page);
     expect(at.settledIn, 'the sums').toBeLessThanOrEqual(count > 500 ? 2000 : 1000);
-    expect(whole, 'the sums and the ball opening').toBeLessThanOrEqual((count > 500 ? 2000 : 1000) + 1500);
+    // The ball sits 1.5 s from when it is first shown, the sums running meanwhile, and its last node is there 1.5 s later.
+    expect(whole, 'the ball: three seconds, or the sums and a second and a half when they take longer').toBeLessThanOrEqual(Math.max(3000, at.settledIn + 1500) + 600);
     expect(first.timer, 'the page\'s own code is never held up while it opens').toBeLessThanOrEqual(BUDGET);
     // In to 400% and back out with the buttons (a phone has them too): every level and every grid on the way.
     const zooming = await watchFrames(page);
@@ -589,9 +691,11 @@ for (const count of [50, 500, 2000]) {
     expect(close.zoom).toBe(400);
     expect(close.level).toBe(3);
     expect(close.cards.length).toBeLessThanOrEqual(12);
-    // Up to 500 nodes a zoom keeps to the budget. At 2,000 (with 2,667 links, 1,167 of them dashed) drawing the
-    // lines is what takes the time, and Firefox, which draws a canvas without the graphics card here, has frames of
-    // 30 to 50 ms and was once measured waiting 60: twice the budget is the line it must stay under.
-    expect(seen.timer, 'the page\'s own code is never held up while it zooms').toBeLessThanOrEqual(count > 500 ? BUDGET * 2 : BUDGET);
+    // A zoom keeps to the budget at every size. At 2,000 (with 2,667 links, 1,167 of them dashed) drawing the lines
+    // is what takes the time: measured 31 Dec 2026 over five runs an engine, the longest wait was 27 ms in Chrome,
+    // 29 in Firefox (which draws a canvas without the graphics card here; 37 with every engine running at once), 17
+    // in WebKit. The line was twice the budget while Firefox was once seen waiting 60, before bodies were drawn in
+    // one path and whole lines lost their round ends.
+    expect(seen.timer, 'the page\'s own code is never held up while it zooms').toBeLessThanOrEqual(BUDGET);
   });
 }

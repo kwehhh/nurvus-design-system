@@ -20,9 +20,10 @@
   // ?count= nodes (60), ?style=card, ?drift= and ?pointer= (0.25 each), ?panel=1 (a press opens a Panel),
   // ?places=saved (every node's place is worked out first and handed in), ?height= px (360), ?whole=1 (the old
   // way: the whole layout in one go before the map is made, for the comparison).
-  // Round two: this page keeps the map as round one's tests met it unless asked (a dot, the wander at 0.25, no
-  // bodies, no ball), so each of those tests still checks what it names. ?style=auto, ?clusters=1, ?unravel=1,
-  // ?swell=1 (the drift as one wave), ?full=1 (renderNode: a full card with a button), ?sizes=1 (sizeByLinks),
+  // Round two: this page keeps the map as round one's tests met it unless asked (a dot, a drift of 0.25, no
+  // bodies, no ball), so each of those tests still checks what it names. ?style=auto, ?clusters=1, ?unravel=1
+  // (?hold=, ?stagger=, ?travel= give the ball's timing), ?at=lead (clustersAt), ?cards=all or active (fullCards),
+  // ?sizes=wide (sizeByLinks from 4 to 24 at 16 links) or big (every dot 32), ?full=1 (renderNode: a full card with a button), ?sizes=1 (sizeByLinks),
   // ?wheelkey=1 (wheelNeedsKey), and ?defaults=1 (none of those props given: the part's own defaults).
   const r = nurvusRespawn;
   const q = new URLSearchParams(location.search);
@@ -49,17 +50,20 @@
   const asked = q.get('defaults') ? {} : {
     nodeStyle: ['card', 'auto'].includes(q.get('style')) ? q.get('style') : 'dot',
     drift: num('drift', 0.25),
-    driftStyle: q.get('swell') ? 'swell' : 'wander',
     pointer: num('pointer', 0.25),
     clusters: !!q.get('clusters'),
     unravel: !!q.get('unravel'),
-    sizeByLinks: !!q.get('sizes'),
   };
+  const timing = {};
+  ['hold', 'stagger', 'travel'].forEach((name) => { if (q.get(name) !== null) timing[name] = Number(q.get(name)); });
+  if (Object.keys(timing).length) asked.unravel = timing;
+  if (q.get('at')) asked.clustersAt = q.get('at');
+  if (q.get('cards')) asked.fullCards = q.get('cards');
   const map = r.NodeMap({
     label: `Map of ${count} notes and ${links.length} links. The list shows the same notes.`,
     height: num('height', 360),
     ...asked,
-    sizeByLinks: !!q.get('sizes'),
+    sizeByLinks: q.get('sizes') === 'wide' ? { from: 4, to: 24, links: 16 } : q.get('sizes') === 'big' ? { from: 32, to: 32 } : !!q.get('sizes'),
     wheelNeedsKey: !!q.get('wheelkey'),
     clusterLabel: (together) => `${together} notes`,
     renderNode: q.get('full') ? (node, state) => r.Layout({ display: 'flex', flexDirection: 'column', itemSpacing: 8, style: 'padding: 12px', children: [

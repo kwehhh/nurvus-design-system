@@ -125,10 +125,10 @@ export type { ImageView, ZoomLimits, Pinch, PictureView, ZoomSliderRange } from 
 // NodeMap's rules and numbers (a native NodeMap is to come: it needs a drawing layer the package does not ask for yet, see the README): the
 // layout, the drift, Fit, the zoom, which node a press means, which titles are drawn. And the props it will take.
 export {
-  NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapLayout, nodeMapSettle, nodeMapDrift, nodeMapPush, nodeMapFollow, nodeMapFit, nodeMapPad, nodeMapRoom,
+  NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapLayout, nodeMapSettle, nodeMapPush, nodeMapFollow, nodeMapFit, nodeMapPad, nodeMapRoom,
   nodeMapLimits, nodeMapZoomAt, nodeMapStepZoom, nodeMapPinch, nodeMapNearest, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles, nodeMapDegrees,
   nodeMapSwell, nodeMapDotSize, nodeMapLevel, nodeMapStepOut, nodeMapClusterStep, nodeMapClusterCell, nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount,
-  nodeMapOpenCluster, nodeMapBall, nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs,
+  nodeMapOpenCluster, nodeMapBall, nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapApart,
 } from './shared/nodeMap';
-export type { NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapView, NodeMapLayout, NodeMapLayoutOptions, NodeMapMotionName, NodeMapLevel, NodeMapClusters } from './shared/nodeMap';
-export type { NodeMapProps, NodeMapNodeStyle, NodeMapDriftStyle } from './nodeMapProps';
+export type { NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapView, NodeMapLayout, NodeMapLayoutOptions, NodeMapMotionName, NodeMapLevel, NodeMapClusters, NodeMapDotSizes, NodeMapUnravelTiming, NodeMapBox } from './shared/nodeMap';
+export type { NodeMapProps, NodeMapNodeStyle, NodeMapClustersAt, NodeMapFullCards } from './nodeMapProps';

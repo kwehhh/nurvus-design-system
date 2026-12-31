@@ -11,11 +11,13 @@ import { placeFloat, followFloat } from '../float';
 import { NODE_MAP, NODE_MAP_MOTION } from '../nodeMap';
 import type { NodeMapLink, NodeMapNode, NodeMapPlaces } from '../nodeMap';
 import { nodeMapStage } from '../nodeMapStage';
-import type { NodeMapDriftStyle, NodeMapNodeStyle, NodeMapStage, NodeMapStageProps } from '../nodeMapStage';
+import type { NodeMapClustersAt, NodeMapFullCards, NodeMapNodeStyle, NodeMapStage, NodeMapStageProps } from '../nodeMapStage';
+import type { NodeMapDotSizes, NodeMapUnravelTiming } from '../nodeMap';
 import '../components/NodeMap/NodeMap.scss';
 
 export type { NodeMapNode, NodeMapLink, NodeMapPlaces, NodeMapPlace, NodeMapMotionName } from '../nodeMap';
-export type { NodeMapNodeStyle, NodeMapDriftStyle } from '../nodeMapStage';
+export type { NodeMapNodeStyle, NodeMapClustersAt, NodeMapFullCards } from '../nodeMapStage';
+export type { NodeMapDotSizes, NodeMapUnravelTiming } from '../nodeMap';
 
 export interface NodeMapProps extends ElementProps {
   /** The things on the map. */
@@ -28,18 +30,20 @@ export interface NodeMapProps extends ElementProps {
   nodeStyle?: NodeMapNodeStyle;
   /** How far the nodes move by themselves, from 0 (the default: nothing moves by itself) to 1. */
   drift?: number;
-  /** How a drift moves: "swell" (the default), one slow wave through the whole map, or "wander", each node on its own path. */
-  driftStyle?: NodeMapDriftStyle;
   /** How far the nodes near a mouse ease away from it, from 0 to 1: 0.5 if you leave it out. */
   pointer?: number;
   /** Nodes too near each other to tell apart are one body with their count. On if you leave it out. */
   clusters?: boolean;
   /** What a screen reader hears for a body of several nodes. "12 items" if you leave it out. */
   clusterLabel?: (count: number) => string;
-  /** A map that places its own nodes opens from a ball of them, once. On if you leave it out. */
-  unravel?: boolean;
-  /** A dot grows with how many links its node has, from 8 to 16. */
-  sizeByLinks?: boolean;
+  /** Where a body is drawn: at the middle of its nodes (the default), or "lead", on its lead node (the current one, else the one with the most links). */
+  clustersAt?: NodeMapClustersAt;
+  /** A map that places its own nodes opens from a ball of them, once (it sits 1.5 s, all there after 3 s). On if you leave it out; `{ hold, stagger, travel }` (ms) gives your own timing. */
+  unravel?: boolean | NodeMapUnravelTiming;
+  /** A dot grows with how many links its node has: true is 8 to 16 at 8 links; `{ from, to, links, curve }` gives your own sizes. */
+  sizeByLinks?: boolean | NodeMapDotSizes;
+  /** Which nodes are full cards at the closest zoom: "apart" (the default), those with room, so no card lies over another and one with no room stays a small card until it is chosen; "active", the active one alone; "all", the 12 nearest the middle whether they overlap or not. */
+  fullCards?: NodeMapFullCards;
   /** Your own full card for a node, in the page over the map from 300% zoom. `active`: it is the one the keys or the pointer are on. */
   renderNode?: (node: NodeMapNode, state: { active: boolean }) => Child;
   /** Places the app saved (from onPlacesChange), by node id: only the other nodes are placed. */
@@ -154,11 +158,11 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
 
   function stageProps(): NodeMapStageProps {
     const {
-      nodes = [], links = [], nodeStyle = 'auto', drift = NODE_MAP_MOTION.pointer.drift, driftStyle = 'swell', pointer = NODE_MAP_MOTION.pointer.pointer,
-      clusters = true, unravel = true, sizeByLinks = false, places, seed, wheelNeedsKey = false,
+      nodes = [], links = [], nodeStyle = 'auto', drift = NODE_MAP_MOTION.pointer.drift, pointer = NODE_MAP_MOTION.pointer.pointer,
+      clusters = true, clustersAt = 'middle', unravel = true, sizeByLinks = false, fullCards = 'apart', places, seed, wheelNeedsKey = false,
     } = now;
     return {
-      nodes, links, nodeStyle, drift, driftStyle, pointer, clusters, unravel, sizeByLinks, full: !!now.renderNode, places, seed, wheelNeedsKey, paused,
+      nodes, links, nodeStyle, drift, pointer, clusters, clustersAt, unravel, sizeByLinks, fullCards, full: !!now.renderNode, places, seed, wheelNeedsKey, paused,
       held: open ? open.id : null,
       onPress: (id, by) => {
         if (id === null) { if (open) setOpen(null); return; }
@@ -214,7 +218,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     now = next;
     const {
       nodes = [], links, label = '', nodeStyle, drift, pointer, places, onPlacesChange, onOpen, panel, empty, height, wheelNeedsKey, seed,
-      driftStyle, clusters, clusterLabel, unravel, sizeByLinks, renderNode,
+      clusters, clustersAt, clusterLabel, unravel, sizeByLinks, fullCards, renderNode,
       fitLabel = 'Fit', zoomInLabel = 'Zoom In', zoomOutLabel = 'Zoom Out', pauseLabel = 'Pause', playLabel, settlingLabel = 'Arranging', keysLabel = KEYS,
       wheelHintLabel = 'Hold Alt and scroll to zoom',
       className, style, ...rest

@@ -162,13 +162,13 @@ Put the space above the content inside it (its own padding), not between it and 
 
 The web's `NodeMap` (a map of things joined by lines) draws on a 2D canvas. Its rules and numbers are in this package,
 copied by machine as every part's are, and exported: `nodeMapLayout` (seeded start places and the force layout, run a
-slice at a time, so it needs no worker), `nodeMapSwell` and `nodeMapDrift` (the two drifts), `nodeMapPush`,
+slice at a time, so it needs no worker), `nodeMapSwell` (the drift), `nodeMapPush`,
 `nodeMapFit`, `nodeMapZoomAt`, `nodeMapPinch`, `nodeMapNearest` (which node a press means: 22 round a dot under a
 finger), `nodeMapLevel` (what is drawn at a zoom: dots, titles, small cards, full cards) and `nodeMapStepOut`,
 `nodeMapClusters` with `nodeMapClusterStep` and `nodeMapClusterCell` (which nodes are one body with their count),
-`nodeMapOpenCluster`, `nodeMapBall` and `nodeMapUnravel` (the ball a fresh map opens from), `nodeMapDotSize`,
+`nodeMapOpenCluster`, `nodeMapBall` and `nodeMapUnravel` (the ball a fresh map opens from), `nodeMapDotSize`, `nodeMapApart` (which full cards have room),
 `nodeMapTitleCap`, `nodeMapTitles`, `NODE_MAP` and `NODE_MAP_MOTION`, and the props the part will take
-(`NodeMapProps`, with `nodeStyle` "auto", `clusters`, `unravel`, `sizeByLinks`, `driftStyle` and `renderNode` as
+(`NodeMapProps`, with `nodeStyle` "auto", `clusters`, `unravel`, `sizeByLinks`, `clustersAt`, `fullCards` and `renderNode` as
 on the web).
 
 There is no `NodeMap` component yet, on purpose. Drawing 2,000 dots that move every frame with `react-native-svg`,

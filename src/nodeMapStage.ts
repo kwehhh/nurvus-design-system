@@ -13,12 +13,12 @@
 // which, and puts them in their places). Nodes too near each other to tell apart at a zoom are one body with their
 // count (nodeMapClusters).
 import {
-  NODE_MAP, nodeMapLayout, nodeMapDrift, nodeMapSwell, nodeMapPush, nodeMapFollow, nodeMapFit, nodeMapPad, nodeMapRoom, nodeMapLimits, nodeMapZoomAt,
+  NODE_MAP, nodeMapLayout, nodeMapApart, nodeMapSwell, nodeMapPush, nodeMapFollow, nodeMapFit, nodeMapPad, nodeMapRoom, nodeMapLimits, nodeMapZoomAt,
   nodeMapStepZoom, nodeMapPinch, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles, nodeMapLevel, nodeMapStepOut,
   nodeMapClusterStep, nodeMapClusterCell, nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapDotSize, nodeMapBall,
-  nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs,
+  nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming,
 } from './nodeMap';
-import type { NodeMapClusters, NodeMapLayout, NodeMapLink, NodeMapNode, NodeMapPlaces, NodeMapView } from './nodeMap';
+import type { NodeMapBox, NodeMapClusters, NodeMapDotSizes, NodeMapLayout, NodeMapUnravelTiming, NodeMapLink, NodeMapNode, NodeMapPlaces, NodeMapView } from './nodeMap';
 import { easeOut, pinchOf, wheelScale } from './imageViewer';
 import { THEME_CHANGE_EVENT } from './theme';
 
@@ -27,8 +27,13 @@ import { THEME_CHANGE_EVENT } from './theme';
  * cards when it gives renderNode), always a dot with its title under it, or always its title in a small card.
  */
 export type NodeMapNodeStyle = 'auto' | 'dot' | 'card';
-/** How a drift moves the nodes: one slow wave through the whole map ("swell"), or each node on its own path ("wander"). */
-export type NodeMapDriftStyle = 'swell' | 'wander';
+/** Where a body is drawn: at the middle of its nodes, or on its lead node (the current one, else the one with the most links). */
+export type NodeMapClustersAt = 'middle' | 'lead';
+/**
+ * Which nodes are full cards at the closest level: those with room ("apart": no card over another; one with no room
+ * stays a small card), the active one alone ("active"), or the 12 nearest the middle whether they overlap or not ("all").
+ */
+export type NodeMapFullCards = 'apart' | 'active' | 'all';
 
 export interface NodeMapStageProps {
   nodes: NodeMapNode[];
@@ -36,15 +41,18 @@ export interface NodeMapStageProps {
   nodeStyle: NodeMapNodeStyle;
   /** 0 (still) to 1. */
   drift: number;
-  driftStyle?: NodeMapDriftStyle;
   /** 0 (none) to 1; under 0 the nodes lean towards the pointer. */
   pointer: number;
   /** Nodes too near each other to tell apart are one body with their count. On if left out. */
   clusters?: boolean;
-  /** A map that places its own nodes opens from a ball. On if left out. */
-  unravel?: boolean;
-  /** A dot grows with its links. */
-  sizeByLinks?: boolean;
+  /** Where a body is drawn. Its nodes' middle if left out. */
+  clustersAt?: NodeMapClustersAt;
+  /** A map that places its own nodes opens from a ball. On if left out; an object gives its timing. */
+  unravel?: boolean | NodeMapUnravelTiming;
+  /** A dot grows with its links: true, or the sizes to use. */
+  sizeByLinks?: boolean | NodeMapDotSizes;
+  /** Which nodes are full cards at the closest level. Those with room if left out. */
+  fullCards?: NodeMapFullCards;
   /** The app draws full cards (renderNode): the closest level is on. */
   full?: boolean;
   places?: NodeMapPlaces | null;
@@ -179,6 +187,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   let gone: { x: number; y: number; size: number }[] = [];
   let kept = new Set<number>();
   // The ball a fresh map opens from: 'ball' while the sums run, 'open' while the nodes travel, '' when there is none.
+  let bodiesAt: NodeMapClustersAt = 'middle';
+  let radMost = NODE_MAP.dot / 2;
   let opening: '' | 'ball' | 'open' = '';
   let openMs = 0;
   // The app's full cards: which rows, each one's size, and what was last told to the wrapper.
@@ -256,13 +266,14 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     // Where each node is drawn now: where it travels from.
     if (eased) for (let i = 0; i < n; i += 1) { pax[i] += (ax[i] - pax[i]) * k; pay[i] += (ay[i] - pay[i]) * k; }
     step = on ? nodeMapClusterStep(view.scale, step) : undefined;
-    bodies = on ? nodeMapClusters(layout.x, layout.y, n, nodeMapClusterCell(step as number), order) : null;
+    bodies = on ? nodeMapClusters(layout.x, layout.y, n, nodeMapClusterCell(step as number), order, props.clustersAt === 'lead' ? 'lead' : 'middle') : null;
     for (let i = 0; i < n; i += 1) {
       const b = bodies ? bodies.of[i] : -1;
       const one = b < 0 || bodies!.size[b] === 1;
       ax[i] = one ? layout.x[i] : bodies!.x[b];
       ay[i] = one ? layout.y[i] : bodies!.y[b];
     }
+    bodiesAt = props.clustersAt === 'lead' ? 'lead' : 'middle';
     gone = [];
     kept = new Set<number>();
     if (eased && !reduced()) {
@@ -335,7 +346,11 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       if (fitted && width) { view = fitView(); fitScale = view.scale; }
     }
     order = nodeMapTitleOrder(layout.degree, n, (i) => !!props.nodes[i].current);
-    for (let i = 0; i < n; i += 1) rad[i] = Math.max(props.nodes[i].current ? NODE_MAP.dotCurrent : 0, nodeMapDotSize(layout.degree[i], !!props.sizeByLinks)) / 2;
+    radMost = NODE_MAP.dot / 2;
+    for (let i = 0; i < n; i += 1) {
+      rad[i] = Math.max(props.nodes[i].current ? NODE_MAP.dotCurrent : 0, nodeMapDotSize(layout.degree[i], props.sizeByLinks || false)) / 2;
+      if (rad[i] > radMost) radMost = rad[i];
+    }
     // Dots of one colour are one path: the rows by colour, the faded ones apart.
     const by = new Map<string, { color: string; faded: boolean; rows: number[] }>();
     props.nodes.forEach((node, i) => {
@@ -354,7 +369,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     }
     say('data-nodes', String(n));
     say('data-settled', String(layout.done));
-    if (fresh || (props.clusters !== false) !== !!bodies) gather(false);
+    if (fresh || (props.clusters !== false) !== !!bodies || (props.clustersAt === 'lead' ? 'lead' : 'middle') !== bodiesAt) gather(false);
     dirty = true;
     titlesDirty = true;
   }
@@ -411,7 +426,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
         if (x >= left && x <= left + w && y >= top && y <= top + h) return cardTitles[k];
       }
     }
-    const over = nodeMapNearest(sx, sy, n, x, y, Math.max(reach, NODE_MAP.clusterBodyMax / 2));
+    const over = nodeMapNearest(sx, sy, n, x, y, Math.max(reach, NODE_MAP.clusterBodyMax / 2, radMost));
     if (over < 0) return -1;
     const far = Math.hypot(sx[over] - x, sy[over] - y);
     const size = together(over);
@@ -435,9 +450,24 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       if (x < -halfW || x > width + halfW || y < -halfH || y > height + halfH) continue;
       rows.push(i);
     }
-    const far = (i: number) => Math.hypot(layout.x[i] * view.scale + view.x - width / 2, layout.y[i] * view.scale + view.y - height / 2) - (i === focus ? 1e6 : 0);
+    const middle = (i: number) => Math.hypot(layout.x[i] * view.scale + view.x - width / 2, layout.y[i] * view.scale + view.y - height / 2);
+    const mode = props.fullCards === 'all' || props.fullCards === 'active' ? props.fullCards : 'apart';
+    // The active card first, always; then, so nothing changes under the eye as the map moves, the cards already
+    // shown; then the nearest the middle.
+    const far = (i: number) => middle(i) - (i === focus ? 2e6 : mode === 'apart' && dom[i] ? 1e6 : 0);
     rows.sort((a, b) => far(a) - far(b) || a - b);
-    rows.length = Math.min(rows.length, NODE_MAP.fullMost);
+    if (mode === 'active') rows.length = Math.min(rows.length, 1);
+    else if (mode === 'all') rows.length = Math.min(rows.length, NODE_MAP.fullMost);
+    else {
+      // A card not yet measured is taken to be as tall as the ones that have been (160 before any has).
+      let sum = 0; let seen = 0;
+      domSize.forEach((box) => { if (box.h > 0) { sum += box.h; seen += 1; } });
+      const guess = seen ? sum / seen : 160;
+      const boxes: NodeMapBox[] = rows.map((i) => { const box = domSize.get(i); return { x: layout.x[i] * view.scale + view.x, y: layout.y[i] * view.scale + view.y, w: box && box.w > 0 ? box.w : Math.min(NODE_MAP.fullWidth, width), h: box && box.h > 0 ? box.h : guess }; });
+      const keep = nodeMapApart(boxes).map((b) => rows[b]);
+      rows.length = 0;
+      keep.forEach((i) => rows.push(i));
+    }
     // In the order of the nodes, so the page's own order (and the Tab key's) does not change as the map moves.
     rows.sort((a, b) => a - b);
     domRows = rows;
@@ -473,7 +503,11 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       const active = i === focus;
       if (el.hasAttribute('inert') === active) el.toggleAttribute('inert', !active);
       if ((el.dataset.active === 'true') !== active) el.dataset.active = String(active);
-      if (measure) domSize.set(i, { w: el.offsetWidth, h: el.offsetHeight });
+      if (measure) {
+        const had = domSize.get(i);
+        const w = el.offsetWidth; const h = el.offsetHeight;
+        if (!had || had.w !== w || had.h !== h) { domSize.set(i, { w, h }); titlesDirty = true; dirty = true; }
+      }
     }
   }
 
@@ -551,22 +585,21 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     // With less motion asked for, nothing is drawn until it is settled: one still picture.
     if (reduced() && !layout.done) return;
     const strength = reduced() ? 0 : props.drift * (1 - fullMix);
-    const wander = props.driftStyle === 'wander';
     const k = inOut(bodyK);
-    const total = nodeMapUnravelMs();
-    // How far the ball has opened as a whole: links, titles and bodies come in with it.
-    const openK = opening === 'ball' ? 0 : opening === 'open' ? Math.min(1, openMs / total) : 1;
+    const timing = nodeMapUnravelTiming(props.unravel);
+    // How far the ball has opened as a whole, from when the first node leaves it: links and bodies come in with it.
+    const openK = opening === 'ball' ? 0 : opening === 'open' ? Math.min(1, Math.max(0, (openMs - timing.hold) / (timing.stagger + timing.travel))) : 1;
     const ball = nodeMapBallSize(n) / 2;
     for (let i = 0; i < n; i += 1) {
       const mx = k >= 1 ? ax[i] : pax[i] + (ax[i] - pax[i]) * k;
       const my = k >= 1 ? ay[i] : pay[i] + (ay[i] - pay[i]) * k;
       let x = mx * view.scale + view.x;
       let y = my * view.scale + view.y;
-      if (strength > 0) { const d = wander ? nodeMapDrift(i, seconds, strength) : nodeMapSwell(ax[i], ay[i], seconds, strength); x += d.x; y += d.y; }
+      if (strength > 0) { const d = nodeMapSwell(ax[i], ay[i], seconds, strength); x += d.x; y += d.y; }
       x += ox[i];
       y += oy[i];
       if (opening) {
-        const p = opening === 'ball' ? 0 : nodeMapUnravel(i, n, openMs);
+        const p = opening === 'ball' ? 0 : nodeMapUnravel(i, n, openMs, props.unravel);
         if (p < 1) {
           const on = nodeMapBall(i, n, seconds);
           // A little bigger at the front than at the back, so it reads as a ball.
@@ -632,14 +665,14 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const dotAlpha = (i: number): number => {
       let a = 1;
       if (many(i)) a = k >= 1 ? 0 : 1 - k;
-      if (opening === 'open' && many(i)) a = 1 - nodeMapUnravel(i, n, openMs);
+      if (opening === 'open' && many(i)) a = 1 - nodeMapUnravel(i, n, openMs, props.unravel);
       if (opening === 'ball') a = 1;
       if (titledCard[i]) a *= 1 - cardMix;
       if (dom[i]) a *= 1 - fullMix;
       return a;
     };
     const plain = k >= 1 && !opening && (cardMix === 0 || cardMix === 1) && (fullMix === 0 || fullMix === 1);
-    const shrink = (i: number) => (opening ? 0.7 + 0.3 * (opening === 'ball' ? (nodeMapBall(i, n, seconds).z + 1) / 2 : Math.max(nodeMapUnravel(i, n, openMs), (nodeMapBall(i, n, seconds).z + 1) / 2)) : 1);
+    const shrink = (i: number) => (opening ? 0.7 + 0.3 * (opening === 'ball' ? (nodeMapBall(i, n, seconds).z + 1) / 2 : Math.max(nodeMapUnravel(i, n, openMs, props.unravel), (nodeMapBall(i, n, seconds).z + 1) / 2)) : 1);
     // Dots: every dot of one colour in one path, then every dot's edge in one more.
     const paths = (alpha: number, pick: (i: number) => boolean) => {
       groups.forEach((group) => {
@@ -740,7 +773,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const cardTall = NODE_MAP.titleLine + 2 * NODE_MAP.cardPaddingY;
     // While the ball opens a node says its title only over the last of its own way (the last 0.15 of it): a title on
     // a node still travelling would lie over the others'.
-    const arrived = (i: number) => { if (opening === 'ball') return 0; if (opening !== 'open') return 1; const p = nodeMapUnravel(i, n, openMs); return p <= 0.85 ? 0 : (p - 0.85) / 0.15; };
+    const arrived = (i: number) => { if (opening === 'ball') return 0; if (opening !== 'open') return 1; const p = nodeMapUnravel(i, n, openMs, props.unravel); return p <= 0.85 ? 0 : (p - 0.85) / 0.15; };
     const under = (i: number, alpha: number) => {
       if (!on(i) || alpha <= 0) return;
       const node = props.nodes[i];
@@ -882,8 +915,10 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       if (reduced()) opening = '';
       else {
         seconds += ms / 1000;
-        if (opening === 'ball' && layout.done && width > 0) { opening = 'open'; openMs = 0; }
-        else if (opening === 'open') { openMs += ms; if (openMs >= nodeMapUnravelMs()) opening = ''; }
+        // The ball sits for its hold from when it is first shown, the sums running meanwhile: a map that needs longer
+        // for its sums opens as soon as they are done.
+        if (opening === 'ball') { openMs = Math.min(openMs + ms, nodeMapUnravelTiming(props.unravel).hold); if (layout.done && width > 0) opening = 'open'; }
+        else { openMs += ms; if (openMs >= nodeMapUnravelMs(props.unravel)) opening = ''; }
       }
       if (!opening) { say('data-unravel', 'false'); titlesDirty = true; }
       dirty = true;
@@ -1077,7 +1112,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     if (over >= 0) { focus = over; dirty = true; titlesDirty = true; }
     if (over >= 0 && together(over) > 1) { lastEmpty = null; openBody(over); return; }
     // A full card's own press is the app's (its buttons); a press on its body makes it the active one and brings it to the middle.
-    if (over >= 0 && dom[over] && fullMix > 0.5) { lastEmpty = null; reveal(over); return; }
+    // The same for a node that had no room to be a full card: chosen, it is the first to get it.
+    if (over >= 0 && fullMix > 0.5 && (dom[over] || (!!props.full && level === 3))) { lastEmpty = null; reveal(over); return; }
     if (over < 0) {
       // Two presses on an empty spot, one soon after the other and near it: closer, about that spot.
       const stamp = now();

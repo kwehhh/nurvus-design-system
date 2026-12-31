@@ -59,9 +59,6 @@ export const NODE_MAP = {
   zoomMax: metrics.zoom.max,
   zoomStep: metrics.zoom.step,
   easeMs: metrics.zoom.easeMs,
-  driftReach: metrics.drift.reach,
-  driftPeriod: metrics.drift.period,
-  driftSpread: metrics.drift.spread,
   pointerReach: metrics.pointer.reach,
   pointerPush: metrics.pointer.push,
   pointerEase: metrics.pointer.ease,
@@ -104,6 +101,7 @@ export const NODE_MAP = {
   fullMaxHeight: metrics.fullMaxHeight,
   fullRadius: metrics.fullRadius,
   fullMost: metrics.full.most,
+  fullGap: metrics.full.gap,
   hintInset: metrics.hintInset,
   hintShowMs: metrics.hint.showMs,
 } as const;
@@ -479,27 +477,6 @@ export function nodeMapSettle(layout: NodeMapLayout): NodeMapLayout {
 }
 
 /**
- * The wander (driftStyle "wander"): how far a node is from its place at `seconds`, in px on the screen, each node on
- * its own path (two turns of different lengths, so it never repeats in step with its neighbours). `strength` is the
- * `drift` prop, 0 (still) to 1: at 1 a node goes NODE_MAP.driftReach (24) from its place at the most. `index` is the
- * node's row, which gives it its own path. The drift a map has unless it asks for this one is the swell (nodeMapSwell).
- */
-export function nodeMapDrift(index: number, seconds: number, strength: number): NodeMapPlace {
-  const s = Number.isFinite(strength) ? Math.min(1, Math.max(0, strength)) : 0;
-  if (s === 0) return { x: 0, y: 0 };
-  const h = Math.imul(index + 1, 2654435761) >>> 0;
-  const p1 = ((h & 1023) / 1024) * TAU;
-  const p2 = (((h >>> 10) & 1023) / 1024) * TAU;
-  const spread = (((h >>> 20) & 1023) / 1024) * 2 - 1;
-  const w = TAU / (metrics.drift.period + metrics.drift.spread * spread);
-  const reach = metrics.drift.reach * s;
-  return {
-    x: reach * (0.62 * Math.sin(w * seconds + p1) + 0.38 * Math.sin(w * 1.7 * seconds + p2)),
-    y: reach * (0.62 * Math.cos(w * 0.9 * seconds + p2) + 0.38 * Math.sin(w * 1.3 * seconds + p1)),
-  };
-}
-
-/**
  * How far the pointer moves a node, in px on the screen: away from it, most half way out (NODE_MAP.pointerPush, 24,
  * at `strength` 1; the default, 0.5, is 12), easing to nothing at NODE_MAP.pointerReach (120) and to nothing under
  * the pointer itself, so the node being pointed at holds still to be pressed. `strength` is the `pointer` prop, 0 to
@@ -729,7 +706,7 @@ export function nodeMapDegrees(nodes: readonly { id: string }[], links: readonly
 }
 
 /**
- * The swell (the drift, unless a map asks for the wander): how far the node whose place is (x, y), in the map's own
+ * The swell (the drift): how far the node whose place is (x, y), in the map's own
  * measure, is from it at `seconds`, in px on the screen. One slow wave passes through the whole map and a smaller,
  * slower one crosses it, and a node goes round as a float on water does; its place on the wave follows from where it
  * is, so nodes side by side move together and no node wobbles by itself. `strength` is the `drift` prop: at 1 a node
@@ -750,10 +727,28 @@ export function nodeMapSwell(x: number, y: number, seconds: number, strength: nu
   };
 }
 
-/** How wide a node's dot is: 8, or with `byLinks` from 8 up to NODE_MAP.dotMax (16) at 8 links or more, by the root of its links, so a node many lead to is a bigger body. */
-export function nodeMapDotSize(links: number, byLinks: boolean = false): number {
-  if (!byLinks || !(links > 0)) return metrics.dot;
-  return metrics.dot + (metrics.dotMax - metrics.dot) * Math.sqrt(Math.min(links, metrics.looks.dotLinks) / metrics.looks.dotLinks);
+/**
+ * How a dot grows with its links (sizeByLinks): `from` across with no link, `to` across at `links` links or more,
+ * and between them by the links' root ("root": the first links count for most, as a round's area does) or evenly
+ * ("line"). What is left out is NODE_MAP's: 8 to 16 at 8 links, by the root.
+ */
+export interface NodeMapDotSizes {
+  from?: number;
+  to?: number;
+  links?: number;
+  curve?: 'root' | 'line';
+}
+
+/** How wide a node's dot is: 8, or with `by` (true, or the sizes to use) growing with its links, so a node many lead to is a bigger round. */
+export function nodeMapDotSize(links: number, by: boolean | NodeMapDotSizes | null = false): number {
+  if (!by) return metrics.dot;
+  const given = by === true ? {} : by;
+  const pick = (value: number | undefined, or: number, least: number) => (typeof value === 'number' && Number.isFinite(value) && value >= least ? value : or);
+  const from = pick(given.from, metrics.dot, 2);
+  const to = Math.max(from, pick(given.to, metrics.dotMax, 2));
+  const most = pick(given.links, metrics.looks.dotLinks, 1);
+  const part = Math.min(Math.max(links > 0 ? links : 0, 0), most) / most;
+  return from + (to - from) * (given.curve === 'line' ? part : Math.sqrt(part));
 }
 
 /**
@@ -806,7 +801,7 @@ export interface NodeMapClusters {
   count: number;
   /** The body each node is in: `of[i]` for the node at row i. */
   of: Int32Array;
-  /** Where each body is: the middle of its nodes, in the map's own measure. */
+  /** Where each body is, in the map's own measure: the middle of its nodes, or its lead node's place. */
   x: Float64Array;
   y: Float64Array;
   /** How many nodes each body holds. */
@@ -821,23 +816,25 @@ export interface NodeMapClusters {
  * because each step in halves the squares (nodeMapClusterCell), every body at one step lies whole inside one body of
  * the step before: zooming in only opens bodies, and zooming out only joins them. `order` is the rows in the order
  * that picks each body's lead (the title order); as given if you leave it out. A `cell` of 0 or less: every node is
- * its own body.
+ * its own body. `at` "lead" puts a body on its lead node and not at the middle of its nodes: the grid still says who
+ * is in it. (On a crowded map the middles of full squares are nearly the squares' own middles, so the bodies stand in
+ * rows; their leads do not.)
  */
-export function nodeMapClusters(x: ArrayLike<number>, y: ArrayLike<number>, count: number, cell: number, order?: readonly number[]): NodeMapClusters {
+export function nodeMapClusters(x: ArrayLike<number>, y: ArrayLike<number>, count: number, cell: number, order?: readonly number[], at: 'middle' | 'lead' = 'middle'): NodeMapClusters {
   const of = new Int32Array(count);
   const cx: number[] = [];
   const cy: number[] = [];
   const size: number[] = [];
   const lead: number[] = [];
-  const at = new Map<number, number>();
+  const squares = new Map<number, number>();
   for (let o = 0; o < count; o += 1) {
     const i = order ? order[o] : o;
     let body = -1;
     if (cell > 0) {
       // Two whole numbers as one key: squares up to 2^20 each way of the middle, far past any map that is drawn.
       const key = (Math.floor(x[i] / cell) + 1048576) * 2097152 + (Math.floor(y[i] / cell) + 1048576);
-      const had = at.get(key);
-      if (had === undefined) at.set(key, cx.length); else body = had;
+      const had = squares.get(key);
+      if (had === undefined) squares.set(key, cx.length); else body = had;
     }
     if (body < 0) {
       body = cx.length;
@@ -848,7 +845,9 @@ export function nodeMapClusters(x: ArrayLike<number>, y: ArrayLike<number>, coun
     cy[body] += y[i];
     size[body] += 1;
   }
-  for (let b = 0; b < cx.length; b += 1) { cx[b] /= size[b]; cy[b] /= size[b]; }
+  for (let b = 0; b < cx.length; b += 1) {
+    if (at === 'lead') { cx[b] = x[lead[b]]; cy[b] = y[lead[b]]; } else { cx[b] /= size[b]; cy[b] /= size[b]; }
+  }
   return { count: cx.length, of, x: Float64Array.from(cx), y: Float64Array.from(cy), size: Int32Array.from(size), lead: Int32Array.from(lead) };
 }
 
@@ -903,20 +902,59 @@ export function nodeMapBall(index: number, count: number, seconds: number = 0): 
   return { x: out * Math.cos(round), y: down, z: out * Math.sin(round) };
 }
 
-/** How long the ball takes to open, in ms, from the moment the sums are done: 920 (the hold, the stagger and one travel). */
-export const nodeMapUnravelMs = (): number => metrics.unravel.hold + metrics.unravel.stagger + metrics.unravel.travel;
+/** The ball's timing, in ms: how long it sits, over how long the nodes leave it one after another, and how long each travels. */
+export interface NodeMapUnravelTiming {
+  hold?: number;
+  stagger?: number;
+  travel?: number;
+}
+
+/** The timing in use: what is given, and NODE_MAP's for the rest (1,500, 600 and 900). */
+export function nodeMapUnravelTiming(given?: NodeMapUnravelTiming | boolean | null): Required<NodeMapUnravelTiming> {
+  const u = metrics.unravel;
+  const own = given && typeof given === 'object' ? given : {};
+  const pick = (value: number | undefined, or: number) => (typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : or);
+  return { hold: pick(own.hold, u.hold), stagger: pick(own.stagger, u.stagger), travel: Math.max(1, pick(own.travel, u.travel)) };
+}
+
+/** How long the ball is there before every node is in its place, in ms, from when it is first shown: 3,000 (it sits, the nodes leave in turn, the last one travels). */
+export const nodeMapUnravelMs = (timing?: NodeMapUnravelTiming | boolean | null): number => { const t = nodeMapUnravelTiming(timing); return t.hold + t.stagger + t.travel; };
 
 /**
- * How far node `index` of `count` has come from the ball to its place, `ms` after the sums were done: 0 on the
- * ball, 1 in its place. The nodes leave in their order along the ball's line, the first after NODE_MAP.unravelHold
- * (120 ms) and the last NODE_MAP.unravelStagger (320 ms) later, and each travels for NODE_MAP.unravelTravel (480 ms),
- * slow at both ends.
+ * How far node `index` of `count` has come from the ball to its place, `ms` after the ball was first shown: 0 on the
+ * ball, 1 in its place. The ball sits for NODE_MAP.unravelHold (1,500 ms); then the nodes leave in their order along
+ * its line, the last NODE_MAP.unravelStagger (600 ms) after the first, and each travels for NODE_MAP.unravelTravel
+ * (900 ms). It starts and ends at rest and its speed changes without a step (the fifth-power ease, 6t⁵ − 15t⁴ + 10t³),
+ * so a node neither jumps off the ball nor snaps into its place.
  */
-export function nodeMapUnravel(index: number, count: number, ms: number): number {
-  const u = metrics.unravel;
+export function nodeMapUnravel(index: number, count: number, ms: number, timing?: NodeMapUnravelTiming | boolean | null): number {
+  const u = nodeMapUnravelTiming(timing);
   const from = u.hold + (count > 1 ? (index / (count - 1)) * u.stagger : 0);
   const t = (ms - from) / u.travel;
   if (!(t > 0)) return 0;
   if (t >= 1) return 1;
-  return t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2;
+  return t * t * t * (t * (t * 6 - 15) + 10);
+}
+
+/** A box on the stage, by its middle: for nodeMapApart. */
+export interface NodeMapBox { x: number; y: number; w: number; h: number }
+
+/**
+ * Which boxes can be shown whole without one lying over another: taken in the order given (so put first what must
+ * show: the active card, then those already shown, then the nearest the middle), each kept only when it is `gap`
+ * clear of every one kept before it, `most` at the most. Returns their places in `boxes`. The full cards use it:
+ * a card with no room stays a small card.
+ */
+export function nodeMapApart(boxes: readonly NodeMapBox[], most: number = metrics.full.most, gap: number = metrics.full.gap): number[] {
+  const kept: number[] = [];
+  for (let b = 0; b < boxes.length && kept.length < most; b += 1) {
+    const box = boxes[b];
+    let clear = true;
+    for (let k = 0; k < kept.length && clear; k += 1) {
+      const other = boxes[kept[k]];
+      if (Math.abs(box.x - other.x) < (box.w + other.w) / 2 + gap && Math.abs(box.y - other.y) < (box.h + other.h) / 2 + gap) clear = false;
+    }
+    if (clear) kept.push(b);
+  }
+  return kept;
 }

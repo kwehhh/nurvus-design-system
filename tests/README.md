@@ -78,6 +78,10 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   ring whole; Delete hands the focus to the card in its place; an arrow only at an end with more (none under a
   finger); 200 cards walked end to end with the page's own code never held up over 50 ms. Its twin, the list showing
   what passes its edge, makes the page 3,000 px wider than the window.
+- `stress/node-map.spec.mjs`, round three: the ball sits a second and a half and is open in three, and a timing
+  of the app's own is kept; no full card lies over another on a 500-node map, as it is opened, dragged and walked
+  with the arrow keys (with `?cards=all`, the twin, they do); a press inside a dot grown to 32 by its links opens it,
+  and the same press on a plain dot is past its reach.
 - `stress/node-map.spec.mjs`, round two (the same page; it keeps round one's map unless asked, `?defaults=1` is the
   part as it comes): nothing moves by itself and nothing is drawn at rest; the swell moves a node a px a frame at the
   most; a fresh map opens from a ball once, in about a second, and saved places and less motion have none; the wheel

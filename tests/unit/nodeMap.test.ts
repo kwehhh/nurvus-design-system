@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapLayout, nodeMapSettle, nodeMapDrift, nodeMapPush, nodeMapFollow, nodeMapFit, nodeMapPad, nodeMapRoom,
+  NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapLayout, nodeMapSettle, nodeMapPush, nodeMapFollow, nodeMapFit, nodeMapPad, nodeMapRoom,
   nodeMapZoomAt, nodeMapStepZoom, nodeMapPinch, nodeMapLimits, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles,
   nodeMapDegrees, nodeMapRandom, nodeMapHash, nodeMapSwell, nodeMapDotSize, nodeMapLevel, nodeMapStepOut, nodeMapClusterStep, nodeMapClusterCell,
-  nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapBall, nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs,
+  nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapBall, nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapApart,
 } from '../../src/nodeMap';
 
 /** A map like an app's: `n` nodes, most linked to an earlier one (a tree of homes), and one extra link for every three. */
@@ -170,27 +170,6 @@ test('links: one that names a missing node or joins a node to itself is left out
   assert.equal(nodeMapLayout([], []).done, true);
   const one = nodeMapSettle(nodeMapLayout([{ id: 'only' }], []));
   assert.ok(Number.isFinite(one.x[0]) && Number.isFinite(one.y[0]));
-});
-
-test('nodeMapDrift: still at 0, never further than the reach, small when calm, and no two nodes in step', () => {
-  assert.deepEqual(nodeMapDrift(3, 10, 0), { x: 0, y: 0 });
-  let calm = 0;
-  let lively = 0;
-  for (let t = 0; t < 120; t += 0.25) {
-    for (let i = 0; i < 20; i += 1) {
-      const c = nodeMapDrift(i, t, NODE_MAP_MOTION.calm.drift);
-      const l = nodeMapDrift(i, t, 1);
-      calm = Math.max(calm, Math.abs(c.x), Math.abs(c.y));
-      lively = Math.max(lively, Math.abs(l.x), Math.abs(l.y));
-    }
-  }
-  assert.ok(calm <= NODE_MAP.driftReach * 0.25 + 1e-9 && calm > 3, `calm goes ${calm.toFixed(1)} at the most`);
-  assert.ok(lively <= NODE_MAP.driftReach + 1e-9 && lively > 12, `lively goes ${lively.toFixed(1)} at the most`);
-  assert.notDeepEqual(nodeMapDrift(1, 5, 1), nodeMapDrift(2, 5, 1));
-  // Slow: in a 60th of a second, at its liveliest, a node moves well under a px.
-  const a = nodeMapDrift(4, 20, 1);
-  const b = nodeMapDrift(4, 20 + 1 / 60, 1);
-  assert.ok(Math.hypot(a.x - b.x, a.y - b.y) < 0.5);
 });
 
 test('nodeMapPush: away from the pointer, most half way out, nothing under it and nothing past the reach', () => {
@@ -415,10 +394,6 @@ test('nodeMapSwell: still at 0, never past its reach, slow, and nodes side by si
   assert.ok(across > apart * 1.8, 'and two far apart by much more: it is a wave, not one sway');
   const ocean = nodeMapSwell(0, 0, 3, NODE_MAP_MOTION.ocean.drift);
   assert.ok(Math.hypot(ocean.x, ocean.y) <= 8 + 1e-9);
-  // The comparison: the wander's nodes go their own ways, so two a link apart can be a whole reach apart.
-  let wander = 0;
-  for (let t = 0; t < 120; t += 0.5) { const a = nodeMapDrift(1, t, 1); const b = nodeMapDrift(2, t, 1); wander = Math.max(wander, Math.hypot(a.x - b.x, a.y - b.y)); }
-  assert.ok(wander > NODE_MAP.driftReach, `the wander: ${wander.toFixed(1)}`);
 });
 
 test('nodeMapDotSize: 8 as it was; by links from 8 to 16 at 8 links, never more', () => {
@@ -427,6 +402,26 @@ test('nodeMapDotSize: 8 as it was; by links from 8 to 16 at 8 links, never more'
   assert.equal(nodeMapDotSize(8, true), 16);
   assert.equal(nodeMapDotSize(40, true), 16);
   assert.ok(nodeMapDotSize(2, true) > 8 && nodeMapDotSize(2, true) < nodeMapDotSize(4, true));
+});
+
+test('nodeMapDotSize with sizes given: from and to, how many links reach the largest, by the root or evenly; what is left out is as it comes', () => {
+  const wide = { from: 4, to: 24, links: 16 };
+  assert.equal(nodeMapDotSize(0, wide), 4);
+  assert.equal(nodeMapDotSize(16, wide), 24);
+  assert.equal(nodeMapDotSize(99, wide), 24);
+  // By the root, a quarter of the links is half the way; evenly, a quarter of it.
+  assert.equal(nodeMapDotSize(4, wide), 14);
+  assert.equal(nodeMapDotSize(4, { ...wide, curve: 'line' }), 9);
+  // The first link counts for more by the root than evenly.
+  assert.ok(nodeMapDotSize(1, wide) > nodeMapDotSize(1, { ...wide, curve: 'line' }));
+  assert.equal(nodeMapDotSize(8, {}), 16);
+  assert.equal(nodeMapDotSize(8, { to: 32 }), 32);
+  assert.equal(nodeMapDotSize(0, { to: 32 }), 8);
+  // Never smaller at more links, and a "to" under "from" is "from".
+  let was = 0;
+  for (let links = 0; links <= 20; links += 1) { const size = nodeMapDotSize(links, wide); assert.ok(size >= was); was = size; }
+  assert.equal(nodeMapDotSize(5, { from: 12, to: 6 }), 12);
+  assert.equal(nodeMapDotSize(5, { from: Number.NaN, to: -3, links: 0 }), nodeMapDotSize(5, true));
 });
 
 test('nodeMapLevel: dots under 50%, titles from there, cards from 150%, full cards from 300% only when the app draws them; a level is left 8% late', () => {
@@ -499,6 +494,10 @@ test('nodeMapClusters: nodes in one square are one body at their middle; every n
   assert.equal(c.x[0], 5);
   assert.equal(c.y[0], 4);
   assert.equal(c.x[2], 200);
+  // On its lead and not at the middle, when asked: the same bodies, each where its first node is.
+  const led = nodeMapClusters(x, y, 6, 24, undefined, 'lead');
+  assert.deepEqual([...led.of], [...c.of]);
+  assert.deepEqual([led.x[0], led.y[0], led.x[1], led.y[1], led.x[2]], [1, 1, 60, 60, 200]);
   // The lead is the first in the order given.
   assert.deepEqual([...nodeMapClusters(x, y, 6, 24, [2, 1, 0, 4, 3, 5]).lead], [2, 4, 5]);
   const none = nodeMapClusters(x, y, 6, 0);
@@ -583,26 +582,58 @@ test('the ball: every node on a sphere, no two on one spot, turning once in 6 s;
   assert.ok(nodeMapBallSize(256) > 96 && nodeMapBallSize(256) < 160);
 });
 
-test('nodeMapUnravel: on the ball through the hold, the first leaves first, each arrives eased, all there in 920 ms', () => {
-  assert.equal(nodeMapUnravelMs(), 920);
+test('nodeMapUnravel: on the ball through the hold (1.5 s), the first leaves first, each starts and ends at rest, all there in 3 s', () => {
+  assert.deepEqual(nodeMapUnravelTiming(), { hold: 1500, stagger: 600, travel: 900 });
+  assert.equal(nodeMapUnravelMs(), 3000);
   assert.equal(nodeMapUnravel(0, 50, 0), 0);
   assert.equal(nodeMapUnravel(0, 50, NODE_MAP.unravelHold), 0);
-  assert.ok(nodeMapUnravel(0, 50, 300) > nodeMapUnravel(49, 50, 300));
+  assert.ok(nodeMapUnravel(0, 50, 1900) > nodeMapUnravel(49, 50, 1900));
   assert.equal(nodeMapUnravel(49, 50, NODE_MAP.unravelHold + NODE_MAP.unravelStagger), 0);
   for (let i = 0; i < 50; i += 7) {
-    assert.equal(nodeMapUnravel(i, 50, 920), 1);
+    assert.equal(nodeMapUnravel(i, 50, 3000), 1);
     let was = 0;
     let fastest = 0;
-    for (let ms = 0; ms <= 920; ms += 4) {
+    let jolt = 0;
+    let step = 0;
+    for (let ms = 0; ms <= 3000; ms += 4) {
       const p = nodeMapUnravel(i, 50, ms);
       assert.ok(p >= was && p <= 1, 'never back, never past');
       fastest = Math.max(fastest, p - was);
+      // How much its speed changes from one moment to the next: no step in it anywhere, so nothing snaps.
+      jolt = Math.max(jolt, Math.abs((p - was) - step));
+      step = p - was;
       was = p;
     }
-    // Slow at both ends: its first and last steps are a fraction of its fastest.
+    assert.ok(jolt < fastest / 20, `its speed changes by ${(jolt / fastest).toFixed(3)} of its fastest at the most`);
+    // At rest at both ends: its first and last steps are a small part of its fastest.
     const start = NODE_MAP.unravelHold + (i / 49) * NODE_MAP.unravelStagger;
-    assert.ok(nodeMapUnravel(i, 50, start + 8) < fastest / 4);
-    assert.ok(1 - nodeMapUnravel(i, 50, start + NODE_MAP.unravelTravel - 8) < fastest / 4);
+    assert.ok(nodeMapUnravel(i, 50, start + 16) < fastest / 20);
+    assert.ok(1 - nodeMapUnravel(i, 50, start + NODE_MAP.unravelTravel - 16) < fastest / 20);
   }
-  assert.equal(nodeMapUnravel(0, 1, 920), 1);
+  assert.equal(nodeMapUnravel(0, 1, 3000), 1);
+  // A timing of the app's own, and what it leaves out.
+  const quick = { hold: 1000, travel: 700 };
+  assert.deepEqual(nodeMapUnravelTiming(quick), { hold: 1000, stagger: 600, travel: 700 });
+  assert.equal(nodeMapUnravelMs(quick), 2300);
+  assert.equal(nodeMapUnravel(0, 50, 1000, quick), 0);
+  assert.equal(nodeMapUnravel(49, 50, 2300, quick), 1);
+  assert.deepEqual(nodeMapUnravelTiming(true), nodeMapUnravelTiming());
+  assert.deepEqual(nodeMapUnravelTiming({ hold: -5, travel: Number.NaN }), nodeMapUnravelTiming());
+});
+
+test('nodeMapApart: boxes in the order given, each kept only when it is clear of those kept before, 12 at the most', () => {
+  const box = (x: number, y: number, w = 240, h = 140) => ({ x, y, w, h });
+  // The second lies over the first and is left out; the third is clear of the first (the gap is 8).
+  assert.deepEqual(nodeMapApart([box(0, 0), box(100, 40), box(248, 0)]), [0, 2]);
+  assert.deepEqual(nodeMapApart([box(0, 0), box(247, 0)]), [0]);
+  assert.deepEqual(nodeMapApart([box(0, 0), box(0, 148)]), [0, 1]);
+  // The order is the say: put first, the other one stays.
+  assert.deepEqual(nodeMapApart([box(100, 40), box(0, 0), box(248, 0)]), [0]);
+  // None over another, however many are given, and never more than the most.
+  const many = Array.from({ length: 300 }, (_, i) => box((i * 97) % 1400, (i * 61) % 700));
+  const kept = nodeMapApart(many);
+  assert.ok(kept.length >= 4 && kept.length <= NODE_MAP.fullMost);
+  kept.forEach((a, ai) => kept.slice(ai + 1).forEach((b) => assert.ok(Math.abs(many[a].x - many[b].x) >= 248 || Math.abs(many[a].y - many[b].y) >= 148)));
+  assert.equal(nodeMapApart(Array.from({ length: 40 }, (_, i) => box(i * 300, 0)), 5).length, 5);
+  assert.deepEqual(nodeMapApart([]), []);
 });
