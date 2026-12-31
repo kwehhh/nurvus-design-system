@@ -2,6 +2,9 @@ import React from 'react';
 import { Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import { TAG_CODE_TINT, TAG_CODE_TINTS, TAG_SOLID, TAG_SOLID_MIX, mix, seeThrough } from './color';
 import tagMetrics from './shared/tagMetrics.json';
+import { ICON_BESIDE_WORDS } from './shared/iconSize';
+import Icon from './Icon';
+import type { IconName } from './shared/icons';
 import { corner, face, useNurvusFonts, useNurvusTheme, type NurvusTheme } from './theme';
 
 export type TagTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
@@ -17,6 +20,8 @@ export interface TagProps extends Omit<ViewProps, 'children'> {
   variant?: TagVariant;
   /** Size: `medium` (22 tall, 24 for code; corners 6) or `large`, a roomier tag: 28 tall in both looks, 12 at the sides, corners 8. As @nurvus/ui's Tag. */
   size?: TagSize;
+  /** A small picture before the words, as tall as their capitals and 4 from them: an icon's name, or your own element. Hidden from screen readers: the words are the name. As @nurvus/ui's Tag. */
+  icon?: IconName | React.ReactElement;
   /** The label. */
   children?: React.ReactNode;
   /** React Native styles for the tag, after NURVUS's. */
@@ -50,7 +55,7 @@ function look(c: NurvusTheme['colors'], tone: TagTone, variant: TagVariant): { e
  * the look for code words: a tech stack, a file type. `size="large"` is a roomier tag, 28 tall, its corners 8.
  * Sizes: tagMetrics.json (Tag's metrics.json, copied).
  */
-export default function Tag({ tone = 'neutral', variant = 'default', size = 'medium', children, style, ...restProps }: TagProps) {
+export default function Tag({ tone = 'neutral', variant = 'default', size = 'medium', icon, children, style, ...restProps }: TagProps) {
   const { colors, look: themeLook } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const s = tagMetrics.sizes[size];
@@ -75,6 +80,11 @@ export default function Tag({ tone = 'neutral', variant = 'default', size = 'med
       ] }
       { ...restProps }
     >
+      { icon ? (
+        <View aria-hidden style={ children === undefined || children === null ? null : { marginEnd: tagMetrics.iconGap } }>
+          { typeof icon === 'string' ? <Icon name={ icon } size={ m.fontSize * ICON_BESIDE_WORDS.box } color={ ink } /> : icon }
+        </View>
+      ) : null }
       <RNText numberOfLines={ 1 } style={ [label, face(variant === 'code' ? 'mono' : 'sans', String(m.fontWeight) as TextStyle['fontWeight'], fonts), { color: ink }] }>
         { children }
       </RNText>

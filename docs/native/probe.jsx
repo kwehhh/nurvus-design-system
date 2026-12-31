@@ -265,6 +265,8 @@ const CASES = [
   ...['neutral', 'accent', 'success', 'warning', 'danger', 'info'].map((tone) => [`Tag ${tone}`, (L) => <L.Tag tone={ tone }>preview</L.Tag>]),
   // The large size (28 tall in both looks, 12 at the sides, corners 8) and the code look at both sizes.
   ['Tag large', (L) => <L.Tag size="large" tone="success">live</L.Tag>],
+  ['Tag with an icon', (L) => <L.Tag icon="link">3</L.Tag>],
+  ['Tag small with an icon', (L) => <L.Tag icon="link" size="small">2</L.Tag>],
   ['Tag code', (L) => <L.Tag variant="code">TypeScript</L.Tag>],
   ['Tag code large', (L) => <L.Tag size="large" variant="code">TypeScript</L.Tag>],
   ...['small', 'medium', 'large'].map((size) => [`Avatar ${size}`, (L) => <L.Avatar size={ size } name="Dana Reyes" />]),

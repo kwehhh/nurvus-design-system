@@ -1,6 +1,8 @@
 import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
+import Icon from '../Icon/Icon';
+import type { IconName } from '../../icons';
 import './Tag.scss';
 
 export type TagTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
@@ -22,6 +24,8 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
    * (6 for code, which has no edge) and 12 at the sides, corners 8. The words stay 12px. Sizes: metrics.json.
    */
   size?: TagSize;
+  /** A small picture before the words, as tall as their capitals and 4 from them: an icon's name, or your own element. Hidden from screen readers: the words are the name. */
+  icon?: IconName | React.ReactElement;
   /** The label. */
   children?: React.ReactNode;
   /** Custom class name. */
@@ -37,6 +41,7 @@ export default function Tag({
   tone = 'neutral',
   variant = 'default',
   size = 'medium',
+  icon,
   children,
   className,
   ...restProps
@@ -53,6 +58,7 @@ export default function Tag({
       { ...look }
       { ...restProps }
     >
+      { icon ? <span className="tag-icon" aria-hidden="true" data-alone={ children === undefined || children === null || children === false || children === '' ? '' : undefined }>{ typeof icon === 'string' ? <Icon name={ icon } /> : icon }</span> : null }
       { children }
     </span>
   );

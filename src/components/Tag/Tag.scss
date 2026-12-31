@@ -98,4 +98,14 @@ $tag-solid: map.get($tag-medium, "variants", "solid");
       }
     }
   }
+
+  // icon: a small picture before the words, as tall as their capitals (an Icon beside words), 4 from them. Alone
+  // (data-alone, no words after it), no gap.
+  .tag-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+
+    &:not([data-alone]) { margin-inline-end: $tag-icon-gap; }
+  }
 }

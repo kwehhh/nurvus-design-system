@@ -86,7 +86,8 @@
     align-items: center;
     margin-inline-end: calc(#{$divider-icon-gap} - #{$divider-label-gap});
 
-    > .nurvus.icon { width: $divider-icon-size; height: $divider-icon-size; }
+    // An icon by name, or the app's own mark (an svg): both 16, in the words' colour where they draw with currentColor.
+    > svg { width: $divider-icon-size; height: $divider-icon-size; }
   }
 
   // collapsible: the line, then the section that folds under it.

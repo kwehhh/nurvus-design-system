@@ -67,3 +67,15 @@ import { Layout, Tag, Text } from '@nurvus/ui';
   <Tag size="small" variant="code">SCSS</Tag>
 </Layout>
 ```
+
+### With an Icon
+`icon` puts a small picture before the words, as tall as their capitals and 4 from them: an icon's name, or your own element. Use it where a number needs its kind shown, such as how many notes a note is linked to. Screen readers skip the icon, so when the words alone would not say what the tag means, give the tag a label.
+```jsx
+import { Layout, Tag } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 8 } style={ { flexWrap: 'wrap', alignItems: 'center' } }>
+  <Tag icon="link" role="img" aria-label="Linked to 3 notes">3</Tag>
+  <Tag icon="check" tone="success">Saved</Tag>
+  <Tag icon="link" size="small">2</Tag>
+</Layout>
+```
