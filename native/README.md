@@ -169,7 +169,7 @@ finger), `nodeMapLevel` (what is drawn at a zoom: dots, titles, small cards, ful
 `nodeMapClusters` with `nodeMapClusterStep` and `nodeMapClusterCell` (which nodes are one body with their count),
 `nodeMapOpenCluster`, `nodeMapBall` and `nodeMapUnravel` (the ball a fresh map opens from), `nodeMapDotSize`, `nodeMapApart` (which full cards have room),
 `nodeMapTitleCap`, `nodeMapTitles`, `NODE_MAP` and `NODE_MAP_MOTION`, and the props the part will take
-(`NodeMapProps`, with `nodeStyle` "auto", `clusters`, `unravel`, `sizeByLinks`, `clustersAt`, `fullCards` and `renderNode` as
+(`NodeMapProps`, with `nodeStyle` "auto", `clusters`, `unravel`, `sizeByLinks`, `clusterOpen`, `clusterApart` and `renderNode` as
 on the web).
 
 There is no `NodeMap` component yet, on purpose. Drawing 2,000 dots that move every frame with `react-native-svg`,

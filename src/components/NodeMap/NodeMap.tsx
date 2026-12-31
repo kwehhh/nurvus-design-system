@@ -10,11 +10,11 @@ import { placeFloat, followFloat } from '../../float';
 import { NODE_MAP, NODE_MAP_MOTION } from '../../nodeMap';
 import type { NodeMapLink, NodeMapNode, NodeMapPlaces } from '../../nodeMap';
 import { nodeMapStage } from '../../nodeMapStage';
-import type { NodeMapClustersAt, NodeMapFullCards, NodeMapNodeStyle, NodeMapStage, NodeMapStageProps } from '../../nodeMapStage';
+import type { NodeMapNodeStyle, NodeMapStage, NodeMapStageProps } from '../../nodeMapStage';
 import './NodeMap.scss';
 
 export type { NodeMapNode, NodeMapLink, NodeMapPlaces, NodeMapPlace, NodeMapMotionName } from '../../nodeMap';
-export type { NodeMapNodeStyle, NodeMapClustersAt, NodeMapFullCards } from '../../nodeMapStage';
+export type { NodeMapNodeStyle } from '../../nodeMapStage';
 export type { NodeMapDotSizes, NodeMapUnravelTiming } from '../../nodeMap';
 import type { NodeMapDotSizes, NodeMapUnravelTiming } from '../../nodeMap';
 
@@ -31,18 +31,18 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   drift?: number;
   /** How far the nodes near a mouse ease away from it, from 0 (not at all) to 1: 0.5 if you leave it out, 12 at the most. Under 0 they lean towards it. A finger does not hover, so a phone has none. */
   pointer?: number;
-  /** Nodes too near each other to tell apart at a zoom are drawn as one body with their count; zooming in, or a press on it, opens it. On if you leave it out. */
+  /** Nodes too near each other to tell apart at a zoom are drawn as one body with their count; zooming in opens it, and a press on it brings its nodes to the middle, apart. On if you leave it out. */
   clusters?: boolean;
   /** What a screen reader hears for a body of several nodes: `(count) => \`${count} notes\``. "12 items" if you leave it out. */
   clusterLabel?: (count: number) => string;
-  /** Where a body is drawn: at the middle of its nodes (the default), or "lead", on its lead node (the current one, else the one with the most links), so the bodies of a crowded map do not stand in rows. */
-  clustersAt?: NodeMapClustersAt;
+  /** How far apart, in px, the two nearest nodes of a pressed body are once it has opened, at least: the map zooms only as far as that takes (and as it takes for them to be nodes of their own), so what is round them stays in view. 16 if you leave it out. */
+  clusterApart?: number;
+  /** Where a pressed body opens: "place" (the default), the map zooms about the body where it is, so its nodes come apart under the pointer and what is round them stays where it was; "middle", its nodes are brought to the middle of the map. */
+  clusterOpen?: 'place' | 'middle';
   /** A map that places its own nodes opens from a ball of them, once: the ball sits for 1.5 s, then the nodes leave in turn and travel to their places, all there after 3 s. On if you leave it out; `{ hold, stagger, travel }` (ms) gives your own timing. Never with saved `places` for every node, and never with less motion asked for. */
   unravel?: boolean | NodeMapUnravelTiming;
-  /** A dot grows with how many links its node has: `true` is from 8 to 16 at 8 links or more, by the links' root; `{ from, to, links, curve }` gives your own sizes (`curve` "root" or "line"). A press reaches the whole of a big dot. */
+  /** A dot grows with how many links its node has, so the nodes many lead to read as the bigger ones: 4 across with no link to 24 at 16 links or more, by the links' root. On if you leave it out; `{ from, to, links, curve }` gives your own sizes (`curve` "root" or "line"); `false` makes every dot 8. A press reaches the whole of a big dot, and a small one keeps a reach of 12 (22 under a finger). */
   sizeByLinks?: boolean | NodeMapDotSizes;
-  /** Which nodes are full cards at the closest zoom: "apart" (the default), those with room, so no card lies over another and one with no room stays a small card until it is chosen; "active", the active one alone; "all", the 12 nearest the middle whether they overlap or not. */
-  fullCards?: NodeMapFullCards;
   /** Your own full card for a node, drawn in the page over the map from 300% zoom: real elements, so its buttons and fields work. 240 wide, 320 tall at the most, 12 at once at the most. `active`: it is the one the keys or the pointer are on. */
   renderNode?: (node: NodeMapNode, state: { active: boolean }) => React.ReactNode;
   /** Places the app saved (from `onPlacesChange`), by node id: those nodes are drawn there at once, and only the others are placed. */
@@ -117,10 +117,10 @@ export default function NodeMap({
   pointer = NODE_MAP_MOTION.pointer.pointer,
   clusters = true,
   clusterLabel = TOGETHER,
-  clustersAt = 'middle',
-  fullCards = 'apart',
+  clusterApart,
+  clusterOpen,
   unravel = true,
-  sizeByLinks = false,
+  sizeByLinks = true,
   renderNode,
   places,
   onPlacesChange,
@@ -170,7 +170,7 @@ export default function NodeMap({
   }, []);
 
   const stageProps: NodeMapStageProps = {
-    nodes, links, nodeStyle, drift, pointer, clusters, clustersAt, unravel, sizeByLinks, fullCards, full: !!renderNode, places, seed, wheelNeedsKey, paused, held,
+    nodes, links, nodeStyle, drift, pointer, clusters, clusterApart, clusterOpen, unravel, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held,
     onPress: (id, by) => {
       if (id === null) { setOpen(null); return; }
       if (latest.current.panel) setOpen((was) => (was && was.id === id ? null : { id, by }));

@@ -8,10 +8,6 @@ import type { NodeMapDotSizes, NodeMapLink, NodeMapNode, NodeMapPlaces, NodeMapU
 
 /** How a node is drawn: by the zoom ("auto": dots, dots with titles, small cards, the app's full cards), or always a dot or a small card. */
 export type NodeMapNodeStyle = 'auto' | 'dot' | 'card';
-/** Where a body is drawn: at the middle of its nodes, or on its lead node. */
-export type NodeMapClustersAt = 'middle' | 'lead';
-/** Which nodes are full cards at the closest zoom: those with room, the active one alone, or the 12 nearest the middle. */
-export type NodeMapFullCards = 'apart' | 'active' | 'all';
 
 export interface NodeMapProps {
   /** The things on the map. */
@@ -28,14 +24,14 @@ export interface NodeMapProps {
   clusters?: boolean;
   /** What a screen reader hears for a body of several nodes. */
   clusterLabel?: (count: number) => string;
-  /** Where a body is drawn: its nodes' middle (the default) or its lead node. */
-  clustersAt?: NodeMapClustersAt;
+  /** How far apart, in px, the two nearest nodes of a pressed body are once it has opened, at least. 16 if you leave it out. */
+  clusterApart?: number;
+  /** Where a pressed body opens: "place" (the default), the map zooms about the body where it is, so its nodes come apart under the pointer and what is round them stays where it was; "middle", its nodes are brought to the middle of the map. */
+  clusterOpen?: 'place' | 'middle';
   /** A map that places its own nodes opens from a ball of them, once. On if you leave it out; an object gives its timing in ms. */
   unravel?: boolean | NodeMapUnravelTiming;
-  /** A dot grows with how many links its node has: true is 8 to 16 at 8 links; an object gives the sizes. */
+  /** A dot grows with how many links its node has: 4 to 24 at 16 links, by the root. On if you leave it out; an object gives the sizes; false makes every dot 8. */
   sizeByLinks?: boolean | NodeMapDotSizes;
-  /** Which nodes are full cards at the closest zoom. "apart" if you leave it out. */
-  fullCards?: NodeMapFullCards;
   /** Your own full card for a node, from 300% zoom. `active`: it is the one being used. */
   renderNode?: (node: NodeMapNode, state: { active: boolean }) => ReactNode;
   /** Places the app saved (from onPlacesChange), by node id: only the other nodes are placed. */

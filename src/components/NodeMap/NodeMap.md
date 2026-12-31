@@ -64,7 +64,7 @@ import { Button, Layout, NodeMap, Text } from '@nurvus/ui';
 ### What Is Drawn Follows the Zoom
 A map shows more of each node the closer it is. Under 50% a node is a dot; from 50% it has its title under it; from 150% it is its title in a small card, tinted with the node's colour; and from 300% it is your own full card, if you give `renderNode` (see Full Cards Close Up). One look fades into the next over 160 ms, and a zoom that rests on a line does not flicker between two: a level is left only 8% under where it begins. This is `nodeStyle="auto"`, the default.
 
-`nodeStyle="dot"` and `nodeStyle="card"` keep one look at every zoom, for a map that is a diagram more than a place to move in. Either way a title wider than 160 is cut by the map, and a node with no room for its title is drawn as a dot. `sizeByLinks` grows a dot with its links, from 8 to 16 at 8 links or more, so the nodes many lead to read as the bigger ones; `sizeByLinks={ { from: 4, to: 24, links: 16 } }` gives your own sizes, and `curve: 'line'` adds the same for each link where the default, `'root'`, lets the first links count for most. A press reaches the whole of a big dot, its title sits under it, and a body stays apart from it by its look: pale, with its count, where a node is its own colour with no number.
+`nodeStyle="dot"` and `nodeStyle="card"` keep one look at every zoom, for a map that is a diagram more than a place to move in. Either way a title wider than 160 is cut by the map, and a node with no room for its title is drawn as a dot. A dot grows with its links, so the nodes many lead to read as the bigger ones and the map shows where it is dense: 4 across with no link to 24 at 16 links or more. `sizeByLinks={ { from: 6, to: 28, links: 8 } }` gives your own sizes, and `curve: 'line'` adds the same for each link where the default, `'root'`, lets the first links count for most; `sizeByLinks={ false }` makes every dot 8. A press reaches the whole of a big dot and a small one keeps its reach of 12, its title sits under it, and a body stays apart from it by its look: pale, with its count, where a node is its own colour with no number.
 ```jsx
 import React from 'react';
 import { Layout, NodeMap, SegmentedControl } from '@nurvus/ui';
@@ -96,7 +96,6 @@ const Looks = () => {
       />
       <NodeMap
         nodeStyle={ look }
-        sizeByLinks
         label="Map of 8 notes and 8 links. The setting above changes how a note is drawn."
         height={ 360 }
         wheelNeedsKey
@@ -130,7 +129,6 @@ const LINKS = [
 
 // update() changes the look in place: the map is not built again, and nothing on it moves.
 const map = NodeMap({
-  sizeByLinks: true,
   label: 'Map of 8 notes and 8 links. The setting above changes how a note is drawn.',
   height: 360,
   wheelNeedsKey: true,
@@ -159,7 +157,7 @@ document.getElementById('app').append(Layout({
 ### Full Cards Close Up
 From 300% the map is a table with the app's own cards laid out on it. `renderNode` gives a node's full card: real elements in the page, placed over the map on their nodes, so a card's own buttons, links and fields work. A card is 240 wide and 320 tall at the most (what is taller is cut), and 12 are in the page at once at the most, the nearest the middle.
 
-No card lies over another. A node whose card would is left as a small card, 8 clear of the full ones, until it is chosen: press it, or go to it with the arrow keys, and it is the active card, whole, and a neighbour gives way. The cards already shown keep their place while the map moves, so nothing swaps under the eye. `fullCards="active"` shows the active card alone, and `fullCards="all"` the 12 nearest the middle whether they overlap or not.
+No card lies over another. A node whose card would is left as a small card, 8 clear of the full ones, until it is chosen: press it, or go to it with the arrow keys, and it is the active card, whole, and a neighbour gives way. The cards already shown keep their place while the map moves, so nothing swaps under the eye.
 
 One card is the active one: the one the pointer is on, or the one the arrow keys chose. It alone takes presses and the Tab key; the others are pictures until the pointer or the keys reach them, so twelve cards do not put twelve cards' buttons in the Tab order. An arrow key makes the nearest card that way the active one and the view glides to it; Enter calls `onOpen`; Escape steps back out a level. A press on a card that is not the active one makes it so and brings it to the middle: it chooses the card, and does not open it. So give a card its own way in, a button that says so, as the example's Open does. The nodes hold still here, whatever `drift` and `pointer` say: a card is there to be used.
 ```jsx
@@ -191,9 +189,11 @@ import { Button, Layout, NodeMap, Text } from '@nurvus/ui';
 ```
 
 ### Nodes Too Near to Tell Apart
-Zoomed out, the nodes of a big map lie over one another. Nodes in the same square of a grid 24 wide are drawn as one body with their count, a round 16 across for two and up to 28 for many. The grid is the map's own and its squares halve each time the zoom doubles, so zooming in only ever opens a body and zooming out only joins bodies: nothing regroups, and nothing changes when the map is only moved. A press on a body, or Enter on it, zooms to where its nodes come apart; a body opens and closes over 240 ms. The arrow keys treat a body as one stop, and a screen reader hears what `clusterLabel` gives for its count. `clusters={ false }` draws every node by itself at every zoom.
+Zoomed out, the nodes of a big map lie over one another. Nodes in the same square of a grid 24 wide are drawn as one body with their count, a round 16 across for two and up to 28 for many. The grid is the map's own and its squares halve each time the zoom doubles, so zooming in only ever opens a body and zooming out only joins bodies: nothing regroups, and nothing changes when the map is only moved. A body opens and closes over 240 ms. The arrow keys treat a body as one stop, and a screen reader hears what `clusterLabel` gives for its count. `clusters={ false }` draws every node by itself at every zoom.
 
-A body is drawn at the middle of its nodes. On a crowded map the middles of full squares are nearly the squares' own, so the bodies stand in rows; they hardly touch. `clustersAt="lead"` draws each body on its lead node instead (the current one, else the one with the most links): no rows, and about three times as many bodies touching.
+A press on a body, or Enter on it, opens it where it is: the map zooms about the body, so its nodes come apart under the pointer and everything round them stays where it was. It zooms only as far as it takes for them to be nodes of their own with the two nearest 16 apart, and never so far that they do not all fit, so a body of many opens to smaller bodies and a second press goes deeper. A body at the map's edge is brought 48 inside it. The nodes that were the body are marked with the wash for a moment, so the eye finds them, and the keys are on its lead node (the current one, else the one with the most links), which is read out. Escape then goes back to the view the body was opened from. `clusterOpen="middle"` brings a pressed body's nodes to the middle of the map instead, and `clusterApart` is how far apart they end up.
+
+A body is drawn at the middle of its nodes. On a crowded map the middles of full squares are nearly the squares' own, so the bodies stand in rows; they hardly touch.
 ```jsx
 import { NodeMap } from '@nurvus/ui';
 
@@ -512,7 +512,7 @@ A map that is the main thing on its page takes a plain wheel. In a page that scr
 ### Its Sizes
 The numbers are in `metrics.json` (`@nurvus/ui/metrics/node-map.json`), the one copy the stylesheet, the canvas, Respawn and React Native read.
 
-- **A dot is 8** across (up to **16** with `sizeByLinks`, or the sizes you give it), the current node's **12**, with a ring 2 wide in the text colour round it. Under the pointer it has a round wash **24** across in the theme's hover colour, darker while pressed; a card's fill turns to the same wash. A press counts within **12** of a dot's middle with a mouse and **22** under a finger, so a dot is a 44 target; a dot bigger than that answers over the whole of itself.
+- **A dot is 4** across with no link and grows with the root of its links to **24** at 16 or more (or the sizes you give it; **8** with `sizeByLinks={ false }`), the current node's **12** at the least, with a ring 2 wide in the text colour round it. Under the pointer it has a round wash **24** across in the theme's hover colour, darker while pressed; a card's fill turns to the same wash. A press counts within **12** of a dot's middle with a mouse and **22** under a finger, so the smallest dot is a 24 target with a mouse and a 44 one under a finger; a dot bigger than that answers over the whole of itself.
 - **A title is 12 on a 16 line** at 600, **4** under its dot, cut at **160** wide. The page's colour is drawn round its letters, so a link behind a title does not run through it.
 - **A card is 24 tall**: the title's line with **4** above and below and **8** at its sides inside a hairline, corners **6**. Its fill is the theme's surface with the node's colour mixed in at **20%**, so the title keeps 4.5 to 1 on any colour in every theme.
 - **A link is 1 wide**, in the theme's strong border colour (3 to 1 on the page); a dashed one is **4** drawn and **4** not.
@@ -521,7 +521,7 @@ The numbers are in `metrics.json` (`@nurvus/ui/metrics/node-map.json`), the one 
 - **The buttons** are small outline Buttons, **8** from the map's bottom corner and **4** apart.
 - **The Panel** is **240** wide at the most and **8** from its node.
 - **A full card** is **240** wide and **320** tall at the most, corners **8**, with a hairline that turns to the text colour on the active one; **12** at once at the most, each **8** clear of the others.
-- **A body** is **16** across for two nodes and grows with the root of its count to **28**; its number is **11**. Its grid is **24** wide at 100%, so 17 to 34 on the screen at any zoom.
+- **A body** is **16** across for two nodes and grows with the root of its count to **28**; its number is **11**. Its grid is **24** wide at 100%, so 17 to 34 on the screen at any zoom. Pressed, it opens until its two nearest nodes are **16** apart, with **48** between its nodes and the map's edge, and they are marked for **1,600** ms.
 - **The levels** begin at **50%**, **150%** and **300%**, are left **8%** under, and fade over **160** ms.
 - **The ball** a fresh map opens from is **96** across, up to **160** for many nodes. It sits for **1,500** ms, its nodes leave over **600** ms and each travels for **900** ms.
 - **The layout** makes a link about **72** long at 100% in a small map (longer in a crowded one), and stands nodes **1.5** times further apart across than down, because a title is wider than tall (as far apart across as down in a map taller than it is wide, so a phone held upright uses its height).
@@ -530,7 +530,7 @@ The numbers are in `metrics.json` (`@nurvus/ui/metrics/node-map.json`), the one 
 ### Keys and Screen Readers
 The map is a picture (`role="img"`) named by `label`, and the canvas inside it is hidden from screen readers. A drawing of dots has no order to read in and may hold thousands, so a tree, a grid or a list of 2,000 hidden buttons would give a screen reader something slower and worse than the list the app already has. A picture with a sentence that says what it shows and where the list is, is the honest name for it.
 
-The keys are for a keyboard user who sees the map. It is one Tab stop: the arrow keys move a ring to the nearest node that way, starting from the current node or the one nearest the middle, and the map moves to keep it in view. Enter or Space opens the node, + and − zoom about it, 0 fits, and Escape closes the Panel, then steps back out a level at a time (from the full cards to the small ones, to 100%, to Fit) and at Fit is the page's. A body of several nodes is one stop: Enter opens it. Each node the ring lands on is read out through a live line: its `label`, or its title, and for a body what `clusterLabel` gives ("12 notes"). What the keys do is the map's description (`keysLabel`). The Pause, zoom and Fit buttons come next in the Tab order, each a real button with a name.
+The keys are for a keyboard user who sees the map. It is one Tab stop: the arrow keys move a ring to the nearest node that way, starting from the current node or the one nearest the middle, and the map moves to keep it in view. Enter or Space opens the node, + and − zoom about it, 0 fits, and Escape closes the Panel, then steps back out a level at a time (from the full cards to the small ones, to 100%, to Fit) and at Fit is the page's. A body of several nodes is one stop: Enter opens it where it is and puts the ring on its lead node, which is read out, and Escape goes back to where it was opened from. Each node the ring lands on is read out through a live line: its `label`, or its title, and for a body what `clusterLabel` gives ("12 notes"). What the keys do is the map's description (`keysLabel`). The Pause, zoom and Fit buttons come next in the Tab order, each a real button with a name.
 
 A Panel opened with Enter takes the focus to its first control and is a dialog named by the node; Escape closes it and hands the focus back to the map, on the same node.
 

@@ -521,31 +521,57 @@ test('what is drawn follows the zoom: dots, titles, small cards, then the app\'s
   expect((await read(page)).zoom).toBe(at.zoom);
 });
 
-test('500 nodes: far out, nodes too near to tell apart are bodies with their count; the keys read "N notes" and Enter opens one; a press does too', async ({ page, isMobile }) => {
-  const at = await quiet(page, 'defaults=1&count=500&height=560', isMobile ? undefined : 1440);
-  expect(at.bodies, 'bodies at Fit').toBeGreaterThan(20);
-  expect(at.level).toBe(0);
-  const on = await byKeys(page);
-  // To a body of several: the arrows go from body to body.
-  let now = on;
-  for (let i = 0; i < 30 && now.together < 2; i += 1) { await page.keyboard.press(i % 2 ? 'ArrowDown' : 'ArrowRight'); await rest(page); now = await read(page); }
-  expect(now.together, 'the keys are on a body').toBeGreaterThan(1);
-  expect(now.live).toBe(`${now.together} notes`);
+test('500 nodes: far out, nodes too near to tell apart are bodies with their count; the keys read "N notes"; Enter opens one where it is, only as far as it takes, the keys on its lead note, and Escape goes back; a press does too', async ({ page, isMobile }) => {
+  const toBody = async (query) => {
+    const at = await quiet(page, `defaults=1&count=500&height=560${query}`, isMobile ? undefined : 1440);
+    expect(at.bodies, 'bodies at Fit').toBeGreaterThan(20);
+    expect(at.level).toBe(0);
+    let now = await byKeys(page);
+    // To a body of two or three: the arrows go from body to body.
+    for (let i = 0; i < 60 && (now.together < 2 || now.together > 3); i += 1) { await page.keyboard.press(i % 2 ? 'ArrowDown' : 'ArrowRight'); await rest(page); now = await read(page); }
+    expect(now.together, 'the keys are on a body').toBeGreaterThan(1);
+    expect(now.live).toBe(`${now.together} notes`);
+    return { at, now };
+  };
+  const { at, now } = await toBody('');
   await page.keyboard.press('Enter');
   await page.waitForFunction((z) => window.read().zoom > z && !window.read().running, now.zoom);
   const opened = await read(page);
-  expect(opened.together, 'it has opened: fewer together').toBeLessThan(now.together);
+  expect(opened.together, 'it has opened: the keys are on one note, its lead').toBe(1);
+  expect(opened.live, 'and that note is read out, not a count').not.toMatch(/^\d+ notes$/);
+  expect(opened.live.length).toBeGreaterThan(0);
   expect(await page.evaluate(() => window.opened), 'opening a body opens no note').toEqual([]);
-  expect(Math.abs(opened.at[0] - (await middle(page))[0]), 'its nodes are brought to the middle').toBeLessThanOrEqual(60);
-  // Fit, and a press on a body.
-  await page.keyboard.press('0');
-  await page.waitForFunction((z) => window.read().zoom === z && !window.read().running, at.zoom);
-  const again = await read(page);
-  if (again.together > 1) {
-    if (isMobile) await page.touchscreen.tap(again.at[0], again.at[1]); else await page.mouse.click(again.at[0], again.at[1]);
-    await page.waitForFunction((z) => window.read().zoom > z && !window.read().running, at.zoom);
-    expect(await page.evaluate(() => window.opened)).toEqual([]);
-  }
+  // Where it was: the lead is within the body's own spread of where the body stood (round three took it to the middle).
+  expect(Math.hypot(opened.at[0] - now.at[0], opened.at[1] - now.at[1]), 'it opened where it was').toBeLessThanOrEqual(40);
+  // Only as far as it takes: under twice as close (round three doubled, or more).
+  expect(opened.zoom / now.zoom, `from ${now.zoom}% to ${opened.zoom}%`).toBeLessThan(2.05);
+  expect(opened.bodies).toBeLessThan(at.bodies + 60);
+  // Escape goes back to the view it was opened from, and the keys are on the body again.
+  await page.keyboard.press('Escape');
+  await page.waitForFunction((z) => window.read().zoom === z && !window.read().running, now.zoom);
+  const back = await read(page);
+  expect(back.together).toBe(now.together);
+  expect(Math.hypot(back.at[0] - now.at[0], back.at[1] - now.at[1])).toBeLessThanOrEqual(1);
+  // A press on a body does the same.
+  if (isMobile) await page.touchscreen.tap(back.at[0], back.at[1]); else await page.mouse.click(back.at[0], back.at[1]);
+  await page.waitForFunction((z) => window.read().zoom > z && !window.read().running, now.zoom);
+  const pressed = await read(page);
+  expect(pressed.zoom).toBe(opened.zoom);
+  expect(await page.evaluate(() => window.opened)).toEqual([]);
+  // "middle": its nodes are brought to the middle of the map instead.
+  const twin = await toBody('&where=middle');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction((z) => window.read().zoom > z && !window.read().running, twin.now.zoom);
+  const mid = await read(page);
+  const centre = await middle(page);
+  expect(Math.hypot(mid.at[0] - centre[0], mid.at[1] - centre[1]), 'its nodes are brought to the middle').toBeLessThanOrEqual(40);
+  // Less motion asked for: it lands at once.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const calm = await toBody('');
+  await page.keyboard.press('Enter');
+  await frames(page, 2);
+  expect((await read(page)).zoom, 'no easing').toBe(opened.zoom);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
 });
 
 test('the bodies do not flicker: resting at any zoom nothing is drawn, and a slow zoom changes the bodies a few times, not every frame', async ({ page, isMobile }) => {
@@ -576,7 +602,7 @@ test('the bodies do not flicker: resting at any zoom nothing is drawn, and a slo
 });
 
 // Round three (31 Dec 2026, r87).
-test('full cards never lie over each other: one with no room stays a small card until it is chosen; "all" is the twin that does overlap', async ({ page, isMobile }) => {
+test('full cards never lie over each other: one with no room stays a small card until it is chosen', async ({ page, isMobile }) => {
   test.skip(isMobile, 'a phone\'s map is narrower than two cards: one shows at a time, by the same rule');
   await page.setViewportSize({ width: 1440, height: 900 });
   const overlaps = (cards) => { let n = 0; cards.forEach((a, i) => cards.slice(i + 1).forEach((b) => { if (Math.abs(a.box[0] - b.box[0]) < (a.box[2] + b.box[2]) / 2 && Math.abs(a.box[1] - b.box[1]) < (a.box[3] + b.box[3]) / 2) n += 1; })); return n; };
@@ -587,11 +613,7 @@ test('full cards never lie over each other: one with no room stays a small card 
     await rest(page);
     return read(page);
   };
-  // The twin first: round two's rule, the 12 nearest the middle, does put cards over each other on this map.
-  const all = await close('&cards=all');
-  expect(all.level).toBe(3);
-  expect(all.cards.length).toBe(12);
-  expect(overlaps(all.cards), 'with "all" some cards lie over others (so this check can see it)').toBeGreaterThan(0);
+  // (Round two showed the 12 nearest the middle, which lay over each other on this map; that choice went in round four.)
   const apart = await close('');
   expect(apart.level).toBe(3);
   expect(apart.cards.length).toBeGreaterThan(1);
@@ -632,9 +654,6 @@ test('full cards never lie over each other: one with no room stays a small card 
   const lifted = under.cards.find((c) => c.active);
   expect(lifted && Math.abs(lifted.box[0] - (fit.x + fit.width / 2 - box.x)) < lifted.box[2] / 2 && Math.abs(lifted.box[1] - (fit.y + fit.height / 2 - box.y)) < lifted.box[3] / 2, 'the active card is under Fit (so this check can see it)').toBe(true);
   expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y).closest('.node-map-controls'), [fit.x + fit.width / 2, fit.y + fit.height / 2]), 'Fit is over the active card').toBe(true);
-  // Only the active one, when asked.
-  const one = await close('&cards=active');
-  expect(one.cards.length).toBe(1);
 });
 
 test('a dot sized by its links: the press reaches the whole of a big dot, its title sits under it, and a plain dot is as it was', async ({ page, isMobile }) => {
@@ -665,17 +684,35 @@ test('a dot sized by its links: the press reaches the whole of a big dot, its ti
   // so further off, still under its 16), and past a plain dot's reach (12).
   const big = await press('&sizes=big', 13);
   expect(big.opened, `a press inside the big dot opens it (${report.join('; ')})`).toEqual([big.node]);
-  const plain = await press('', 13);
+  const plain = await press('&sizes=0', 13);
   expect(plain.opened, 'the same press on a plain dot is past its reach').toEqual([]);
-  const near = await press('', 10);
+  const near = await press('&sizes=0', 10);
   expect(near.opened, report.join('; ')).toEqual([near.node]);
+});
+
+// Round four (31 Dec 2026, r90).
+test('2,000 nodes: opening a body, and Escape back, never hold the page', async ({ page, isMobile }, info) => {
+  await quiet(page, 'defaults=1&count=2000&height=700', isMobile ? undefined : 1440, 900);
+  let now = await byKeys(page);
+  for (let i = 0; i < 60 && now.together < 2; i += 1) { await page.keyboard.press(i % 2 ? 'ArrowDown' : 'ArrowRight'); await rest(page); now = await read(page); }
+  expect(now.together).toBeGreaterThan(1);
+  const watch = await watchFrames(page);
+  await page.keyboard.press('Enter');
+  await page.waitForFunction((z) => window.read().zoom > z && !window.read().running, now.zoom);
+  const opened = await read(page);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction((z) => window.read().zoom === z && !window.read().running, now.zoom);
+  const seen = await watch();
+  note(info, 'measured', `2,000: a body of ${now.together} at ${now.zoom}% opened to ${opened.zoom}% (${opened.together} together) and back: longest frame ${seen.frame} ms, timer ${seen.timer} ms over ${seen.frames} frames`);
+  expect(opened.together).toBeLessThan(now.together);
+  expect(seen.timer, 'the page\'s own code is never held up').toBeLessThanOrEqual(BUDGET);
 });
 
 for (const count of [50, 500, 2000]) {
   test(`${count} nodes as it comes: settled and open in time, then a zoom from Fit to 400% and back without holding the page`, async ({ page, isMobile }, info) => {
     if (!isMobile) await page.setViewportSize({ width: 1440, height: 900 });
-    // NODE_MAP_WITH adds to the address, to time a twin of the part beside it: "&cards=all" (full cards that may
-    // overlap, as round two) or "&at=lead" (bodies on their lead node).
+    // NODE_MAP_WITH adds to the address, to time a twin of the part beside it: "&sizes=0" (every dot 8) or
+    // "&where=middle" (a pressed body brought to the middle).
     await page.goto(`/pages/node-map.html?defaults=1&count=${count}&height=${isMobile ? 480 : 700}&full=1${process.env.NODE_MAP_WITH || ''}`);
     await page.waitForFunction(() => typeof window.read === 'function');
     const from = Date.now();

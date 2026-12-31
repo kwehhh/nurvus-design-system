@@ -78,6 +78,10 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   ring whole; Delete hands the focus to the card in its place; an arrow only at an end with more (none under a
   finger); 200 cards walked end to end with the page's own code never held up over 50 ms. Its twin, the list showing
   what passes its edge, makes the page 3,000 px wider than the window.
+- `stress/node-map.spec.mjs`, round four: Enter on a body of 500 nodes opens it where it was (its lead within 40 of
+  where the body stood), under twice as close, the keys on its lead node, which is read out; Escape goes back to the
+  view it was opened from; a press does the same; `?where=middle` brings it to the middle; with less motion it lands
+  at once.
 - `stress/node-map.spec.mjs`, round three: the ball sits a second and a half and is open in three, and a timing
   of the app's own is kept; no full card lies over another on a 500-node map, as it is opened, dragged and walked
   with the arrow keys (with `?cards=all`, the twin, they do); a press inside a dot grown to 32 by its links opens it,

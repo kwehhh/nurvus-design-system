@@ -66,6 +66,7 @@ export const NODE_MAP = {
   fadedAlpha: metrics.looks.fadedAlpha,
   dragStart: metrics.dragStart,
   dragStartTouch: metrics.dragStartTouch,
+  dotMin: metrics.dotMin,
   dotMax: metrics.dotMax,
   dotLinks: metrics.looks.dotLinks,
   hover: metrics.hover,
@@ -83,6 +84,8 @@ export const NODE_MAP = {
   clusterCountSize: metrics.clusters.countSize,
   clusterOpenMs: metrics.clusters.openMs,
   clusterFit: metrics.clusters.fit,
+  clusterApart: metrics.clusters.apart,
+  clusterMarkMs: metrics.clusters.markMs,
   wheelEase: metrics.zoom.wheelEase,
   zoomDouble: metrics.zoom.double,
   doubleMs: metrics.zoom.doubleMs,
@@ -730,7 +733,7 @@ export function nodeMapSwell(x: number, y: number, seconds: number, strength: nu
 /**
  * How a dot grows with its links (sizeByLinks): `from` across with no link, `to` across at `links` links or more,
  * and between them by the links' root ("root": the first links count for most, as a round's area does) or evenly
- * ("line"). What is left out is NODE_MAP's: 8 to 16 at 8 links, by the root.
+ * ("line"). What is left out is NODE_MAP's: 4 to 24 at 16 links, by the root.
  */
 export interface NodeMapDotSizes {
   from?: number;
@@ -739,12 +742,15 @@ export interface NodeMapDotSizes {
   curve?: 'root' | 'line';
 }
 
-/** How wide a node's dot is: 8, or with `by` (true, or the sizes to use) growing with its links, so a node many lead to is a bigger round. */
-export function nodeMapDotSize(links: number, by: boolean | NodeMapDotSizes | null = false): number {
-  if (!by) return metrics.dot;
+/**
+ * How wide a node's dot is. As it comes (`by` left out or true) it grows with its links, 4 across with none to 24 at
+ * 16 or more, so a node many lead to is a bigger round; `by` may be the sizes to use instead; false: every dot is 8.
+ */
+export function nodeMapDotSize(links: number, by: boolean | NodeMapDotSizes | null = true): number {
+  if (by === false || by === null) return metrics.dot;
   const given = by === true ? {} : by;
   const pick = (value: number | undefined, or: number, least: number) => (typeof value === 'number' && Number.isFinite(value) && value >= least ? value : or);
-  const from = pick(given.from, metrics.dot, 2);
+  const from = pick(given.from, metrics.dotMin, 2);
   const to = Math.max(from, pick(given.to, metrics.dotMax, 2));
   const most = pick(given.links, metrics.looks.dotLinks, 1);
   const part = Math.min(Math.max(links > 0 ? links : 0, 0), most) / most;
@@ -789,7 +795,7 @@ export function nodeMapStepOut(scale: number, fit: number): number | null {
 export function nodeMapClusterStep(scale: number, was?: number): number {
   const at = Math.log2(scale > 0 ? scale : 1);
   if (was !== undefined && Number.isFinite(was) && Math.abs(at - was) < 0.5 + metrics.clusters.slack) return was;
-  return Math.round(at);
+  return Math.round(at) || 0;
 }
 
 /** How wide a square of grid `step` is, in the map's own measure: NODE_MAP.clusterCell (24) at 100%, half that each step in. */
@@ -801,7 +807,7 @@ export interface NodeMapClusters {
   count: number;
   /** The body each node is in: `of[i]` for the node at row i. */
   of: Int32Array;
-  /** Where each body is, in the map's own measure: the middle of its nodes, or its lead node's place. */
+  /** Where each body is, in the map's own measure: the middle of its nodes. */
   x: Float64Array;
   y: Float64Array;
   /** How many nodes each body holds. */
@@ -816,11 +822,9 @@ export interface NodeMapClusters {
  * because each step in halves the squares (nodeMapClusterCell), every body at one step lies whole inside one body of
  * the step before: zooming in only opens bodies, and zooming out only joins them. `order` is the rows in the order
  * that picks each body's lead (the title order); as given if you leave it out. A `cell` of 0 or less: every node is
- * its own body. `at` "lead" puts a body on its lead node and not at the middle of its nodes: the grid still says who
- * is in it. (On a crowded map the middles of full squares are nearly the squares' own middles, so the bodies stand in
- * rows; their leads do not.)
+ * its own body.
  */
-export function nodeMapClusters(x: ArrayLike<number>, y: ArrayLike<number>, count: number, cell: number, order?: readonly number[], at: 'middle' | 'lead' = 'middle'): NodeMapClusters {
+export function nodeMapClusters(x: ArrayLike<number>, y: ArrayLike<number>, count: number, cell: number, order?: readonly number[]): NodeMapClusters {
   const of = new Int32Array(count);
   const cx: number[] = [];
   const cy: number[] = [];
@@ -846,7 +850,8 @@ export function nodeMapClusters(x: ArrayLike<number>, y: ArrayLike<number>, coun
     size[body] += 1;
   }
   for (let b = 0; b < cx.length; b += 1) {
-    if (at === 'lead') { cx[b] = x[lead[b]]; cy[b] = y[lead[b]]; } else { cx[b] /= size[b]; cy[b] /= size[b]; }
+    cx[b] /= size[b];
+    cy[b] /= size[b];
   }
   return { count: cx.length, of, x: Float64Array.from(cx), y: Float64Array.from(cy), size: Int32Array.from(size), lead: Int32Array.from(lead) };
 }
@@ -861,12 +866,19 @@ export function nodeMapClusterSize(size: number): number {
 export const nodeMapClusterCount = (size: number): string => (size > 999 ? '999+' : String(size));
 
 /**
- * The view a pressed body opens to: the middle of its nodes (rows `rows`) in the middle of the stage, at the zoom of
- * the first grid whose squares are smaller than the body is wide, so its nodes come apart: 24 to 48 from one side of
- * them to the other. Never further out than now, and never past the limits (nodes on one spot stay one body).
+ * The view a pressed body opens to. The map zooms about the body where it is ("place"): its nodes come apart under
+ * the pointer and nothing else jumps, and the view moves only as far as it takes to have them all NODE_MAP.clusterFit
+ * (48) inside the stage. Or ("middle") its nodes are brought to the middle of the stage. Either way the zoom is the
+ * least that makes them worth looking at, so what is round them stays in view. That is: far enough that they are nodes of
+ * their own (the first grid, from `step`, the one in use, on which no two of them share a square, and that grid in
+ * use: nodeMapClusterStep), and that the two nearest are `apart` (NODE_MAP.clusterApart, 16) from each other on the
+ * screen, which stops short of the full cards; but no further than shows them all with NODE_MAP.clusterFit (48) round
+ * them, so a body of many opens to its smaller bodies and a second press goes deeper. Never further out than now,
+ * and never past the limits (nodes on one spot stay one body).
  */
 export function nodeMapOpenCluster(
   x: ArrayLike<number>, y: ArrayLike<number>, rows: readonly number[], view: NodeMapView, width: number, height: number, limits: ZoomLimits = NODE_MAP_LIMITS,
+  step: number = nodeMapClusterStep(view.scale), apart: number = metrics.clusters.apart, about: 'place' | 'middle' = 'place',
 ): NodeMapView {
   if (!rows.length) return view;
   let minX = Infinity; let minY = Infinity; let maxX = -Infinity; let maxY = -Infinity;
@@ -876,10 +888,47 @@ export function nodeMapOpenCluster(
     if (y[i] < minY) minY = y[i];
     if (y[i] > maxY) maxY = y[i];
   });
-  const wide = Math.max(maxX - minX, maxY - minY, 0.001);
-  const apart = 2 ** (Math.floor(Math.log2(metrics.clusters.cell / wide)) + 1);
-  const scale = Math.min(limits.max, Math.max(limits.min, view.scale, apart));
-  return { scale, x: width / 2 - ((minX + maxX) / 2) * scale, y: height / 2 - ((minY + maxY) / 2) * scale };
+  // The first grid on which every one of them has a square to itself, and the zoom at which the map uses that grid.
+  const last = Math.ceil(Math.log2(limits.max)) + 1;
+  let split = step + 1;
+  for (; split < last; split += 1) {
+    const cell = nodeMapClusterCell(split);
+    const seen = new Set<number>();
+    let shared = false;
+    for (let r = 0; r < rows.length && !shared; r += 1) {
+      const key = (Math.floor(x[rows[r]] / cell) + 1048576) * 2097152 + (Math.floor(y[rows[r]] / cell) + 1048576);
+      if (seen.has(key)) shared = true; else seen.add(key);
+    }
+    if (!shared) break;
+  }
+  // A little past where the grid changes (0.02 of a doubling), so the sum's last digit cannot leave it on the old one.
+  const alone = 2 ** (split - 0.5 + metrics.clusters.slack + 0.02);
+  // The two nearest, in the map's own measure (a body of very many: its first 64 are enough to say).
+  let nearest = Infinity;
+  const some = Math.min(rows.length, 64);
+  for (let a = 0; a < some; a += 1) {
+    for (let b = a + 1; b < some; b += 1) {
+      const d = Math.hypot(x[rows[a]] - x[rows[b]], y[rows[a]] - y[rows[b]]);
+      if (d < nearest) nearest = d;
+    }
+  }
+  const short = metrics.levels.full * (1 - metrics.levels.slack) * 0.99;
+  const clear = apart > 0 && nearest > 0.001 && Number.isFinite(nearest) ? Math.min(apart / nearest, short) : 0;
+  // All of them on the stage, with room round them.
+  const whole = Math.min(Math.max(1, width - 2 * metrics.clusters.fit) / Math.max(maxX - minX, 0.001), Math.max(1, height - 2 * metrics.clusters.fit) / Math.max(maxY - minY, 0.001));
+  const scale = Math.min(limits.max, Math.max(limits.min, view.scale, Math.min(whole, Math.max(alone, clear))));
+  const midX = (minX + maxX) / 2;
+  const midY = (minY + maxY) / 2;
+  if (about === 'middle') return { scale, x: width / 2 - midX * scale, y: height / 2 - midY * scale };
+  // Where their middle is on the stage now is where it stays, moved only to bring all of them inside the stage (to
+  // its middle, on a stage too small for the room round them).
+  const within = (at: number, half: number, size: number) => {
+    const inset = metrics.clusters.fit + half;
+    return size < 2 * inset ? size / 2 : Math.min(size - inset, Math.max(inset, at));
+  };
+  const atX = within(midX * view.scale + view.x, ((maxX - minX) / 2) * scale, width);
+  const atY = within(midY * view.scale + view.y, ((maxY - minY) / 2) * scale, height);
+  return { scale, x: atX - midX * scale, y: atY - midY * scale };
 }
 
 /** How wide the ball a fresh map opens from is, in px on the screen: 96 up to 144 nodes, growing with the root of their count to 160. */

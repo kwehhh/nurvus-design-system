@@ -396,12 +396,20 @@ test('nodeMapSwell: still at 0, never past its reach, slow, and nodes side by si
   assert.ok(Math.hypot(ocean.x, ocean.y) <= 8 + 1e-9);
 });
 
-test('nodeMapDotSize: 8 as it was; by links from 8 to 16 at 8 links, never more', () => {
-  assert.equal(nodeMapDotSize(5), 8);
-  assert.equal(nodeMapDotSize(0, true), 8);
-  assert.equal(nodeMapDotSize(8, true), 16);
-  assert.equal(nodeMapDotSize(40, true), 16);
-  assert.ok(nodeMapDotSize(2, true) > 8 && nodeMapDotSize(2, true) < nodeMapDotSize(4, true));
+test('nodeMapDotSize: as it comes by links from 4 to 24 at 16 links, never more; false, every dot is 8', () => {
+  assert.equal(nodeMapDotSize(5, false), 8);
+  assert.equal(nodeMapDotSize(40, false), 8);
+  assert.equal(nodeMapDotSize(0), 4);
+  assert.equal(nodeMapDotSize(0, true), 4);
+  assert.equal(nodeMapDotSize(16), 24);
+  assert.equal(nodeMapDotSize(16, true), 24);
+  assert.equal(nodeMapDotSize(40, true), 24);
+  // By the root: 4 links are half way.
+  assert.equal(nodeMapDotSize(4, true), 14);
+  assert.ok(nodeMapDotSize(2, true) > 4 && nodeMapDotSize(2, true) < nodeMapDotSize(4, true));
+  assert.deepEqual([NODE_MAP.dotMin, NODE_MAP.dotMax, NODE_MAP.dotLinks, NODE_MAP.dot], [4, 24, 16, 8]);
+  // The smallest dot is still a 24 target with a mouse and 44 under a finger: the reach is from its middle.
+  assert.ok(2 * NODE_MAP.reach >= 24 && 2 * NODE_MAP.reachTouch >= 44);
 });
 
 test('nodeMapDotSize with sizes given: from and to, how many links reach the largest, by the root or evenly; what is left out is as it comes', () => {
@@ -414,9 +422,9 @@ test('nodeMapDotSize with sizes given: from and to, how many links reach the lar
   assert.equal(nodeMapDotSize(4, { ...wide, curve: 'line' }), 9);
   // The first link counts for more by the root than evenly.
   assert.ok(nodeMapDotSize(1, wide) > nodeMapDotSize(1, { ...wide, curve: 'line' }));
-  assert.equal(nodeMapDotSize(8, {}), 16);
-  assert.equal(nodeMapDotSize(8, { to: 32 }), 32);
-  assert.equal(nodeMapDotSize(0, { to: 32 }), 8);
+  assert.equal(nodeMapDotSize(16, {}), 24);
+  assert.equal(nodeMapDotSize(16, { to: 32 }), 32);
+  assert.equal(nodeMapDotSize(0, { to: 32 }), 4);
   // Never smaller at more links, and a "to" under "from" is "from".
   let was = 0;
   for (let links = 0; links <= 20; links += 1) { const size = nodeMapDotSize(links, wide); assert.ok(size >= was); was = size; }
@@ -494,10 +502,6 @@ test('nodeMapClusters: nodes in one square are one body at their middle; every n
   assert.equal(c.x[0], 5);
   assert.equal(c.y[0], 4);
   assert.equal(c.x[2], 200);
-  // On its lead and not at the middle, when asked: the same bodies, each where its first node is.
-  const led = nodeMapClusters(x, y, 6, 24, undefined, 'lead');
-  assert.deepEqual([...led.of], [...c.of]);
-  assert.deepEqual([led.x[0], led.y[0], led.x[1], led.y[1], led.x[2]], [1, 1, 60, 60, 200]);
   // The lead is the first in the order given.
   assert.deepEqual([...nodeMapClusters(x, y, 6, 24, [2, 1, 0, 4, 3, 5]).lead], [2, 4, 5]);
   const none = nodeMapClusters(x, y, 6, 0);
@@ -548,18 +552,61 @@ test('a body\'s size and number: 16 across for 2, bigger with more, 28 at the mo
   assert.equal(nodeMapClusterCount(2000), '999+');
 });
 
-test('nodeMapOpenCluster: a pressed body is brought to the middle at the first zoom where its nodes come apart', () => {
-  const x = [100, 108, 104, 400];
-  const y = [50, 50, 56, 400];
-  const view = { scale: 0.5, x: 300, y: 200 };
-  const from = nodeMapClusters(x, y, 4, nodeMapClusterCell(nodeMapClusterStep(view.scale)));
-  assert.equal(from.size[from.of[0]], 3);
-  const to = nodeMapOpenCluster(x, y, [0, 1, 2], view, 800, 480);
-  assert.ok(to.scale > view.scale);
-  const after = nodeMapClusters(x, y, 4, nodeMapClusterCell(nodeMapClusterStep(to.scale, nodeMapClusterStep(view.scale))));
-  assert.ok(after.size[after.of[0]] < 3, 'the body has opened');
-  // Its nodes' middle is the stage's middle.
-  assert.ok(Math.abs(104 * to.scale + to.x - 400) < 1e-9 && Math.abs(53 * to.scale + to.y - 240) < 1e-9);
+test('nodeMapOpenCluster: a pressed body\'s nodes are the middle, zoomed only as far as it takes to tell them apart', () => {
+  // Two nodes 30 apart, in one square of the grid in use at 40% (48 wide), and each in its own at the next (24).
+  const x = [100, 130, 400];
+  const y = [50, 50, 400];
+  const view = { scale: 0.4, x: 300, y: 200 };
+  const step = nodeMapClusterStep(view.scale);
+  assert.equal(step, -1);
+  const from = nodeMapClusters(x, y, 3, nodeMapClusterCell(step));
+  assert.equal(from.size[from.of[0]], 2);
+  const to = nodeMapOpenCluster(x, y, [0, 1], view, 800, 480, NODE_MAP_LIMITS, step, NODE_MAP.clusterApart, 'middle');
+  // The next grid, just in use: 2^(0 - 0.5 + 0.1 + 0.02), 77%. (Round three went to 100%.)
+  assert.ok(Math.abs(to.scale - 2 ** -0.38) < 1e-9, String(to.scale));
+  assert.equal(nodeMapClusterStep(to.scale, step), 0);
+  const after = nodeMapClusters(x, y, 3, nodeMapClusterCell(nodeMapClusterStep(to.scale, step)));
+  assert.equal(after.size[after.of[0]], 1);
+  assert.equal(after.size[after.of[1]], 1);
+  // "middle": their middle is the stage's middle.
+  assert.ok(Math.abs(115 * to.scale + to.x - 400) < 1e-9 && Math.abs(50 * to.scale + to.y - 240) < 1e-9);
+  // As it comes ("place") their middle stays where it was on the stage: 115 * 0.4 + 300 = 346, 50 * 0.4 + 200 = 220.
+  const here = nodeMapOpenCluster(x, y, [0, 1], view, 800, 480, NODE_MAP_LIMITS, step);
+  assert.equal(here.scale, to.scale);
+  assert.ok(Math.abs(115 * here.scale + here.x - 346) < 1e-9 && Math.abs(50 * here.scale + here.y - 220) < 1e-9);
+  // A body at the stage's edge is brought 48 inside it, all of it: here its left node, then its top one.
+  const edge = nodeMapOpenCluster(x, y, [0, 1], { scale: 0.4, x: -40, y: -10 }, 800, 480, NODE_MAP_LIMITS, step);
+  assert.ok(Math.abs(100 * edge.scale + edge.x - NODE_MAP.clusterFit) < 1e-9, String(100 * edge.scale + edge.x));
+  assert.ok(Math.abs(50 * edge.scale + edge.y - NODE_MAP.clusterFit) < 1e-9);
+  // On a stage too small for that room they go to its middle.
+  const small = nodeMapOpenCluster(x, y, [0, 1], view, 100, 90, NODE_MAP_LIMITS, step);
+  assert.ok(Math.abs(115 * small.scale + small.x - 50) < 1e-9 && Math.abs(50 * small.scale + small.y - 45) < 1e-9);
+  // 30 * 0.77 is 23 on the screen: more than 16 apart, so no closer.
+  assert.ok(30 * to.scale >= NODE_MAP.clusterApart);
+
+  // Nearer each other, the grid alone would leave them 8 apart: the zoom goes on until they are 16 apart.
+  const near = nodeMapOpenCluster([20, 30], [50, 50], [0, 1], { scale: 0.4, x: 0, y: 0 }, 800, 480, NODE_MAP_LIMITS, -1);
+  assert.ok(Math.abs(10 * near.scale - NODE_MAP.clusterApart) < 1e-9, String(near.scale));
+  // With none asked for, the grid alone says; with more, further.
+  assert.ok(Math.abs(nodeMapOpenCluster([20, 30], [50, 50], [0, 1], { scale: 0.4, x: 0, y: 0 }, 800, 480, NODE_MAP_LIMITS, -1, 0).scale - 2 ** -0.38) < 1e-9);
+  assert.ok(Math.abs(10 * nodeMapOpenCluster([20, 30], [50, 50], [0, 1], { scale: 0.4, x: 0, y: 0 }, 800, 480, NODE_MAP_LIMITS, -1, 24).scale - 24) < 1e-9);
+  // That stops short of the full cards (300%, left at 276%): two nodes 2 apart are opened to under it, unless the grid needs more.
+  const tight = nodeMapOpenCluster([1, 3], [1, 1], [0, 1], { scale: 0.4, x: 0, y: 0 }, 800, 480, NODE_MAP_LIMITS, -1, 16);
+  assert.ok(tight.scale < 3 * (1 - 0.08) || nodeMapClusters([1, 3], [1, 1], 2, nodeMapClusterCell(nodeMapClusterStep(2.7, -1))).count === 1, String(tight.scale));
+
+  // Never further out than now.
+  assert.ok(nodeMapOpenCluster(x, y, [0, 1], { scale: 2, x: 0, y: 0 }, 800, 480, NODE_MAP_LIMITS, 1).scale >= 2);
+  assert.equal(nodeMapOpenCluster([0, 300, 600], [0, 0, 0], [0, 1, 2], { scale: 3.9, x: 0, y: 0 }, 800, 480, NODE_MAP_LIMITS, -3, 0).scale, 3.9);
+
+  // A body of many, wide: no further than shows them all with 48 round them, so it opens to smaller bodies.
+  const mx: number[] = []; const my: number[] = [];
+  for (let i = 0; i < 40; i += 1) { mx.push((i % 8) * 60 + (i % 3)); my.push(Math.floor(i / 8) * 60 + (i % 2)); }
+  const far = { scale: 0.05, x: 0, y: 0 };
+  const many = nodeMapOpenCluster(mx, my, mx.map((_, i) => i), far, 800, 480, NODE_MAP_LIMITS, nodeMapClusterStep(far.scale));
+  const wide = Math.max(...mx) - Math.min(...mx); const tall = Math.max(...my) - Math.min(...my);
+  assert.ok(wide * many.scale <= 800 - 2 * NODE_MAP.clusterFit + 1e-6 && tall * many.scale <= 480 - 2 * NODE_MAP.clusterFit + 1e-6);
+  assert.ok(many.scale > far.scale);
+
   // On one spot they can not come apart: the zoom stops at its limit.
   assert.equal(nodeMapOpenCluster([5, 5], [5, 5], [0, 1], view, 800, 480).scale, NODE_MAP_LIMITS.max);
   assert.deepEqual(nodeMapOpenCluster(x, y, [], view, 800, 480), view);
