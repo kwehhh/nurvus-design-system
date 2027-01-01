@@ -14,9 +14,13 @@ export interface TooltipProps extends ElementProps {
   shortcut?: string[];
   /** The tooltip's id: the control is described by it (aria-describedby). */
   id: string;
-  /** Below the control (default) or above it. It takes the other side where this one has no room in the window. */
-  placement?: 'bottom' | 'top';
-  /** Which edge it lines up with: centered (default), or the control's start or end edge. */
+  /**
+   * The side of the control it is on: below it (default), above it, or beside it at its left or its right (for a
+   * column of icon buttons, where one above or below would cover the next row). Left and right are the window's own
+   * sides, in right-to-left too. It takes the opposite side where this one has no room in the window.
+   */
+  placement?: 'bottom' | 'top' | 'left' | 'right';
+  /** Which edge it lines up with: centered (default), or the control's start or end edge. Beside the control (left or right) those are its top and bottom edges. */
   align?: 'center' | 'start' | 'end';
   /** How long the pointer must rest on the control before it shows, in ms. */
   delay?: number;

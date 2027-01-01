@@ -72,6 +72,12 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   icon alone beside them); one action drawn on a card (pointed at, focused, always under a finger, 44 to press, the
   title ending before it); a card's menu by keyboard, whole in the window at 320 and 1440, closed by a press elsewhere;
   the focus after an action moves or removes a card; a press on `after` never slides the row.
+- `stress/tooltip-beside.spec.mjs` (page `tooltip-beside.html`, the Respawn Tooltip): a column of three buttons at a
+  side of the window, each with a Tooltip at its `placement` left or right: 8 from the button's side and centred on
+  its height, `align` start and end with the top or the bottom edges level; at the window's top and foot it moves
+  along until it is 8 inside; it takes the opposite side only where the one asked for has no room; in a card that
+  clips and in a column with a transform it lands in the same place, whole; its way in comes across from the
+  button's side (none with less motion), and the pointer can cross the gap onto it.
 - `stress/card-strip.spec.mjs` (page `card-strip.html`, the Respawn CardStrip): 20 cards in a window 320 and 390
   wide, with and without `bleed`, left to right and right to left: the page stays as wide as the window, the first
   card on the content's line; one Tab stop whose arrow keys reach every card, each brought into view with its focus

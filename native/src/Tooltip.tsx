@@ -1,7 +1,7 @@
 import React from 'react';
 import { AccessibilityInfo, Animated, Easing, Platform, View, useWindowDimensions, type GestureResponderEvent, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import motion from './shared/motion.json';
-import { FLOATS, FLOAT_PADDING, floatFit } from './shared/floatFit';
+import { FLOATS, FLOAT_PADDING, floatBeside, floatFit } from './shared/floatFit';
 
 // Tooltip's own numbers for the rules every floating part keeps (shared/floatFit.ts).
 const TOOLTIP_GAP = FLOATS.tooltip.gap;
@@ -16,9 +16,16 @@ export interface TooltipProps {
   shortcut?: string[];
   /** The tooltip's id: the control is described by it (aria-describedby). */
   id: string;
-  /** Below the control (default) or above it. It takes the other side where this one has no room in the window. */
-  placement?: 'bottom' | 'top';
-  /** Which edge it lines up with: centered (default), or the control's start or end edge. Near a side of the window it moves in by itself, whichever this is. */
+  /**
+   * The side of the control it is on: below it (default), above it, or beside it at its left or its right (for a
+   * column of icon buttons, where one above or below would cover the next row). Left and right are the window's own
+   * sides, in right-to-left too. It takes the opposite side where this one has no room in the window.
+   */
+  placement?: 'bottom' | 'top' | 'left' | 'right';
+  /**
+   * Which edge it lines up with: centered (default), or the control's start or end edge. Beside the control (left or
+   * right) those are its top and bottom edges. Near a side of the window it moves in by itself, whichever this is.
+   */
   align?: 'center' | 'start' | 'end';
   /** How long the pointer must rest on the control before it shows, in ms. Keyboard focus, and a long press, show it at once. */
   delay?: number;
@@ -47,7 +54,8 @@ type Box = { x: number; y: number; width: number; height: number };
 // inside, corners 6, a soft shadow. It fades in and comes 4 out of its control (from nearer it, whichever side it is on) in 0.15s, and leaves the same way
 // (shared/motion.json, tooltip); at once with Reduce Motion. Where it goes is shared/floatFit.ts, the rules every floating part of NURVUS keeps:
 // along the screen's width it moves in to stay 8 inside (shift), and it takes the control's other side where the one
-// asked for has no room (flip).
+// asked for has no room (flip). Beside its control (left or right) the same rules are turned a quarter: it moves in
+// along the screen's height, flips between left and right, and comes out of its control across.
 /**
  * A short label for a control. On a phone it shows on a long press and stays a moment after the finger lifts (a
  * finger has no hover); a screen reader hears it as the control's hint. On the web (react-native-web) it is the
@@ -119,8 +127,8 @@ export default function Tooltip({ content, shortcut, id, placement = 'bottom', a
     { left: anchor.x, top: anchor.y, right: anchor.x + anchor.width, bottom: anchor.y + anchor.height },
     size.width, size.height, screen.width, screen.height, { ...FLOATS.tooltip, side: placement, align },
   );
-  const at = fit ? fit.left : 0;
   const side = fit ? fit.side : placement;
+  const beside = floatBeside(side);
 
   const child = children as React.ReactElement<Record<string, unknown>>;
   const own = child.props;
@@ -143,18 +151,30 @@ export default function Tooltip({ content, shortcut, id, placement = 'bottom', a
     onBlur: hide,
   } as object : null;
 
-  // Counted from the window's own corner: under the control, or over it, with the gap between them inside the
-  // bubble's box (a bridge), so a pointer can cross onto it.
-  const top = !fits ? 0 : side === 'top' ? anchor.y - size.height - TOOLTIP_GAP : anchor.y + anchor.height;
+  // Counted from the window's own corner: under the control, or over it, or at its left or right, with the gap between
+  // them inside the bubble's box (a bridge), so a pointer can cross onto it. The box starts at the control's own edge
+  // where the gap is its first part (under the control, at its right).
+  const top = !fit ? 0 : side === 'bottom' ? fit.top - TOOLTIP_GAP : fit.top;
+  const at = !fit ? 0 : side === 'right' ? fit.left - TOOLTIP_GAP : fit.left;
+  const bridge = side === 'top' ? { paddingBottom: TOOLTIP_GAP } : side === 'left' ? { paddingRight: TOOLTIP_GAP } : side === 'right' ? { paddingLeft: TOOLTIP_GAP } : { paddingTop: TOOLTIP_GAP };
+  // It comes 4 out of its control, from nearer it: down from over it, up from under it, across from beside it.
+  const from = side === 'top' || side === 'left' ? -SHOW.from.translatePx : SHOW.from.translatePx;
+  const slide = shown.interpolate({ inputRange: [0, 1], outputRange: [from, 0] });
   return (
     <View ref={ root } testID="nurvus-tooltip" style={ [{ alignSelf: 'flex-start' }, web ? { display: 'inline-flex' } as unknown as ViewStyle : null, style] } { ...pointer }>
       { control }
       <OnTop visible={ mounted && !disabled } keep onDismiss={ hide }>
         <Animated.View
-          onLayout={ (event: LayoutChangeEvent) => { const { width, height } = event.nativeEvent.layout; setSize((was) => (was && was.width === width && was.height === height - TOOLTIP_GAP ? was : { width, height: height - TOOLTIP_GAP })); } }
+          onLayout={ (event: LayoutChangeEvent) => {
+            // The bubble's own size: the bridge (the gap, inside this box) taken off the way it lies.
+            const { layout } = event.nativeEvent;
+            const width = layout.width - (beside ? TOOLTIP_GAP : 0);
+            const height = layout.height - (beside ? 0 : TOOLTIP_GAP);
+            setSize((was) => (was && was.width === width && was.height === height ? was : { width, height }));
+          } }
           style={ [
-            side === 'top' ? { paddingBottom: TOOLTIP_GAP } : { paddingTop: TOOLTIP_GAP },
-            { position: 'absolute', left: at, top, maxWidth: screen.width - TOOLTIP_PADDING * 2, opacity: fits ? shown : 0, transform: [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [side === 'top' ? -SHOW.from.translatePx : SHOW.from.translatePx, 0] }) }], pointerEvents: open ? 'auto' : 'none' },
+            bridge,
+            { position: 'absolute', left: at, top, maxWidth: screen.width - TOOLTIP_PADDING * 2 + (beside ? TOOLTIP_GAP : 0), opacity: fits ? shown : 0, transform: [beside ? { translateX: slide } : { translateY: slide }], pointerEvents: open ? 'auto' : 'none' },
           ] as never }
         >
           <TooltipBubble shortcut={ shortcut } testID="nurvus-tooltip-bubble" role="tooltip" nativeID={ id }>{ content }</TooltipBubble>

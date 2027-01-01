@@ -35,6 +35,78 @@ import { Button, Layout, Tooltip } from '@nurvus/ui';
 
 Screen readers hear both lines, one after the other, after the control's name: "Remind, button. Remind Patty now. Hold, or press ↓, to add a note."
 
+### Beside a Control
+With `placement="right"` or `placement="left"` the tooltip is beside its control, 8 from that side, centred on the control's height. For a column of icon buttons, such as a narrow sidebar: a tooltip under or over one button would cover the next button's row, and beside the column it covers none. Left and right are the window's own sides, in right-to-left too: a sidebar that changes sides with the reading direction passes the other one. `align="start"` puts the tops of the control and the tooltip level, and `align="end"` their bottom edges.
+
+The window is still its only bound, by the same two rules turned a quarter. Where it would pass the top or the foot of the window it moves along until it ends 8 inside, and where the side asked for has no room for it, 8 from that side of the window, and the opposite side has more, it takes the opposite side. It never goes above or below instead, and a box that clips its contents does not cut it. It slides 4 out of its control, across, as one under a control slides 4 down, and not at all when the device asks for less motion. Point at each button in the first column, or Tab down it; the second column's tooltips are at its left.
+```jsx
+import { Button, Icon, Layout, Tooltip } from '@nurvus/ui';
+
+<Layout display="flex" style={ { padding: '8px 0', maxWidth: '20rem', justifyContent: 'space-between' } }>
+  <Layout display="flex" flexDirection="column" itemSpacing={ 4 }>
+    <Tooltip id="tip-side-home" content="Home" shortcut={ ['G', 'H'] } placement="right">
+      <Button size="small" type="ghost" aria-label="Home"><Icon name="home" /></Button>
+    </Tooltip>
+    <Tooltip id="tip-side-search" content="Search" shortcut={ ['/'] } placement="right">
+      <Button size="small" type="ghost" aria-label="Search"><Icon name="search" /></Button>
+    </Tooltip>
+    <Tooltip id="tip-side-folders" content="Folders" placement="right">
+      <Button size="small" type="ghost" aria-label="Folders"><Icon name="folder" /></Button>
+    </Tooltip>
+    <Tooltip id="tip-side-settings" content="Settings" placement="right">
+      <Button size="small" type="ghost" aria-label="Settings"><Icon name="settings" /></Button>
+    </Tooltip>
+  </Layout>
+  <Layout display="flex" flexDirection="column" itemSpacing={ 4 }>
+    <Tooltip id="tip-side-share" content="Share a link" placement="left">
+      <Button size="small" type="ghost" aria-label="Share"><Icon name="share" /></Button>
+    </Tooltip>
+    <Tooltip id="tip-side-remind" content={ <>Remind now<br />Hold to add a note</> } placement="left" align="start">
+      <Button size="small" type="ghost" aria-label="Remind"><Icon name="bell" /></Button>
+    </Tooltip>
+  </Layout>
+</Layout>
+```
+
+```js respawn
+import { Button, Icon, Layout, Tooltip } from '@nurvus/ui/respawn';
+
+const tip = (id, content, name, icon, more) => Tooltip({
+  id,
+  content,
+  placement: 'right',
+  ...more,
+  children: Button({ size: 'small', type: 'ghost', 'aria-label': name, children: Icon({ name: icon }) }),
+});
+
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  style: { padding: '8px 0', maxWidth: '20rem', justifyContent: 'space-between' },
+  children: [
+    Layout({
+      display: 'flex',
+      flexDirection: 'column',
+      itemSpacing: 4,
+      children: [
+        tip('tip-side-home', 'Home', 'Home', 'home', { shortcut: ['G', 'H'] }),
+        tip('tip-side-search', 'Search', 'Search', 'search', { shortcut: ['/'] }),
+        tip('tip-side-folders', 'Folders', 'Folders', 'folder'),
+        tip('tip-side-settings', 'Settings', 'Settings', 'settings'),
+      ],
+    }),
+    Layout({
+      display: 'flex',
+      flexDirection: 'column',
+      itemSpacing: 4,
+      children: [
+        tip('tip-side-share', 'Share a link', 'Share', 'share', { placement: 'left' }),
+        tip('tip-side-remind', ['Remind now', { tag: 'br' }, 'Hold to add a note'], 'Remind', 'bell', { placement: 'left', align: 'start' }),
+      ],
+    }),
+  ],
+}));
+```
+
 ### Collisions
 A tooltip stays inside the window, by the rules every floating part keeps ([How Floating Parts Are Placed](#/Patterns/Grow%20from%20the%20button#floating-parts)). Two of them apply to it, and they need no prop:
 

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tooltip beside its control</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+<style>
+  body { margin: 0; }
+  /* A narrow sidebar: a column of buttons in a card fixed at one side of the window; ?at= says which (left, right),
+     ?down= where down it (top, middle, foot), ?box= what the column is: plain, moved (a transform, so "fixed" inside
+     it is fixed to the column), clip (the card clips what passes it), moved-clip (both). */
+  .card { position: fixed; width: 48px; padding: 8px; box-sizing: border-box; border: 1px solid #999; border-radius: 12px; }
+  .card.left { left: 0; } .card.right { right: 0; } .card.centre { left: calc(50% - 24px); }
+  .card.top { top: 0; } .card.middle { top: 200px; } .card.foot { bottom: 0; }
+  .card.clip { overflow: hidden; }
+  .column { display: flex; flex-direction: column; gap: 4px; }
+  .column.moved { transform: translateY(0); }
+</style>
+</head>
+<body>
+<div class="card" id="card"><div class="column" id="column"></div></div>
+<script src="/dist/respawn.js"></script>
+<script>
+  // Three buttons 32 square, one under the other, each with a Tooltip; the middle one's is on two lines.
+  const r = nurvusRespawn;
+  const q = new URLSearchParams(location.search);
+  const box = q.get('box') || 'plain';
+  const card = document.getElementById('card');
+  const column = document.getElementById('column');
+  card.classList.add(q.get('at') || 'left', q.get('down') || 'middle');
+  if (box === 'moved' || box === 'moved-clip') column.classList.add('moved');
+  if (box === 'clip' || box === 'moved-clip') card.classList.add('clip');
+  const words = ['Archive this note', ['Remove this note', { tag: 'br' }, 'Hold to remove them all'], 'Copy this note'];
+  words.forEach((content, i) => {
+    const button = r.spawn({ tag: 'button', id: `b${i}`, type: 'button', style: { width: '32px', height: '32px', padding: '0' }, children: String(i) });
+    column.appendChild(r.Tooltip({ id: `tip${i}`, content, delay: 0, placement: q.get('placement') || 'right', align: q.get('align') || 'center', children: button }));
+  });
+  const boxOf = (el) => { const b = el.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, width: b.width, height: b.height }; };
+  // What a test reads: the window, and each control's box with its bubble's.
+  window.read = () => ({
+    window: { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight },
+    page: { width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight },
+    tips: [...document.querySelectorAll('.tooltip')].map((tip) => {
+      const bubble = tip.querySelector('.tooltip-bubble');
+      const style = getComputedStyle(bubble);
+      const b = boxOf(bubble);
+      const top = document.elementFromPoint((b.left + b.right) / 2, (b.top + b.bottom) / 2);
+      return {
+        control: boxOf(tip.querySelector('button')), bubble: b, opacity: style.opacity, side: bubble.getAttribute('data-side'),
+        placement: tip.getAttribute('data-placement'), fromX: style.getPropertyValue('--tooltip-from-x').trim(), fromY: style.getPropertyValue('--tooltip-from').trim(),
+        transform: style.transform, transition: style.transitionDuration, onTop: !!top && bubble.contains(top),
+      };
+    }),
+  });
+</script>
+</body>
+</html>

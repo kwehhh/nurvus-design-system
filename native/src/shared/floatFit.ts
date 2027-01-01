@@ -5,6 +5,8 @@
 // src/float.ts; @nurvus/native's parts measure a phone's screen and ask the same ones (native/build.mjs copies this
 // file). There are three rules: shift (along the window's width), flip (to the other side of the control) and room
 // (cut to the side it took, where the part may be cut). A part passes only its own numbers (FLOATS below).
+// A part beside its control (the sides left and right, a Tooltip in a column of buttons) keeps the same rules turned
+// a quarter: it shifts along the window's height and flips between the control's left and its right.
 
 /** How near a window edge a floating part may come, in px (the padding of its collisions). */
 export const FLOAT_PADDING = 8;
@@ -12,7 +14,10 @@ export const FLOAT_PADDING = 8;
 /** The least height a floating part is cut to, in px: about three rows, so a list in a very short window can still be read. */
 export const FLOAT_MIN_ROOM = 120;
 
-export type FloatSide = 'bottom' | 'top';
+export type FloatSide = 'bottom' | 'top' | 'left' | 'right';
+
+/** Whether a side is beside the control (left or right) and not under or over it. */
+export const floatBeside = (side: FloatSide): boolean => side === 'left' || side === 'right';
 export type FloatAlign = 'start' | 'center' | 'end';
 
 /** A part's own numbers: all a part passes to be placed. */
@@ -21,9 +26,12 @@ export interface FloatRules {
   gap: number;
   /** How near a window edge it may come, in px. FLOAT_PADDING where left out. */
   padding?: number;
-  /** The side of the control it takes where there is room: under it (default) or above it. */
+  /** The side of the control it takes where there is room: under it (default), above it, or beside it at its left or its right. */
   side?: FloatSide;
-  /** Which edge of the control it lines up with: its start (default), its middle or its end. */
+  /**
+   * Which edge of the control it lines up with: its start (default), its middle or its end. Beside the control these
+   * are down its height: its top edge, its middle, its bottom edge.
+   */
   align?: FloatAlign;
   /** Whether it may be cut to the room on the side it took (it then scrolls). A part with nothing to scroll to, a tooltip, says false. */
   cut?: boolean;
@@ -50,14 +58,20 @@ export interface FloatBox { left: number; top: number; right: number; bottom: nu
 export interface FloatFit {
   /** The side of the control it takes. */
   side: FloatSide;
-  /** How far it moves along the window's width from where `align` puts it, in px. 0 where it fits. */
+  /**
+   * How far it moves along the window's width from where `align` puts it, in px. 0 where it fits. Beside the control
+   * (left or right) it is along the window's height.
+   */
   shift: number;
   /** Its left and top edges in the window, in px, the shift and the cut counted. */
   left: number;
   top: number;
   /** The widest it may be, in px, where it is wider than the window less the padding at each side; null where it fits. */
   width: number | null;
-  /** The tallest it may be, in px, where it is taller than the side it took and may be cut; null where it is not cut. */
+  /**
+   * The tallest it may be, in px, where it is taller than the side it took and may be cut; null where it is not cut.
+   * Beside the control the room is the window's height less the padding at each end.
+   */
   room: number | null;
 }
 
@@ -89,23 +103,28 @@ export const floatKeep = (left: number, width: number, from: number, to: number)
 /**
  * Flip: the side a floating part takes. The side asked for, unless it would pass that edge of the window (less
  * `padding`) and the other side has more room. `top` and `bottom` are the control's, `height` the floating part's.
+ * For left and right the same sum is asked across: the control's left and right, the part's width, the window's width.
  */
 export const floatSide = (
   side: FloatSide, top: number, bottom: number, height: number, windowHeight: number, gap: number, padding: number = FLOAT_PADDING,
 ): FloatSide => {
-  const room = { top: top - gap - padding, bottom: windowHeight - bottom - gap - padding };
-  const other = side === 'bottom' ? 'top' : 'bottom';
+  const before = top - gap - padding;
+  const after = windowHeight - bottom - gap - padding;
+  const room: Record<FloatSide, number> = { top: before, left: before, bottom: after, right: after };
+  const others: Record<FloatSide, FloatSide> = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
+  const other = others[side];
   return height > room[side] && room[other] > room[side] ? other : side;
 };
 
 /**
  * Room: the tallest a floating part may be on the side it took, in px, where it is taller than that side's room (never
- * under FLOAT_MIN_ROOM); null where it fits as it is.
+ * under FLOAT_MIN_ROOM); null where it fits as it is. Beside the control (left or right) nothing of the control is in
+ * its way down the window: its room is the window's height less `padding` at each end.
  */
 export const floatRoom = (
   side: FloatSide, top: number, bottom: number, height: number, windowHeight: number, gap: number, padding: number = FLOAT_PADDING,
 ): number | null => {
-  const room = side === 'top' ? top - gap - padding : windowHeight - bottom - gap - padding;
+  const room = floatBeside(side) ? windowHeight - padding * 2 : side === 'top' ? top - gap - padding : windowHeight - bottom - gap - padding;
   return height > room ? Math.max(room, FLOAT_MIN_ROOM) : null;
 };
 
@@ -119,7 +138,9 @@ export const floatWidth = (width: number, windowWidth: number, padding: number =
 
 /**
  * All three rules at once: where a floating part `width` by `height` goes beside the control at `control`, in a
- * window `windowWidth` by `windowHeight`, by the part's own `rules`.
+ * window `windowWidth` by `windowHeight`, by the part's own `rules`. Under or over the control it shifts along the
+ * window's width and flips between top and bottom; at its left or right it shifts along the window's height and flips
+ * between left and right. Either way the window is its only bound.
  */
 export const floatFit = (
   control: FloatBox, width: number, height: number, windowWidth: number, windowHeight: number, rules: FloatRules,
@@ -127,6 +148,15 @@ export const floatFit = (
   const { gap, padding = FLOAT_PADDING, side: asked = 'bottom', align = 'start', cut = false } = rules;
   const wide = floatWidth(width, windowWidth, padding);
   const across = wide === null ? width : wide;
+  if (floatBeside(asked)) {
+    const side = floatSide(asked, control.left, control.right, across, windowWidth, gap, padding);
+    const room = cut ? floatRoom(side, control.top, control.bottom, height, windowHeight, gap, padding) : null;
+    const tall = room === null ? height : room;
+    // Down the control's height: its top edge, its middle or its bottom edge, then moved in from the window's top or foot.
+    const from = floatStart(control.top, control.bottom, tall, align);
+    const shift = floatShift(from, tall, windowHeight, padding);
+    return { side, shift, left: side === 'left' ? control.left - gap - across : control.right + gap, top: from + shift, width: wide, room };
+  }
   const start = floatStart(control.left, control.right, across, align);
   const shift = floatShift(start, across, windowWidth, padding);
   const side = floatSide(asked, control.top, control.bottom, height, windowHeight, gap, padding);

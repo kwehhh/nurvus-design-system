@@ -95,7 +95,8 @@ $tooltip-gap: 0.5rem;
     bottom: auto;
     left: 0;
     translate: none;
-    transform: translate(0, var(--tooltip-from));
+    // Its slide, down or across: across only for one at its control's left or right (below).
+    transform: translate(var(--tooltip-from-x, 0px), var(--tooltip-from));
     // At rest it takes no room: shrunk to nothing into its own top left corner once it has left (the step comes
     // after the fade, so the way out is as it was). A hidden bubble still counts for how far a page can be slid, and
     // inside a box that moves (a transform makes "fixed" fixed to that box) it waited at that box's corner with its
@@ -108,6 +109,26 @@ $tooltip-gap: 0.5rem;
     scale: var(--nv-float-rest-scale, 0);
   }
   &[data-fixed="true"][data-open="true"] .tooltip-bubble[role="tooltip"] { transform: none; scale: var(--nv-float-open-scale, 1); }
+
+  // Beside its control (placement left or right, a Tooltip's own bubble only): where it is asked for, unless the placer
+  // flipped it to the other side (data-side on the bubble), and where the placer flipped one asked for the other side.
+  // The placer writes where it is; here it is only the slide, which comes out of the control across (4 nearer it, as
+  // one under a control starts 4 higher), and the bridge, which is over the gap at the control's side. Variables only,
+  // so the open rule above still takes the whole slide off.
+  &[data-fixed="true"][data-placement="left"] .tooltip-bubble[role="tooltip"]:not([data-side="right"]),
+  &[data-fixed="true"] .tooltip-bubble[role="tooltip"][data-side="left"] {
+    --tooltip-from: 0px;
+    --tooltip-from-x: #{-$tooltip-shift};
+
+    &::before { top: 0; bottom: 0; left: auto; right: -$tooltip-gap; width: $tooltip-gap; height: auto; }
+  }
+  &[data-fixed="true"][data-placement="right"] .tooltip-bubble[role="tooltip"]:not([data-side="left"]),
+  &[data-fixed="true"] .tooltip-bubble[role="tooltip"][data-side="right"] {
+    --tooltip-from: 0px;
+    --tooltip-from-x: #{$tooltip-shift};
+
+    &::before { top: 0; bottom: 0; left: -$tooltip-gap; right: auto; width: $tooltip-gap; height: auto; }
+  }
 
   // Key caps on the inverted background.
   .tooltip-bubble .kbd-key {

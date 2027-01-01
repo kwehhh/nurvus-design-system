@@ -199,3 +199,92 @@ test('fit: a part\'s own side and edge are asked for first', () => {
   const above = floatFit({ left: 600, top: 400, right: 640, bottom: 432 }, 94, 28, 1440, 900, { ...FLOATS.tooltip, side: 'top', align: 'end' });
   assert.deepEqual(above, { side: 'top', shift: 0, left: 546, top: 364, width: null, room: null });
 });
+
+// Beside the control (left and right): the same rules turned a quarter. A tooltip 94 by 28 and a control 32 square,
+// as in a column of icon buttons; a window 1440 by 900.
+const RIGHT = { ...FLOATS.tooltip, side: 'right' as const };
+const LEFT = { ...FLOATS.tooltip, side: 'left' as const };
+
+test('beside: at the right it starts 8 from the control\'s right edge, centred on its height', () => {
+  assert.deepEqual(floatFit({ left: 16, top: 300, right: 48, bottom: 332 }, 94, 28, 1440, 900, RIGHT), { side: 'right', shift: 0, left: 56, top: 302, width: null, room: null });
+});
+
+test('beside: at the left it ends 8 from the control\'s left edge, centred on its height', () => {
+  const fit = floatFit({ left: 1392, top: 300, right: 1424, bottom: 332 }, 94, 28, 1440, 900, LEFT);
+  assert.deepEqual(fit, { side: 'left', shift: 0, left: 1290, top: 302, width: null, room: null });
+  assert.equal(fit.left + 94 + 8, 1392);
+});
+
+test('beside: align start puts the top edges level, end the bottom edges, center the middles', () => {
+  // A control 48 tall, 300 to 348 down; a tooltip on two lines, 28 tall.
+  const control = { left: 16, top: 300, right: 48, bottom: 348 };
+  assert.equal(floatFit(control, 94, 28, 1440, 900, { ...RIGHT, align: 'start' }).top, 300);
+  assert.equal(floatFit(control, 94, 28, 1440, 900, { ...RIGHT, align: 'center' }).top, 310);
+  assert.equal(floatFit(control, 94, 28, 1440, 900, { ...RIGHT, align: 'end' }).top, 320);
+  assert.equal(floatFit(control, 94, 28, 1440, 900, { ...LEFT, align: 'end' }).top + 28, 348);
+  // It never changes how far across it is.
+  for (const align of ['start', 'center', 'end'] as const) assert.equal(floatFit(control, 94, 28, 1440, 900, { ...RIGHT, align }).left, 56);
+});
+
+test('beside: past the top of the window it moves down until it starts 8 inside', () => {
+  // A control 2 to 18 down (half under a header): a tooltip 28 tall centred on it would start at -4.
+  const fit = floatFit({ left: 16, top: 2, right: 48, bottom: 18 }, 94, 28, 1440, 900, RIGHT);
+  assert.deepEqual(fit, { side: 'right', shift: 12, left: 56, top: 8, width: null, room: null });
+});
+
+test('beside: past the foot of the window it moves up until it ends 8 inside', () => {
+  // A tooltip on two lines, 48 tall, beside a control 864 to 896 down: it would end at 904 of 900.
+  const fit = floatFit({ left: 16, top: 864, right: 48, bottom: 896 }, 94, 48, 1440, 900, RIGHT);
+  assert.deepEqual(fit, { side: 'right', shift: -12, left: 56, top: 844, width: null, room: null });
+  assert.equal(fit.top + 48, 900 - 8);
+});
+
+test('beside: the shift is the one every part keeps, asked down the window', () => {
+  assert.equal(floatFit({ left: 16, top: 864, right: 48, bottom: 896 }, 94, 48, 1440, 900, RIGHT).shift, floatShift(floatStart(864, 896, 48, 'center'), 48, 900));
+  // Taller than the window, it starts 8 from the top, so its first line shows.
+  assert.equal(floatFit({ left: 16, top: 100, right: 48, bottom: 132 }, 94, 400, 1440, 300, RIGHT).top, 8);
+});
+
+test('beside: the right has no room, the left has: it goes to the left', () => {
+  // A control 1392 to 1424 of 1440: 0 of room at its right (16 less the gap and the padding), a tooltip 94 wide.
+  const fit = floatFit({ left: 1392, top: 300, right: 1424, bottom: 332 }, 94, 28, 1440, 900, RIGHT);
+  assert.equal(fit.side, 'left');
+  assert.equal(fit.left, 1392 - 8 - 94);
+  assert.equal(fit.top, 302);
+});
+
+test('beside: the left has no room, the right has: it goes to the right', () => {
+  const fit = floatFit({ left: 16, top: 300, right: 48, bottom: 332 }, 94, 28, 1440, 900, LEFT);
+  assert.equal(fit.side, 'right');
+  assert.equal(fit.left, 56);
+});
+
+test('beside: it just fits, it stays (room is measured to the padding); no room on either side, it keeps the one with more', () => {
+  // 94 wide, 8 from the control and ending 8 inside a window 390 wide: the control ends at 280.
+  assert.equal(floatFit({ left: 248, top: 300, right: 280, bottom: 332 }, 94, 28, 390, 844, RIGHT).side, 'right');
+  assert.equal(floatFit({ left: 249, top: 300, right: 281, bottom: 332 }, 94, 28, 390, 844, RIGHT).side, 'left');
+  // A window 200 wide, a tooltip 180: neither side holds it. 84 at the control's left, 68 at its right.
+  assert.equal(floatFit({ left: 100, top: 300, right: 116, bottom: 316 }, 180, 28, 200, 844, RIGHT).side, 'left');
+  assert.equal(floatFit({ left: 100, top: 300, right: 116, bottom: 316 }, 180, 28, 200, 844, LEFT).side, 'left');
+  assert.equal(floatFit({ left: 60, top: 300, right: 76, bottom: 316 }, 180, 28, 200, 844, LEFT).side, 'right');
+});
+
+test('beside: it never takes the top or the bottom, and one under or over its control never goes beside it', () => {
+  // No room at either side, and a whole window above and below: still left or right.
+  assert.ok(['left', 'right'].includes(floatFit({ left: 100, top: 400, right: 116, bottom: 416 }, 180, 28, 200, 844, RIGHT).side));
+  // No room above or below, and a whole window at each side: still top or bottom.
+  assert.ok(['top', 'bottom'].includes(floatFit({ left: 600, top: 14, right: 632, bottom: 46 }, 94, 28, 1440, 70, FLOATS.tooltip).side));
+});
+
+test('beside: the flip is the one every part keeps, asked across the window', () => {
+  assert.equal(floatSide('right', 1392, 1424, 94, 1440, TOOLTIP_GAP), 'left');
+  assert.equal(floatSide('left', 16, 48, 94, 1440, TOOLTIP_GAP), 'right');
+  assert.equal(floatSide('right', 16, 48, 94, 1440, TOOLTIP_GAP), 'right');
+  assert.equal(floatSide('left', 1392, 1424, 94, 1440, TOOLTIP_GAP), 'left');
+});
+
+test('beside: a part that may be cut is cut to the window\'s height less 8 at each end, and starts 8 down', () => {
+  const list = floatFit({ left: 16, top: 150, right: 48, bottom: 190 }, 142, 400, 1440, 320, { ...FLOATS.times, side: 'right' });
+  assert.deepEqual(list, { side: 'right', shift: -142, left: 52, top: 8, width: null, room: 304 });
+  assert.equal(floatRoom('right', 150, 190, 200, 320, 4), null);
+});
