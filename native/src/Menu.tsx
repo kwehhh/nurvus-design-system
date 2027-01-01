@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Platform, Text as RNText, View, type GestureResponderEvent, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Platform, Text as RNText, View, type GestureResponderEvent, type LayoutChangeEvent, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import { Pressable } from './Reach';
 import Icon, { type IconName } from './Icon';
 import { ownMark } from './ownMark';
 import { seeThrough } from './color';
 import metrics from './shared/menuMetrics.json';
+import buttonMetrics from './shared/metrics.json';
+import { HoldRing, useHoldRing } from './HoldRing';
 import { groupId, isGroup, menuGroups, menuKind, menuOpenState, ownPageCounts, sectionId, type MenuSize } from './shared/menuState';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme, type NurvusFonts, type NurvusTheme } from './theme';
 import { touch } from './touch';
@@ -26,6 +28,15 @@ export interface MenuItem {
   onSelect?: (event: GestureResponderEvent) => void;
   /** Shows the item but stops it working (actions only). */
   disabled?: boolean;
+  /**
+   * A second action for the same row, when it is held `holdTime` (1 s): the long press. The ring a Button draws
+   * fills inside the row from 0.3 s, and letting go does not also call onNavigate or onSelect. A shortcut, never the
+   * only way: give the same action another way. Rows that are a link or a button; not a nested group's title or a
+   * disabled row. As @nurvus/ui's.
+   */
+  onHold?: () => void;
+  /** With onHold: how long to hold, in ms; 1000 (Button's metrics.json hold.time) unless set. */
+  holdTime?: number;
   /**
    * Actions: makes the item a choice, on or off, as a filter is ("In progress"). Screen readers hear a choice,
    * "checked" or "not checked"; a check marks the one on, at the row's end. Give it to every item of the group, true on one.
@@ -468,6 +479,30 @@ function rowIcon(icon: MenuItem['icon'], color: string, lineHeight: number): Rea
     : <View aria-hidden style={ { flexShrink: 0, height: 16, justifyContent: 'center', marginTop: (lineHeight - 16) / 2 } }>{ ownMark(icon, color) }</View>;
 }
 
+/**
+ * An item's hold on its row (onHold; the web's useHold.ts on a Menu row): Pressable's long press after holdTime, which
+ * also keeps the press that follows from running, and Button's ring, drawn inside the row (`ring`). Off (no onHold,
+ * or a disabled row): no props and no ring.
+ */
+function useRowHold(item: MenuItem, off: boolean) {
+  const holds = !!item.onHold && !off;
+  const holdFor = item.holdTime ?? buttonMetrics.hold.time;
+  const held = useHoldRing(holds, holdFor);
+  const [box, setBox] = useState<{ width: number; height: number } | null>(null);
+  return {
+    props: holds ? {
+      delayLongPress: holdFor,
+      onLongPress: () => { held.stop(); item.onHold?.(); },
+      onPressIn: () => held.start(),
+      onPressOut: () => held.stop(),
+      onLayout: (event: LayoutChangeEvent) => { const { width, height } = event.nativeEvent.layout; setBox({ width, height }); },
+    } : null,
+    ring: (radius: number, color: string) => (holds && held.shown && box
+      ? <HoldRing width={ box.width } height={ box.height } radius={ radius } color={ color } progress={ held.progress } out={ 0 } />
+      : null),
+  };
+}
+
 /** A row of navigation: a link (href) or a button (onSelect), its icon before the words. */
 function NavRow({ ctx, item, plain }: { ctx: NavContext; item: MenuItem; plain: boolean }) {
   const { look: themeLook } = useNurvusTheme();
@@ -478,9 +513,11 @@ function NavRow({ ctx, item, plain }: { ctx: NavContext; item: MenuItem; plain: 
   const padLeft = plain ? TITLE_IN : start ? START.words : rows.paddingStart;
   const onGuide = start && !plain;
   const a11y = item.href !== undefined ? { role: 'link' as const, ...currentPage(active) } : { role: 'button' as const, 'aria-disabled': item.disabled || undefined };
+  const hold = useRowHold(item, item.href === undefined && !!item.disabled);
   return (
     <Pressable
       { ...a11y }
+      { ...hold.props }
       disabled={ item.href === undefined && item.disabled }
       onPress={ (e) => {
         if (item.href !== undefined) onNavigate?.(item.href, e);
@@ -523,6 +560,7 @@ function NavRow({ ctx, item, plain }: { ctx: NavContext; item: MenuItem; plain: 
             <RNText style={ [{ fontSize: rows.fontSize, lineHeight: rows.lineHeight, ...face('sans', active ? '500' : '400', fonts), color: ink }, item.icon || end ? { flex: 1, minWidth: 0 } : null] }>{ item.label }</RNText>
             { /* The count at the row's end, as an action's; with showMeta="hover" (and a pointer), only pointed at or focused. */ }
             { end ? <RNText style={ { fontSize: rows.fontSize, lineHeight: rows.lineHeight, ...face('sans', '400', fonts), color: colors['text-muted'], fontVariant: ['tabular-nums'], opacity: metaOnHover && !hovered && !keyed ? 0 : 1 } }>{ item.meta }</RNText> : null }
+            { hold.ring(corner(rows.radius, themeLook), colors.accent) }
           </>
         );
       } }
@@ -597,9 +635,11 @@ function ActionRow({ item, rows, colors, fonts, metaOnHover }: { item: MenuItem;
   // A choice: the web's menuitemradio through react-native-web; a radio on a phone (its screen reader has no menu item radios).
   const role = (choice ? (Platform.OS === 'web' ? 'menuitemradio' : 'radio') : 'menuitem') as 'menuitem';
   const words: TextStyle = { fontSize: rows.fontSize, lineHeight: rows.lineHeight, ...face('sans', item.checked ? '500' : '400', fonts), color: off ? colors['text-subtle'] : colors.text };
+  const hold = useRowHold(item, off);
   return (
     <Pressable
       role={ role }
+      { ...hold.props }
       aria-checked={ choice ? !!item.checked : undefined }
       // Disabled, it stays in the list and in reach (as the web's aria-disabled row), so people still find it.
       disabled={ off }
@@ -633,6 +673,7 @@ function ActionRow({ item, rows, colors, fonts, metaOnHover }: { item: MenuItem;
                 { item.checked ? <Icon name="check" size={ 16 } color={ colors.accent } /> : null }
               </View>
             ) : null }
+            { hold.ring(corner(rows.radius, themeLook), colors.accent) }
           </>
         );
       } }
