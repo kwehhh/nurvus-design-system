@@ -179,15 +179,15 @@ function useReducedMotion(): boolean {
  * it: kept beside the component and not in its state, so a zoom does not render the map, nor the app's full cards,
  * once a frame.
  */
-interface ZoomStore { at: { scale: number; min: number; max: number }; tell: Set<() => void>; set: (scale: number, min: number, max: number) => void }
+interface ZoomStore { at: { scale: number; min: number; max: number; going: number }; tell: Set<() => void>; set: (scale: number, min: number, max: number, going: number) => void }
 function newZoomStore(): ZoomStore {
   const store: ZoomStore = {
-    at: { scale: 1, min: NODE_MAP_LIMITS.min, max: NODE_MAP_LIMITS.max },
+    at: { scale: 1, min: NODE_MAP_LIMITS.min, max: NODE_MAP_LIMITS.max, going: 1 },
     tell: new Set(),
-    set(scale, min, max) {
+    set(scale, min, max, going) {
       const was = store.at;
-      if (Math.abs(was.scale - scale) < 0.0005 && was.min === min && was.max === max) return;
-      store.at = { scale, min, max };
+      if (Math.abs(was.scale - scale) < 0.0005 && Math.abs(was.going - going) < 0.0005 && was.min === min && was.max === max) return;
+      store.at = { scale, min, max, going };
       store.tell.forEach((each) => each());
     },
   };
@@ -203,7 +203,11 @@ function useZoom(store: ZoomStore): ZoomStore['at'] {
   }, [store]);
   return at;
 }
-/** The bar's slider, in step with the zoom. */
+/**
+ * The bar's slider, in step with the zoom. While the map is on its way to where the slider asked, the thumb is where
+ * it was put (`going`), not where the map has got to: written back a step behind, it would leave the pointer, and the
+ * browser would then report the same place again at the pointer's next move.
+ */
 function ZoomSlide({ store, label, onZoom }: { store: ZoomStore; label: string; onZoom: (scale: number) => void }) {
   const at = useZoom(store);
   const limits = { min: at.min, max: at.max };
@@ -216,8 +220,8 @@ function ZoomSlide({ store, label, onZoom }: { store: ZoomStore; label: string; 
       min={ slide.min }
       max={ slide.max }
       step={ slide.step }
-      value={ nodeMapSliderAt(at.scale, limits) }
-      format={ () => nodeMapPercent(at.scale) }
+      value={ nodeMapSliderAt(at.going, limits) }
+      format={ () => nodeMapPercent(at.going) }
       onChange={ (value) => onZoom(nodeMapSliderScale(value, limits)) }
     />
   );
@@ -351,7 +355,7 @@ export default function NodeMap({
   const stageProps: NodeMapStageProps = {
     nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, controlsInset, dragSelect, openOn, unravel, unravelKey, focus: only ? shown : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held, selected: selectedIds, hints: !!hints, hintsAlign,
     onFocus: (ids, why) => { if (latest.current.focus === undefined) setOwnFocus(ids); latest.current.onFocusChange?.(ids, why); },
-    onZoom: (scale, limits) => zoomStore.current?.set(scale, limits.min, limits.max),
+    onZoom: (scale, limits, _fit, going) => zoomStore.current?.set(scale, limits.min, limits.max, going),
     onPress: (id, by, rect) => {
       if (id === null) { setOpen(null); return; }
       if (latest.current.panel) setOpen((was) => (was && was.id === id ? null : { id, by }));
@@ -513,7 +517,7 @@ export default function NodeMap({
             <Tooltip id={ `${made.current}-out` } content={ zoomOutLabel } placement="top">
               <Button htmlType="button" type="ghost" tone="muted" size="small" icon="zoom-out" aria-label={ zoomOutLabel } onClick={ () => stage.current?.zoom(-1) } />
             </Tooltip>
-            { zoomSlider ? <ZoomSlide store={ zoomStore.current } label={ zoomLabel } onZoom={ (scale) => stage.current?.zoomTo(scale) } /> : null }
+            { zoomSlider ? <ZoomSlide store={ zoomStore.current } label={ zoomLabel } onZoom={ (scale) => { const store = zoomStore.current; if (store) store.set(store.at.scale, store.at.min, store.at.max, scale); stage.current?.zoomTo(scale); } } /> : null }
             <Tooltip id={ `${made.current}-in` } content={ zoomInLabel } placement="top">
               <Button htmlType="button" type="ghost" tone="muted" size="small" icon="zoom-in" aria-label={ zoomInLabel } onClick={ () => stage.current?.zoom(1) } />
             </Tooltip>

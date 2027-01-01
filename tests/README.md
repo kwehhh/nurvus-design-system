@@ -88,7 +88,11 @@ The measurements go in the report beside each test (`longest: frame … ms, time
 - `stress/node-map.spec.mjs`, round eleven: with `trail` false the bar inside an island, and on a node of it, holds
   no Show All, no chevron and no name and is the width it is with every island shown, Escape still steps back out
   and what is shown is still said; changed on a map that is up it leaves the map inside its island; the React part
-  the same. As it comes the bar grows with the trail, which is what the check must see.
+  the same. As it comes the bar grows with the trail, which is what the check must see. A steady drag of the zoom
+  slider from 100% to 400% (a move every 16 ms, read every frame, React with an app's full cards and Respawn): the
+  zoom moves in every frame (no stalls, no jumps), the thumb is never behind where it was put, and each place of it
+  is reported once. Before: an ease begun again at every place stood still in half the frames, and the thumb,
+  written back behind the pointer, made the browser report each place four times.
 - `stress/node-map.spec.mjs`, round nine (pages `node-map.html` and `node-map-react.html`): Tab puts the keyboard on
   a node at once with the accent's ring drawn round it (read from the canvas), the stage has no ring in any state, a
   press draws none, and the live line names the node, its island and what Enter does; a full card that is active and

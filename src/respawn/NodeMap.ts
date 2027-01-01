@@ -228,7 +228,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
   const said = { pause: '', fit: '', all: '', back: '' };
   // Only these are shown, when the app gives no `focus` of its own; the zoom as the stage last told it; what was last said of what is shown.
   let ownFocus: string[] | null = null;
-  let zoomAt = { scale: 1, min: NODE_MAP_LIMITS.min, max: NODE_MAP_LIMITS.max };
+  let zoomAt = { scale: 1, min: NODE_MAP_LIMITS.min, max: NODE_MAP_LIMITS.max, going: 1 };
   let shownSaid: string | null = null;
   const still = reducedQuery();
 
@@ -279,9 +279,10 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
   function syncZoom(): void {
     const limits = { min: zoomAt.min, max: zoomAt.max };
     const range = nodeMapSliderRange(limits);
-    const at = nodeMapSliderAt(zoomAt.scale, limits);
-    const text = nodeMapPercent(zoomAt.scale);
-    if (zoomSaid) zoomSaid.textContent = text;
+    // The thumb is where the slider was put while the map is on its way there (`going`); the percent is the map's own zoom.
+    const at = nodeMapSliderAt(zoomAt.going, limits);
+    const text = nodeMapPercent(zoomAt.going);
+    if (zoomSaid) zoomSaid.textContent = nodeMapPercent(zoomAt.scale);
     const slide = zoomSlider ? zoomSlider.querySelector<HTMLInputElement>('.slider-input') : null;
     if (slide && zoomSlider) {
       if (slide.min !== String(range.min)) slide.min = String(range.min);
@@ -302,7 +303,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     return {
       nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, controlsInset, dragSelect, selected: now.selectedIds, hints: !!now.hints, hintsAlign: now.hintsAlign || NODE_MAP.hintsAlign, onTip: showTip, openOn, unravel, unravelKey, focus: shown.only ? shown.ids : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!now.renderNode, places, seed, wheelNeedsKey, paused,
       onFocus: (ids, why) => { if (now.focus === undefined) { ownFocus = ids; dress(); stage?.update(stageProps()); } now.onFocusChange?.(ids, why); },
-      onZoom: (scale, limits) => { zoomAt = { scale, min: limits.min, max: limits.max }; syncZoom(); },
+      onZoom: (scale, limits, _fit, going) => { zoomAt = { scale, min: limits.min, max: limits.max, going }; syncZoom(); },
       held: open ? open.id : null,
       onPress: (id, by, rect) => {
         if (id === null) { if (open) setOpen(null); return; }
@@ -468,7 +469,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     showAll = Button({ htmlType: 'button', type: 'ghost', size: 'small', children: showAllLabel, onClick: () => toFocus(null, 'all') });
     pause = Button({ htmlType: 'button', type: 'ghost', size: 'small', children: pauseLabel, onClick: () => { paused = !paused; dress(); stage?.update(stageProps()); } });
     fit = Button({ htmlType: 'button', type: 'ghost', size: 'small', children: fitLabel, onClick: () => stage?.fit() });
-    zoomAt = { scale: 1, min: NODE_MAP_LIMITS.min, max: NODE_MAP_LIMITS.max };
+    zoomAt = { scale: 1, min: NODE_MAP_LIMITS.min, max: NODE_MAP_LIMITS.max, going: 1 };
     const firstRange = nodeMapSliderRange(NODE_MAP_LIMITS);
     zoomSlider = withSlider ? Slider({
       className: 'node-map-zoom', label: zoomLabel, hideLabel: true, min: firstRange.min, max: firstRange.max, step: firstRange.step, value: nodeMapSliderAt(1, NODE_MAP_LIMITS),

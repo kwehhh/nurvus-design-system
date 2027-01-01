@@ -85,8 +85,12 @@ export interface NodeMapStageProps {
   focusControl?: boolean;
   /** That control's word. "Focus" if left out. */
   focusControlLabel?: string;
-  /** The zoom has changed: the scale, its limits, and whether the map is at Fit. For the slider. */
-  onZoom?: (scale: number, limits: { min: number; max: number }, fit: boolean) => void;
+  /**
+   * The zoom has changed: the scale, its limits, whether the map is at Fit, and `going`: the zoom the slider last asked
+   * for while the map is on its way there (the scale itself otherwise). For the bar: its slider shows `going`, so the
+   * thumb stays where the pointer has it, and its percent the scale.
+   */
+  onZoom?: (scale: number, limits: { min: number; max: number }, fit: boolean, going: number) => void;
   /** A dot grows with its links, 4 to 24 at 16 links, if left out or true; the sizes to use; false: every dot is 8. */
   sizeByLinks?: boolean | NodeMapDotSizes;
   /** The app draws full cards (renderNode): the closest level is on. */
@@ -256,7 +260,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   let settlingSaid = false;
   let tween: { from: NodeMapView; to: NodeMapView; at: number; ms: number; kind?: NodeMapGlide } | null = null;
   // The wheel's zoom: where it is going, and the point of the map that stays under the pointer on the way.
-  let zoomTo: { scale: number; px: number; py: number; mx: number; my: number } | null = null;
+  // `slide`: asked for by the slider, which is told where it is going (onZoom's `going`) and follows over its own time.
+  let zoomTo: { scale: number; px: number; py: number; mx: number; my: number; slide?: boolean } | null = null;
   let hinted = false;
   let dead = false;
   // The timer for the slice between two frames while the map settles; -1 once it has run and the frame has yet to see it.
@@ -1473,8 +1478,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     say('data-ring', focusShown && focus >= 0 && focus < n ? layout.ids[focus] : '');
     // For the slider: the zoom, its limits, and whether this is Fit.
     const lim = limits();
-    const zoomNow = `${Math.round(view.scale * 1000)}|${lim.min}|${lim.max}|${fitted ? 1 : 0}`;
-    if (zoomNow !== zoomSaid) { zoomSaid = zoomNow; props.onZoom?.(view.scale, lim, fitted); }
+    const going = zoomTo && zoomTo.slide ? zoomTo.scale : view.scale;
+    const zoomNow = `${Math.round(view.scale * 1000)}|${lim.min}|${lim.max}|${fitted ? 1 : 0}|${Math.round(going * 1000)}`;
+    if (zoomNow !== zoomSaid) { zoomSaid = zoomNow; props.onZoom?.(view.scale, lim, fitted, going); }
   }
 
   /** One look fades into the next: each mix goes to where the level has it, over NODE_MAP.levelFadeMs. True while any is on its way. */
@@ -1569,8 +1575,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       titlesDirty = true;
     }
     if (zoomTo) {
-      // The wheel's zoom follows where the wheel has asked for, so a mouse wheel's notches are one smooth move.
-      let scale = Math.exp(nodeMapFollow(Math.log(view.scale), Math.log(zoomTo.scale), ms || 16, NODE_MAP.wheelEase));
+      // The wheel's zoom follows where the wheel has asked for, so a mouse wheel's notches are one smooth move. The
+      // slider's does the same: each new place of its thumb only moves where the zoom is going, and nothing starts again.
+      let scale = Math.exp(nodeMapFollow(Math.log(view.scale), Math.log(zoomTo.scale), ms || 16, zoomTo.slide ? NODE_MAP.slideEase : NODE_MAP.wheelEase));
       const there = Math.abs(scale / zoomTo.scale - 1) < 0.002;
       if (there) scale = zoomTo.scale;
       view = { scale, x: zoomTo.px - zoomTo.mx * scale, y: zoomTo.py - zoomTo.my * scale };
@@ -2389,11 +2396,24 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       props.onMove?.('view');
     },
     zoomTo(scale: number): void {
-      const from = tween ? tween.to : view;
-      const about = focusShown && focus >= 0 ? { x: ax[focus] * from.scale + from.x, y: ay[focus] * from.scale + from.y } : { x: width / 2, y: height / 2 };
+      // The slider: the zoom follows where its thumb is, as it follows the wheel. Each place of the thumb only moves
+      // where the zoom is going; an ease begun again at every one would stop and start all the way along a drag.
+      const about = focusShown && focus >= 0 ? { x: ax[focus] * view.scale + view.x, y: ay[focus] * view.scale + view.y } : { x: width / 2, y: height / 2 };
+      // The bar is told again at the next picture, whatever comes of this: its slider may already show what was asked.
+      zoomSaid = '';
+      dirty = true;
+      wake();
       if (zoomAsked(scale, about.x, about.y)) return;
-      moved(nodeMapZoomAt(from, scale, about.x, about.y, limits()), true, NODE_MAP.easeMs);
+      const lim = limits();
+      const to = Math.min(Math.max(scale, lim.min), lim.max);
+      if (reduced()) { moved(nodeMapZoomAt(view, to, about.x, about.y, lim)); props.onMove?.('view'); return; }
+      arriving = null;
+      fitted = false;
+      tween = null;
+      zoomTo = { scale: to, px: about.x, py: about.y, mx: (about.x - view.x) / view.scale, my: (about.y - view.y) / view.scale, slide: true };
+      dirty = true;
       props.onMove?.('view');
+      wake();
     },
     replay(): void {
       if (props.unravel === false || reduced() || n < 2) return;

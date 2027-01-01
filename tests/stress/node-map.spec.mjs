@@ -1141,12 +1141,12 @@ test('the zoom slider: between - and +, in step with the zoom, moved by the keys
   expect(at.slider.said, 'the percent is the zoom').toBe(`${at.zoom}%`);
   expect(at.slider.text).toBe(`${at.zoom}%`);
   expect(Math.abs(at.slider.value - Math.log2(at.zoom / 100) * 10), 'the slider is where the zoom is').toBeLessThanOrEqual(0.6);
-  // The keys move it a tenth of a doubling.
+  // The keys move it a step: a fortieth of a doubling (the slider's step, 0.25 of a tenth).
   await page.locator('.node-map-zoom .slider-input').focus();
   await page.keyboard.press('ArrowRight');
-  await page.waitForFunction((v) => window.read().slider.value === v && !window.read().running, at.slider.value + 1);
+  await page.waitForFunction((v) => window.read().slider.value === v && !window.read().running, at.slider.value + 0.25);
   const up = await read(page);
-  expect(Math.abs(up.zoom - 100 * 2 ** ((at.slider.value + 1) / 10)), `${at.zoom}% to ${up.zoom}%`).toBeLessThanOrEqual(1);
+  expect(Math.abs(up.zoom - 100 * 2 ** ((at.slider.value + 0.25) / 10)), `${at.zoom}% to ${up.zoom}%`).toBeLessThanOrEqual(1);
   expect(up.slider.said).toBe(`${up.zoom}%`);
   // + and Fit move the slider.
   await page.locator('.node-map-controls button[aria-label="Zoom In"]').click();
@@ -2309,3 +2309,77 @@ test('trail false: inside an island the bar says nothing of where the map is and
   await page.waitForFunction(() => window.read().nodes === 19 && !window.read().running);
   note(info, 'measured', `trail false: the bar ${wide} wide with every island, inside one and on a node; as it comes ${grown.controls[2] - grown.controls[0]} inside an island; React ${r0.bar} and ${r1.bar}`);
 });
+
+/**
+ * A steady drag of the zoom slider from 100% to the end of its track, a move every 16 ms, read every frame: the zoom
+ * (from where two notes are drawn), the thumb's own value, and each `input` the slider fires.
+ */
+async function steadySlide(page, ids, secs = 1.5) {
+  await page.evaluate(([a, b]) => {
+    const stage = document.querySelector('.node-map-stage');
+    const input = document.querySelector('.node-map-zoom .slider-input');
+    window.rec = { on: false, frames: [], inputs: [] };
+    const scale = () => { const p = stage.nodeMapSpot(a); const q = stage.nodeMapSpot(b); return Math.hypot(p[0] - q[0], p[1] - q[1]) / Math.hypot(p[2] - q[2], p[3] - q[3]); };
+    const loop = (t) => { if (window.rec.on) window.rec.frames.push({ t, s: scale(), v: Number(input.value) }); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    input.addEventListener('input', () => { if (window.rec.on) window.rec.inputs.push({ t: performance.now(), v: Number(input.value) }); }, true);
+  }, ids);
+  const s = await page.evaluate(() => { const i = document.querySelector('.node-map-zoom .slider-input'); const b = i.getBoundingClientRect(); return { min: Number(i.min), max: Number(i.max), left: b.left, right: b.right, y: b.top + b.height / 2 }; });
+  const xOf = (v) => s.left + 8 + ((v - s.min) / (s.max - s.min)) * (s.right - s.left - 16);
+  // A press well away from the thumb first (a press on the thumb itself moves nothing), then the press at 100%.
+  await page.mouse.click(xOf(s.min + 6), s.y);
+  await page.waitForTimeout(400);
+  await page.mouse.move(xOf(0), s.y);
+  await page.mouse.down();
+  await page.waitForTimeout(500);
+  await page.evaluate(() => { window.rec.on = true; });
+  const n = Math.round(secs * 60);
+  const began = Date.now();
+  for (let i = 1; i <= n; i += 1) {
+    const wait = began + (i * 1000) / 60 - Date.now();
+    if (wait > 0) await page.waitForTimeout(wait);
+    await page.mouse.move(xOf(0) + ((xOf(s.max) + 2 - xOf(0)) * i) / n, s.y);
+  }
+  await page.waitForTimeout(500);
+  const rec = await page.evaluate(() => { window.rec.on = false; return window.rec; });
+  await page.mouse.up();
+  const first = rec.inputs[0].t; const last = rec.inputs.at(-1).t;
+  const during = rec.frames.filter((f) => f.t >= first && f.t <= last + 20);
+  const steps = [];
+  for (let i = 1; i < during.length; i += 1) steps.push(Math.log2(during[i].s) - Math.log2(during[i - 1].s));
+  const mean = steps.reduce((a, b) => a + b, 0) / steps.length;
+  // A stall: a frame in which the zoom moved under a fifth of its mean step. A jump: over twice it.
+  const stalls = steps.filter((d) => Math.abs(d) < Math.abs(mean) / 5).length;
+  const jumps = steps.filter((d) => Math.abs(d) > 2 * Math.abs(mean)).length;
+  // The thumb behind the pointer: frames in which the slider's value is under what the slider last reported.
+  const asked = (t) => { let v = null; for (const e of rec.inputs) { if (e.t <= t) v = e.v; else break; } return v; };
+  const behind = during.filter((f) => { const v = asked(f.t); return v !== null && f.v < v - 0.001; }).length;
+  const end = rec.frames.at(-1).s;
+  const there = rec.frames.find((f) => f.t >= last && Math.abs(f.s / end - 1) < 0.01);
+  return { inputs: rec.inputs.length, places: new Set(rec.inputs.map((e) => e.v)).size, frames: during.length, stalls, jumps, behind, from: during[0].s, to: end, settle: there ? Math.round(there.t - last) : null, max: s.max };
+}
+
+for (const kind of ['React, an app\'s full cards', 'Respawn']) {
+  test(`${kind}: a steady drag of the zoom slider moves the zoom every frame, as the wheel does: no frame stands still, the thumb stays with the pointer, and each place of it is reported once`, async ({ page, isMobile }, info) => {
+    test.skip(isMobile, 'a map under 480 wide draws no slider');
+    await page.setViewportSize({ width: 1440, height: 820 });
+    if (kind === 'Respawn') await quiet(page, 'defaults=1&islands=1&height=600&full=1');
+    else { await page.goto('/pages/node-map-react.html?height=600'); await page.waitForFunction(() => window.read && window.read().settled && !window.read().running); }
+    const ran = await steadySlide(page, ['n0', 'n8']);
+    expect(ran.to, 'the drag went from 100% to the end').toBeGreaterThan(3.5);
+    expect(ran.from).toBeLessThan(1.1);
+    // An ease begun again at each place stood still in the frame it began in: half the frames of a drag.
+    expect(ran.stalls, `frames in which the zoom stood still, of ${ran.frames}`).toBeLessThanOrEqual(Math.ceil(ran.frames * 0.05));
+    expect(ran.jumps, 'frames in which it leapt').toBeLessThanOrEqual(Math.ceil(ran.frames * 0.05));
+    // The thumb is where the pointer put it, not where the map has got to: it is never written back behind, so the
+    // browser never reports the same place a second time.
+    expect(ran.behind, 'frames with the thumb behind where it was put').toBe(0);
+    expect(ran.inputs, 'each place of the thumb reported once').toBe(ran.places);
+    expect(ran.settle, 'the zoom is there soon after the last move').toBeLessThanOrEqual(400);
+    const now = await page.evaluate(() => { const i = document.querySelector('.node-map-zoom .slider-input'); return { value: Number(i.value), text: i.getAttribute('aria-valuetext'), said: document.querySelector('.node-map-zoom-said').textContent, zoom: Number(document.querySelector('.node-map-stage').dataset.zoom) }; });
+    expect(now.value, 'at rest the thumb is at the end').toBe(ran.max);
+    expect(now.said, 'and the percent and the slider say the zoom').toBe(`${now.zoom}%`);
+    expect(now.text).toBe(`${now.zoom}%`);
+    note(info, 'measured', `${kind}: ${ran.inputs} inputs for ${ran.places} places over ${ran.frames} frames, ${ran.stalls} stalls, ${ran.jumps} jumps, thumb behind in ${ran.behind}; ${Math.round(ran.from * 100)}% to ${Math.round(ran.to * 100)}%, there ${ran.settle} ms after the last move`);
+  });
+}

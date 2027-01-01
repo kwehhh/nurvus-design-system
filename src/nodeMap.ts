@@ -91,6 +91,8 @@ export const NODE_MAP = {
   openMs: metrics.zoom.openMs,
   clusterMarkMs: metrics.clusters.markMs,
   wheelEase: metrics.zoom.wheelEase,
+  slideEase: metrics.zoom.slideEase,
+  slideStep: metrics.zoom.slideStep,
   zoomDouble: metrics.zoom.double,
   doubleMs: metrics.zoom.doubleMs,
   doubleReach: metrics.zoom.doubleReach,
@@ -686,16 +688,19 @@ export function nodeMapFitTight(
   };
 }
 
-/** The zoom slider's ends and step for a map with these limits: tenths of a doubling, as ImageViewer's slider. */
+/**
+ * The zoom slider's ends and step for a map with these limits: tenths of a doubling, as ImageViewer's slider, in steps
+ * of NODE_MAP.slideStep (0.25 of one), fine enough that a drag has a place for every px of its track.
+ */
 export function nodeMapSliderRange(limits: ZoomLimits = NODE_MAP_LIMITS): { min: number; max: number; step: number } {
-  return { min: Math.floor(Math.log2(limits.min) * 10), max: Math.ceil(Math.log2(limits.max) * 10), step: 1 };
+  return { min: Math.floor(Math.log2(limits.min) * 10), max: Math.ceil(Math.log2(limits.max) * 10), step: metrics.zoom.slideStep };
 }
-/** Where the slider is for a zoom. */
+/** Where the slider is for a zoom: the nearest of its places. */
 export function nodeMapSliderAt(scale: number, limits: ZoomLimits = NODE_MAP_LIMITS): number {
   const range = nodeMapSliderRange(limits);
   if (!(scale > limits.min)) return range.min;
   if (scale >= limits.max) return range.max;
-  return Math.min(range.max, Math.max(range.min, Math.round(Math.log2(scale) * 10)));
+  return Math.min(range.max, Math.max(range.min, Math.round((Math.log2(scale) * 10) / range.step) * range.step));
 }
 /** The zoom at a place on the slider; its ends are the limits exactly. */
 export function nodeMapSliderScale(value: number, limits: ZoomLimits = NODE_MAP_LIMITS): number {

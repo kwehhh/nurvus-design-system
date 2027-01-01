@@ -910,16 +910,24 @@ test('nodeMapFitTight: exactly 16 between the outermost drawn thing and the stag
   assert.equal(nodeMapFitTight(x, y, 4, 0, 0, dot).scale, 1);
 });
 
-test('the zoom slider: tenths of a doubling between the limits, its ends the limits exactly', () => {
+test('the zoom slider: tenths of a doubling between the limits in steps of a quarter of one, its ends the limits exactly', () => {
   const range = nodeMapSliderRange(NODE_MAP_LIMITS);
-  assert.equal(range.step, 1);
   assert.equal(nodeMapSliderScale(range.min, NODE_MAP_LIMITS), NODE_MAP_LIMITS.min);
   assert.equal(nodeMapSliderScale(range.max, NODE_MAP_LIMITS), NODE_MAP_LIMITS.max);
   assert.equal(nodeMapSliderAt(1, NODE_MAP_LIMITS), 0);
   assert.equal(nodeMapSliderAt(2, NODE_MAP_LIMITS), 10);
   assert.equal(nodeMapSliderScale(10, NODE_MAP_LIMITS), 2);
   assert.equal(nodeMapSliderAt(0, NODE_MAP_LIMITS), range.min);
-  for (let v = range.min; v <= range.max; v += 1) assert.equal(nodeMapSliderAt(nodeMapSliderScale(v, NODE_MAP_LIMITS), NODE_MAP_LIMITS), v);
+  // Every place of the thumb is a zoom that reads back as that place: the bar can show where the slider was put.
+  assert.equal(range.step, NODE_MAP.slideStep);
+  assert.equal(range.step, 0.25);
+  // (The places under the least zoom, between the track's whole-numbered end and 10%, are all 10%: the end itself.)
+  for (let v = range.min; v <= range.max; v += range.step) assert.equal(nodeMapSliderAt(nodeMapSliderScale(v, NODE_MAP_LIMITS), NODE_MAP_LIMITS), 2 ** (v / 10) > NODE_MAP_LIMITS.min ? v : range.min);
+  // A zoom between two places reads as the nearer one.
+  assert.equal(nodeMapSliderAt(2 ** 0.031, NODE_MAP_LIMITS), 0.25);
+  assert.equal(nodeMapSliderAt(2 ** 0.04, NODE_MAP_LIMITS), 0.5);
+  // The slider's zoom follows over the wheel's own time, so the two feel alike.
+  assert.equal(NODE_MAP.slideEase, NODE_MAP.wheelEase);
   assert.equal(nodeMapPercent(0.835), '84%');
   assert.equal(nodeMapPercent(2), '200%');
 });
