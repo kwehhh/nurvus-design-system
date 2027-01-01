@@ -13,7 +13,7 @@
 // which, and puts them in their places). Nodes too near each other to tell apart at a zoom are one body with their
 // count (nodeMapClusters).
 import {
-  NODE_MAP, nodeMapLayout, nodeMapApart, nodeMapSwell, nodeMapPush, nodeMapFollow, nodeMapLimits, nodeMapZoomAt,
+  NODE_MAP, nodeMapCardIn, nodeMapGrow, nodeMapLayout, nodeMapApart, nodeMapSwell, nodeMapPush, nodeMapFollow, nodeMapLimits, nodeMapZoomAt,
   nodeMapStepZoom, nodeMapPinch, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles, nodeMapLevel, nodeMapStepOut,
   nodeMapClusterStep, nodeMapClusterCell, nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapDotSize, nodeMapBall,
   nodeMapBallSize, nodeMapBallDot, nodeMapEase, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapUnravelLook, nodeMapFitTight, nodeMapIslands, nodeMapIsland, nodeMapNeighbours,
@@ -109,7 +109,16 @@ export interface NodeMapStageProps {
   onCards?: (ids: string[], active: string | null) => void;
   /** A plain wheel was turned over a map that zooms with a key only: the first time, so the hint can show. */
   onHint?: () => void;
+  /** The nodes that are selected (their ids), when the app keeps the selection: the map marks these and only tells of what the person picks (onSelect). Left out, the map keeps its own. */
+  selected?: string[] | null;
+  /** The node a tooltip is for (the pointer has rested on it, or the keys are on it), and where it is drawn on the stage; null: none. */
+  onTip?: (tip: NodeMapTip | null) => void;
+  /** The map carries its row of key hints (it is left clear by Fit). */
+  hints?: boolean;
 }
+
+/** What a tooltip is for: the node, how many nodes the body it is in holds (1: itself), whether its title is drawn cut short, by what it was reached, and its box on the stage. */
+export interface NodeMapTip { id: string; node: NodeMapNode; together: number; cut: boolean; by: 'pointer' | 'key'; x: number; y: number; width: number; height: number }
 
 export interface NodeMapStage {
   /** New props: the map is laid out again only when its nodes or links have changed, and then only new nodes move. */
@@ -122,6 +131,8 @@ export interface NodeMapStage {
   zoomTo(scale: number): void;
   /** The ball again, the nodes travelling to where they are: for a tab shown again. Nothing with less motion asked for. */
   replay(): void;
+  /** The pointer is on the tooltip itself (true) or has left it (false): it stays while it is, so it can be read and pointed at. */
+  tipHold(held: boolean): void;
   /** Puts the focus on the map with the ring on the node the keyboard was on: for a Panel a key closed. */
   refocus(): void;
   /** The full cards have been made or changed: they are measured and put in their places. */
@@ -172,7 +183,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   // Entered by zooming in: the view stays where the zoom has it.
   let keepView = false;
   // How strongly the full cards show: held back while the ball opens, so each node lands as a small card first.
-  let fullShow = 0;
+  // How much of the full cards the ball's opening lets show: none on the ball, the last 0.15 of the opening.
+  let openEnd = 1;
   let beneathK = 0;
   let refocusing = false;
   let isNarrow = false;
@@ -241,6 +253,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   let between = 0;
   let wanted = false;
   let drawn = 0;
+  let ticking = false;
+  let asked = false;
   // What is drawn by the zoom: the level, and how far each look has faded in (0 to 1).
   let level = 1;
   let titleMix = 1;
@@ -266,6 +280,22 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   // A box drawn to select (dragSelect), what it has selected, and the Space key held to move the map instead.
   let band: { x0: number; y0: number; x1: number; y1: number } | null = null;
   let picked = new Set<number>();
+  // How far each node is on its way to being the app's full card, 0 to 1 (a card with no element yet waits at 0), and
+  // the nodes that have a card on the page: the full ones and the ones still leaving.
+  let domK = new Float32Array(0);
+  let domLive: number[] = [];
+  // The nodes that have just come back from beneath (every node shown again), and how far their titles and small
+  // cards have come in, 0 to 1: they came back as dots, so these grow out of the dots and do not appear at once.
+  let came: Uint8Array | null = null;
+  let cameK = 1;
+  const domEl = new Set<number>();
+  // The tooltip: the node it is for, whether it shows, the wait before it does, and the one Escape sent away.
+  let tipFor = -1;
+  let tipShown = false;
+  let tipTimer = 0;
+  let tipQuiet = -1;
+  let tipHeld = false;
+  let tipSaid = '';
   let spaceHeld = false;
   // openOn: the node on its way to the middle that opens when it is there, and the node a first press chose.
   let arriving: { i: number; by: 'pointer' | 'key' } | null = null;
@@ -293,8 +323,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   /** How far over its topmost node's middle an island's name begins. */
   const chipLift = (row: number) => Math.max(CHIP_TALL / 2, rad[row] + NODE_MAP.borderWidth) + NODE_MAP.chipGap;
   /** The controls' box on the stage (they lie over its corner): Fit keeps clear of it. */
-  function controlsBox(): { left: number; top: number; right: number; bottom: number } | null {
-    const el = stage.parentElement ? stage.parentElement.querySelector('.node-map-controls') : null;
+  function controlsBox(what = '.node-map-controls'): { left: number; top: number; right: number; bottom: number } | null {
+    const el = stage.parentElement ? stage.parentElement.querySelector(what) : null;
     if (!el) return null;
     const a = el.getBoundingClientRect();
     const b = stage.getBoundingClientRect();
@@ -393,6 +423,19 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
         under = x + e[1] > controls.left - near && x - e[0] < controls.right + near && y + e[3] > controls.top - near && y - e[2] < controls.bottom + near;
       }
       if (under) { keep.bottom = Math.max(keep.bottom, height - controls.top + near); to = run(); agree(); }
+    }
+    // The row of key hints lies over the stage's top: the same, from the top.
+    const hints = props.hints ? controlsBox('.node-map-hints') : null;
+    if (hints) {
+      const near = NODE_MAP.fit;
+      let under = false;
+      for (let i = 0; i < all.X.length && !under; i += 1) {
+        const e = all.E[i](to.scale);
+        const x = all.X[i] * to.scale + to.x;
+        const y = all.Y[i] * to.scale + to.y;
+        under = x + e[1] > hints.left - near && x - e[0] < hints.right + near && y + e[3] > hints.top - near && y - e[2] < hints.bottom + near;
+      }
+      if (under) { keep.top = Math.max(keep.top, hints.bottom + near); to = run(); agree(); }
     }
     return to;
   }
@@ -523,6 +566,11 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       titledDot = new Uint8Array(n);
       titledCard = new Uint8Array(n);
       dom = new Uint8Array(n);
+      domK = new Float32Array(n);
+      came = null;
+      cameK = 1;
+      domLive = [];
+      domEl.clear();
       domRows = [];
       domSize.clear();
       dotTitles = [];
@@ -560,6 +608,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     }
     // Fit, once the dots have their sizes and the titles their order: a map given its places is fitted here and not again.
     if (fitNew) { view = fitView(); fitScale = view.scale; }
+    if (kept_()) syncPicked();
     // Dots of one colour are one path: the rows by colour, the faded ones apart.
     const by = new Map<string, { color: string; faded: boolean; rows: number[] }>();
     props.nodes.forEach((node, i) => {
@@ -614,6 +663,36 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     wake();
   }
 
+  /** How much of the way from the ball's opening the full cards may show: none on the ball, the last 0.15 of the opening, then all. */
+  const openFull = () => (opening ? openEnd : 1);
+  /** How far node `i` is from its small card (0) to the app's full card (1), eased: its size, its corner and what it holds go by this. */
+  const fullOn = (i: number) => (i < domK.length && domK[i] > 0 ? inOut(domK[i]) * openFull() : 0);
+  const cardIn = nodeMapCardIn;
+  /** The full cards on their way in or out move a step. True while any is on its way. */
+  function stepFull(ms: number): boolean {
+    const want = !!props.full && level === 3;
+    const by = reduced() || !drawn ? 1 : (ms || 16) / NODE_MAP.levelMorphMs;
+    let moving = false;
+    const live: number[] = [];
+    const seen = (i: number) => {
+      if (i >= n) return;
+      const to = want && dom[i] ? 1 : 0;
+      const from = domK[i];
+      // A card the page has not made yet waits: the small card stays whole until there is something to grow into.
+      let next = from;
+      if (to > from) { if (domEl.has(i)) next = Math.min(1, from + by); }
+      else if (to < from) next = Math.max(0, from - by);
+      if (next !== from) { domK[i] = next; dirty = true; }
+      if (next !== to) moving = true;
+      if (next > 0 || to > 0) live.push(i);
+    };
+    const had = new Set<number>();
+    domRows.forEach((i) => { had.add(i); seen(i); });
+    domLive.forEach((i) => { if (!had.has(i)) seen(i); });
+    live.sort((a, b) => a - b);
+    if (live.length !== domLive.length || live.some((i, at) => domLive[at] !== i)) { domLive = live; titlesDirty = true; dirty = true; }
+    return moving;
+  }
   /** True when node `i` is drawn as the app's own card. */
   const asFull = (i: number) => fullMix > 0 && !!dom[i];
   /** True when node `i` is drawn as a small card (wholly or fading in). */
@@ -651,7 +730,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   function pickFull(): void {
     const want = !!props.full && level === 3;
     if (!want) {
-      if (fullMix <= 0 && domRows.length) { domRows = []; dom.fill(0); }
+      if (fullMix <= 0 && domRows.length && !domLive.length) { domRows = []; dom.fill(0); }
       return;
     }
     const rows: number[] = [];
@@ -688,7 +767,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
 
   /** Tells the wrapper which full cards to make, when that has changed. */
   function tell(): void {
-    const ids = domRows.map((i) => layout.ids[i]);
+    // The full ones, and those still on their way out.
+    const rows = domLive.length ? [...new Set([...domRows, ...domLive])].sort((a, b) => a - b) : domRows;
+    const ids = rows.map((i) => layout.ids[i]);
     const active = focus >= 0 && focus < n && dom[focus] ? layout.ids[focus] : null;
     const next = `${ids.join('\u0001')}\u0000${active}`;
     if (next === told) return;
@@ -700,7 +781,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   /** The full cards, each on its node; the active one alone takes the keys and the pointer. */
   function placeCards(measure: boolean): void {
     if (!layer) return;
-    const shown = String(Math.round((opening ? fullShow : fullMix) * 100) / 100);
+    // The layer is there while any card is; each card comes and goes by itself (below).
+    const shown = domLive.length && openFull() > 0 ? '1' : '0';
+    domEl.clear();
     // Nothing written while it is not shown (the stylesheet has it clear), so the layer at rest is as it was made.
     if (shown === '0') { if (layer.style.opacity) { layer.style.removeProperty('opacity'); if (!layer.getAttribute('style')) layer.removeAttribute('style'); } }
     else if (layer.style.opacity !== shown) layer.style.opacity = shown;
@@ -709,9 +792,17 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       const el = cards[c] as HTMLElement;
       const i = el.dataset.node === undefined ? -1 : layout.ids.indexOf(el.dataset.node);
       if (i < 0) continue;
-      const to = `translate(${Math.round(sx[i])}px, ${Math.round(sy[i])}px) translate(-50%, -50%)`;
+      domEl.add(i);
+      // On its way from a small card: it grows from that card's box and what it holds comes in over the first half.
+      const on = fullOn(i);
+      let grow = '';
+      const size = domSize.get(i);
+      if (on < 1 && size && size.w > 0 && size.h > 0) { const [, , w0, h0] = cardBox(i); grow = ` scale(${Math.round((w0 + (size.w - w0) * on) / size.w * 1000) / 1000}, ${Math.round((h0 + (size.h - h0) * on) / size.h * 1000) / 1000})`; }
+      const to = `translate(${Math.round(sx[i])}px, ${Math.round(sy[i])}px) translate(-50%, -50%)${grow}`;
       if (el.style.transform !== to) el.style.transform = to;
-      const active = i === focus;
+      const clear = on >= 1 ? '' : String(Math.round(nodeMapGrow(on).full * 100) / 100);
+      if (el.style.opacity !== clear) { if (clear) el.style.opacity = clear; else el.style.removeProperty('opacity'); }
+      const active = i === focus && !!dom[i];
       if (el.hasAttribute('inert') === active) el.toggleAttribute('inert', !active);
       if ((el.dataset.active === 'true') !== active) el.dataset.active = String(active);
       if ((el.dataset.selected === 'true') !== picked.has(i)) { if (picked.has(i)) el.dataset.selected = 'true'; else delete el.dataset.selected; }
@@ -937,9 +1028,12 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
 
     // How strongly each node's dot is drawn: not at all inside a body or under its own card, and part of the way
     // while one look fades into the next.
+    // A node's way from its dot to its small card: by the ball's opening, and by the level's own change (the same morph).
+    const back = (i: number) => (came && came[i] ? inOut(cameK) : 1);
+    const cardM = (i: number) => Math.min(morphOf(i), inOut(cardMix), back(i));
     const morphOf = (i: number) => (opening === 'ball' ? 0 : opening === 'open' ? nodeMapMorph(nodeMapUnravel(i, n, openMs, props.unravel)) : 1);
     // The full cards come in over the last 0.15 of the ball's opening, over the small cards the nodes landed as.
-    fullShow = opening === 'ball' ? 0 : opening === 'open' ? fullMix * Math.min(1, Math.max(0, (openK - 0.85) / 0.15)) : fullMix;
+    openEnd = opening === 'ball' ? 0 : opening === 'open' ? Math.min(1, Math.max(0, (openK - 0.85) / 0.15)) : 1;
     const dotAlpha = (i: number): number => {
       let a = 1;
       if (many(i)) a = k >= 1 ? 0 : 1 - k;
@@ -947,11 +1041,11 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       if (opening === 'open') { const p = nodeMapUnravel(i, n, openMs, props.unravel); a = many(i) ? 1 - p : p >= 1 ? 1 : NODE_MAP.unravelDepth + (1 - NODE_MAP.unravelDepth) * Math.max(p, front(i)); }
       if (opening === 'ball') a = NODE_MAP.unravelDepth + (1 - NODE_MAP.unravelDepth) * front(i);
       // A node that lands as a small card is a dot on the ball and grows into its card over the second half of its way.
-      if (titledCard[i]) a *= 1 - cardMix * morphOf(i);
-      if (dom[i]) a *= 1 - fullShow;
+      if (titledCard[i]) a *= 1 - cardIn(cardM(i));
+      if (fullOn(i) > 0) a *= nodeMapGrow(fullOn(i)).title;
       return a;
     };
-    const plain = k >= 1 && !opening && (cardMix === 0 || cardMix === 1) && (fullMix === 0 || fullMix === 1);
+    const plain = k >= 1 && !opening && (cardMix === 0 || cardMix === 1) && (fullMix === 0 || fullMix === 1) && cameK >= 1 && !domLive.some((i) => domK[i] > 0 && domK[i] < 1);
     // A dot's radius: its own, and on the ball one that fills the ball (nodeMapBallDot), smaller at the back, easing to its own as it travels.
     const dotR = (i: number) => {
       if (!opening) return rad[i];
@@ -1075,7 +1169,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       ctx.fillText(t.text, sx[i], y);
       ctx.globalAlpha = 1;
     };
-    const small = (i: number, strength: number, m = 1) => {
+    const small = (i: number, strength: number, m = 1, grow = 0) => {
       if (!on(i) || strength <= 0 || m <= 0) return;
       const node = props.nodes[i];
       const t = titleOf(node.title);
@@ -1090,7 +1184,15 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
         left = sx[i] - mw / 2; top = sy[i] - mh / 2; w = mw; cardTall = mh;
         corner = Math.min(mh / 2 - 0.5, r + (NODE_MAP.cardRadius - r) * m);
       }
-      const alpha = strength * m;
+      // On its way to the app's full card: to that card's size and corner, its own title going as the card's comes.
+      const full = grow > 0 ? domSize.get(i) : undefined;
+      if (full && full.w > 0 && full.h > 0) {
+        const gw = w + (full.w - w) * grow;
+        const gh = cardTall + (full.h - cardTall) * grow;
+        left = sx[i] - gw / 2; top = sy[i] - gh / 2; w = gw; cardTall = gh;
+        corner = NODE_MAP.cardRadius + (NODE_MAP.fullRadius - NODE_MAP.cardRadius) * grow;
+      }
+      const alpha = strength * cardIn(m);
       ctx.globalAlpha = alpha;
       ctx.beginPath();
       rounded(left + 0.5, top + 0.5, w - 1, cardTall - 1, corner);
@@ -1109,13 +1211,16 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       if (node.current) { ctx.beginPath(); rounded(left + 1, top + 1, w - 2, cardTall - 2, Math.max(0, corner - 1)); }
       ctx.stroke();
       ctx.fillStyle = node.faded ? colors.muted : colors.text;
-      ctx.globalAlpha = alpha * Math.min(1, Math.max(0, (m - 0.6) / 0.4));
+      ctx.globalAlpha = alpha * Math.min(1, Math.max(0, (m - 0.6) / 0.4)) * nodeMapGrow(grow).title;
       if (ctx.globalAlpha > 0) ctx.fillText(t.text, left + w / 2, top + cardTall / 2 + 0.5);
       ctx.globalAlpha = 1;
     };
-    const fullOf = (i: number) => (dom[i] ? 1 - fullShow : 1);
-    if (cardMix < 1) dotTitles.forEach((i) => under(i, titleMix * arrived(i) * (titledCard[i] ? 1 - cardMix : 1) * fullOf(i)));
-    if (cardMix > 0) cardTitles.forEach((i) => small(i, cardMix * fullOf(i), morphOf(i)));
+    // Under the app's full card as it comes: whole for the first half of the way (the card comes in over it), gone by the end.
+    const fullOf = (i: number) => nodeMapGrow(fullOn(i)).small;
+    if (cardMix < 1) dotTitles.forEach((i) => under(i, titleMix * arrived(i) * back(i) * (titledCard[i] ? 1 - inOut(cardMix) : 1) * nodeMapGrow(fullOn(i)).title));
+    if (cardMix > 0) cardTitles.forEach((i) => small(i, fullOf(i), cardM(i), fullOn(i)));
+    // A node with no small card of its own (no room for its title) grows into its full card from one all the same.
+    domLive.forEach((i) => { const f = fullOn(i); if (f > 0 && f < 1 && !(cardMix > 0 && titledCard[i])) small(i, fullOf(i), 1, f); });
     // The node under the pointer and the one the keyboard is on say their title whatever the level and the cap.
     const also = (i: number) => {
       if (i < 0 || i >= n || many(i) || asFull(i) || opening) return;
@@ -1280,6 +1385,17 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     };
     // And where the islands' names and the Focus control are, to press them.
     (stage as HTMLElement & { nodeMapNames?: () => { text: string; x: number; y: number; count: number }[] }).nodeMapNames = () => chips.filter((chip) => islands[chip.at]).map((chip) => ({ text: chip.text, x: chip.x + chip.w / 2, y: chip.y + CHIP_TALL / 2, count: islands[chip.at].rows.length }));
+    // How a node is drawn now, for tests: its dot's strength, its small card's strength and how far that has grown
+    // from the dot, how far it is to the app's full card, and that card's own strength on the page.
+    (stage as HTMLElement & { nodeMapLook?: (id: string) => number[] | null }).nodeMapLook = (id) => {
+      const i = layout.ids.indexOf(id);
+      if (i < 0) return null;
+      const f = fullOn(i);
+      const m = titledCard[i] ? cardM(i) : 0;
+      const el = layer ? layer.querySelector<HTMLElement>(`[data-node="${id.replace(/"/g, '\\"')}"]`) : null;
+      return [dotAlpha(i), cardMix > 0 && titledCard[i] ? cardIn(m) * nodeMapGrow(f).small : f > 0 && f < 1 ? nodeMapGrow(f).small : 0, m, f, el ? (el.style.opacity === '' ? 1 : Number(el.style.opacity)) : 0];
+    };
+    (stage as HTMLElement & { nodeMapPicked?: () => string[] }).nodeMapPicked = () => [...picked].filter((i) => i < n).sort((a, b) => a - b).map((i) => layout.ids[i]);
     (stage as HTMLElement & { nodeMapControl?: () => number[] | null }).nodeMapControl = () => (pill ? [pill.x + pill.w / 2, pill.y + CHIP_TALL / 2] : null);
     say('data-zoom', String(Math.round(view.scale * 100)));
     // For the slider: the zoom, its limits, and whether this is Fit.
@@ -1294,8 +1410,10 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const auto = style !== 'dot' && style !== 'card';
     const to = { title: auto ? (level >= 1 ? 1 : 0) : 1, card: auto ? (level >= 2 ? 1 : 0) : style === 'card' ? 1 : 0, full: props.full && level === 3 ? 1 : 0 };
     const by = reduced() || !drawn ? 1 : (ms || 16) / NODE_MAP.levelFadeMs;
-    const go = (from: number, target: number) => (from < target ? Math.min(target, from + by) : Math.max(target, from - by));
-    const next = { title: go(titleMix, to.title), card: go(cardMix, to.card), full: go(fullMix, to.full) };
+    // A title fades; a card grows out of its dot and into the app's card, which takes a little longer (levelMorphMs).
+    const slow = reduced() || !drawn ? 1 : (ms || 16) / NODE_MAP.levelMorphMs;
+    const go = (from: number, target: number, step = by) => (from < target ? Math.min(target, from + step) : Math.max(target, from - step));
+    const next = { title: go(titleMix, to.title), card: go(cardMix, to.card, slow), full: go(fullMix, to.full, slow) };
     const changed = next.title !== titleMix || next.card !== cardMix || next.full !== fullMix;
     if (changed) {
       const ended = (next.card === 0 && cardMix > 0) || (next.full === 0 && fullMix > 0) || (next.title === 0 && titleMix > 0);
@@ -1312,6 +1430,10 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   function tick(at: number): void {
     frame = 0;
     if (dead) return;
+    // A frame is being worked out: what asks for one meanwhile (an app told of the zoom that sets its state at once,
+    // and so hands the map new props inside this frame) is given this one's next, not a second loop beside it.
+    ticking = true;
+    asked = false;
     const ms = last ? Math.min(50, at - last) : 0;
     last = at;
     // Nothing is placed before the map has a size: its shape decides how it is laid out.
@@ -1380,6 +1502,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const lv = levelNow();
     if (lv !== level) { level = lv; titlesDirty = true; dirty = true; }
     const fading = fade(ms);
+    if (cameK < 1) { cameK = Math.min(1, cameK + (ms || 16) / NODE_MAP.levelMorphMs); dirty = true; if (cameK >= 1) came = null; }
+    const growing = stepFull(ms);
     const moving = drifting();
     if (moving && !opening) { seconds += ms / 1000; dirty = true; }
     // The pointer's push: each node follows where the pointer would have it, and goes back when it has left. The full
@@ -1412,15 +1536,18 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const marking = marked.length > 0;
     if (marking) dirty = true;
     if (dirty) draw();
+    tipCheck();
     // openOn "arrive": the node has come to the middle (the picture above has it there), so it opens now.
     if (arriving && !tween) { const a = arriving; arriving = null; if (a.i < n) fire(a.i, a.by, true); }
-    const more = marking || leaving || !!pendingOpen || (!!beneath && beneathK < 1) || (!layout.done && width > 0) || between !== 0 || !!tween || !!zoomTo || moving || pushed || fading || bodyK < 1 || !!opening;
-    say('data-running', String(more));
-    if (more) frame = requestAnimationFrame(tick); else last = 0;
+    const more = marking || leaving || !!pendingOpen || (!!beneath && beneathK < 1) || (!layout.done && width > 0) || between !== 0 || !!tween || !!zoomTo || moving || pushed || fading || growing || cameK < 1 || bodyK < 1 || !!opening;
+    say('data-running', String(more || asked));
+    ticking = false;
+    if (more || asked) frame = requestAnimationFrame(tick); else last = 0;
   }
 
   /** Asks for a frame if none is coming. */
   function wake(): void {
+    if (ticking) { asked = true; return; }
     if (dead || frame) return;
     // Said at once, so what reads the stage never takes a frame that is on its way for stillness.
     say('data-running', 'true');
@@ -1455,6 +1582,48 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const dx = x < inset ? inset - x : x > width - inset ? width - inset - x : 0;
     const dy = y < inset ? inset - y : y > height - inset ? height - inset - y : 0;
     if (dx || dy) { moved({ scale: from.scale, x: from.x + dx, y: from.y + dy }, true); props.onMove?.('view'); }
+  }
+
+  /** The node a tooltip is wanted for now, and by what: the one the pointer rests on, else the one the keys are on. None while the map is dragged, zoomed or glides, opens from its ball, or the node is the app's full card (which says its own). */
+  function tipWant(): { i: number; by: 'pointer' | 'key' } | null {
+    if (!props.onTip || drag || pinch || tween || zoomTo || opening || band || !layout.done) return null;
+    const ok = (i: number) => i >= 0 && i < n && !(fullOn(i) > 0);
+    // The pointer has gone onto the tooltip: it stays, for the node it was for.
+    if (tipHeld && tipShown && ok(tipFor)) return { i: tipFor, by: 'pointer' };
+    if (pointerAt && ok(hover) && chipOver < 0 && !pillOver) return { i: hover, by: 'pointer' };
+    if (focusShown && ok(focus) && document.activeElement === stage) return { i: focus, by: 'key' };
+    return null;
+  }
+  /** The tooltip follows what it is wanted for: at once by the keys, after NODE_MAP.tipDelayMs of the pointer resting; it moves with its node and goes when the node is left. */
+  function tipCheck(): void {
+    if (!props.onTip) return;
+    const want = tipWant();
+    const to = want && want.i !== tipQuiet ? want.i : -1;
+    if (!want) tipQuiet = -1;
+    const send = () => {
+      const i = tipFor;
+      if (i < 0 || i >= n) return;
+      const size = together(i);
+      let box: [number, number, number, number];
+      if (size > 1) { const r = nodeMapClusterSize(size) / 2; box = [sx[i] - r, sy[i] - r, 2 * r, 2 * r]; }
+      else if (asCard(i) && cardMix > 0.5) box = cardBox(i);
+      else { const r = rad[i] + NODE_MAP.ringOut; box = [sx[i] - r, sy[i] - r, 2 * r, 2 * r]; }
+      const node = props.nodes[i];
+      const said = `${i}|${box.map((v) => Math.round(v)).join(',')}|${size}`;
+      if (said === tipSaid) return;
+      tipSaid = said;
+      tipShown = true;
+      props.onTip?.({ id: layout.ids[i], node, together: size, cut: titleOf(node.title).text !== node.title, by: want ? want.by : 'pointer', x: Math.round(box[0]), y: Math.round(box[1]), width: Math.round(box[2]), height: Math.round(box[3]) });
+    };
+    if (to !== tipFor) {
+      if (tipTimer) { clearTimeout(tipTimer); tipTimer = 0; }
+      if (tipShown) { tipShown = false; tipSaid = ''; props.onTip(null); }
+      tipFor = to;
+      if (to >= 0 && want) {
+        if (want.by === 'key') send();
+        else tipTimer = setTimeout(() => { tipTimer = 0; if (!dead && tipFor === to && tipWant()) send(); }, NODE_MAP.tipDelayMs) as unknown as number;
+      }
+    } else if (tipShown) send();
   }
 
   function focusOn(i: number, shown: boolean): void {
@@ -1548,17 +1717,27 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     chosen = i;
     approach(i, how === 'arrive' ? by : null);
   }
-  /** The app is told what is selected. */
-  function tellPicked(): void {
+  /** True when the app keeps the selection (`selected`): the map marks what it is given and only tells of what is picked. */
+  const kept_ = () => Array.isArray(given.selected);
+  /** The selection the app gave, as rows of this map. */
+  function syncPicked(): void {
+    const next = new Set<number>();
+    const list = given.selected || [];
+    // Many at once (an app's Select All on 2,000): each id is looked up in one pass, not one search each.
+    if (list.length > 8) { const row = new Map<string, number>(); for (let i = 0; i < n; i += 1) row.set(layout.ids[i], i); list.forEach((id) => { const i = row.get(id); if (i !== undefined) next.add(i); }); }
+    else list.forEach((id) => { const i = layout.ids.indexOf(id); if (i >= 0) next.add(i); });
+    if (next.size !== picked.size || [...next].some((i) => !picked.has(i))) { picked = next; dirty = true; }
+  }
+  /** The person picked these: the map's own selection changes; an app that keeps it is told and hands it back. */
+  function choose(next: Set<number>): void {
     const ids: string[] = [];
-    picked.forEach((i) => { if (i < n) ids.push(layout.ids[i]); });
+    next.forEach((i) => { if (i < n) ids.push(layout.ids[i]); });
+    if (!kept_()) { picked = next; dirty = true; }
     props.onSelect?.(ids);
   }
   function unpick(): boolean {
     if (!picked.size) return false;
-    picked = new Set();
-    dirty = true;
-    tellPicked();
+    choose(new Set());
     wake();
     return true;
   }
@@ -1631,10 +1810,12 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     outer = null;
     const back = viewBefore;
     const at = view;
+    const stayed = new Set(props.nodes.map((node) => node.id));
     props = { ...given, places: { ...(given.places || {}), ...(whole || {}), ...api.places() } };
     refocusing = true;
     build();
     refocusing = false;
+    if (!reduced() && stayed.size < n) { came = new Uint8Array(n); for (let i = 0; i < n; i += 1) if (!stayed.has(layout.ids[i])) came[i] = 1; cameK = 0; }
     beneath = null;
     whole = null;
     viewBefore = null;
@@ -1734,7 +1915,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
           const left = Math.min(drag.x, at.x); const right = Math.max(drag.x, at.x); const top = Math.min(drag.y, at.y); const bottom = Math.max(drag.y, at.y);
           const next = new Set(drag.box);
           for (let i = 0; i < n; i += 1) if (sx[i] >= left && sx[i] <= right && sy[i] >= top && sy[i] <= bottom) next.add(i);
-          if (next.size !== picked.size || [...next].some((i) => !picked.has(i))) { picked = next; tellPicked(); }
+          if (next.size !== picked.size || [...next].some((i) => !picked.has(i))) choose(next);
           dirty = true;
           wake();
         } else if (drag.moved) moved({ scale: drag.from.scale, x: drag.from.x + dx, y: drag.from.y + dy });
@@ -1790,6 +1971,19 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const over = hit(at.x, at.y, was.touch ? NODE_MAP.reachTouch : NODE_MAP.reach);
     if (event.pointerType !== 'touch') pointerAt = at;
     if (over >= 0) { focus = over; dirty = true; titlesDirty = true; }
+    // Where a box can select, a press on a node with Shift, ⌘ or Ctrl held adds it to the selection or takes it out (a
+    // body: every node in it). It never opens: a plain press does that.
+    if (over >= 0 && props.dragSelect && !was.touch && (event.shiftKey || event.metaKey || event.ctrlKey)) {
+      lastEmpty = null;
+      const rows: number[] = [];
+      if (together(over) > 1 && bodies) { const b = bodies.of[over]; for (let i = 0; i < n; i += 1) if (bodies.of[i] === b) rows.push(i); } else rows.push(over);
+      const next = new Set(picked);
+      const out = rows.every((i) => next.has(i));
+      rows.forEach((i) => { if (out) next.delete(i); else next.add(i); });
+      choose(next);
+      wake();
+      return;
+    }
     if (over >= 0 && together(over) > 1) { lastEmpty = null; chosen = -1; openBody(over, false); return; }
     // With `enter`, a node pressed while every island is shown takes the map into its island first.
     if (over >= 0 && tryEnter(over, 'pointer')) { lastEmpty = null; return; }
@@ -1812,8 +2006,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     } else lastEmpty = null;
     if (over >= 0) { fire(over, 'pointer'); return; }
     chosen = -1;
-    // A press on an empty spot lets go of what a box selected.
-    unpick();
+    // A press on an empty spot lets go of what is selected. Not with Shift, ⌘ or Ctrl held: that press was adding to
+    // it, and missed.
+    if (!(props.dragSelect && (event.shiftKey || event.metaKey || event.ctrlKey))) unpick();
     props.onPress?.(null, 'pointer');
   };
   const onLeave = (event: PointerEvent) => {
@@ -1885,6 +2080,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       event.preventDefault();
       api.fit();
     } else {
+      // Escape: a tooltip goes (it stays away until the pointer or the keys go to another node).
+      if (tipFor >= 0) { tipQuiet = tipFor; tipCheck(); }
       // Escape: what a box selected is let go first.
       if (!props.held && unpick()) { event.preventDefault(); return; }
       // Escape: a Panel closes first; then, from a body just opened and not moved since, back to the view it was
@@ -1990,9 +2187,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       const styleChanged = next.nodeStyle !== props.nodeStyle;
       const heldChanged = next.held !== props.held;
       const sized = JSON.stringify(next.sizeByLinks ?? true) !== JSON.stringify(props.sizeByLinks ?? true);
-      const fitChanged = next.fitMax !== props.fitMax || !!next.islandLabels !== !!props.islandLabels;
+      const fitChanged = next.fitMax !== props.fitMax || !!next.islandLabels !== !!props.islandLabels || !!next.hints !== !!props.hints;
       const again = next.unravelKey !== given.unravelKey;
-      if (!next.dragSelect && picked.size) picked = new Set();
+      if (!next.dragSelect && picked.size && !Array.isArray(next.selected)) picked = new Set();
       given = next;
       // Only some nodes shown, or every node again: the map is made for those, each where it was, and the view goes to them (or back).
       const wants = working(next) !== null;
@@ -2047,6 +2244,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
         props = next;
         build();
       }
+      if (kept_()) syncPicked();
       if (again) api.replay();
       if ((styleChanged || fitChanged) && fitted && width) { view = fitView(); fitScale = view.scale; }
       if (styleChanged || sized) titlesDirty = true;
@@ -2083,6 +2281,10 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       say('data-unravel', 'true');
       dirty = true;
       titlesDirty = true;
+      wake();
+    },
+    tipHold(held: boolean): void {
+      tipHeld = held;
       wake();
     },
     refocus(): void {

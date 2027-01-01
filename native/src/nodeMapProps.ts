@@ -4,7 +4,7 @@
 // be typed, and so the native part, when it comes, changes nothing in the app.
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import type { NodeMapDotSizes, NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces, NodeMapUnravelTiming, NodeMapGlide } from './shared/nodeMap';
+import type { NodeMapDotSizes, NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces, NodeMapUnravelTiming, NodeMapGlide, NodeMapHint } from './shared/nodeMap';
 
 /** How a node is drawn: by the zoom ("auto": dots, dots with titles, small cards, the app's full cards), or always a dot or a small card. */
 export type NodeMapNodeStyle = 'auto' | 'dot' | 'card';
@@ -38,6 +38,18 @@ export interface NodeMapProps {
   onSelection?: (ids: string[]) => void;
   /** What a screen reader hears when the selection changes: `(count) => \`${count} notes selected\``. "3 selected" if you leave it out. */
   selectedLabel?: (count: number) => string;
+  /** The ids of the selected nodes, when your app keeps the selection (its own Select All, its own Clear): the map marks exactly these, at every zoom, and `onSelection` tells you what the person picked so you can hand it back. Left out, the map keeps its own. On a phone there is no Shift to hold: the app's own select mode hands the ids in. */
+  selectedIds?: string[];
+  /** A line for a node's tooltip, under its whole title when the map draws it cut short. A tooltip needs a pointer that rests or a keyboard: on a touch screen none is shown, and the line is yours to show in the node's Panel. */
+  nodeTip?: (node: NodeMapNode) => string | undefined;
+  /** A row of key hints on the map: `true` for the map's own list (`nodeMapHints` gives it), or your own. Shown only where there is a keyboard or a mouse: never on a touch screen. */
+  hints?: boolean | NodeMapHint[];
+  /** With `hints`, the row has a button that closes it: called when it is pressed. */
+  onHintsDismiss?: () => void;
+  /** The hint row's name for a screen reader. "Keys" if you leave it out. */
+  hintsLabel?: string;
+  /** The name of the button that closes the hints. "Hide Key Hints" if you leave it out. */
+  hintsDismissLabel?: string;
   /** When a pressed node opens. "press" (the default): at once. "arrive": the map first brings it to the middle, one level closer, over 280 ms, and opens it when it is there (at once when less motion is asked for). "second": the first press only brings it there, and a second press on it, or Enter, opens it. */
   openOn?: 'press' | 'arrive' | 'second';
   /** A map that places its own nodes opens from a ball of them, once. On if you leave it out; an object gives its timing in ms. */
@@ -76,8 +88,8 @@ export interface NodeMapProps {
   surface?: 'none' | 'ground';
   /** A dot grows with how many links its node has: 4 to 24 at 16 links, by the root. On if you leave it out; an object gives the sizes; false makes every dot 8. */
   sizeByLinks?: boolean | NodeMapDotSizes;
-  /** Your own full card for a node, from 300% zoom. `active`: it is the one being used. */
-  renderNode?: (node: NodeMapNode, state: { active: boolean }) => ReactNode;
+  /** Your own full card for a node, from 300% zoom. `active`: it is the one being used. `selected`: it is in the selection, and your card marks itself (the map draws no mark on it). A node grows into it from its small card over NODE_MAP.levelMorphMs (nodeMapGrow gives each one's strength on the way). */
+  renderNode?: (node: NodeMapNode, state: { active: boolean; selected: boolean }) => ReactNode;
   /** Places the app saved (from onPlacesChange), by node id: only the other nodes are placed. */
   places?: NodeMapPlaces;
   /** Called with every node's place once new nodes have settled. */

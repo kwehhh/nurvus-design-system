@@ -113,7 +113,11 @@
     "cards": 1.5,
     "full": 3,
     "slack": 0.08,
-    "fadeMs": 160
+    "fadeMs": 160,
+    "morphMs": 240
+  },
+  "tip": {
+    "delayMs": 300
   },
   "clusters": {
     "cell": 24,

@@ -1291,3 +1291,392 @@ test('the ball lands as what the notes are: 12 notes that open as small cards gr
   expect(landing, `the landing frames change ${landing} where the flight's biggest step changed ${most}`).toBeLessThanOrEqual(most * 0.25);
   note(info, 'measured', `12 notes landing as small cards at ${at.zoom}%: the biggest step in flight changed ${most}, the landing ${landing} (${(100 * landing / most).toFixed(1)}% of it), over ${end + 1} frames`);
 });
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Round seven: a node's level changes by growing (dot, small card, the app's full card), never by a jump; the holder of
+// a full card draws nothing of its own in any state; the first frame of a map that opens from the ball is the ball; a
+// row of key hints that Fit leaves clear; a tooltip for the node under the pointer or the keys; a selection the app keeps.
+
+/** Each frame from now: how these nodes are drawn ([dot, small card, its growth, the way to the full card]) and their full card's own strength and width on the page. */
+const watchLooks = (page, ids) => page.evaluate((ids) => {
+  window.looks = [];
+  window.lookStop = false;
+  const stage = document.querySelector('.node-map-stage');
+  const layer = document.querySelector('.node-map-cards');
+  const go = () => {
+    const row = {};
+    ids.forEach((id) => {
+      const look = stage.nodeMapLook ? stage.nodeMapLook(id) : null;
+      const el = layer.querySelector(`.node-map-card[data-node="${id}"]`);
+      row[id] = look ? [look[0], look[1], look[2], look[3], el ? Number(getComputedStyle(el).opacity) * Number(getComputedStyle(layer).opacity) : 0, el ? Math.round(el.getBoundingClientRect().width) : 0] : null;
+    });
+    window.looks.push(row);
+    if (!window.lookStop && window.looks.length < 900) requestAnimationFrame(go);
+  };
+  requestAnimationFrame(go);
+}, ids);
+const looks = (page) => page.evaluate(() => { window.lookStop = true; return window.looks; });
+
+test('a level change grows: a dot becomes its small card and back over the morph\'s time, never missing and never drawn twice; at once with less motion', async ({ page, isMobile }, info) => {
+  test.skip(isMobile, 'a phone has no keyboard to zoom with');
+  for (const less of [false, true]) {
+    await page.emulateMedia({ reducedMotion: less ? 'reduce' : 'no-preference' });
+    await quiet(page, 'count=12&style=auto&drift=0&pointer=0&height=560', 1440);
+    await byKeys(page);
+    for (let i = 0; i < 8 && (await read(page)).level > 1; i += 1) { await page.keyboard.press('-'); await rest(page); }
+    expect((await read(page)).level, 'zoomed out to the dots with titles').toBeLessThanOrEqual(1);
+    const ids = Array.from({ length: 12 }, (_, i) => `n${i}`);
+    await watchLooks(page, ids);
+    for (let i = 0; i < 8 && (await read(page)).level < 2; i += 1) { await page.keyboard.press('+'); await rest(page); }
+    expect((await read(page)).level).toBe(2);
+    await frames(page, 4);
+    const up = await looks(page);
+    await watchLooks(page, ids);
+    for (let i = 0; i < 8 && (await read(page)).level > 1; i += 1) { await page.keyboard.press('-'); await rest(page); }
+    await frames(page, 4);
+    const down = await looks(page);
+    const grown = ids.filter((id) => up.at(-1)[id][2] === 1);
+    expect(grown.length, 'nodes that became small cards').toBeGreaterThan(0);
+    let between = 0;
+    let least = 2;
+    let most = 0;
+    for (const [run, name] of [[up, 'in'], [down, 'out']]) {
+      for (const id of grown) {
+        const mid = run.filter((row) => row[id][2] > 0 && row[id][2] < 1);
+        if (name === 'in') between = Math.max(between, mid.length);
+        if (less) expect(mid.length, `less motion, ${name}: ${id} changes at once`).toBe(0);
+        else expect(mid.length, `${name}: ${id} is part of the way on several frames`).toBeGreaterThanOrEqual(5);
+        for (const row of run) { const sum = row[id][0] + row[id][1]; least = Math.min(least, sum); most = Math.max(most, sum); }
+      }
+    }
+    expect(least, 'a node is never missing: its dot and its card together are whole').toBeGreaterThanOrEqual(0.99);
+    expect(most, 'and never drawn twice').toBeLessThanOrEqual(1.01);
+    expect(down.at(-1)[grown[0]][2], 'back to a dot').toBe(0);
+    if (!less) note(info, 'measured', `dot to small card: ${grown.length} of 12 nodes, part of the way on ${between} frames; dot + card strength ${least.toFixed(2)} to ${most.toFixed(2)} on every frame`);
+  }
+});
+
+test('a node that becomes the app\'s full card grows into it from its small card, and back: never missing, the card\'s box growing each frame', async ({ page, isMobile }, info) => {
+  test.skip(isMobile, 'a phone has no keyboard to zoom with');
+  await quiet(page, 'count=60&style=auto&drift=0&pointer=0&height=560&full=1', 1440);
+  await byKeys(page);
+  for (let i = 0; i < 8 && (await read(page)).level < 3; i += 1) { await page.keyboard.press('+'); await rest(page); }
+  await page.waitForFunction(() => window.read().cards.length > 0 && !window.read().running);
+  const at = await read(page);
+  expect(at.level).toBe(3);
+  // A node on the stage that has no room to be a full card: it is a small card, and a press makes it the active one.
+  const full = new Set(at.cards.map((card) => card.id));
+  const other = await page.evaluate((has) => { const s = document.querySelector('.node-map-stage'); const b = s.getBoundingClientRect(); for (let i = 0; i < 60; i += 1) { const id = `n${i}`; const p = s.nodeMapSpot(id); const look = s.nodeMapLook(id); if (!has.includes(id) && look && look[1] === 1 && p[0] > 140 && p[0] < b.width - 140 && p[1] > 60 && p[1] < b.height - 120) return id; } return null; }, [...full]);
+  test.skip(!other, 'every node on the stage has room for its full card here');
+  await watchLooks(page, [other]);
+  const spot = await spotOf(page, other);
+  await page.mouse.click(spot.x, spot.y);
+  await page.waitForFunction((id) => window.read().cards.some((card) => card.id === id && card.active) && !window.read().running, other);
+  await frames(page, 4);
+  const run = (await looks(page)).map((row) => row[other]);
+  const mid = run.filter((row) => row[3] > 0 && row[3] < 1);
+  expect(mid.length, 'part of the way on several frames').toBeGreaterThanOrEqual(5);
+  const least = Math.min(...run.map((row) => Math.max(row[1], row[4])));
+  expect(least, 'never missing: the small card is whole until the full card is').toBeGreaterThanOrEqual(0.98);
+  const widths = mid.map((row) => row[5]).filter((w) => w > 0);
+  for (let i = 1; i < widths.length; i += 1) expect(widths[i], 'its box only grows').toBeGreaterThanOrEqual(widths[i - 1] - 1);
+  expect(run.at(-1)[3]).toBe(1);
+  expect(run.at(-1)[1], 'the small card has gone').toBe(0);
+  expect(run.at(-1)[4]).toBe(1);
+  // Zooming out a level: every full card goes back into its small card the same way.
+  await page.locator('.node-map-stage').focus();
+  await watchLooks(page, [other]);
+  for (let i = 0; i < 8 && (await read(page)).level > 2; i += 1) { await page.keyboard.press('-'); await rest(page); }
+  await page.waitForFunction(() => window.read().cards.length === 0 && !window.read().running);
+  const back = (await looks(page)).map((row) => row[other]);
+  expect(back.filter((row) => row[3] > 0 && row[3] < 1).length).toBeGreaterThanOrEqual(5);
+  expect(Math.min(...back.map((row) => Math.max(row[0], row[1], row[4]))), 'never missing on the way back').toBeGreaterThanOrEqual(0.98);
+  note(info, 'measured', `small card to full card: part of the way on ${mid.length} frames, its box ${widths[0]} to ${run.at(-1)[5]} wide; least strength of the two on any frame ${least.toFixed(2)}; back on ${back.filter((row) => row[3] > 0 && row[3] < 1).length} frames`);
+});
+
+test('a full card\'s holder draws nothing of its own at rest, under the pointer, active or selected; with the keyboard on the map it has the ring alone, outside it', async ({ page, isMobile }, info) => {
+  test.skip(isMobile, 'a phone has no pointer to rest and no keyboard');
+  await quiet(page, 'count=12&style=auto&drift=0&pointer=0&height=560&full=1&drag=shift&picked=all', 1440);
+  await byKeys(page);
+  for (let i = 0; i < 8 && (await read(page)).level < 3; i += 1) { await page.keyboard.press('+'); await rest(page); }
+  await page.waitForFunction(() => window.read().cards.length > 1 && !window.read().running);
+  const holder = (which) => page.evaluate((which) => {
+    const el = document.querySelector(which);
+    if (!el) return null;
+    const k = getComputedStyle(el);
+    return { border: `${k.borderTopWidth} ${k.borderRightWidth} ${k.borderBottomWidth} ${k.borderLeftWidth}`, ground: k.backgroundColor, image: k.backgroundImage, shadow: k.boxShadow, corner: k.borderTopLeftRadius, outline: k.outlineStyle === 'none' ? 'none' : `${k.outlineWidth} ${k.outlineStyle} ${k.outlineOffset}`, overflow: k.overflow, padding: k.paddingTop, filter: k.filter, selected: el.dataset.selected || 'false', active: el.dataset.active };
+  }, which);
+  const none = { border: '0px 0px 0px 0px', ground: 'rgba(0, 0, 0, 0)', image: 'none', shadow: 'none', corner: '0px', outline: 'none', overflow: 'visible', padding: '0px', filter: 'none' };
+  const seen = {};
+  // The keyboard is on the map: the active card has the ring, 2 thick and 2 out, and nothing else.
+  seen.keys = await holder('.node-map-card[data-active="true"]');
+  expect(seen.keys, 'keys').toMatchObject({ ...none, corner: '8px', outline: '2px solid 2px', selected: 'true' });
+  seen.restKeys = await holder('.node-map-card:not([data-active="true"])');
+  expect(seen.restKeys, 'another card, selected, while the keys are on the map').toMatchObject({ ...none, selected: 'true' });
+  // The pointer: on a card, which makes it the active one; no ring (the keys are not in use).
+  const cards = (await read(page)).cards;
+  const to = cards.find((card) => !card.active) || cards[0];
+  await page.mouse.move(to.box[0], to.box[1] - 20);
+  await page.mouse.down(); await page.mouse.up();
+  await rest(page);
+  await page.mouse.move(to.box[0] + 3, to.box[1] - 22);
+  await frames(page, 6);
+  seen.hover = await holder(`.node-map-card[data-node="${to.id}"]`);
+  expect(seen.hover.active).toBe('true');
+  expect(seen.hover, 'under the pointer, active, selected').toMatchObject(none);
+  seen.rest = await holder('.node-map-card:not([data-active="true"])');
+  expect(seen.rest, 'at rest, selected').toMatchObject(none);
+  // Not selected.
+  await page.evaluate(() => window.pick([]));
+  await frames(page, 4);
+  seen.plain = await holder('.node-map-card:not([data-active="true"])');
+  expect(seen.plain, 'at rest').toMatchObject({ ...none, selected: 'false' });
+  expect((await read(page)).cardStates.every((state) => !state.includes('Selected')), 'the app\'s card is told it is no longer selected').toBe(true);
+  note(info, 'measured', `holder: rest, hover, active, selected: border ${seen.rest.border}, ground ${seen.rest.ground}, shadow ${seen.rest.shadow}, corner ${seen.rest.corner}, outline ${seen.rest.outline}; with the keys: outline ${seen.keys.outline}, corner ${seen.keys.corner}, shadow ${seen.keys.shadow}`);
+});
+
+test('a map asked to open from the ball every time: its first drawn frame is the ball, saved places or not, never the map laid out', async ({ page, isMobile }, info) => {
+  if (!isMobile) await page.setViewportSize({ width: 1440, height: 760 });
+  await page.addInitScript(() => {
+    window.firsts = [];
+    const go = () => {
+      const stage = document.querySelector('.node-map-stage');
+      if (stage && stage.nodeMapDrawn) {
+        // What is painted: the box of every px of the canvas that has ink (each third px of each third row), in the page's px.
+        const canvas = document.querySelector('.node-map-canvas');
+        let ink = [0, 0];
+        if (canvas && canvas.width) {
+          const px = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+          let l = 1e9; let r = -1; let t = 1e9; let b = -1;
+          for (let y = 0; y < canvas.height; y += 3) for (let x = 0; x < canvas.width; x += 3) if (px[(y * canvas.width + x) * 4 + 3] > 8) { if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > b) b = y; }
+          const per = canvas.width / canvas.getBoundingClientRect().width;
+          if (r >= 0) ink = [Math.round((r - l) / per), Math.round((b - t) / per)];
+        }
+        const box = stage.getBoundingClientRect();
+        window.firsts.push({ drawn: stage.nodeMapDrawn, unravel: stage.dataset.unravel === 'true', ink, stage: [Math.round(box.width), Math.round(box.height)], cards: document.querySelectorAll('.node-map-card').length, layer: Number(getComputedStyle(document.querySelector('.node-map-cards')).opacity) });
+      }
+      if (window.firsts.length < 40) requestAnimationFrame(go);
+    };
+    requestAnimationFrame(go);
+  });
+  const said = [];
+  for (const [query, name] of [['defaults=1&count=60&places=saved&when=always&height=560', 'saved places, always'], ['defaults=1&count=60&height=560', 'a fresh map'], ['defaults=1&count=60&places=saved&when=always&height=560&full=1', 'saved places, always, with full cards']]) {
+    await page.goto(`/pages/node-map.html?${query}`);
+    await page.waitForFunction(() => window.firsts.length >= 12);
+    const firsts = await page.evaluate(() => window.firsts);
+    expect(firsts[0].unravel, `${name}: the first drawn frame is the ball`).toBe(true);
+    // The ball is a third of the stage's short side across (and a dot's width more); the map laid out would fill that side.
+    const short = Math.min(...firsts[0].stage);
+    expect(Math.max(...firsts[0].ink), `${name}: what is painted on it is the ball, ${firsts[0].ink.join(' x ')} in a stage ${firsts[0].stage.join(' x ')}`).toBeLessThanOrEqual(short / 3 * 1.05 + 34);
+    expect(Math.max(...firsts[0].ink)).toBeGreaterThan(short / 3 * 0.7);
+    expect(firsts.slice(0, 6).every((f) => f.unravel), `${name}: and the frames after it`).toBe(true);
+    expect(firsts[0].cards === 0 || firsts[0].layer === 0, `${name}: no full card over the ball`).toBe(true);
+    said.push(`${name}: frame 1 paints ${firsts[0].ink.join(' x ')} in a stage ${firsts[0].stage.join(' x ')}`);
+  }
+  // Without "always", saved places open as they are: no ball.
+  await page.goto('/pages/node-map.html?defaults=1&count=60&places=saved&height=560');
+  await page.waitForFunction(() => window.firsts.length >= 6);
+  const plain = (await page.evaluate(() => window.firsts))[0];
+  expect(plain.unravel, 'saved places with the default: no ball').toBe(false);
+  said.push(`saved places by default: frame 1 paints the map, ${plain.ink.join(' x ')}`);
+  note(info, 'measured', said.join('; '));
+});
+
+test('hints: a row of what the pointer and the keys do, for the props the map has; Fit leaves it 16 clear; not on a touch screen or a narrow map; it can be closed', async ({ page, isMobile }, info) => {
+  const at = await quiet(page, 'defaults=1&count=60&height=560&hints=1&drag=shift&hintsx=1', isMobile ? undefined : 1440);
+  if (isMobile) { expect(at.hints.shown, 'a touch screen: no hints').toBe(false); return; }
+  expect(at.hints.shown).toBe(true);
+  expect(at.hints.label).toBe('Keys');
+  expect(at.hints.items).toEqual(['Drag Move', 'Shift+Drag Select', 'Shift+Click Add or Remove', 'Scroll Zoom', 'Arrows Next', 'Enter Open', 'Esc Back', 'Hide Key Hints']);
+  expect(at.hints.box.slice(0, 2), '8 from the corner, as the bar').toEqual([8, 8]);
+  const clear = (now) => { for (let i = 6; i < now.drawnBox.length; i += 4) { const [l, t, r, b] = now.drawnBox.slice(i, i + 4); if (r > now.hints.box[0] - 15.4 && l < now.hints.box[2] + 15.4 && b > now.hints.box[1] - 15.4 && t < now.hints.box[3] + 15.4) return false; } return true; };
+  expect(clear(at), 'the first view: nothing within 16 of the hints').toBe(true);
+  expect(underControls(at, 15.4)).toBe(false);
+  await page.locator('.node-map-controls button', { hasText: 'Fit' }).click();
+  await rest(page);
+  expect(clear(await read(page)), 'Fit: nothing within 16 of the hints').toBe(true);
+  const top = Math.min(...(() => { const out = []; for (let i = 6; i < at.drawnBox.length; i += 4) out.push(at.drawnBox[i + 1]); return out; })());
+  // The button closes it: the app is told, and the map is fitted again without it.
+  await page.locator('.node-map-hints button').click();
+  await page.waitForFunction(() => window.read().hints === null && !window.read().running);
+  expect(await page.evaluate(() => window.dismissed)).toBe(1);
+  // What the list says follows the props.
+  expect((await quiet(page, 'defaults=1&count=60&height=560&hints=1&wheelkey=1')).hints.items).toEqual(['Drag Move', 'Alt+Scroll Zoom', 'Arrows Next', 'Enter Open', 'Esc Back']);
+  expect((await quiet(page, 'defaults=1&count=60&height=560&hints=1&drag=drag')).hints.items.slice(0, 3)).toEqual(['Drag Select', 'Space+Drag Move', 'Shift+Click Add or Remove']);
+  expect((await quiet(page, 'defaults=1&count=60&height=560&hints=own')).hints.items).toEqual(['G Go']);
+  expect((await quiet(page, 'defaults=1&count=60&height=560')).hints, 'none unless asked').toBe(null);
+  // A narrow map: none, as the bar's slider.
+  const narrow = await quiet(page, 'defaults=1&count=60&height=560&hints=1', 390);
+  expect(narrow.hints.shown, '390 wide: no hints').toBe(false);
+  note(info, 'measured', `hints ${at.hints.box[2] - at.hints.box[0]} x ${at.hints.box[3] - at.hints.box[1]} at ${at.hints.box.slice(0, 2).join(', ')}; the nearest drawn thing under it starts at ${top.toFixed(1)} (the row ends at ${at.hints.box[3]})`);
+});
+
+test('a tooltip for the node the pointer rests on or the keys are on: the whole title when it is cut and the app\'s line; after the wait, not while dragging, gone with Escape, bound by the window', async ({ page, isMobile }, info) => {
+  await quiet(page, 'count=60&style=auto&drift=0&pointer=0&height=560&tip=1&long=1', isMobile ? undefined : 1440);
+  const long = 'A note whose title is far longer than a map has room to draw in one line';
+  expect((await read(page)).tip.hidden, 'the live line says the node: the tooltip is for the eye').toBe('true');
+  if (isMobile) {
+    const spot = await spotOf(page, 'n0');
+    await page.touchscreen.tap(spot.x, spot.y);
+    await page.waitForTimeout(500);
+    expect((await read(page)).tip.open, 'a touch: no tooltip').toBe(false);
+    return;
+  }
+  let spot = await spotOf(page, 'n0');
+  await page.mouse.move(spot.x - 60, spot.y - 60);
+  await page.mouse.move(spot.x, spot.y, { steps: 3 });
+  const from = Date.now();
+  await frames(page, 3);
+  expect((await read(page)).tip.open, 'not at once').toBe(false);
+  await page.waitForFunction(() => window.read().tip.open);
+  const took = Date.now() - from;
+  let tip = (await read(page)).tip;
+  expect(took, 'after the Tooltip\'s wait').toBeGreaterThanOrEqual(280);
+  expect(tip.lines).toEqual([long, 'Line for n0']);
+  // Over the node, inside the window.
+  expect(tip.box[3], 'above the node').toBeLessThanOrEqual(tip.on[1]);
+  expect(tip.box[0]).toBeGreaterThanOrEqual(0);
+  expect(tip.box[2]).toBeLessThanOrEqual((await read(page)).window);
+  expect(Math.abs((tip.box[0] + tip.box[2]) / 2 - (tip.on[0] + tip.on[2]) / 2), 'in the middle of it').toBeLessThanOrEqual(1);
+  // The pointer can move onto it (as onto every Tooltip): it stays while the pointer is on it, and goes when it leaves.
+  await page.mouse.move((tip.box[0] + tip.box[2]) / 2, tip.on[1] - 3, { steps: 3 });
+  await page.mouse.move((tip.box[0] + tip.box[2]) / 2, (tip.box[1] + tip.box[3]) / 2, { steps: 4 });
+  await page.waitForTimeout(350);
+  expect((await read(page)).tip.open, 'the pointer is on the tooltip').toBe(true);
+  await page.mouse.move(tip.box[0] - 80, tip.box[1] - 40, { steps: 4 });
+  await frames(page, 4);
+  expect((await read(page)).tip.open, 'the pointer has left the tooltip').toBe(false);
+  spot = await spotOf(page, 'n0');
+  await page.mouse.move(spot.x, spot.y, { steps: 3 });
+  await page.waitForFunction(() => window.read().tip.open);
+  // A drag: it goes, and does not come back while the map is held.
+  await page.mouse.down();
+  await page.mouse.move(spot.x + 40, spot.y + 30, { steps: 4 });
+  await frames(page, 3);
+  expect((await read(page)).tip.open, 'not while dragging').toBe(false);
+  await page.waitForTimeout(400);
+  expect((await read(page)).tip.open).toBe(false);
+  await page.mouse.up();
+  await page.mouse.move(8, 8);
+  await frames(page, 3);
+  expect((await read(page)).tip.open, 'the pointer has left').toBe(false);
+  // A title drawn whole, with no line from the app: nothing to say, so no tooltip.
+  await quiet(page, 'count=60&style=auto&drift=0&pointer=0&height=560&tip=some', 1440);
+  spot = await spotOf(page, 'n5');
+  await page.mouse.move(spot.x, spot.y, { steps: 3 });
+  await page.waitForTimeout(500);
+  expect((await read(page)).tip.open, 'nothing to add').toBe(false);
+  await page.mouse.move(8, 8);
+  // The keys: at once, and Escape sends it away without leaving the node.
+  await quiet(page, 'count=60&style=auto&drift=0&pointer=0&height=560&tip=1&long=1', 1440);
+  const on = await byKeys(page);
+  await frames(page, 3);
+  tip = (await read(page)).tip;
+  expect(tip.open, 'with the keys, at once').toBe(true);
+  expect(tip.lines.at(-1)).toBe(`Line for ${on.node}`);
+  await page.keyboard.press('Escape');
+  await frames(page, 3);
+  expect((await read(page)).tip.open, 'Escape').toBe(false);
+  expect((await read(page)).node, 'the keys stay on the node').toBe(on.node);
+  await page.keyboard.press('ArrowRight');
+  await rest(page);
+  await frames(page, 3);
+  expect((await read(page)).tip.open, 'the next node has its own').toBe(true);
+  // A body says how many it holds.
+  await quiet(page, 'defaults=1&count=2000&height=700&tip=1', 1440, 900);
+  let now = await byKeys(page);
+  for (let i = 0; i < 60 && now.together < 2; i += 1) { await page.keyboard.press(i % 2 ? 'ArrowDown' : 'ArrowRight'); await rest(page); now = await read(page); }
+  await frames(page, 3);
+  expect((await read(page)).tip.lines).toEqual([`${now.together} notes`]);
+  note(info, 'measured', `tooltip: shown ${took} ms after the pointer came to rest, ${tip.box[2] - tip.box[0]} x ${tip.box[3] - tip.box[1]}, ${tip.on[1] - tip.box[3]} above its node; at once with the keys`);
+});
+
+test('selectedIds: the app keeps the selection and the map marks exactly it; a Shift or ⌘ press on a node adds or removes it and never opens; a plain press still opens', async ({ page, isMobile }, info) => {
+  test.skip(isMobile, 'a phone has no Shift to hold');
+  const mod = process.platform === 'darwin' ? 'Meta' : 'Control';
+  const at = await quiet(page, 'count=60&style=auto&drift=0&pointer=0&height=560&drag=shift&picked=n1,n2', 1440);
+  expect(at.marked).toEqual(['n1', 'n2']);
+  expect(await page.evaluate(() => window.selections), 'the app is not told of what it gave').toBe(0);
+  // The app's own Select All.
+  await page.evaluate(() => window.pick(Array.from({ length: 60 }, (_, i) => `n${i}`)));
+  await frames(page, 3);
+  let now = await read(page);
+  expect(now.marked.length).toBe(60);
+  expect(now.live, 'said to a screen reader').toBe('60 selected');
+  // Shift and a press: out of the selection; again with ⌘ or Ctrl: back in. It does not open.
+  const spot = await spotOf(page, 'n5');
+  await page.keyboard.down('Shift'); await page.mouse.click(spot.x, spot.y); await page.keyboard.up('Shift');
+  await frames(page, 3);
+  now = await read(page);
+  expect(now.marked.length).toBe(59);
+  expect(now.marked).not.toContain('n5');
+  expect(now.live).toBe('59 selected');
+  await page.keyboard.down(mod); await page.mouse.click(spot.x, spot.y); await page.keyboard.up(mod);
+  await frames(page, 3);
+  expect((await read(page)).marked.length).toBe(60);
+  expect(await page.evaluate(() => window.opened), 'never opened').toEqual([]);
+  // A plain press opens, and the selection is as it was.
+  await page.mouse.click(spot.x, spot.y);
+  await frames(page, 3);
+  expect(await page.evaluate(() => window.opened)).toEqual(['n5']);
+  expect((await read(page)).marked.length).toBe(60);
+  // Escape asks for none; the app hands that back.
+  await page.locator('.node-map-stage').focus();
+  await page.keyboard.press('Escape');
+  await frames(page, 3);
+  expect(await page.evaluate(() => window.selected)).toEqual([]);
+  expect((await read(page)).marked).toEqual([]);
+  // An app that does not hand it back: the map's marks do not move.
+  await quiet(page, 'count=60&style=auto&drift=0&pointer=0&height=560&drag=shift&picked=n1,n2&hand=0', 1440);
+  const again = await spotOf(page, 'n5');
+  await page.keyboard.down('Shift'); await page.mouse.click(again.x, again.y); await page.keyboard.up('Shift');
+  await frames(page, 3);
+  expect(await page.evaluate(() => window.selected), 'asked for').toEqual(['n1', 'n2', 'n5']);
+  expect((await read(page)).marked, 'but marked as given').toEqual(['n1', 'n2']);
+  // No selectedIds: the map keeps its own, and the same presses work.
+  await quiet(page, 'count=60&style=auto&drift=0&pointer=0&height=560&drag=shift', 1440);
+  const own = await spotOf(page, 'n5');
+  await page.keyboard.down('Shift'); await page.mouse.click(own.x, own.y); await page.keyboard.up('Shift');
+  await frames(page, 3);
+  now = await read(page);
+  expect(now.marked).toEqual(['n5']);
+  expect(now.live).toBe('1 selected');
+  // Without dragSelect a Shift press is a plain press.
+  await quiet(page, 'count=60&style=auto&drift=0&pointer=0&height=560', 1440);
+  const plain = await spotOf(page, 'n5');
+  await page.keyboard.down('Shift'); await page.mouse.click(plain.x, plain.y); await page.keyboard.up('Shift');
+  await frames(page, 3);
+  expect(await page.evaluate(() => window.opened)).toEqual(['n5']);
+  // The app's full cards are told: the map marks none of them itself.
+  await quiet(page, 'count=12&style=auto&drift=0&pointer=0&height=560&full=1&drag=shift&picked=n0,n3', 1440);
+  await byKeys(page);
+  for (let i = 0; i < 8 && (await read(page)).level < 3; i += 1) { await page.keyboard.press('+'); await rest(page); }
+  await page.waitForFunction(() => window.read().cards.length > 0 && !window.read().running);
+  const states = (await read(page)).cardStates;
+  for (const state of states) expect(state.includes('Selected'), state).toBe(['n0', 'n3'].includes(state.split(':')[0]));
+  note(info, 'measured', `selectedIds: 60 marked from the app, 59 after a Shift press, 60 after a ${mod} press, opened ${0} times; full cards told: ${states.filter((s) => s.includes('Selected')).length} of ${states.length}`);
+});
+
+test('2,000 nodes, all selected, with a tooltip: moving the pointer across the map and a press that takes one out never hold the page', async ({ page, isMobile }, info) => {
+  test.skip(isMobile, 'a phone has no pointer to rest');
+  await quiet(page, 'defaults=1&count=2000&height=700&drag=shift&picked=all&tip=1', 1440, 900);
+  expect((await read(page)).marked.length).toBe(2000);
+  const box = await stageBox(page);
+  const watch = await watchFrames(page);
+  let shown = 0;
+  for (let step = 0; step < 24; step += 1) {
+    await page.mouse.move(box.x + 80 + (box.w - 160) * (step / 23), box.y + 120 + (box.h - 260) * ((step * 7) % 24) / 23, { steps: 2 });
+    await page.waitForTimeout(step % 4 === 3 ? 340 : 40);
+    if (await page.evaluate(() => document.querySelector('.node-map-tip').dataset.open === 'true')) shown += 1;
+  }
+  const over = await page.evaluate(() => document.querySelector('.node-map-stage').dataset.over === 'true');
+  // As a hand does it: the key, then the press, a few frames apart (four inputs in one frame starve a timer with nothing held).
+  await page.keyboard.down('Shift'); await frames(page, 3); await page.mouse.down(); await frames(page, 3); await page.mouse.up(); await frames(page, 3); await page.keyboard.up('Shift');
+  await frames(page, 6);
+  const seen = await watch();
+  const left = (await read(page)).marked.length;
+  if (over) expect(left, 'the body or node under the pointer was taken out').toBeLessThan(2000);
+  else expect(left, 'a Shift press that missed leaves the selection').toBe(2000);
+  expect(seen.timer, 'the page\'s own code is never held up').toBeLessThanOrEqual(BUDGET);
+  note(info, 'measured', `2,000 all selected: pointer across the map with the tooltip shown at ${shown} of 24 stops, then a Shift press (${2000 - left} taken out): longest frame ${seen.frame} ms, timer ${seen.timer} ms over ${seen.frames} frames`);
+});

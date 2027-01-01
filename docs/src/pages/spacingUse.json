@@ -17,7 +17,7 @@
    ]
   },
   "4": {
-   "uses": 75,
+   "uses": 77,
    "parts": [
     "Anchor",
     "Badge",
@@ -55,7 +55,7 @@
    ]
   },
   "8": {
-   "uses": 124,
+   "uses": 125,
    "parts": [
     "Anchor",
     "Badge",
@@ -94,7 +94,7 @@
    ]
   },
   "12": {
-   "uses": 45,
+   "uses": 46,
    "parts": [
     "BarList",
     "Callout",
@@ -106,6 +106,7 @@
     "Island",
     "LineChart",
     "Menu",
+    "NodeMap",
     "OptionCard",
     "PageHeader",
     "Panel",

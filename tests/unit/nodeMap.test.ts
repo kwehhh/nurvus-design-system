@@ -7,7 +7,7 @@ import {
   nodeMapZoomAt, nodeMapStepZoom, nodeMapPinch, nodeMapLimits, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles,
   nodeMapDegrees, nodeMapRandom, nodeMapHash, nodeMapSwell, nodeMapDotSize, nodeMapLevel, nodeMapStepOut, nodeMapClusterStep, nodeMapClusterCell,
   nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapBall, nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapApart,
-  nodeMapBallDot, nodeMapUnravelLook, nodeMapBounds, nodeMapFitTight, nodeMapSliderRange, nodeMapSliderAt, nodeMapSliderScale, nodeMapPercent, nodeMapIsland, nodeMapNeighbours, nodeMapIslands, nodeMapEase, nodeMapBezier, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapDepth, nodeMapWhere,
+  nodeMapBallDot, nodeMapUnravelLook, nodeMapBounds, nodeMapFitTight, nodeMapSliderRange, nodeMapSliderAt, nodeMapSliderScale, nodeMapPercent, nodeMapHints, nodeMapCardIn, nodeMapGrow, nodeMapIsland, nodeMapNeighbours, nodeMapIslands, nodeMapEase, nodeMapBezier, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapDepth, nodeMapWhere,
 } from '../../src/nodeMap';
 
 /** A map like an app's: `n` nodes, most linked to an earlier one (a tree of homes), and one extra link for every three. */
@@ -865,4 +865,32 @@ test('nodeMapDepth and nodeMapWhere: every node, one island, or a node and what 
   assert.deepEqual(narrow.island && [...narrow.island].sort(), ['c', 'g', 'k', 'r']);
   assert.equal(narrow.islandName, 'Kitchen plan + 3');
   assert.equal(nodeMapWhere(nodes, links, ['d']).name, 'Dentist');
+});
+
+test('nodeMapHints: what the row of key hints says follows what the map answers to', () => {
+  const said = (options?: Parameters<typeof nodeMapHints>[0]) => nodeMapHints(options).map((hint) => `${hint.keys.join('+')} ${hint.label}`);
+  assert.deepEqual(said(), ['Drag Move', 'Scroll Zoom', 'Arrows Next', 'Enter Open', 'Esc Back']);
+  assert.deepEqual(said({ dragSelect: 'shift' }), ['Drag Move', 'Shift+Drag Select', 'Shift+Click Add or Remove', 'Scroll Zoom', 'Arrows Next', 'Enter Open', 'Esc Back']);
+  assert.deepEqual(said({ dragSelect: 'drag' }).slice(0, 3), ['Drag Select', 'Space+Drag Move', 'Shift+Click Add or Remove']);
+  assert.deepEqual(said({ wheelNeedsKey: true })[1], 'Alt+Scroll Zoom');
+  // No label ends in dots, and each is short enough for one line of the row.
+  nodeMapHints({ dragSelect: 'shift', wheelNeedsKey: true }).forEach((hint) => { assert.ok(!/\.\.\.|\u2026/.test(hint.label)); assert.ok(hint.label.length <= 16); });
+});
+
+test('nodeMapCardIn and nodeMapGrow: on the way between two looks a node is never missing and never drawn twice', () => {
+  assert.equal(nodeMapCardIn(0), 0);
+  assert.equal(nodeMapCardIn(1), 1);
+  assert.equal(nodeMapCardIn(1 / 3), 1);
+  assert.ok(Math.abs(nodeMapCardIn(0.1) - 0.3) < 1e-9);
+  assert.deepEqual(nodeMapGrow(0), { small: 1, full: 0, title: 1 });
+  assert.deepEqual(nodeMapGrow(1), { small: 0, full: 1, title: 0 });
+  assert.deepEqual(nodeMapGrow(0.5), { small: 1, full: 1, title: 0 });
+  for (let way = 0; way <= 1.0001; way += 0.01) {
+    const { small, full, title } = nodeMapGrow(way);
+    assert.ok(Math.max(small, full) === 1, `one of the two is whole at ${way.toFixed(2)}`);
+    assert.ok(Math.abs(title + full - 1) < 1e-9, 'the small card\'s title goes as the full card comes');
+  }
+  // Past the ends it holds.
+  assert.deepEqual(nodeMapGrow(-1), nodeMapGrow(0));
+  assert.deepEqual(nodeMapGrow(2), nodeMapGrow(1));
 });

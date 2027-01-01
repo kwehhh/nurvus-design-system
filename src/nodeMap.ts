@@ -74,6 +74,8 @@ export const NODE_MAP = {
   levelFull: metrics.levels.full,
   levelSlack: metrics.levels.slack,
   levelFadeMs: metrics.levels.fadeMs,
+  levelMorphMs: metrics.levels.morphMs,
+  tipDelayMs: metrics.tip.delayMs,
   clusterCell: metrics.clusters.cell,
   clusterSlack: metrics.clusters.slack,
   clusterBody: metrics.clusters.body,
@@ -1314,4 +1316,35 @@ export function nodeMapApart(boxes: readonly NodeMapBox[], most: number = metric
     if (clear) kept.push(b);
   }
   return kept;
+}
+
+/** One key hint: the keys, as key caps, and what they do. */
+export interface NodeMapHint { keys: string[]; label: string }
+/** What a map with these props answers to, for its row of key hints (`hints`): what a drag does, what selects, what zooms, and the keys. In English: an app in another language gives its own list. */
+export function nodeMapHints(options: { dragSelect?: false | 'shift' | 'drag'; wheelNeedsKey?: boolean } = {}): NodeMapHint[] {
+  const out: NodeMapHint[] = [];
+  if (options.dragSelect === 'drag') { out.push({ keys: ['Drag'], label: 'Select' }); out.push({ keys: ['Space', 'Drag'], label: 'Move' }); }
+  else { out.push({ keys: ['Drag'], label: 'Move' }); if (options.dragSelect === 'shift') out.push({ keys: ['Shift', 'Drag'], label: 'Select' }); }
+  if (options.dragSelect) out.push({ keys: ['Shift', 'Click'], label: 'Add or Remove' });
+  out.push({ keys: options.wheelNeedsKey ? ['Alt', 'Scroll'] : ['Scroll'], label: 'Zoom' });
+  out.push({ keys: ['Arrows'], label: 'Next' });
+  out.push({ keys: ['Enter'], label: 'Open' });
+  out.push({ keys: ['Esc'], label: 'Back' });
+  return out;
+}
+
+/** A small card's strength as it grows out of its dot, `way` 0 (the dot) to 1 (the card): whole by a third of the way. The dot has what is left (1 less this), so together they are whole on every frame. */
+export function nodeMapCardIn(way: number): number {
+  return Math.min(1, Math.max(0, 3 * way));
+}
+/**
+ * A node on its way from its small card (0) to the app's full card (1): how strongly each is drawn. The full card comes
+ * in over the small one through the first half, while the small card is still whole; the small card goes through the
+ * second half, under a full card that is whole. So at least one of them is whole on every frame: the node is never
+ * missing. `title`: the small card's own title, which goes as the full card comes (they are never read twice).
+ */
+export function nodeMapGrow(way: number): { small: number; full: number; title: number } {
+  const t = Math.min(1, Math.max(0, way));
+  const full = Math.min(1, 2 * t);
+  return { small: t <= 0 ? 1 : 1 - Math.max(0, 2 * t - 1), full, title: 1 - full };
 }

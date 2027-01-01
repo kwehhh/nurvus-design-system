@@ -41,6 +41,8 @@
   const rnd = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const COLOURS = ['#FFD02D', '#008CFF', '#00BF6E', '#FF3C78', '#8A4DFF', undefined];
   let nodes = Array.from({ length: count }, (_, i) => ({ id: `n${i}`, title: `Note ${i + 1}`, text: 'A line', color: COLOURS[i % 6], current: i === 0, faded: i % 17 === 16 }));
+  // long=1: the first note's title is longer than the map draws, so it is cut.
+  if (q.get('long')) nodes[0].title = 'A note whose title is far longer than a map has room to draw in one line';
   let links = [];
   for (let i = 1; i < count; i += 1) links.push({ from: `n${i}`, to: `n${Math.floor(rnd() * Math.min(i, 40)) + Math.max(0, i - 40)}`, style: i % 4 === 3 ? 'dashed' : 'solid' });
   for (let i = 0; i < count / 3; i += 1) links.push({ from: `n${Math.floor(rnd() * count)}`, to: `n${Math.floor(rnd() * count)}`, style: 'dashed' });
@@ -98,6 +100,12 @@
   if (q.get('sizes') === 'wide') asked.sizeByLinks = { from: 4, to: 24, links: 16 };
   if (q.get('sizes') === 'big') asked.sizeByLinks = { from: 32, to: 32 };
   if (q.get('sizes') === '0') asked.sizeByLinks = false;
+  // The app keeps the selection (picked: the ids it starts with, none for an empty one); hand=0: it does not hand back what the person picks.
+  if (q.get('picked') !== null) asked.selectedIds = q.get('picked') === 'all' ? nodes.map((node) => node.id) : q.get('picked').split(',').filter(Boolean);
+  if (q.get('tip')) asked.nodeTip = (node) => (q.get('tip') === 'some' && node.id !== nodes[0].id ? undefined : `Line for ${node.id}`);
+  if (q.get('hints')) asked.hints = q.get('hints') === 'own' ? [{ keys: ['G'], label: 'Go' }] : true;
+  if (q.get('hintsx')) asked.onHintsDismiss = () => { window.dismissed += 1; map = map.update({ hints: false }); window.map = map; };
+  window.dismissed = 0;
   let map = r.NodeMap({
     onFocusChange: (ids, why) => { window.focused.push({ ids, why }); },
     label: `Map of ${nodes.length} notes and ${links.length} links. The list shows the same notes.`,
@@ -107,14 +115,14 @@
     clusterLabel: (together) => `${together} notes`,
     renderNode: q.get('full') ? (node, state) => r.Layout({ display: 'flex', flexDirection: 'column', itemSpacing: 8, style: 'padding: 12px', children: [
       r.Text({ variant: 'label', children: node.title }),
-      r.Text({ variant: 'caption', tone: 'muted', children: state.active ? 'Active' : 'A note' }),
+      r.Text({ variant: 'caption', tone: 'muted', className: 'state', children: `${state.active ? 'Active' : 'A note'}${state.selected ? ' Selected' : ''}` }),
       r.Button({ size: 'small', className: 'use', children: `Use ${node.title}`, onClick: () => { window.used.push(node.id); } }),
     ] }) : undefined,
     nodes,
     links,
     places,
     onOpen: (id, at) => { window.opened.push(id); window.openedAt.push({ id, rect: at && at.rect, by: at && at.by, zoom: Number(document.querySelector('.node-map-stage').dataset.zoom), running: document.querySelector('.node-map-stage').dataset.running }); },
-    onSelection: (ids) => { window.selected = ids; window.selections += 1; },
+    onSelection: (ids) => { window.selected = ids; window.selections += 1; if (q.get('picked') !== null && q.get('hand') !== '0') { map = map.update({ selectedIds: ids }); window.map = map; } },
     onPlacesChange: (all) => { window.placed = Object.keys(all).length; window.settledIn = Math.round(performance.now() - made); },
     panel: q.get('panel') ? (node, close) => r.Layout({ display: 'flex', flexDirection: 'column', itemSpacing: 8, children: [
       r.Text({ variant: 'caption', tone: 'muted', children: node.text }),
@@ -126,6 +134,7 @@
   window.map = map;
   let played = 0;
   window.replay = () => { played += 1; map = map.update({ unravelKey: played }); window.map = map; };
+  window.pick = (ids) => { map = map.update({ selectedIds: ids }); window.map = map; };
   window.hide = (away) => { document.getElementById('home').style.display = away ? 'none' : ''; };
   // What a test reads: the page's and the window's widths, what the stage says of itself, the node the keyboard or
   // the Panel is on and where it is in the window, the live line, the Panel's box, the buttons.
@@ -176,6 +185,10 @@
       cardLook: (() => { const c = root.querySelector('.node-map-card'); if (!c) return null; const k = getComputedStyle(c); return { border: k.borderTopWidth, ground: k.backgroundColor, overflow: k.overflow, shadow: k.boxShadow, outline: k.outlineStyle }; })(),
       controls: (() => { const c = root.querySelector('.node-map-controls').getBoundingClientRect(); return [Math.round(c.left - box.left), Math.round(c.top - box.top), Math.round(c.right - box.left), Math.round(c.bottom - box.top)]; })(),
       narrow: stage.dataset.narrow === 'true',
+      marked: stage.nodeMapPicked ? stage.nodeMapPicked() : [],
+      cardStates: [...root.querySelectorAll('.node-map-card')].map((card) => `${card.dataset.node}:${card.dataset.selected === 'true' ? 'S' : '-'}:${(card.querySelector('.state') || {}).textContent || ''}`),
+      tip: (() => { const t = root.querySelector('.node-map-tip'); if (!t) return null; const b = t.querySelector('.tooltip-bubble').getBoundingClientRect(); const a = t.getBoundingClientRect(); return { open: t.dataset.open === 'true', lines: [...t.querySelectorAll('.node-map-tip-line')].map((e) => e.textContent), box: [Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom)], on: [Math.round(a.left), Math.round(a.top), Math.round(a.right), Math.round(a.bottom)], hidden: t.getAttribute('aria-hidden') }; })(),
+      hints: (() => { const h = root.querySelector('.node-map-hints'); if (!h) return null; const b = h.getBoundingClientRect(); return { shown: getComputedStyle(h).display !== 'none', box: [Math.round(b.left - box.left), Math.round(b.top - box.top), Math.round(b.right - box.left), Math.round(b.bottom - box.top)], items: [...h.querySelectorAll('.node-map-hints-item')].map((e) => [...e.querySelectorAll('.kbd-key')].map((k) => k.textContent).join('+') + (e.querySelector('.node-map-hints-label') ? ' ' + e.querySelector('.node-map-hints-label').textContent : (e.querySelector('button') || { getAttribute: () => '' }).getAttribute('aria-label'))), label: h.getAttribute('aria-label') }; })(),
       where: [...root.querySelectorAll('.node-map-controls .node-map-back, .node-map-controls .node-map-where')].map((e) => e.textContent).join(' > '),
       surface: root.dataset.surface || 'none',
       ground: getComputedStyle(root).backgroundColor,

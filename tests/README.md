@@ -113,6 +113,15 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   and nothing under a finger; a pressed node's Panel whole in the window. 500 nodes settle in 57 to 81 ms and 2,000 in
   413 to 759 ms with the page's own code never held up over 50 ms (26 at the most, on a quiet machine), then drift with the longest frame 10 to 20 ms.
   Its twin, the whole layout in one go, holds the page 377 to 535 ms.
+  Round seven: a level change grows (a dot into its small card, a small card into the app's full card, and back)
+  with the node never missing and never drawn twice on any frame, and at once with less motion; a full card's
+  holder has no edge, ground, corner or shadow by computed style at rest, under the pointer, active and selected,
+  and the ring alone with the keys; the first painted frame of a map asked to open from the ball every time is the
+  ball (the painted box is read from the canvas), saved places or not; the row of key hints says what the props
+  allow, is 16 clear of what Fit draws, is gone on a touch screen and under 480, and can be closed; a node's tooltip
+  shows after the wait or at once with the keys, with the whole title when cut and the app's line, not while
+  dragging, gone with Escape, inside the window; `selectedIds` marks what the app gives, a Shift or ⌘ press adds or
+  removes and never opens; 2,000 nodes all selected with the tooltip never hold the page.
 
 ## Known, to be found out
 

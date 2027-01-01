@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
 import Button from './Button';
+import Kbd from './Kbd';
 import Loader from './Loader';
 import Panel from './Panel';
 import Slider from './Slider';
@@ -8,19 +9,19 @@ import Tooltip from './Tooltip';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import { newFieldId } from '../fieldId';
-import { placeFloat, followFloat } from '../float';
-import { NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapPercent, nodeMapSliderAt, nodeMapSliderRange, nodeMapSliderScale, nodeMapWhere } from '../nodeMap';
-import type { NodeMapGlide } from '../nodeMap';
+import { FLOATS, placeFloat, followFloat } from '../float';
+import { NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapPercent, nodeMapSliderAt, nodeMapSliderRange, nodeMapSliderScale, nodeMapWhere, nodeMapHints } from '../nodeMap';
+import type { NodeMapGlide, NodeMapHint } from '../nodeMap';
 import { sliderAt } from '../slider';
 import type { NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces } from '../nodeMap';
 import { nodeMapStage } from '../nodeMapStage';
-import type { NodeMapNodeStyle, NodeMapStage, NodeMapStageProps } from '../nodeMapStage';
+import type { NodeMapNodeStyle, NodeMapStage, NodeMapStageProps, NodeMapTip } from '../nodeMapStage';
 import type { NodeMapDotSizes, NodeMapUnravelTiming } from '../nodeMap';
 import '../components/NodeMap/NodeMap.scss';
 
 export type { NodeMapNode, NodeMapLink, NodeMapPlaces, NodeMapPlace, NodeMapMotionName } from '../nodeMap';
 export type { NodeMapNodeStyle } from '../nodeMapStage';
-export type { NodeMapDotSizes, NodeMapUnravelTiming, NodeMapOpening, NodeMapRect } from '../nodeMap';
+export type { NodeMapDotSizes, NodeMapUnravelTiming, NodeMapOpening, NodeMapRect, NodeMapHint } from '../nodeMap';
 
 export interface NodeMapProps extends ElementProps {
   /** The things on the map. */
@@ -53,6 +54,18 @@ export interface NodeMapProps extends ElementProps {
   onSelection?: (ids: string[]) => void;
   /** What a screen reader hears when the selection changes: `(count) => \`${count} notes selected\``. "3 selected" if you leave it out. */
   selectedLabel?: (count: number) => string;
+  /** The ids of the selected nodes, when your app keeps the selection (its own Select All, its own Clear): the map marks exactly these, at every zoom, and `onSelection` tells you what the person picked so you can hand it back. Left out, the map keeps its own. */
+  selectedIds?: string[];
+  /** A line for a node's tooltip, under its whole title when the map draws it cut short: "3 links · edited today". The tooltip shows when the pointer rests on a node or the keys are on it; a body's says how many it holds. Nothing: no line. */
+  nodeTip?: (node: NodeMapNode) => string | undefined;
+  /** A row of key hints on the map, top left: what a drag, the wheel and the keys do with the props it has. `true` for the map's own list (in English: `nodeMapHints` gives it), or your own list. Not on a touch screen, nor on a map under 480 wide. Fit leaves it clear. */
+  hints?: boolean | NodeMapHint[];
+  /** With `hints`, the row has a button that closes it: called when it is pressed. Keep the answer and pass `hints: false`. */
+  onHintsDismiss?: () => void;
+  /** The hint row's name for a screen reader. "Keys" if you leave it out. */
+  hintsLabel?: string;
+  /** The name of the button that closes the hints. "Hide Key Hints" if you leave it out. */
+  hintsDismissLabel?: string;
   /** When a pressed node opens. "press" (the default): at once. "arrive": the map first brings it to the middle, one level closer, over 280 ms, and opens it when it is there (at once when less motion is asked for). "second": the first press only brings it there, and a second press on it, or Enter, opens it. */
   openOn?: 'press' | 'arrive' | 'second';
   /** A map that places its own nodes opens from a ball of them, once (it sits 1.5 s, all there after 3 s). On if you leave it out; `{ hold, stagger, travel }` (ms) gives your own timing. */
@@ -92,7 +105,7 @@ export interface NodeMapProps extends ElementProps {
   /** A dot grows with how many links its node has, so the nodes many lead to read as the bigger ones: 4 across with no link to 24 at 16 links or more, by the links' root. On if you leave it out; `{ from, to, links, curve }` gives your own sizes (`curve` "root" or "line"); `false` makes every dot 8. A press reaches the whole of a big dot, and a small one keeps a reach of 12 (22 under a finger). */
   sizeByLinks?: boolean | NodeMapDotSizes;
   /** Your own full card for a node, in the page over the map from 300% zoom. `active`: it is the one the keys or the pointer are on. */
-  renderNode?: (node: NodeMapNode, state: { active: boolean }) => Child;
+  renderNode?: (node: NodeMapNode, state: { active: boolean; selected: boolean }) => Child;
   /** Places the app saved (from onPlacesChange), by node id: only the other nodes are placed. */
   places?: NodeMapPlaces;
   /** Called with every node's place once new nodes have settled. */
@@ -163,7 +176,31 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
   let hintEl: HTMLParagraphElement;
   let hintTimer = 0;
   // The full cards in the page, by node id, and which was the active one when each was made.
-  const cardOf = new Map<string, { el: HTMLDivElement; active: boolean }>();
+  const cardOf = new Map<string, { el: HTMLDivElement; active: boolean; selected: boolean }>();
+  // The selection when the app keeps none of its own; the cards last asked for; the tooltip's parts.
+  let ownPicked: string[] = [];
+  let pickedSaid: number | null = null;
+  let asked: { ids: string[]; active: string | null } = { ids: [], active: null };
+  let tipEl: HTMLSpanElement;
+  let bubbleEl: HTMLSpanElement;
+  let tipText: HTMLSpanElement;
+  let untip: () => void = () => {};
+  const pickedNow = () => (now.selectedIds !== undefined ? now.selectedIds : ownPicked);
+  /** The tooltip: a Tooltip's own bubble, placed by the one placer over the node's box and bound by the window alone. */
+  function showTip(tip: NodeMapTip | null): void {
+    if (!tipEl) return;
+    untip();
+    untip = () => {};
+    const lines = tip ? (tip.together > 1 ? [(now.clusterLabel || TOGETHER)(tip.together)] : [tip.cut ? tip.node.title : '', now.nodeTip ? now.nodeTip(tip.node) || '' : ''].filter(Boolean)) : [];
+    if (tip) { tipEl.style.left = `${tip.x}px`; tipEl.style.top = `${tip.y}px`; tipEl.style.width = `${tip.width}px`; tipEl.style.height = `${tip.height}px`; }
+    // Its words stay while it leaves.
+    if (lines.length) tipText.replaceChildren(...lines.map((line) => spawn<HTMLSpanElement>({ tag: 'span', className: 'node-map-tip-line', children: line })));
+    tipEl.setAttribute('data-open', String(lines.length > 0));
+    if (!lines.length) return;
+    const rules = { ...FLOATS.tooltip, side: 'top' as const, align: 'center' as const, fixed: true };
+    placeFloat(tipEl, bubbleEl, rules);
+    untip = followFloat(tipEl, bubbleEl, rules);
+  }
   let pause: ReturnType<typeof Button>;
   let fit: ReturnType<typeof Button>;
   let showAll: ReturnType<typeof Button>;
@@ -247,7 +284,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     } = now;
     const shown = shownNow();
     return {
-      nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, openOn, unravel, unravelKey, focus: shown.only ? shown.ids : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!now.renderNode, places, seed, wheelNeedsKey, paused,
+      nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, selected: now.selectedIds, hints: !!now.hints, onTip: showTip, openOn, unravel, unravelKey, focus: shown.only ? shown.ids : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!now.renderNode, places, seed, wheelNeedsKey, paused,
       onFocus: (ids, why) => { if (now.focus === undefined) { ownFocus = ids; dress(); stage?.update(stageProps()); } now.onFocusChange?.(ids, why); },
       onZoom: (scale, limits) => { zoomAt = { scale, min: limits.min, max: limits.max }; syncZoom(); },
       held: open ? open.id : null,
@@ -256,7 +293,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
         if (now.panel) setOpen(open && open.id === id ? null : { id, by });
         else now.onOpen?.(id, { rect: rect || { x: 0, y: 0, width: 0, height: 0 }, by });
       },
-      onSelect: (ids) => { if (live) live.textContent = (now.selectedLabel || SELECTED)(ids.length); now.onSelection?.(ids); },
+      onSelect: (ids) => { if (now.selectedIds === undefined) { ownPicked = ids; if (live) live.textContent = (now.selectedLabel || SELECTED)(ids.length); showCards(asked.ids, asked.active); } now.onSelection?.(ids); },
       onFocusNode: (node, together) => { if (node && live) live.textContent = together > 1 ? (now.clusterLabel || TOGETHER)(together) : node.label || node.title; },
       onSettling: (on) => { if (settling) settling.hidden = !on; },
       onPlacesChange: (all) => now.onPlacesChange?.(all),
@@ -271,6 +308,8 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
   }
   /** The full cards the stage asks for: made once each and kept while asked for; made again when one becomes the active one or stops being it. */
   function showCards(ids: string[], active: string | null): void {
+    asked = { ids, active };
+    const picked = pickedNow();
     const render = now.renderNode;
     const want = new Set(render ? ids : []);
     cardOf.forEach((had, id) => { if (!want.has(id)) { had.el.remove(); cardOf.delete(id); } });
@@ -279,10 +318,11 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
         const node = (now.nodes || []).find((each) => each.id === id);
         if (!node) return;
         const had = cardOf.get(id);
-        if (had && had.active === (id === active)) return;
-        const el = spawn<HTMLDivElement>({ className: 'node-map-card', 'data-node': id, role: 'group', 'aria-label': node.label || node.title, children: render(node, { active: id === active }) });
+        const selected = picked.includes(id);
+        if (had && had.active === (id === active) && had.selected === selected) return;
+        const el = spawn<HTMLDivElement>({ className: 'node-map-card', 'data-node': id, role: 'group', 'aria-label': node.label || node.title, children: render(node, { active: id === active, selected }) });
         if (had) had.el.replaceWith(el); else cardsEl.appendChild(el);
-        cardOf.set(id, { el, active: id === active });
+        cardOf.set(id, { el, active: id === active, selected });
       });
       // In the order asked for (the nodes' own), so the page's order does not follow the map as it moves.
       ids.forEach((id) => { const had = cardOf.get(id); if (had) cardsEl.appendChild(had.el); });
@@ -323,18 +363,25 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     now = next;
     const {
       nodes = [], links, label = '', nodeStyle, drift, pointer, places, onPlacesChange, onOpen, panel, empty, height, wheelNeedsKey, seed,
-      clusters, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, onSelection, selectedLabel, openOn, clusterLabel, unravel, unravelKey, focus, onFocusChange, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, showAllLabel = 'Show All', focusLabel, zoomSlider: withSlider = true, zoomLabel = 'Zoom', surface = 'none', sizeByLinks, renderNode,
+      clusters, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, onSelection, selectedLabel, selectedIds, nodeTip, hints = false, onHintsDismiss, hintsLabel = 'Keys', hintsDismissLabel = 'Hide Key Hints', openOn, clusterLabel, unravel, unravelKey, focus, onFocusChange, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, showAllLabel = 'Show All', focusLabel, zoomSlider: withSlider = true, zoomLabel = 'Zoom', surface = 'none', sizeByLinks, renderNode,
       fitLabel = 'Fit', zoomInLabel = 'Zoom In', zoomOutLabel = 'Zoom Out', pauseLabel = 'Pause', playLabel, settlingLabel = 'Arranging', keysLabel = KEYS,
       wheelHintLabel = 'Hold Alt and scroll to zoom',
       className, style, ...rest
     } = next;
     const has = nodes.length > 0;
+    const hintItems: NodeMapHint[] | null = hints ? (hints === true ? nodeMapHints({ dragSelect, wheelNeedsKey }) : hints) : null;
+    // A selection the app keeps: said when it changes (its own Select All too). Not the first time.
+    const pickedCount = selectedIds ? selectedIds.length : -1;
+    const sayPicked = pickedCount >= 0 && pickedSaid !== null && pickedSaid !== pickedCount;
+    pickedSaid = pickedCount < 0 ? null : pickedCount;
     // What the shell is made from: when none of it has changed, the map is told of the change and stays as it is.
-    const key = JSON.stringify([has, className, style, height, zoomInLabel, zoomOutLabel, settlingLabel, wheelHintLabel, withSlider, zoomLabel, surface, Object.keys(rest).map((name) => [name, typeof rest[name] === 'function' ? 'fn' : rest[name]])]);
+    const key = JSON.stringify([has, className, style, height, zoomInLabel, zoomOutLabel, settlingLabel, wheelHintLabel, withSlider, zoomLabel, surface, hintItems, hintsLabel, hintsDismissLabel, !!onHintsDismiss, Object.keys(rest).map((name) => [name, typeof rest[name] === 'function' ? 'fn' : rest[name]])]);
     if (root && key === shell && has && stage) {
       if (open && !nodes.some((node) => node.id === open!.id)) setOpen(null);
       dress();
       stage.update(stageProps());
+      if (sayPicked && live) live.textContent = (selectedLabel || SELECTED)(pickedCount);
+      if (selectedIds !== undefined) showCards(asked.ids, asked.active);
       return root;
     }
     // Built again: what was on the map keeps its place.
@@ -344,6 +391,9 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     stage?.destroy();
     stage = null;
     cardOf.clear();
+    asked = { ids: [], active: null };
+    untip();
+    untip = () => {};
     clearTimeout(hintTimer);
     still?.removeEventListener?.('change', onStill);
     shell = key;
@@ -358,6 +408,20 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     stageEl = spawn<HTMLDivElement>({ className: 'node-map-stage', tabindex: '0', role: 'img', 'aria-label': label, 'aria-describedby': `${made}-keys`, children: [canvas, anchorEl] });
     cardsEl = spawn<HTMLDivElement>({ className: 'node-map-cards' });
     hintEl = spawn<HTMLParagraphElement>({ tag: 'p', className: 'node-map-hint', 'aria-hidden': 'true', hidden: true, children: wheelHintLabel });
+    tipText = spawn<HTMLSpanElement>({ tag: 'span', className: 'tooltip-text' });
+    bubbleEl = spawn<HTMLSpanElement>({ tag: 'span', className: 'tooltip-bubble', role: 'tooltip', children: tipText });
+    bubbleEl.addEventListener('pointerenter', () => stage?.tipHold(true));
+    bubbleEl.addEventListener('pointerleave', () => stage?.tipHold(false));
+    tipEl = spawn<HTMLSpanElement>({ tag: 'span', className: classNames('node-map-tip', 'tooltip', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', 'data-open': 'false', 'data-fixed': 'true', 'data-placement': 'top', 'data-align': 'center', children: bubbleEl });
+    const hintsEl = hintItems ? spawn<HTMLUListElement>({
+      tag: 'ul',
+      className: 'node-map-hints',
+      'aria-label': hintsLabel,
+      children: [
+        ...hintItems.map((each) => spawn({ tag: 'li', className: 'node-map-hints-item', children: [Kbd({ keys: each.keys }), spawn({ tag: 'span', className: 'node-map-hints-label', children: each.label })] })),
+        onHintsDismiss ? spawn({ tag: 'li', className: 'node-map-hints-item', children: Button({ htmlType: 'button', type: 'ghost', tone: 'muted', size: 'small', icon: 'close', 'aria-label': hintsDismissLabel, onClick: () => now.onHintsDismiss?.() }) }) : null,
+      ].filter(Boolean) as Child[],
+    }) : null;
     keys = spawn<HTMLParagraphElement>({ tag: 'p', id: `${made}-keys`, className: 'node-map-keys', children: keysLabel });
     live = spawn<HTMLParagraphElement>({ tag: 'p', className: 'node-map-live', 'aria-live': 'polite' });
     settling = spawn<HTMLDivElement>({ className: 'node-map-settling', hidden: true, children: Loader({ size: 24, label: settlingLabel }) });
@@ -392,7 +456,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
       'data-surface': surface === 'ground' ? 'ground' : undefined,
       ...rest,
       tag: 'div',
-      children: [stageEl, cardsEl, keys, live, hintEl, settling, { className: 'node-map-controls', children: [showAll, pause, zoom(-1, zoomOutLabel), zoomSlider, zoom(1, zoomInLabel), zoomSaid, fit].filter(Boolean) }],
+      children: [stageEl, cardsEl, keys, live, hintEl, tipEl, hintsEl, settling, { className: 'node-map-controls', children: [showAll, pause, zoom(-1, zoomOutLabel), zoomSlider, zoom(1, zoomInLabel), zoomSaid, fit].filter(Boolean) }].filter(Boolean) as Child[],
     });
     dress();
     still?.addEventListener?.('change', onStill);

@@ -97,10 +97,10 @@
     // A phone's map is narrower than a card and its room each side.
     max-width: calc(100% - 2 * #{$--space--16});
     max-height: $node-map-full-max-height;
-    // No edge, ground or cut of its own: what renderNode gives is the app's card, with its own edge, ground and
-    // shadow, and a second edge round it would be a border the app's list does not have. The corner is only the
-    // shape of the two rings below (--node-map-card-radius, when the app's card has another corner).
-    border-radius: var(--node-map-card-radius, #{corner($node-map-full-radius)});
+    // No edge, ground, corner, shadow or cut of its own, in any state: what renderNode gives is the app's card, with
+    // its own edge, ground, corner and shadow (and its own look under the pointer), and a second edge round it would be
+    // a border the app's list does not have. It grows out of the node's small card from its middle.
+    transform-origin: center;
     color: var(--nv-text);
     pointer-events: auto;
     cursor: default;
@@ -109,10 +109,13 @@
     // The active one (under the pointer, or the one the keys chose) lies over the cards beside it, so all of it can be
     // read and used: that it lies on top is its whole mark. The keyboard's ring, below, is what marks it for the keys.
     &[data-active="true"] { z-index: 1; }
-    // One a box has selected: a ring in the accent.
-    &[data-selected="true"] { box-shadow: 0 0 0 $node-map-ring var(--nv-accent); }
+    // One that is selected carries data-selected, and renderNode is told (`selected`): the app's card marks itself,
+    // as it does in the app's own list. The map draws no mark of its own on it.
   }
+  // The keyboard's ring, the one thing the map draws round a full card: outside it, 2 out, with the card's corner
+  // (--node-map-card-radius, when the app's card has another), only while the keys are on the map.
   .node-map-stage:focus-visible ~ .node-map-cards .node-map-card[data-active="true"] {
+    border-radius: var(--node-map-card-radius, #{corner($node-map-full-radius)});
     outline: $node-map-ring solid var(--nv-accent);
     outline-offset: $node-map-ring-out;
   }
@@ -137,6 +140,51 @@
 
     &[hidden] { display: none; }
   }
+
+  // A node's tooltip: a Tooltip's own bubble (its colours, its corner, its way in and out), over the node's box. The
+  // box is here only to be measured: it takes no press, and the bubble is fixed to the window by the one placer. The
+  // bubble, while it shows, takes the pointer as every Tooltip's does, so the pointer can move onto it.
+  .node-map-tip {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+
+    .node-map-tip-line { display: block; }
+    .node-map-tip-line + .node-map-tip-line { font-weight: 400; opacity: 0.8; }
+  }
+
+  // The row of key hints: in the map's top corner, the bar's own look, wrapping where the map is narrow. Not where
+  // there is no keyboard or mouse to use them with, nor on a map too narrow for the bar's slider.
+  .node-map-hints {
+    position: absolute;
+    inset-block-start: $node-map-controls-inset;
+    inset-inline-start: $node-map-controls-inset;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $--space--4 $--space--12;
+    box-sizing: border-box;
+    max-width: calc(100% - 2 * #{$node-map-controls-inset});
+    margin: 0;
+    padding: $node-map-controls-pad $--space--8;
+    border: $node-map-border-width solid var(--nv-border);
+    border-radius: corner($node-map-controls-radius);
+    background: var(--nv-surface);
+    list-style: none;
+    color: var(--nv-text-muted);
+    font-size: $node-map-title-size;
+    line-height: $node-map-title-line;
+
+    @media (hover: none), (pointer: coarse) { display: none; }
+  }
+  .node-map-hints-item {
+    display: inline-flex;
+    align-items: center;
+    gap: $--space--4;
+    min-height: 1.5rem;
+    white-space: nowrap;
+  }
+  .node-map-stage[data-narrow="true"] ~ .node-map-hints { display: none; }
 
   // Kept on the node the keyboard is on, or the one whose Panel is open: the Panel is placed beside it.
   .node-map-anchor {
