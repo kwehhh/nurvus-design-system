@@ -41,7 +41,7 @@
   // notes more with no link). window.degrees holds each note's links, window.ballDot(id) how wide its dot is on the
   // ball now and where its middle is on the stage, window.inkAt(x, y) the canvas's colour at a spot of the stage.
   // Round eleven: ?trail=0 (trail false: the bar says nothing of where the map is), ?maxzoom= (maxZoom), ?linkw=
-  // (linkWidth). window.setProps(props) hands the map more props; read().view is the view itself (scale, x, y).
+  // (linkWidth). window.setProps(props) hands the map more props; window.given holds its nodes, links and places.
   const r = nurvusRespawn;
   const q = new URLSearchParams(location.search);
   const count = Number(q.get('count') || 60);
@@ -158,6 +158,8 @@
   window.ballDot = (id) => { const s = document.querySelector('.node-map-stage'); return s.nodeMapBallDotOf ? s.nodeMapBallDotOf(id) : null; };
   window.inkAt = (x, y) => { const c = document.querySelector('.node-map-canvas'); const k = c.width / c.getBoundingClientRect().width; return [...c.getContext('2d').getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data]; };
   window.setProps = (more) => { map = map.update(more); window.map = map; };
+  // What the map was made from, for a test that hands it back changed (a node's colour, the same places in a new object).
+  window.given = { nodes, links, places };
   window.setInset = (inset) => { map = map.update({ controlsInset: inset }); window.map = map; };
   window.hide = (away) => { document.getElementById('home').style.display = away ? 'none' : ''; };
   // What a test reads: the page's and the window's widths, what the stage says of itself, the node the keyboard or

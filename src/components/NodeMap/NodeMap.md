@@ -408,7 +408,7 @@ const LINKS = NODES.slice(1).flatMap((node, i) => [
 ```
 
 ### Saving the Places
-A map that is laid out again on every visit puts things somewhere new each time, and what was learned of it is lost. `onPlacesChange` is called with every node's place once new nodes have settled: save it on the device, and hand it back as `places`. Nodes with a place are drawn there at once and never moved; only new nodes are placed, beside what they are linked to. The places are the map's own measure, px at 100%, so they hold at any size and zoom.
+A map that is laid out again on every visit puts things somewhere new each time, and what was learned of it is lost. `onPlacesChange` is called with every node's place once new nodes have settled: save it on the device, and hand it back as `places`. Nodes with a place are drawn there at once and never moved; only new nodes are placed, beside what they are linked to. Places are taken by what they say, not by which object holds them: `places` made afresh at every render, or handed straight back from `onPlacesChange`, changes nothing, and neither does a node whose colour or title alone has changed. The map is as it was (its full cards where they are, what is selected still selected) and only that node is drawn again. The places are the map's own measure, px at 100%, so they hold at any size and zoom.
 ```jsx
 import React from 'react';
 import { Button, Layout, NodeMap, Text } from '@nurvus/ui';

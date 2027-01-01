@@ -2562,3 +2562,99 @@ test('linkWidth: a link is 1 wide as it comes, and 1.5 and 2 when asked for, rea
   expect((await read(page)).zoom).toBe(zoom);
   note(info, 'measured', `the link between two notes ${Math.round(one.apart)} apart: ${one.width.toFixed(2)} as it comes, ${half.width.toFixed(2)} at 1.5, ${two.width.toFixed(2)} at 2, ${again.width.toFixed(2)} set back to 1`);
 });
+
+/**
+ * Every frame for `ms` after `change` runs in the page: the card layer's opacity, the least opacity of any card, how
+ * many cards there are and where each is; and how many card elements were taken away or put in.
+ */
+async function cardsThrough(page, change, arg, ms = 1500) {
+  await page.evaluate(() => {
+    window.seen = []; window.swapped = 0;
+    const layer = document.querySelector('.node-map-cards');
+    if (window.swaps) window.swaps.disconnect();
+    window.swaps = new MutationObserver((list) => list.forEach((m) => { window.swapped += m.addedNodes.length + m.removedNodes.length; }));
+    window.swaps.observe(layer, { childList: true });
+    const stage = document.querySelector('.node-map-stage').getBoundingClientRect();
+    window.seeing = true;
+    const loop = () => {
+      const cards = [...document.querySelectorAll('.node-map-card')];
+      window.seen.push({ layer: Number(getComputedStyle(layer).opacity), least: cards.length ? Math.min(...cards.map((card) => Number(getComputedStyle(card).opacity))) : 0, at: cards.map((card) => { const b = card.getBoundingClientRect(); return `${card.dataset.node} ${Math.round(b.left - stage.left)} ${Math.round(b.top - stage.top)}`; }).join(', ') });
+      if (window.seeing) requestAnimationFrame(loop);
+    };
+    loop();
+  });
+  await page.evaluate(change, arg);
+  await page.waitForTimeout(ms);
+  return page.evaluate(() => { window.seeing = false; const first = window.seen[0]; return { frames: window.seen.length, swapped: window.swapped, first, hidden: window.seen.filter((f) => f.layer < 1 || f.least < 1).length, moved: window.seen.filter((f) => f.at !== first.at).length, last: window.seen.at(-1) }; });
+}
+
+test('a node\'s colour changed with the full cards shown (new nodes, and the same places in a new object): no card is hidden, faded or moved in any frame, only the changed node\'s card is made again, and what is selected stays', async ({ page, isMobile }, info) => {
+  test.skip(isMobile, 'the + button takes it to the full cards at a desk\'s width');
+  await quiet(page, 'defaults=1&islands=1&height=560&full=1&places=saved&drag=shift&picked=', 1440);
+  for (let i = 0; i < 6; i += 1) { await page.locator('.node-map-controls button[aria-label="Zoom In"]').click(); await rest(page); }
+  const at = await read(page);
+  expect(at.zoom).toBe(400);
+  expect(at.cards.length, 'full cards shown').toBeGreaterThanOrEqual(3);
+  const ids = at.cards.map((card) => card.id);
+  await page.evaluate((chosen) => window.pick(chosen), ids.slice(0, 2));
+  await rest(page);
+  expect(await page.locator('.node-map-card[data-selected="true"]').count(), 'two selected').toBe(2);
+  const cases = {
+    'a new nodes array with one colour changed': (chosen) => window.setProps({ nodes: window.given.nodes.map((node) => (node.id === chosen[0] ? { ...node, color: '#d4483b' } : node)) }),
+    'the same places in a new object': () => window.setProps({ places: { ...window.given.places } }),
+    'both, four colours': (chosen) => window.setProps({ nodes: window.given.nodes.map((node) => (chosen.slice(0, 4).includes(node.id) ? { ...node, color: '#2f7bd6' } : node)), places: { ...window.given.places } }),
+    'the places as the map tells of them, to a tenth': () => window.setProps({ places: Object.fromEntries(Object.entries(window.given.places).map(([id, at]) => [id, { x: Math.round(at.x * 10) / 10, y: Math.round(at.y * 10) / 10 }])) }),
+  };
+  const said = [];
+  for (const [name, change] of Object.entries(cases)) {
+    const ran = await cardsThrough(page, change, ids);
+    expect(ran.frames, name).toBeGreaterThan(30);
+    expect(ran.first.layer, `${name}: the layer is there to begin with`).toBe(1);
+    expect(ran.hidden, `${name}: frames with the card layer or a card under full strength, of ${ran.frames}`).toBe(0);
+    expect(ran.moved, `${name}: frames with a card somewhere else`).toBe(0);
+    // Respawn has no way to change a card in place: the card of a node that changed is put in its old one's place
+    // (one out, one in), at once and where it was; no other card is touched.
+    const remade = { 'a new nodes array with one colour changed': 1, 'both, four colours': Math.min(4, ids.length) }[name] || 0;
+    expect(ran.swapped, `${name}: card elements taken away or put in`).toBe(remade * 2);
+    const now = await read(page);
+    expect(now.zoom, name).toBe(400);
+    expect(now.cards.length, name).toBe(at.cards.length);
+    expect(await page.locator('.node-map-card[data-selected="true"]').count(), `${name}: what is selected stays`).toBe(2);
+    said.push(`${name}: ${ran.hidden} of ${ran.frames} frames hidden, ${ran.moved} moved, ${ran.swapped / 2} cards made again`);
+  }
+  // Places that do differ still move the map: a node given another place is there.
+  const to = { ...(await page.evaluate(() => window.given.places)) };
+  to[ids[0]] = { x: to[ids[0]].x + 40, y: to[ids[0]].y };
+  const was = at.cards.find((card) => card.id === ids[0]).box[0];
+  await page.evaluate((places) => window.setProps({ places }), to);
+  await rest(page);
+  const after = (await read(page)).cards.find((card) => card.id === ids[0]);
+  expect(Math.abs(after.box[0] - was - 160), 'a place 40 further on is 160 further on at 400%').toBeLessThanOrEqual(1.5);
+  note(info, 'measured', `${at.cards.length} full cards at 400%, two selected. ${said.join('; ')}`);
+});
+
+test('React: a note\'s colour changed with the app\'s cards shown, as an app does it (new nodes, its places in a new object): no card is hidden, faded, moved or made again, and the cards show the new colour', async ({ page, isMobile }, info) => {
+  test.skip(isMobile, 'the + button takes it to the full cards at a desk\'s width');
+  await page.setViewportSize({ width: 1440, height: 820 });
+  await page.goto('/pages/node-map-react.html?height=600');
+  await page.waitForFunction(() => window.read && window.read().settled && !window.read().running);
+  for (let i = 0; i < 6; i += 1) { await page.locator('.node-map-controls button[aria-label="Zoom In"]').click(); await page.waitForFunction(() => !window.read().running); }
+  await page.waitForTimeout(400);
+  const at = await page.evaluate(() => ({ ...window.read(), ids: [...document.querySelectorAll('.node-map-card')].map((card) => card.dataset.node) }));
+  expect(at.zoom).toBe(400);
+  expect(at.cards, 'the app\'s cards shown').toBeGreaterThanOrEqual(3);
+  const chosen = at.ids.slice(0, 4);
+  const ran = await cardsThrough(page, (ids) => window.recolour(ids, '#d4483b'), chosen, 3000);
+  expect(ran.first.layer).toBe(1);
+  expect(ran.hidden, `frames with the card layer or a card under full strength, of ${ran.frames}`).toBe(0);
+  expect(ran.moved, 'frames with a card somewhere else').toBe(0);
+  expect(ran.swapped, 'card elements taken away or put in').toBe(0);
+  const now = await page.evaluate((ids) => ({ ...window.read(), colours: ids.map((id) => document.querySelector(`.node-map-card[data-node="${id}"] .note`).dataset.color) }), chosen);
+  expect(now.cards).toBe(at.cards);
+  expect(now.zoom).toBe(400);
+  expect(now.colours, 'each card was rendered with its note\'s new colour').toEqual(chosen.map(() => '#d4483b'));
+  // Again, another colour: the same.
+  const twice = await cardsThrough(page, (ids) => window.recolour(ids, '#2f7bd6'), chosen);
+  expect(twice.hidden + twice.moved + twice.swapped).toBe(0);
+  note(info, 'measured', `React: ${at.cards} cards at 400%, ${chosen.length} notes recoloured: ${ran.hidden} of ${ran.frames} frames hidden over 3 s, ${ran.moved} moved, ${ran.swapped} elements swapped; a second time ${twice.hidden} of ${twice.frames}`);
+});

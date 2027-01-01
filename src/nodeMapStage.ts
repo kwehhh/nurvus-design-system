@@ -609,10 +609,32 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   }
 
   /** The layout for the props' nodes and links: what is on the map keeps its place, and only new nodes are placed. */
+  /** These places say nothing new: each node's is the one it was given before, or where the node is now; and none given before is left out. */
+  function samePlaces(next: NodeMapPlaces | null | undefined): boolean {
+    if (!made) return false;
+    // Places are told to a tenth (layout.places()), so one handed back is within 0.05 of where its node is.
+    const near = (a: number, b: number) => Math.abs(a - b) <= 0.051;
+    for (let i = 0; i < n; i += 1) {
+      const id = layout.ids[i];
+      const now = next ? next[id] : undefined;
+      const was = givenPlaces ? givenPlaces[id] : undefined;
+      if (!now) { if (was) return false; continue; }
+      if (was && near(now.x, was.x) && near(now.y, was.y)) continue;
+      if (near(now.x, layout.x[i]) && near(now.y, layout.y[i])) continue;
+      return false;
+    }
+    return true;
+  }
+
   function build(): void {
     let fitNew = false;
     const sig = signature(props.nodes, props.links);
-    const placesChanged = props.places !== givenPlaces;
+    // New places are places that differ, not another object holding the same ones: an app that makes its `places`
+    // afresh at every render (or hands back what onPlacesChange gave it) has changed nothing, and a map made again
+    // for it would take its full cards away and drop what is selected, for a change of one node's colour.
+    // (With other nodes or links the map is made again whatever they say, and the places handed in are then used.)
+    const placesChanged = props.places !== givenPlaces && (sig !== made || !samePlaces(props.places));
+    if (!placesChanged && made) givenPlaces = props.places;
     const focusId = focus >= 0 && focus < n ? layout.ids[focus] : null;
     let fresh = false;
     if (sig !== made || placesChanged) {

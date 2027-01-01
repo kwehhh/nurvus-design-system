@@ -193,7 +193,9 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
   let hintEl: HTMLParagraphElement;
   let hintTimer = 0;
   // The full cards in the page, by node id, and which was the active one when each was made.
-  const cardOf = new Map<string, { el: HTMLDivElement; active: boolean; selected: boolean }>();
+  const cardOf = new Map<string, { el: HTMLDivElement; active: boolean; selected: boolean; node: NodeMapNode }>();
+  // One node is as another when every field of it is: a card is made again for a node that has changed, and only then.
+  const sameNode = (a: NodeMapNode, b: NodeMapNode) => a === b || (Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((name) => (a as unknown as Record<string, unknown>)[name] === (b as unknown as Record<string, unknown>)[name]));
   // The selection when the app keeps none of its own; the cards last asked for; the tooltip's parts.
   let ownPicked: string[] = [];
   let pickedSaid: number | null = null;
@@ -327,7 +329,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
       },
     };
   }
-  /** The full cards the stage asks for: made once each and kept while asked for; made again when one becomes the active one or stops being it. */
+  /** The full cards the stage asks for: made once each and kept while asked for; made again when one becomes the active one or stops being it, or when its node has changed (its colour, its title). The others are not touched. */
   function showCards(ids: string[], active: string | null): void {
     asked = { ids, active };
     const picked = pickedNow();
@@ -340,13 +342,15 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
         if (!node) return;
         const had = cardOf.get(id);
         const selected = picked.includes(id);
-        if (had && had.active === (id === active) && had.selected === selected) return;
+        if (had && had.active === (id === active) && had.selected === selected && sameNode(had.node, node)) return;
         const el = spawn<HTMLDivElement>({ className: 'node-map-card', 'data-node': id, role: 'group', 'aria-label': node.label || node.title, children: render(node, { active: id === active, selected }) });
         if (had) had.el.replaceWith(el); else cardsEl.appendChild(el);
-        cardOf.set(id, { el, active: id === active, selected });
+        cardOf.set(id, { el, active: id === active, selected, node });
       });
-      // In the order asked for (the nodes' own), so the page's order does not follow the map as it moves.
-      ids.forEach((id) => { const had = cardOf.get(id); if (had) cardsEl.appendChild(had.el); });
+      // In the order asked for (the nodes' own), so the page's order does not follow the map as it moves. Only when
+      // it is not already: a card put back where it is is taken out and put in again, and what it holds begins anew.
+      const order = ids.map((id) => cardOf.get(id)?.el).filter(Boolean) as HTMLDivElement[];
+      if (order.some((el, at) => cardsEl.children[at] !== el)) order.forEach((el) => cardsEl.appendChild(el));
     }
     stage?.cards();
   }
@@ -411,7 +415,8 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
       dress();
       stage.update(stageProps());
       if (sayPicked && live) live.textContent = (selectedLabel || SELECTED)(pickedCount);
-      if (selectedIds !== undefined) showCards(asked.ids, asked.active);
+      // A node changed (its colour, its title) has its card made again; a selection the app keeps is put on the cards.
+      showCards(asked.ids, asked.active);
       return root;
     }
     // Built again: what was on the map keeps its place.

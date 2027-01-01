@@ -98,7 +98,11 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   and place, and the room there is now if the window changed meanwhile), not on the view the map was left at; the
   React part with an app's 240 by 300 cards. `maxZoom`: +, the slider and the wheel stop at 400% as it comes and at
   800% with 8; 20 is held at 8; brought down on a map that is up the view comes in. `linkWidth`: the ink of a link
-  read from the canvas is 1, 1.5 and 2 wide.
+  read from the canvas is 1, 1.5 and 2 wide. A node's colour changed with the full cards shown (a new `nodes`
+  array, the same places in a new object, the places as the map tells of them, to a tenth): read every frame, the
+  card layer and every card stay at full strength and in place, what is selected stays, and only the changed
+  node's card is made again (React: none; the cards are rendered with the new colour). Before: places in a new
+  object were new places, the map was made again, and its cards were gone.
 - `stress/node-map.spec.mjs`, round nine (pages `node-map.html` and `node-map-react.html`): Tab puts the keyboard on
   a node at once with the accent's ring drawn round it (read from the canvas), the stage has no ring in any state, a
   press draws none, and the live line names the node, its island and what Enter does; a full card that is active and

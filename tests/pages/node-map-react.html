@@ -51,7 +51,7 @@
     window.renders[node.id] = (window.renders[node.id] || 0) + 1;
     const tags = [];
     for (let i = 0; i < TAGS; i += 1) tags.push(h('span', { key: i, className: 'tag' }, `tag ${i + 1}`));
-    return h('div', { className: 'note', 'data-on': active ? 'active' : selected ? 'selected' : 'rest' },
+    return h('div', { className: 'note', 'data-on': active ? 'active' : selected ? 'selected' : 'rest', 'data-color': node.color },
       h(ui.Text, { variant: 'label' }, node.title),
       h('div', { className: 'tags' }, tags),
       h(ui.Button, { size: 'small', onClick: () => window.opened.push(node.id) }, `Open ${node.title}`));
@@ -60,6 +60,11 @@
   function App() {
     window.maps += 1;
     const [, again] = React.useState(0);
+    // window.recolour(ids, color): what an app does when a note's colour changes: a new `nodes` array with that one
+    // field changed, and its `places` in a new object holding the places the map last told of.
+    const [tint, setTint] = React.useState(null);
+    window.recolour = (ids, color) => setTint({ ids, color });
+    const shown = tint ? nodes.map((node) => (tint.ids.includes(node.id) ? { ...node, color: tint.color } : node)) : nodes;
     React.useEffect(() => {
       if (!OLD) return undefined;
       // The comparison: the page renders again at every change of the stage's zoom.
@@ -71,7 +76,9 @@
     return h(ui.NodeMap, {
       label: `Map of ${nodes.length} notes and ${links.length} links. The list shows the same notes.`,
       height: Number(Q.get('height') || 600),
-      nodes,
+      nodes: shown,
+      places: tint ? { ...window.placesTold } : undefined,
+      onPlacesChange: (all) => { window.placesTold = all; },
       links,
       drift: 0,
       pointer: 0,
@@ -99,6 +106,7 @@
       settled: stage.dataset.settled === 'true', running: stage.dataset.running === 'true', drawn: stage.nodeMapDrawn || 0,
       zoom: Number(stage.dataset.zoom || 0), level: Number(stage.dataset.level || 0), maps: window.maps, renders: total,
       cards: document.querySelectorAll('.node-map-card').length,
+      picked: document.querySelectorAll('.node-map-card[data-selected="true"]').length,
       nodes: Number(stage.dataset.nodes), live: document.querySelector('.node-map-live').textContent,
       row: [...document.querySelector('.node-map-controls').children].filter((e) => getComputedStyle(e).display !== 'none').map((e) => (e.classList.contains('node-map-step') ? '>' : e.textContent.trim() || (e.querySelector('button') || e).getAttribute('aria-label') || e.className)),
       bar: (() => { const b = document.querySelector('.node-map-controls').getBoundingClientRect(); return Math.round(b.width * 100) / 100; })(),
