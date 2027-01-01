@@ -58,5 +58,8 @@ test('a Menu item has onHold and holdTime in both twins, and both indexes export
     assert.match(item[1], /\n {2}holdTime\?: number;/, file);
   });
   assert.match(read('src/index.ts'), /export \{ useHold \} from '.\/components\/Button\/useHold';/);
-  assert.match(read('src/respawn/index.ts'), /export \{ watchHold \} from '..\/components\/Button\/holdDom';/);
+  // The Respawn entry's own function (respawn/hold.ts calls holdDom's), so its types name no file of the React parts.
+  assert.match(read('src/respawn/index.ts'), /export \{ watchHold \} from '.\/hold';/);
+  assert.match(read('src/respawn/hold.ts'), /from '..\/components\/Button\/holdDom';/);
+  assert.doesNotMatch(read('src/respawn/index.ts'), /from '..\/components\//);
 });

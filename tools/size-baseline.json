@@ -6,11 +6,11 @@
     "vite-4": "the four parts in an app built by Vite",
     "webpack-4": "the four parts in an app built by webpack 5"
   },
-  "whole": 142294,
+  "whole": 226352,
   "gzipBytes": {
-    "page-4": 27016,
-    "site-7": 28867,
-    "vite-4": 29094,
-    "webpack-4": 26837
+    "page-4": 28524,
+    "site-7": 30520,
+    "vite-4": 30374,
+    "webpack-4": 27853
   }
 }

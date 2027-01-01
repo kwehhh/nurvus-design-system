@@ -32,7 +32,7 @@ export type { NurvusElement } from './update';
 export { default as Button } from './Button';
 export type { ButtonProps, ButtonShape, ButtonSize, ButtonTone, ButtonType } from './Button';
 // Press and hold on an app's own element (Patterns › Press and Hold): Button's onHold and a Menu row's are this helper.
-export { watchHold } from '../components/Button/holdDom';
+export { watchHold } from './hold';
 export { HOLD_TIME } from '../hold';
 export type { HoldOptions } from '../hold';
 export { default as ButtonGroup } from './ButtonGroup';

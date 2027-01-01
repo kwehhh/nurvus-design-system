@@ -139,7 +139,7 @@ const Months = () => {
 ```
 
 ```js respawn
-import { Calendar } from '@nurvus/ui/respawn';
+import { Calendar, SegmentedControl } from '@nurvus/ui/respawn';
 
 const marks = {
   '2026-12-08': { count: 2, label: '2 runs due' },
@@ -149,8 +149,25 @@ const marks = {
   '2027-02-02': { count: 2, label: '2 runs due' },
 };
 
-// December 2026 to February 2027: the calendar keeps the focused day, the chosen one and the first month on show itself.
-document.getElementById('app').append(Calendar({ months: 3, month: '2026-12', today: '2026-12-08', marks, legend: { count: 'Due' } }));
+// December 2026 and January 2027 to begin with. The switch in the header makes the calendar again with one, two or
+// three months; the calendar keeps the focused day and the chosen one itself.
+let months = '2';
+const make = () => Calendar({
+  months: Number(months),
+  month: '2026-12',
+  today: '2026-12-08',
+  marks,
+  legend: { count: 'Due' },
+  headerExtra: SegmentedControl({
+    size: 'small',
+    label: 'Months on show',
+    value: months,
+    onChange: (next) => { months = next; const now = make(); calendar.replaceWith(now); calendar = now; },
+    options: [{ value: '1', label: '1' }, { value: '2', label: '2' }, { value: '3', label: '3' }],
+  }),
+});
+let calendar = make();
+document.getElementById('app').append(calendar);
 ```
 
 ### Rules
