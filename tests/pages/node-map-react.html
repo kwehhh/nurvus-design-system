@@ -46,6 +46,7 @@
   window.renders = {};
   window.maps = 0;
   window.opened = [];
+  window.focused = [];
   function Note({ node, active, selected }) {
     window.renders[node.id] = (window.renders[node.id] || 0) + 1;
     const tags = [];
@@ -79,6 +80,13 @@
       hints: !!Q.get('hints'),
       controlsAlign: Q.get('calign') || undefined,
       controlsInset: Q.get('inset') === null ? undefined : Number(Q.get('inset')),
+      // Round eleven: ?trail=0, ?maxzoom=, ?linkw=, ?enter=, ?names=1 (islandLabels).
+      trail: Q.get('trail') === '0' ? false : undefined,
+      maxZoom: Q.get('maxzoom') === null ? undefined : Number(Q.get('maxzoom')),
+      linkWidth: Q.get('linkw') === null ? undefined : Number(Q.get('linkw')),
+      enter: Q.get('enter') || undefined,
+      islandLabels: !!Q.get('names'),
+      onFocusChange: (ids, why) => window.focused.push({ ids, why }),
       onOpen: (id) => window.opened.push(id),
     });
   }
@@ -91,6 +99,9 @@
       settled: stage.dataset.settled === 'true', running: stage.dataset.running === 'true', drawn: stage.nodeMapDrawn || 0,
       zoom: Number(stage.dataset.zoom || 0), level: Number(stage.dataset.level || 0), maps: window.maps, renders: total,
       cards: document.querySelectorAll('.node-map-card').length,
+      nodes: Number(stage.dataset.nodes), live: document.querySelector('.node-map-live').textContent,
+      row: [...document.querySelector('.node-map-controls').children].filter((e) => getComputedStyle(e).display !== 'none').map((e) => (e.classList.contains('node-map-step') ? '>' : e.textContent.trim() || (e.querySelector('button') || e).getAttribute('aria-label') || e.className)),
+      bar: (() => { const b = document.querySelector('.node-map-controls').getBoundingClientRect(); return Math.round(b.width * 100) / 100; })(),
       // How far the hints (top, right) and the bar (bottom, right, left) are from the map's own box, and the map's width.
       inset: (() => { const o = document.querySelector('.node-map').getBoundingClientRect(); const of = (name) => { const e = document.querySelector(name); if (!e || getComputedStyle(e).display === 'none') return null; const b = e.getBoundingClientRect(); return [b.top - o.top, o.right - b.right, o.bottom - b.bottom, b.left - o.left].map((v) => Math.round(v * 100) / 100); }; return { hints: of('.node-map-hints'), controls: of('.node-map-controls'), width: o.width }; })(),
       said: document.querySelector('.node-map-zoom-said').textContent,

@@ -140,6 +140,7 @@ export const NODE_MAP = {
   unravelCrowd: metrics.unravel.crowd,
   hintsAlign: metrics.hints.align as 'start' | 'end',
   controlsAlign: metrics.controls.align as 'end' | 'center',
+  controlsTrail: metrics.controls.trail,
 } as const;
 
 /**

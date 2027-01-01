@@ -109,6 +109,8 @@ export interface NodeMapProps extends ElementProps {
   zoomLabel?: string;
   /** Where the bar is at the map's foot. "end" (the default): its bottom corner at the end of the line. "center": the middle of its foot, for a map that is the whole page, where the corner is far from the eye. */
   controlsAlign?: 'end' | 'center';
+  /** The bar says where the map is while only some nodes are shown: Show All, then the island, then what is shown, each a step back. On if you leave it out. `false` leaves all of that out, for an app that shows its own trail elsewhere on the page: the bar then holds only the zoom and Fit and is one width in every state. Escape still steps back out, and a screen reader is still told what is shown; give the page its own way back for a pointer. */
+  trail?: boolean;
   /** How far everything the map floats over its drawing is from the map's edge, in px: the key hints, the bar, the Loader and the wheel's hint, all together. 8 if you leave it out; 16 lines them up with a page's own margin when the map fills the page, and 24 is the next step of the spacing scale. Fit keeps clear of the hints and the bar wherever this puts them. */
   controlsInset?: number;
   /** What the map is drawn on: "none" (the default), nothing of its own; "ground", the page's colour with a Panel's corners. */
@@ -357,8 +359,14 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     const shown = shownNow();
     const all = (now.nodes || []).length;
     showAll.hidden = !shown.only;
+    // With no trail asked for, the bar says nothing of where the map is (no Show All, no names): it is one width in
+    // every state. Changed in place, so a map that is inside an island stays there.
+    const trail = now.trail === undefined ? NODE_MAP.controlsTrail : !!now.trail;
+    const bar = pause.parentElement;
+    if (!trail) showAll.remove(); else if (!showAll.isConnected && bar) bar.prepend(showAll);
+    if (root) { if (trail) root.removeAttribute('data-trail'); else root.setAttribute('data-trail', 'false'); }
     // Where that is: the island a step back from a node (a button), and the name of what is shown.
-    const where = shown.only ? nodeMapWhere(now.nodes || [], now.links || [], shown.ids, now.islandLabel) : null;
+    const where = shown.only && trail ? nodeMapWhere(now.nodes || [], now.links || [], shown.ids, now.islandLabel) : null;
     backIds = where ? where.island : null;
     const backName = where && where.island ? where.islandName : '';
     if (said.back !== backName) { said.back = backName; backTo = backTo.update({ children: backName }); }
@@ -378,11 +386,13 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     now = next;
     const {
       nodes = [], links, label = '', nodeStyle, drift, pointer, places, onPlacesChange, onOpen, panel, empty, height, wheelNeedsKey, seed,
-      clusters, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, controlsInset, dragSelect, onSelection, selectedLabel, selectedIds, nodeTip, hints = false, onHintsDismiss, hintsLabel = 'Keys', hintsDismissLabel = 'Hide Key Hints', hintsAlign = NODE_MAP.hintsAlign, controlsAlign = NODE_MAP.controlsAlign, openOn, clusterLabel, unravel, unravelKey, focus, onFocusChange, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, showAllLabel = 'Show All', focusLabel, keysOnLabel, zoomSlider: withSlider = true, zoomLabel = 'Zoom', surface = 'none', sizeByLinks, renderNode,
+      clusters, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, controlsInset, dragSelect, onSelection, selectedLabel, selectedIds, nodeTip, hints = false, onHintsDismiss, hintsLabel = 'Keys', hintsDismissLabel = 'Hide Key Hints', hintsAlign = NODE_MAP.hintsAlign, controlsAlign = NODE_MAP.controlsAlign, trail, openOn, clusterLabel, unravel, unravelKey, focus, onFocusChange, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, showAllLabel = 'Show All', focusLabel, keysOnLabel, zoomSlider: withSlider = true, zoomLabel = 'Zoom', surface = 'none', sizeByLinks, renderNode,
       fitLabel = 'Fit', zoomInLabel = 'Zoom In', zoomOutLabel = 'Zoom Out', pauseLabel = 'Pause', playLabel, settlingLabel = 'Arranging', keysLabel = KEYS,
       wheelHintLabel = 'Hold Alt and scroll to zoom',
       className, style, ...rest
     } = next;
+    // The trail is changed in place (dress), so it is not part of what the shell is made from.
+    void trail;
     const has = nodes.length > 0;
     const hintItems: NodeMapHint[] | null = hints ? (hints === true ? nodeMapHints({ dragSelect, wheelNeedsKey }) : hints) : null;
     // A selection the app keeps: said when it changes (its own Select All too). Not the first time.
@@ -485,6 +495,8 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     dress();
     still?.addEventListener?.('change', onStill);
     stage = nodeMapStage(stageEl, canvas, anchorEl, { ...stageProps(), places: kept ? { ...kept, ...(places || {}) } : places }, cardsEl);
+    // Made while only some nodes are shown (a map built again inside an island): the new stage is told, so it shows only those.
+    if (shownNow().only) stage.update(stageProps());
     return root;
   }, props);
 }

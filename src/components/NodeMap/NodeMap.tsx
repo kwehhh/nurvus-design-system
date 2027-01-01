@@ -107,6 +107,8 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   zoomLabel?: string;
   /** Where the bar is at the map's foot. "end" (the default): its bottom corner at the end of the line. "center": the middle of its foot, for a map that is the whole page, where the corner is far from the eye. */
   controlsAlign?: 'end' | 'center';
+  /** The bar says where the map is while only some nodes are shown: Show All, then the island, then what is shown, each a step back. On if you leave it out. `false` leaves all of that out, for an app that shows its own trail elsewhere on the page: the bar then holds only the zoom and Fit and is one width in every state. Escape still steps back out, and a screen reader is still told what is shown; give the page its own way back for a pointer. */
+  trail?: boolean;
   /** How far everything the map floats over its drawing is from the map's edge, in px: the key hints, the bar, the Loader and the wheel's hint, all together. 8 if you leave it out; 16 lines them up with a page's own margin when the map fills the page, and 24 is the next step of the spacing scale. Fit keeps clear of the hints and the bar wherever this puts them. */
   controlsInset?: number;
   /** What the map is drawn on. "none" (the default): nothing of its own, so the page shows through and the map has no corner. "ground": the page's colour with a Panel's corners, as a box of its own. Either way set `--node-map-bg` to the colour behind the map when that is not the page's: the titles' letters are edged with it. */
@@ -259,6 +261,7 @@ export default function NodeMap({
   hintsDismissLabel = 'Hide Key Hints',
   hintsAlign = NODE_MAP.hintsAlign,
   controlsAlign = NODE_MAP.controlsAlign,
+  trail = NODE_MAP.controlsTrail,
   controlsInset,
   openOn,
   unravel = true,
@@ -330,7 +333,7 @@ export default function NodeMap({
   const shownCount = shown && shown.length ? nodes.reduce((count, node) => count + (shown.includes(node.id) ? 1 : 0), 0) : 0;
   const only = shownCount > 0 && shownCount < nodes.length;
   // Where that is, for the bar: the island's or the node's name, and the island a step back from a node.
-  const where = only ? nodeMapWhere(nodes, links, shown, islandLabel) : null;
+  const where = only && trail ? nodeMapWhere(nodes, links, shown, islandLabel) : null;
   const toFocus = (ids: string[] | null, why: 'island' | 'all') => { if (focus === undefined) setOwnFocus(ids); onFocusChange?.(ids, why); };
   const reduced = useReducedMotion();
   const openNode = open ? nodes.find((node) => node.id === open.id) : undefined;
@@ -461,6 +464,7 @@ export default function NodeMap({
       data-surface={ surface === 'ground' ? 'ground' : undefined }
       data-hints={ hintsAlign === 'start' ? 'start' : undefined }
       data-controls={ controlsAlign === 'center' ? 'center' : undefined }
+      data-trail={ trail ? undefined : 'false' }
       style={ height === undefined && inset === null ? style : { ...own, ...style } as React.CSSProperties }
       { ...restProps }
     >
@@ -500,7 +504,7 @@ export default function NodeMap({
           ) : null }
           <div className="node-map-settling" hidden={ !settling }><Loader size={ 24 } label={ settlingLabel } /></div>
           <div className="node-map-controls">
-            <Button htmlType="button" type="ghost" size="small" hidden={ !only } onClick={ () => toFocus(null, 'all') }>{ showAllLabel }</Button>
+            { trail ? <Button htmlType="button" type="ghost" size="small" hidden={ !only } onClick={ () => toFocus(null, 'all') }>{ showAllLabel }</Button> : null }
             { where && where.island ? <Icon name="chevron-right" size={ NODE_MAP.stepIcon } className="node-map-step" data-to="back" /> : null }
             { where && where.island ? <Button htmlType="button" type="ghost" size="small" className="node-map-back" onClick={ () => toFocus(where.island, 'island') }>{ where.islandName }</Button> : null }
             { where && where.name ? <Icon name="chevron-right" size={ NODE_MAP.stepIcon } className="node-map-step" data-to="where" /> : null }

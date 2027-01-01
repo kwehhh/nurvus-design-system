@@ -85,6 +85,10 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   most linked 64 (half the ball at the most, on a phone's narrow map), the others by the root between, and where a
   smaller dot's middle lies inside a bigger one the canvas shows the smaller one's colour. Its twin is the dots
   drawn smallest first: the bigger one's colour is then read there, and the check must see it.
+- `stress/node-map.spec.mjs`, round eleven: with `trail` false the bar inside an island, and on a node of it, holds
+  no Show All, no chevron and no name and is the width it is with every island shown, Escape still steps back out
+  and what is shown is still said; changed on a map that is up it leaves the map inside its island; the React part
+  the same. As it comes the bar grows with the trail, which is what the check must see.
 - `stress/node-map.spec.mjs`, round nine (pages `node-map.html` and `node-map-react.html`): Tab puts the keyboard on
   a node at once with the accent's ring drawn round it (read from the canvas), the stage has no ring in any state, a
   press draws none, and the live line names the node, its island and what Enter does; a full card that is active and

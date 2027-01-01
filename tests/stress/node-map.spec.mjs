@@ -2246,3 +2246,66 @@ test('the ball\'s dots by their links: with unravel.dot from 4 to 64 a note with
   expect((await read(page)).ball, 'open: no ball').toBe(null);
   note(info, 'measured', `a ball a third of a stage ${stageSize.join(' x ')} (${Math.round(ball)} across), unravel.dot 4 to 64: ${lone} (0 links) ${wide[lone][0].toFixed(2)}, ${hub} (${most} links) ${wide[hub][0].toFixed(2)}, n5 (${degrees.n5} links) ${wide.n5[0].toFixed(2)}; with depth ${deep[1].toFixed(2)} and ${deep[0].toFixed(2)}; links 10: hub ${part.toFixed(2)}; drawn over a bigger dot: ${pairs.map((pair) => `${pair.small} over ${pair.big}`).join(', ')}`);
 });
+
+// Round eleven.
+test('trail false: inside an island the bar says nothing of where the map is and is the width it was; Escape still steps back out and it is still said; as it comes the bar grows', async ({ page, isMobile }, info) => {
+  test.skip(isMobile, 'the keys: Shift F and Escape');
+  const all = await quiet(page, 'defaults=1&islands=1&height=560&trail=0', 1440);
+  const wide = all.controls[2] - all.controls[0];
+  expect(all.buttons).toBe('Zoom Out | Zoom In | Fit');
+  await byKeys(page);
+  await page.keyboard.press('Shift+F');
+  await page.waitForFunction(() => window.read().nodes < 19 && !window.read().running);
+  const inside = await read(page);
+  expect(inside.buttons, 'no Show All').toBe('Zoom Out | Zoom In | Fit');
+  expect(inside.steps, 'no chevron').toEqual([]);
+  expect(inside.where, 'no name').toBe('');
+  expect(inside.controls[2] - inside.controls[0], 'the bar is as wide as it was').toBe(wide);
+  expect(inside.live, 'what is shown is still said').toBe(`Showing ${inside.nodes} of 19`);
+  // A node of it and what it links to: still nothing in the bar.
+  await byKeys(page);
+  await page.keyboard.press('f');
+  await page.waitForFunction(() => window.focused.at(-1).why === 'node' && !window.read().running);
+  const node = await read(page);
+  expect(node.steps).toEqual([]);
+  expect(node.controls[2] - node.controls[0]).toBe(wide);
+  // Escape steps back: to the island, then to every node.
+  await page.locator('.node-map-stage').focus();
+  await page.keyboard.press('Escape');
+  await page.waitForFunction((n) => window.read().nodes === n && !window.read().running, inside.nodes);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => window.read().nodes === 19 && !window.read().running);
+  const back = await read(page);
+  expect(back.live).toBe('Showing all 19');
+  expect(back.controls[2] - back.controls[0]).toBe(wide);
+  // Turned off on a map that is up, inside an island: the trail goes from the bar, and comes back when asked for again.
+  await quiet(page, 'defaults=1&islands=1&height=560', 1440);
+  await byKeys(page);
+  await page.keyboard.press('Shift+F');
+  await page.waitForFunction(() => window.read().nodes < 19 && !window.read().running);
+  const grown = await read(page);
+  expect(grown.buttons, 'as it comes: Show All').toContain('Show All');
+  expect(grown.controls[2] - grown.controls[0], 'as it comes the bar grows with the trail').toBeGreaterThan(wide + 40);
+  await page.evaluate(() => window.setProps({ trail: false }));
+  await page.waitForFunction(() => !window.read().buttons.includes('Show All'));
+  const off = await read(page);
+  expect(off.controls[2] - off.controls[0]).toBe(wide);
+  expect(off.nodes, 'still inside').toBe(grown.nodes);
+  // The React part.
+  await page.goto('/pages/node-map-react.html?trail=0');
+  await page.waitForFunction(() => window.read && window.read().settled && !window.read().running);
+  const r0 = await page.evaluate(() => window.read());
+  await page.locator('.node-map-stage').focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Shift+F');
+  await page.waitForFunction(() => window.read().nodes < 19 && !window.read().running);
+  const r1 = await page.evaluate(() => window.read());
+  const plain = (row) => row.map((each) => (/%$/.test(each) ? '%' : each));
+  expect(plain(r1.row), 'React: the bar holds the zoom and Fit alone').toEqual(plain(r0.row));
+  expect(r1.row.join(' ')).not.toContain('Show All');
+  expect(r1.bar, 'React: one width').toBe(r0.bar);
+  expect(r1.live).toBe(`Showing ${r1.nodes} of 19`);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => window.read().nodes === 19 && !window.read().running);
+  note(info, 'measured', `trail false: the bar ${wide} wide with every island, inside one and on a node; as it comes ${grown.controls[2] - grown.controls[0]} inside an island; React ${r0.bar} and ${r1.bar}`);
+});

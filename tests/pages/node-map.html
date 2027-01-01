@@ -40,6 +40,8 @@
   // from the map's own box), ?dotfrom= and ?dotto= with ?dotlinks= (unravel.dot as sizes by links), ?lone= (that many
   // notes more with no link). window.degrees holds each note's links, window.ballDot(id) how wide its dot is on the
   // ball now and where its middle is on the stage, window.inkAt(x, y) the canvas's colour at a spot of the stage.
+  // Round eleven: ?trail=0 (trail false: the bar says nothing of where the map is), ?maxzoom= (maxZoom), ?linkw=
+  // (linkWidth). window.setProps(props) hands the map more props; read().view is the view itself (scale, x, y).
   const r = nurvusRespawn;
   const q = new URLSearchParams(location.search);
   const count = Number(q.get('count') || 60);
@@ -96,6 +98,9 @@
   if (Object.keys(timing).length) asked.unravel = timing;
   if (q.get('inset') !== null) asked.controlsInset = Number(q.get('inset'));
   if (q.get('names')) asked.islandLabels = true;
+  if (q.get('trail') === '0') asked.trail = false;
+  if (q.get('maxzoom') !== null) asked.maxZoom = Number(q.get('maxzoom'));
+  if (q.get('linkw') !== null) asked.linkWidth = Number(q.get('linkw'));
   if (q.get('pad') !== null) asked.fitPadding = Number(q.get('pad'));
   if (q.get('halign')) asked.hintsAlign = q.get('halign');
   if (q.get('calign')) asked.controlsAlign = q.get('calign');
@@ -152,6 +157,7 @@
   window.pick = (ids) => { map = map.update({ selectedIds: ids }); window.map = map; };
   window.ballDot = (id) => { const s = document.querySelector('.node-map-stage'); return s.nodeMapBallDotOf ? s.nodeMapBallDotOf(id) : null; };
   window.inkAt = (x, y) => { const c = document.querySelector('.node-map-canvas'); const k = c.width / c.getBoundingClientRect().width; return [...c.getContext('2d').getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data]; };
+  window.setProps = (more) => { map = map.update(more); window.map = map; };
   window.setInset = (inset) => { map = map.update({ controlsInset: inset }); window.map = map; };
   window.hide = (away) => { document.getElementById('home').style.display = away ? 'none' : ''; };
   // What a test reads: the page's and the window's widths, what the stage says of itself, the node the keyboard or
