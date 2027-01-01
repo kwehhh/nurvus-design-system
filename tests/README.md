@@ -92,7 +92,13 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   slider from 100% to 400% (a move every 16 ms, read every frame, React with an app's full cards and Respawn): the
   zoom moves in every frame (no stalls, no jumps), the thumb is never behind where it was put, and each place of it
   is reported once. Before: an ease begun again at every place stood still in half the frames, and the thumb,
-  written back behind the pointer, made the browser report each place four times.
+  written back behind the pointer, made the browser report each place four times. A group of two entered from a
+  view far out and off to a side fits to the closest zoom (400%, or past it with `maxZoom` 8) with both full cards
+  open, inside the map and in its middle, and Show All and Escape end on every node fitted (the first view's zoom
+  and place, and the room there is now if the window changed meanwhile), not on the view the map was left at; the
+  React part with an app's 240 by 300 cards. `maxZoom`: +, the slider and the wheel stop at 400% as it comes and at
+  800% with 8; 20 is held at 8; brought down on a map that is up the view comes in. `linkWidth`: the ink of a link
+  read from the canvas is 1, 1.5 and 2 wide.
 - `stress/node-map.spec.mjs`, round nine (pages `node-map.html` and `node-map-react.html`): Tab puts the keyboard on
   a node at once with the accent's ring drawn round it (read from the canvas), the stage has no ring in any state, a
   press draws none, and the live line names the node, its island and what Enter does; a full card that is active and

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapLayout, nodeMapSettle, nodeMapPush, nodeMapFollow, nodeMapFit, nodeMapFitFor, nodeMapPad, nodeMapRoom,
-  nodeMapZoomAt, nodeMapStepZoom, nodeMapPinch, nodeMapLimits, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles,
+  nodeMapZoomAt, nodeMapStepZoom, nodeMapPinch, nodeMapLimits, nodeMapMaxZoom, nodeMapLinkWidth, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles,
   nodeMapDegrees, nodeMapRandom, nodeMapHash, nodeMapSwell, nodeMapDotSize, nodeMapLevel, nodeMapStepOut, nodeMapClusterStep, nodeMapClusterCell,
   nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapBall, nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapApart,
   nodeMapBallDot, nodeMapBallDotBy, nodeMapControlsInset, nodeMapUnravelLook, nodeMapBounds, nodeMapFitTight, nodeMapSliderRange, nodeMapSliderAt, nodeMapSliderScale, nodeMapPercent, nodeMapHints, nodeMapCardIn, nodeMapGrow, nodeMapIsland, nodeMapNeighbours, nodeMapIslands, nodeMapEase, nodeMapBezier, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapDepth, nodeMapWhere, nodeMapFitPad, nodeMapReveal, nodeMapRevealSize, nodeMapBallTurned, nodeMapSaid,
@@ -908,6 +908,37 @@ test('nodeMapFitTight: exactly 16 between the outermost drawn thing and the stag
   // Nothing to fit, or no room: the plain view.
   assert.equal(nodeMapFitTight([], [], 0, 800, 600, dot).scale, 1);
   assert.equal(nodeMapFitTight(x, y, 4, 0, 0, dot).scale, 1);
+});
+
+test('maxZoom: 400% if left out, the app\'s own from 100% to 800%, and the limits and the slider take it', () => {
+  assert.equal(nodeMapMaxZoom(), 4);
+  assert.equal(nodeMapMaxZoom(undefined), NODE_MAP.zoomMax);
+  assert.equal(nodeMapMaxZoom(8), 8);
+  assert.equal(nodeMapMaxZoom(6), 6);
+  assert.equal(nodeMapMaxZoom(20), NODE_MAP.zoomMaxMost);
+  assert.equal(NODE_MAP.zoomMaxMost, 8);
+  assert.equal(nodeMapMaxZoom(0.5), 1);
+  for (const bad of [0, -2, NaN, Infinity, null]) assert.equal(nodeMapMaxZoom(bad as number), 4);
+  assert.deepEqual(nodeMapLimits(1), { min: 0.1, max: 4 });
+  assert.deepEqual(nodeMapLimits(1, 8), { min: 0.1, max: 8 });
+  assert.deepEqual(nodeMapLimits(0.05, 8), { min: 0.05, max: 8 });
+  const wide = nodeMapLimits(1, 8);
+  assert.equal(nodeMapSliderRange(wide).max, 30);
+  assert.equal(nodeMapSliderScale(30, wide), 8);
+  assert.equal(nodeMapSliderAt(8, wide), 30);
+  assert.equal(nodeMapSliderAt(4, wide), 20);
+  assert.equal(nodeMapStepZoom(6, 1, wide), 8);
+  assert.equal(nodeMapZoomAt({ scale: 4, x: 0, y: 0 }, 12, 0, 0, wide).scale, 8);
+});
+
+test('linkWidth: 1 if left out, 1.5 and 2 the next, held between 0.5 and 4', () => {
+  assert.equal(nodeMapLinkWidth(), NODE_MAP.lineWidth);
+  assert.equal(nodeMapLinkWidth(), 1);
+  assert.deepEqual([...NODE_MAP.linkWidths], [1, 1.5, 2]);
+  NODE_MAP.linkWidths.forEach((width) => assert.equal(nodeMapLinkWidth(width), width));
+  assert.equal(nodeMapLinkWidth(0.1), 0.5);
+  assert.equal(nodeMapLinkWidth(9), 4);
+  for (const bad of [0, -1, NaN, Infinity, null]) assert.equal(nodeMapLinkWidth(bad as number), 1);
 });
 
 test('the zoom slider: tenths of a doubling between the limits in steps of a quarter of one, its ends the limits exactly', () => {

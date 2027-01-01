@@ -94,6 +94,10 @@ export interface NodeMapProps {
   controlsAlign?: 'end' | 'center';
   /** How far everything the map floats over its drawing (the key hints, the bar, the Loader) is from the map's edge, in px (`nodeMapControlsInset`). 8 if you leave it out; 16 lines them up with a screen's own margin, and 24 is the next step of the spacing scale. */
   controlsInset?: number;
+  /** The closest the map zooms (`nodeMapMaxZoom`): 4 (400%) if you leave it out, 8 at the most. Inside a group Fit goes as close as the room allows up to this. */
+  maxZoom?: number;
+  /** How wide the links are drawn, in px (`nodeMapLinkWidth`): 1 if you leave it out; 1.5 and 2 are the next. */
+  linkWidth?: number;
   /** The bar says where the map is while only some nodes are shown (Show All, the island, what is shown). On if you leave it out; `false` leaves it out, for a screen that shows its own trail: the bar is then one width in every state. */
   trail?: boolean;
   /** What the map is drawn on. "none" (the default): nothing of its own. "ground": the page's colour with a Panel's corners. */

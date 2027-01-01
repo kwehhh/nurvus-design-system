@@ -45,8 +45,12 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   clusterMark?: 'wash' | 'pulse' | 'none';
   /** A pressed body comes apart whole in one press ("whole", the default) or one step at a time, about twice the zoom a press, to the smaller bodies inside it ("double"). */
   clusterSteps?: 'whole' | 'double';
-  /** The closest Fit and the first view go: 2 (200%) if you leave it out, so a map of a few nodes fills its room as small cards. 1 keeps it at 100% at the most. */
+  /** The closest Fit and the first view go with every node shown: 2 (200%) if you leave it out, so a map of a few nodes fills its room as small cards. 1 keeps it at 100% at the most. Inside a group Fit is not held by this: it goes as close as the room allows, up to `maxZoom`. */
   fitMax?: number;
+  /** The closest the map zooms: 4 (400%) if you leave it out, and as far as 8 (800%), for a map whose full cards need more room between them than 400% gives. The slider, the + button and key, the wheel and a pinch all stop there. Inside a group Fit goes as close as the room allows up to this, so a group of two fills the map. */
+  maxZoom?: number;
+  /** How wide the links are drawn, in px: 1 if you leave it out; 1.5 and 2 for a map where the links should carry as far as the nodes do (on a busy ground, or seen from further away). A dashed link keeps its dashes. */
+  linkWidth?: number;
   /** What Fit keeps between the outermost thing drawn and the map's edge, in px: the first view, Fit, an island's Fit and the 0 key. 16 if you leave it out; 32, 48 and 64 are the next steps of the spacing scale, for a map that should sit further in from its box. Never more than a quarter of the map's shorter side. */
   fitPadding?: number;
   /** What a drag with a mouse does beside moving the map. Left out, nothing: a drag moves the map. "shift": a drag with Shift held draws a box, and the nodes in it are selected. "drag": a drag from an empty spot draws the box, and the map is moved with Space held, the middle button, a drag that starts on a node, or two fingers. A finger always moves the map. */
@@ -253,6 +257,8 @@ export default function NodeMap({
   clusterMark,
   clusterSteps,
   fitMax,
+  maxZoom,
+  linkWidth,
   fitPadding,
   dragSelect,
   onSelection,
@@ -353,7 +359,7 @@ export default function NodeMap({
   }, []);
 
   const stageProps: NodeMapStageProps = {
-    nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, controlsInset, dragSelect, openOn, unravel, unravelKey, focus: only ? shown : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held, selected: selectedIds, hints: !!hints, hintsAlign,
+    nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, maxZoom, linkWidth, fitPadding, controlsInset, dragSelect, openOn, unravel, unravelKey, focus: only ? shown : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held, selected: selectedIds, hints: !!hints, hintsAlign,
     onFocus: (ids, why) => { if (latest.current.focus === undefined) setOwnFocus(ids); latest.current.onFocusChange?.(ids, why); },
     onZoom: (scale, limits, _fit, going) => zoomStore.current?.set(scale, limits.min, limits.max, going),
     onPress: (id, by, rect) => {

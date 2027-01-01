@@ -130,7 +130,7 @@ export {
   nodeMapLimits, nodeMapZoomAt, nodeMapStepZoom, nodeMapPinch, nodeMapNearest, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles, nodeMapDegrees,
   nodeMapSwell, nodeMapDotSize, nodeMapLevel, nodeMapStepOut, nodeMapClusterStep, nodeMapClusterCell, nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount,
   nodeMapOpenCluster, nodeMapBall, nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapApart,
-  nodeMapBallDot, nodeMapBallDotBy, nodeMapControlsInset, nodeMapUnravelLook, nodeMapBounds, nodeMapFitTight, nodeMapSliderRange, nodeMapSliderAt, nodeMapSliderScale, nodeMapPercent,
+  nodeMapBallDot, nodeMapBallDotBy, nodeMapControlsInset, nodeMapMaxZoom, nodeMapLinkWidth, nodeMapUnravelLook, nodeMapBounds, nodeMapFitTight, nodeMapSliderRange, nodeMapSliderAt, nodeMapSliderScale, nodeMapPercent,
   nodeMapIsland, nodeMapNeighbours, nodeMapIslands, nodeMapDepth, nodeMapWhere, nodeMapEase, nodeMapBezier, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapHints, nodeMapCardIn, nodeMapGrow,
 } from './shared/nodeMap';
 export type { NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapView, NodeMapLayout, NodeMapLayoutOptions, NodeMapMotionName, NodeMapLevel, NodeMapClusters, NodeMapDotSizes, NodeMapBallDots, NodeMapUnravelTiming, NodeMapBox, NodeMapOpening, NodeMapRect, NodeMapExtent, NodeMapInsets, NodeMapGlide, NodeMapHint } from './shared/nodeMap';

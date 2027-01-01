@@ -13,7 +13,7 @@
 // which, and puts them in their places). Nodes too near each other to tell apart at a zoom are one body with their
 // count (nodeMapClusters).
 import {
-  NODE_MAP, nodeMapCardIn, nodeMapGrow, nodeMapLayout, nodeMapApart, nodeMapSwell, nodeMapPush, nodeMapFollow, nodeMapLimits, nodeMapZoomAt,
+  NODE_MAP, nodeMapCardIn, nodeMapGrow, nodeMapLayout, nodeMapApart, nodeMapSwell, nodeMapPush, nodeMapFollow, nodeMapLimits, nodeMapMaxZoom, nodeMapLinkWidth, nodeMapZoomAt,
   nodeMapStepZoom, nodeMapPinch, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles, nodeMapLevel, nodeMapStepOut,
   nodeMapClusterStep, nodeMapClusterCell, nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapDotSize, nodeMapBall,
   nodeMapFitPad, nodeMapBallSize, nodeMapBallDot, nodeMapBallDotBy, nodeMapBallTurned, nodeMapReveal, nodeMapRevealSize, nodeMapEase, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapUnravelLook, nodeMapFitTight, nodeMapIslands, nodeMapIsland, nodeMapNeighbours,
@@ -51,6 +51,10 @@ export interface NodeMapStageProps {
   clusterSteps?: 'whole' | 'double';
   /** The closest Fit and the first view go on a map of a few nodes. NODE_MAP.fitMax (2) if left out. */
   fitMax?: number;
+  /** The closest the map zooms (nodeMapMaxZoom): NODE_MAP.zoomMax (4) if left out, 8 at the most. Inside a group Fit goes as far as this. */
+  maxZoom?: number;
+  /** How wide the links are drawn, in px (nodeMapLinkWidth). NODE_MAP.lineWidth (1) if left out. */
+  linkWidth?: number;
   /** What Fit, the first view and an island's Fit keep between the outermost thing drawn and the map's edge, in px. NODE_MAP.fit (16) if left out. */
   fitPadding?: number;
   /** How far the key hints and the bar are from the map's edge, in px. The stylesheet places them; the stage is told so that a view at rest on Fit is fitted again when it changes. */
@@ -183,7 +187,12 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   let props = first;
   // Every node's place before only some were shown, and the view then: both come back with "show all".
   let whole: NodeMapPlaces | null = null;
-  let viewBefore: { view: NodeMapView; fitted: boolean } | null = null;
+  // Going back out: the whole map's Fit, where the view is sent; it rests there, fitted, unless the person moves it on the way.
+  let outTo: NodeMapView | null = null;
+  // A full card's size has been measured while the view rests on Fit: Fit is found again for it.
+  let refit = false;
+  // Fit is being found for nodes other than the ones on the map (the whole map, before it is made whole): no card's measured size is theirs.
+  let guessFull = false;
   // Waiting for the map to settle before only some are shown (their places must be final).
   let narrowLater = false;
   // The nodes out of focus, as they were drawn: faded away, or kept dim under the rest.
@@ -330,7 +339,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   const reduced = () => !!still && still.matches;
 
   const tall = () => width > 0 && height > width;
-  const limits = () => nodeMapLimits(fitScale);
+  const limits = () => nodeMapLimits(fitScale, nodeMapMaxZoom(props.maxZoom));
   /** True while only some of the app's nodes are shown. */
   const narrowed = () => isNarrow;
   const CHIP_TALL = NODE_MAP.titleLine + 2 * NODE_MAP.cardPaddingY;
@@ -365,6 +374,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const nodeExtent = (i: number, scale: number, titled: Uint8Array | null): readonly [number, number, number, number] => {
       // The level that zoom has at rest (see levelNow), so Fit is the same whatever came before.
       const lv = auto ? nodeMapLevel(scale, REST, !!props.full) : 0;
+      // From the full cards' level a node takes the room of the app's own card: its measured size, or, before it has
+      // been made, a card as wide as they come and as tall as the ones measured so far.
+      if (lv === 3) { const box = guessFull ? undefined : domSize.get(i); const w = (box && box.w > 0 ? box.w : Math.min(NODE_MAP.fullWidth, width)) / 2; const h = (box && box.h > 0 ? box.h : fullGuess()) / 2; return [w, w, h, h]; }
       const named = !quick && (!titled || !!titled[i]);
       if (named && (style === 'card' || (auto && lv >= 2))) { const w = Math.round(wide(i) + 2 * NODE_MAP.cardPaddingX) / 2; return [w, w, CHIP_TALL / 2, CHIP_TALL / 2]; }
       // The current node's ring is 2 wide, 2 out; any other dot has its hairline.
@@ -400,7 +412,12 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const pad = nodeMapFitPad(props.fitPadding, width, height);
     const keep: NodeMapInsets = { left: pad, right: pad, top: pad, bottom: pad };
     let all = things(null, null);
-    const run = () => nodeMapFitTight(all.X, all.Y, all.X.length, width, height, (i, scale) => all.E[i](scale), props.fitMax, keep);
+    // How close Fit may go. The whole map: fitMax (200%), short of the full cards. Inside a group: as close as the
+    // room allows, up to the closest zoom there is, so a group of a few nodes fills the map and does not sit small in
+    // its middle. Never past the closest zoom.
+    const closest = nodeMapMaxZoom(props.maxZoom);
+    const most = narrowed() ? closest : Math.min(closest, props.fitMax !== undefined && props.fitMax > 0 && Number.isFinite(props.fitMax) ? props.fitMax : NODE_MAP.fitMax);
+    const run = () => nodeMapFitTight(all.X, all.Y, all.X.length, width, height, (i, scale) => all.E[i](scale), most, keep);
     let to = run();
     if (quick) return to;
     const cap = nodeMapTitleCap(n);
@@ -455,6 +472,34 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       }
       if (under) { keep.top = Math.max(keep.top, hints.bottom + near); to = run(); agree(); }
     }
+    return to;
+  }
+  /** How tall a full card not yet measured is taken to be: as the ones that have been, 160 before any has. */
+  function fullGuess(): number {
+    let sum = 0; let seen = 0;
+    domSize.forEach((box) => { if (box.h > 0) { sum += box.h; seen += 1; } });
+    return seen ? sum / seen : 160;
+  }
+  /**
+   * Fit for every node of the app's, found while only some are on the map: where the view goes on the way back out.
+   * The whole map is put in the stage's place for the one sum (its nodes each where they were, their sizes, their
+   * order, their islands) and the narrowed one is put back.
+   */
+  function fitOfAll(): NodeMapView {
+    const was = { props, layout, n, rad, order, islands, isNarrow, radMost };
+    const places: NodeMapPlaces = { ...(given.places || {}), ...(whole || {}), ...api.places() };
+    props = { ...given, places };
+    layout = nodeMapLayout(props.nodes, props.links, { places, seed: props.seed });
+    n = props.nodes.length;
+    rad = new Float32Array(n);
+    for (let i = 0; i < n; i += 1) rad[i] = Math.max(props.nodes[i].current ? NODE_MAP.dotCurrent : 0, nodeMapDotSize(layout.degree[i], props.sizeByLinks === undefined ? true : props.sizeByLinks)) / 2;
+    order = nodeMapTitleOrder(layout.degree, n, (i) => !!props.nodes[i].current);
+    islands = nodeMapIslands(layout.island, layout.degree, n);
+    isNarrow = false;
+    guessFull = true;
+    const to = fitView();
+    guessFull = false;
+    ({ props, layout, n, rad, order, islands, isNarrow, radMost } = was);
     return to;
   }
   /** What is drawn at this zoom. A level holds on a little past its line on the way out. At rest on Fit it is held
@@ -835,7 +880,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       if (measure) {
         const had = domSize.get(i);
         const w = el.offsetWidth; const h = el.offsetHeight;
-        if (!had || had.w !== w || had.h !== h) { domSize.set(i, { w, h }); titlesDirty = true; dirty = true; }
+        if (!had || had.w !== w || had.h !== h) { domSize.set(i, { w, h }); titlesDirty = true; dirty = true; if (fitted) { refit = true; wake(); } }
       }
     }
   }
@@ -963,7 +1008,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       for (const old of [1, 0]) {
         const alpha = leaving ? end + (1 - end) * inOut(beneathK) : old ? end : 1 + (end - 1) * inOut(beneathK);
         if (alpha <= 0.004) continue;
-        ctx.lineWidth = NODE_MAP.lineWidth;
+        ctx.lineWidth = nodeMapLinkWidth(props.linkWidth);
         ctx.strokeStyle = colors.line;
         ctx.globalAlpha = alpha;
         ctx.beginPath();
@@ -998,7 +1043,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const many = (i: number) => !!bodies && bodies.size[bodies.of[i]] > 1;
 
     // Links: every link of one look in one path. A link inside one body has no length and is not drawn.
-    ctx.lineWidth = NODE_MAP.lineWidth;
+    ctx.lineWidth = nodeMapLinkWidth(props.linkWidth);
     ctx.strokeStyle = colors.line;
     for (let lookAt = 0; lookAt < 4 && openK > 0; lookAt += 1) {
       let any = false;
@@ -1564,6 +1609,14 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       if (!opening) { say('data-unravel', 'false'); titlesDirty = true; }
       dirty = true;
     }
+    // A full card has turned out another size than Fit took it to be: a view at rest on Fit is fitted to it, eased.
+    if (refit && !tween && !zoomTo && !drag && !pinch) {
+      refit = false;
+      if (fitted && layout.done && !opening && !leaving && width > 0) {
+        const to = fitView();
+        if (Math.abs(to.scale / view.scale - 1) > 0.001 || Math.abs(to.x - view.x) > 0.5 || Math.abs(to.y - view.y) > 0.5) { fitScale = to.scale; moved(to, true, NODE_MAP.easeMs); fitted = true; }
+      }
+    }
     if (tween) {
       const t = reduced() ? 1 : (at - tween.at) / tween.ms;
       const k = tween.kind && tween.kind !== 'out' ? nodeMapEase(tween.kind, t) : easeOut(t);
@@ -1904,7 +1957,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     leaving = false;
     isNarrow = false;
     outer = null;
-    const back = viewBefore;
+    const sent = outTo;
+    outTo = null;
     const at = view;
     const stayed = new Set(props.nodes.map((node) => node.id));
     props = { ...given, places: { ...(given.places || {}), ...(whole || {}), ...api.places() } };
@@ -1914,11 +1968,12 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     if (!reduced() && stayed.size < n) { came = new Uint8Array(n); for (let i = 0; i < n; i += 1) if (!stayed.has(layout.ids[i])) came[i] = 1; cameK = 0; }
     beneath = null;
     whole = null;
-    viewBefore = null;
     view = at;
-    fitScale = fitView().scale;
-    // It was at Fit before: at Fit again (the same view, unless the map's room has changed since).
-    if (back && back.fitted) { view = fitView(); fitted = true; }
+    const fit = fitView();
+    fitScale = fit.scale;
+    // The view was sent to the whole map's Fit and is there: it rests on Fit, every node in the room and in its
+    // middle, wherever the map was before it went in. Moved by the person on the way, it stays where they have it.
+    if (sent && Math.abs(at.scale / sent.scale - 1) < 0.002 && Math.abs(at.x - sent.x) < 1 && Math.abs(at.y - sent.y) < 1) { view = fit; fitted = true; }
     dirty = true;
     titlesDirty = true;
   }
@@ -2315,7 +2370,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       const styleChanged = next.nodeStyle !== props.nodeStyle;
       const heldChanged = next.held !== props.held;
       const sized = JSON.stringify(next.sizeByLinks ?? true) !== JSON.stringify(props.sizeByLinks ?? true);
-      const fitChanged = next.fitMax !== props.fitMax || next.fitPadding !== props.fitPadding || next.controlsInset !== props.controlsInset || !!next.islandLabels !== !!props.islandLabels || !!next.hints !== !!props.hints || next.hintsAlign !== props.hintsAlign;
+      const fitChanged = next.maxZoom !== props.maxZoom || next.fitMax !== props.fitMax || next.fitPadding !== props.fitPadding || next.controlsInset !== props.controlsInset || !!next.islandLabels !== !!props.islandLabels || !!next.hints !== !!props.hints || next.hintsAlign !== props.hintsAlign;
       const again = next.unravelKey !== given.unravelKey;
       if (!next.dragSelect && picked.size && !Array.isArray(next.selected)) picked = new Set();
       given = next;
@@ -2330,7 +2385,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       } else if (wants) {
         narrowLater = false;
         const were = isNarrow ? new Set(props.nodes.map((node) => node.id)) : null;
-        if (!isNarrow) { whole = api.places(); viewBefore = { view: tween ? tween.to : view, fitted }; }
+        if (!isNarrow) whole = api.places();
         const before = made;
         props = working(next) as NodeMapStageProps;
         isNarrow = true;
@@ -2356,8 +2411,10 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       } else if (isNarrow) {
         narrowLater = false;
         pendingOpen = null;
-        // Every node again: the others come back under the ones shown while the view goes back to where it was, and
-        // the map is made whole when they are there (wholeAgain), so nothing is laid out again and nothing jumps.
+        // Every node again: the others come back under the ones shown while the view goes to the whole map's Fit, and
+        // the map is made whole when they are there (wholeAgain), so nothing is laid out again and nothing jumps. Fit,
+        // and not the view the map was left at: that view may be far out or off to a side, or from before the map's
+        // box changed size, and what is wanted on the way out is every group, in the room and in its middle.
         const start = !leaving;
         leaving = true;
         props = working({ ...next, focus: props.nodes.map((node) => node.id) }) || props;
@@ -2365,7 +2422,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
         refocusing = true;
         build();
         refocusing = false;
-        if (start && viewBefore) { moved(viewBefore.view, true, NODE_MAP.focusFadeMs, true); props.onMove?.('view'); }
+        if (start && width) { outTo = fitOfAll(); moved(outTo, true, NODE_MAP.focusFadeMs, true); props.onMove?.('view'); }
         if (start && (reduced() || !width)) wholeAgain();
       } else {
         narrowLater = false;
@@ -2376,6 +2433,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       if (again) api.replay();
       if ((styleChanged || fitChanged) && fitted && width) { view = fitView(); fitScale = view.scale; }
       if (styleChanged || sized) titlesDirty = true;
+      // The closest zoom was brought down under where the view is: the view comes in to it, about the map's middle.
+      if (width && !tween && view.scale > limits().max + 0.0005) { const wasFit = fitted; moved(nodeMapZoomAt(view, limits().max, width / 2, height / 2, limits())); fitted = wasFit; }
+      dirty = true;
       // A Panel is about to be placed beside its node: the anchor is on it before this returns.
       if (heldChanged && next.held) draw();
       wake();

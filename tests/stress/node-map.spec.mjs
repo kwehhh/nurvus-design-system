@@ -2383,3 +2383,182 @@ for (const kind of ['React, an app\'s full cards', 'Respawn']) {
     note(info, 'measured', `${kind}: ${ran.inputs} inputs for ${ran.places} places over ${ran.frames} frames, ${ran.stalls} stalls, ${ran.jumps} jumps, thumb behind in ${ran.behind}; ${Math.round(ran.from * 100)}% to ${Math.round(ran.to * 100)}%, there ${ran.settle} ms after the last move`);
   });
 }
+
+/** What a group's Fit is judged by: each full card's box, how far the cards as a whole are from the stage's edges, and where their middle is. */
+const cardsIn = (at) => {
+  const left = Math.min(...at.cards.map((c) => c.box[0] - c.box[2] / 2)); const right = Math.max(...at.cards.map((c) => c.box[0] + c.box[2] / 2));
+  const top = Math.min(...at.cards.map((c) => c.box[1] - c.box[3] / 2)); const bottom = Math.max(...at.cards.map((c) => c.box[1] + c.box[3] / 2));
+  return { gaps: [left, top, at.stage[0] - right, at.stage[1] - bottom], middle: [(left + right) / 2, (top + bottom) / 2], apart: at.cards.length < 2 ? 0 : Math.hypot(at.cards[0].box[0] - at.cards[1].box[0], at.cards[0].box[1] - at.cards[1].box[1]) };
+};
+
+for (const most of [0, 8]) {
+  test(`a group of two, entered from far out and off to a side${most ? `, maxZoom ${most}` : ''}: its Fit goes to ${most ? 'where the room ends, past 400%' : 'the closest zoom, 400%'}, both full cards open, inside the map and in its middle; Show All and Escape end on every node fitted, not on the view before`, async ({ page, isMobile }, info) => {
+    test.skip(isMobile, 'the wheel and a drag take it far out');
+    const first = await quiet(page, `defaults=1&islands=1&names=1&height=560&full=1${most ? `&maxzoom=${most}` : ''}`, 1440);
+    const box = await stageBox(page);
+    // Far out and off to a side: the wheel out over a corner, then a drag.
+    await page.mouse.move(box.x + 200, box.y + 150);
+    for (let i = 0; i < 6; i += 1) { await page.mouse.wheel(0, 120); await page.waitForTimeout(30); }
+    await rest(page);
+    await page.mouse.move(box.x + 700, box.y + 300);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 1000, box.y + 420, { steps: 8 });
+    await page.mouse.up();
+    await rest(page);
+    const far = await read(page);
+    expect(far.zoom, 'far out').toBeLessThan(first.zoom / 2);
+    expect(far.drawnBox.slice(0, 4).map(Math.round), 'and not where Fit had it').not.toEqual(first.drawnBox.slice(0, 4).map(Math.round));
+    const enter = async () => {
+      const two = (await read(page)).names.find((name) => name.count === 2);
+      await page.mouse.click(box.x + two.x, box.y + two.y);
+      await page.waitForFunction(() => window.read().nodes === 2 && window.read().cards.length === 2 && !window.read().running);
+      // A card measured after the view came to rest is fitted to, eased: wait that out.
+      await page.waitForTimeout(400);
+      await rest(page);
+      return read(page);
+    };
+    const inside = await enter();
+    const cards = cardsIn(inside);
+    expect(inside.level, 'the full cards').toBe(3);
+    expect(inside.cards.length, 'both open').toBe(2);
+    expect(inside.cards.every((card) => card.box[2] === 240), 'each a full card, 240 wide').toBe(true);
+    if (most) expect(inside.zoom, 'past 400%, with maxZoom 8').toBeGreaterThan(400);
+    else expect(inside.zoom, 'to the closest zoom: it was held at 200% with the map mostly empty').toBe(400);
+    expect(inside.zoom).toBeLessThanOrEqual(most ? most * 100 : 400);
+    expect(Math.min(...cards.gaps), 'both cards inside the map, 16 at the least').toBeGreaterThanOrEqual(15.4);
+    expect(Math.abs(cards.middle[0] - inside.stage[0] / 2), 'in the middle across').toBeLessThanOrEqual(1.5);
+    expect(underControls(inside, 0), 'clear of the bar').toBe(false);
+    if (most) expect(cards.apart, 'further apart than at 400%').toBeGreaterThan(300);
+    // Show All: every node, fitted as the first view was, wherever the map was left before it went in.
+    await page.locator('.node-map-controls button', { hasText: 'Show All' }).click();
+    await page.waitForFunction(() => window.read().nodes === 19 && !window.read().running);
+    const back = await read(page);
+    expect(back.zoom, 'Fit for every node, not the far-out view').toBe(first.zoom);
+    expect(back.drawnBox.slice(0, 4).map(Math.round), 'in the room and in its middle, as the first view').toEqual(first.drawnBox.slice(0, 4).map(Math.round));
+    expect(Math.min(...gaps(back)), '16 at the least round everything').toBeGreaterThanOrEqual(15.4);
+    // It rests on Fit: the box changing size fits it again.
+    await page.setViewportSize({ width: 1200, height: 760 });
+    await page.waitForFunction(() => window.read().stage[0] === 1168 && !window.read().running);
+    expect(Math.min(...gaps(await read(page))), 'still fitted after the window changed').toBeGreaterThanOrEqual(15.4);
+    await page.setViewportSize({ width: 1440, height: 760 });
+    await page.waitForFunction(() => window.read().stage[0] === 1408 && !window.read().running);
+    // Again, from a view moved off Fit, and Escape: the same.
+    await page.mouse.move(box.x + 300, box.y + 200);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 420, box.y + 260, { steps: 6 });
+    await page.mouse.up();
+    await rest(page);
+    const again = await enter();
+    expect(again.zoom).toBe(inside.zoom);
+    // The window is made smaller while inside: the way back out is fitted to the room there is now.
+    await page.setViewportSize({ width: 1000, height: 760 });
+    await page.waitForFunction(() => window.read().stage[0] === 968 && !window.read().running);
+    await page.locator('.node-map-stage').focus();
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => window.read().nodes === 19 && !window.read().running);
+    const small = await read(page);
+    const g = gaps(small);
+    expect(Math.min(...g), 'Escape: every node inside the smaller map').toBeGreaterThanOrEqual(15.4);
+    expect(Math.min(Math.abs(g[0] - g[2]), Math.abs(g[1] - g[3])), 'in its middle on the axis that does not bind').toBeLessThanOrEqual(1.5);
+    note(info, 'measured', `far out ${far.zoom}%; the group of two at ${inside.zoom}%, its cards ${cards.gaps.map((v) => Math.round(v)).join(', ')} from the stage's edges and ${Math.round(cards.apart)} apart; back at ${back.zoom}% (the first view ${first.zoom}%), gaps ${gaps(back).map((v) => Math.round(v)).join(', ')}; after Escape in a 968 map ${small.zoom}%, gaps ${g.map((v) => Math.round(v)).join(', ')}`);
+  });
+}
+
+test('React, maxZoom 8: a group of two whose cards (240 by 300) would cover each other at 400% fits past it with both open and inside the map, and Escape ends on every note fitted', async ({ page, isMobile }, info) => {
+  test.skip(isMobile, 'a press on an island\'s name with a mouse');
+  await page.setViewportSize({ width: 1440, height: 1100 });
+  await page.goto('/pages/node-map-react.html?names=1&height=1000&maxzoom=8');
+  await page.waitForFunction(() => window.read && window.read().settled && !window.read().running);
+  const first = await page.evaluate(() => window.read());
+  const box = await stageBox(page);
+  // Off Fit first.
+  await page.mouse.move(box.x + 300, box.y + 200);
+  for (let i = 0; i < 5; i += 1) { await page.mouse.wheel(0, 120); await page.waitForTimeout(30); }
+  await page.waitForFunction(() => !window.read().running);
+  const two = await page.evaluate(() => document.querySelector('.node-map-stage').nodeMapNames().find((name) => name.count === 2));
+  await page.mouse.click(box.x + two.x, box.y + two.y);
+  await page.waitForFunction(() => window.read().nodes === 2 && window.read().cards === 2 && !window.read().running);
+  await page.waitForTimeout(400);
+  await page.waitForFunction(() => !window.read().running);
+  const inside = await page.evaluate(() => ({ ...window.read(), boxes: [...document.querySelectorAll('.node-map-card')].map((card) => { const c = card.getBoundingClientRect(); const s = document.querySelector('.node-map-stage').getBoundingClientRect(); return [c.left - s.left, c.top - s.top, s.right - c.right, s.bottom - c.bottom]; }) }));
+  expect(inside.zoom, 'past 400%: at 400% one card would cover the other and only one would open').toBeGreaterThan(400);
+  expect(inside.zoom).toBeLessThanOrEqual(800);
+  expect(inside.level).toBe(3);
+  expect(inside.boxes.length, 'both open').toBe(2);
+  expect(Math.min(...inside.boxes.flat()), 'both cards inside the map, 16 at the least').toBeGreaterThanOrEqual(15.4);
+  await page.locator('.node-map-stage').focus();
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => window.read().nodes === 19 && !window.read().running);
+  const back = await page.evaluate(() => window.read());
+  expect(back.zoom, 'Fit for every note').toBe(first.zoom);
+  note(info, 'measured', `React: the group of two at ${inside.zoom}%, its cards ${inside.boxes.map((b) => b.map(Math.round).join('/')).join(' and ')} from the stage's edges; back at ${back.zoom}% (first ${first.zoom}%)`);
+});
+
+test('maxZoom: as it comes the map stops at 400%; with 8 the + button, the slider and the wheel go to 800%; brought back down on a map that is up, the view comes in to it', async ({ page, isMobile }, info) => {
+  const plain = await quiet(page, 'defaults=1&count=12&height=560', isMobile ? undefined : 1440);
+  const up = async () => { for (let i = 0; i < 12; i += 1) { await page.locator('.node-map-controls button[aria-label="Zoom In"]').click(); await rest(page); } return read(page); };
+  expect((await up()).zoom, 'as it comes').toBe(400);
+  if (plain.slider) expect(plain.slider.max).toBe(20);
+  const wide = await quiet(page, 'defaults=1&count=12&height=560&maxzoom=8');
+  if (wide.slider) expect(wide.slider.max, 'the slider\'s track ends at 800%').toBe(30);
+  const most = await up();
+  expect(most.zoom, 'with maxZoom 8').toBe(800);
+  if (most.slider) { expect(most.slider.value).toBe(30); expect(most.slider.said).toBe('800%'); }
+  expect(wide.zoom, 'the first view is as it was: Fit is not moved by it').toBe(plain.zoom);
+  if (!isMobile) {
+    // The wheel stops there too.
+    const [x, y] = await middle(page);
+    await page.mouse.move(x, y);
+    for (let i = 0; i < 8; i += 1) await page.mouse.wheel(0, -400);
+    await rest(page);
+    expect((await read(page)).zoom).toBe(800);
+  }
+  // An app's 20 is held at 8; brought down to 2 on a map that is up, the view comes in to 200%.
+  await page.evaluate(() => window.setProps({ maxZoom: 20 }));
+  expect((await up()).zoom).toBe(800);
+  await page.evaluate(() => window.setProps({ maxZoom: 2 }));
+  await page.waitForFunction(() => window.read().zoom === 200 && !window.read().running);
+  const down = await read(page);
+  if (down.slider) expect(down.slider.max).toBe(10);
+  note(info, 'measured', `the first view ${plain.zoom}% either way; + stops at 400% as it comes and at ${most.zoom}% with maxZoom 8; brought down to 2 the view is at ${down.zoom}%`);
+});
+
+test('linkWidth: a link is 1 wide as it comes, and 1.5 and 2 when asked for, read from the canvas; changed on a map that is up it is drawn again', async ({ page, isMobile }, info) => {
+  test.skip(isMobile, 'Shift F, from the keys, goes into the group of two');
+  // How wide the link between two notes is drawn: the ink in a square of 20 round its middle, over the length of it that crosses the square.
+  const wide = () => page.evaluate(() => {
+    const stage = document.querySelector('.node-map-stage');
+    const canvas = document.querySelector('.node-map-canvas');
+    const a = stage.nodeMapSpot('n17'); const b = stage.nodeMapSpot('n18');
+    const k = canvas.width / canvas.getBoundingClientRect().width;
+    const side = 20;
+    const data = canvas.getContext('2d').getImageData(Math.round(((a[0] + b[0]) / 2 - side / 2) * k), Math.round(((a[1] + b[1]) / 2 - side / 2) * k), Math.round(side * k), Math.round(side * k)).data;
+    let ink = 0;
+    for (let i = 3; i < data.length; i += 4) ink += data[i] / 255;
+    const far = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const crossing = side / Math.max(Math.abs(b[0] - a[0]) / far, Math.abs(b[1] - a[1]) / far);
+    return { width: ink / (k * k * crossing), apart: far };
+  });
+  const into = async (query) => {
+    await quiet(page, `defaults=1&islands=1&height=560${query}`, 1440);
+    await page.locator('.node-map-stage').focus();
+    await page.evaluate(() => window.setProps({ focus: ['n17', 'n18'] }));
+    await page.waitForFunction(() => window.read().nodes === 2 && !window.read().running);
+    return wide();
+  };
+  const one = await into('');
+  expect(one.apart, 'the two notes are far enough apart for the square to hold only their link').toBeGreaterThan(120);
+  expect(Math.abs(one.width - 1), `as it comes: ${one.width.toFixed(2)}`).toBeLessThanOrEqual(0.12);
+  const half = await into('&linkw=1.5');
+  expect(Math.abs(half.width - 1.5), `linkWidth 1.5: ${half.width.toFixed(2)}`).toBeLessThanOrEqual(0.15);
+  const two = await into('&linkw=2');
+  expect(Math.abs(two.width - 2), `linkWidth 2: ${two.width.toFixed(2)}`).toBeLessThanOrEqual(0.2);
+  // Changed on a map that is up: drawn again at once, nothing else moved.
+  const zoom = (await read(page)).zoom;
+  await page.evaluate(() => window.setProps({ linkWidth: 1 }));
+  await page.waitForFunction(() => !window.read().running);
+  const again = await wide();
+  expect(Math.abs(again.width - 1), `back to 1: ${again.width.toFixed(2)}`).toBeLessThanOrEqual(0.12);
+  expect((await read(page)).zoom).toBe(zoom);
+  note(info, 'measured', `the link between two notes ${Math.round(one.apart)} apart: ${one.width.toFixed(2)} as it comes, ${half.width.toFixed(2)} at 1.5, ${two.width.toFixed(2)} at 2, ${again.width.toFixed(2)} set back to 1`);
+});

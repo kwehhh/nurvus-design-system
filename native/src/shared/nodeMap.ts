@@ -57,6 +57,7 @@ export const NODE_MAP = {
   dotsUnder: metrics.titles.dotsUnder,
   zoomMin: metrics.zoom.min,
   zoomMax: metrics.zoom.max,
+  zoomMaxMost: metrics.zoom.maxMost,
   zoomStep: metrics.zoom.step,
   easeMs: metrics.zoom.easeMs,
   pointerReach: metrics.pointer.reach,
@@ -140,6 +141,7 @@ export const NODE_MAP = {
   unravelDots: metrics.unravel.dots as readonly number[],
   fitPads: metrics.fitPads as readonly number[],
   controlsInsets: metrics.controlsInsets as readonly number[],
+  linkWidths: metrics.linkWidths as readonly number[],
   unravelByLinks: metrics.unravel.byLinks as { readonly from: number; readonly to: number },
   unravelCrowd: metrics.unravel.crowd,
   hintsAlign: metrics.hints.align as 'start' | 'end',
@@ -566,6 +568,15 @@ export function nodeMapFollow(from: number, to: number, ms: number, ease: number
  */
 export const nodeMapControlsInset = (given?: number | null): number => (typeof given === 'number' && Number.isFinite(given) && given >= 0 ? given : metrics.controlsInset);
 
+/**
+ * How wide a link is drawn, in px: `given` (an app's `linkWidth`: 1, 1.5 and 2 are NODE_MAP.linkWidths), held between
+ * 0.5 and 4, or NODE_MAP.lineWidth (1) when it is left out or is not a number over 0.
+ */
+export function nodeMapLinkWidth(given?: number | null): number {
+  if (!(typeof given === 'number' && Number.isFinite(given) && given > 0)) return metrics.lineWidth;
+  return Math.min(4, Math.max(0.5, given));
+}
+
 /** What Fit keeps round what is drawn: 16 at every width (NODE_MAP.fit). */
 export const nodeMapPad = (width: number): number => (width < 640 ? metrics.fitPhone : metrics.fit);
 
@@ -888,9 +899,18 @@ export function nodeMapIslands(island: ArrayLike<number>, degree: ArrayLike<numb
   return out.sort((a, b) => b.rows.length - a.rows.length || a.rows[0] - b.rows[0]);
 }
 
-/** The zoom's limits for a map whose Fit is `fit`: 10% to 400%, widened to take Fit in. */
-export function nodeMapLimits(fit: number = 1): ZoomLimits {
-  return { min: Math.min(metrics.zoom.min, fit > 0 ? fit : metrics.zoom.min), max: metrics.zoom.max };
+/**
+ * The closest a map zooms: `given` (an app's `maxZoom`), from 1 (100%) to NODE_MAP.zoomMaxMost (8, 800%), or
+ * NODE_MAP.zoomMax (4, 400%) when it is left out or is not a number over 0.
+ */
+export function nodeMapMaxZoom(given?: number | null): number {
+  if (!(typeof given === 'number' && Number.isFinite(given) && given > 0)) return metrics.zoom.max;
+  return Math.min(metrics.zoom.maxMost, Math.max(1, given));
+}
+
+/** The zoom's limits for a map whose Fit is `fit`: 10% to `max` (400%, or the app's `maxZoom`: nodeMapMaxZoom), widened to take Fit in. */
+export function nodeMapLimits(fit: number = 1, max: number = metrics.zoom.max): ZoomLimits {
+  return { min: Math.min(metrics.zoom.min, fit > 0 ? fit : metrics.zoom.min), max };
 }
 
 /** Zoom to `scale`, keeping the point (px, py) of the stage where it is: the spot under the pointer stays under it. */

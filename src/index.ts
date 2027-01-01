@@ -154,7 +154,7 @@ export { CARD_STRIP, cardStripStep, cardStripMove, cardStripStops, cardStripCont
 export { default as NodeMap } from './components/NodeMap/NodeMap';
 export type { NodeMapProps, NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapNodeStyle, NodeMapDotSizes, NodeMapBallDots, NodeMapUnravelTiming, NodeMapOpening, NodeMapRect, NodeMapMotionName, NodeMapHint } from './components/NodeMap/NodeMap';
 // NodeMap's rules, numbers only: its sizes, the three motion settings, the layout (for a place worked out before the map is shown), and how many links each node has.
-export { NODE_MAP, NODE_MAP_MOTION, nodeMapHints, nodeMapCardIn, nodeMapGrow, nodeMapLayout, nodeMapSettle, nodeMapDegrees, nodeMapIsland, nodeMapNeighbours, nodeMapDepth, nodeMapWhere } from './nodeMap';
+export { NODE_MAP, NODE_MAP_MOTION, nodeMapMaxZoom, nodeMapLinkWidth, nodeMapHints, nodeMapCardIn, nodeMapGrow, nodeMapLayout, nodeMapSettle, nodeMapDegrees, nodeMapIsland, nodeMapNeighbours, nodeMapDepth, nodeMapWhere } from './nodeMap';
 export type { NodeMapLayout, NodeMapLayoutOptions } from './nodeMap';
 export { default as StatTile } from './components/StatTile/StatTile';
 export type { StatTileProps, StatTileUpIs, StatTileVariant } from './components/StatTile/StatTile';
