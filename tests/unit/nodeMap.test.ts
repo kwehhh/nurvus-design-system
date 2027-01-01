@@ -7,7 +7,7 @@ import {
   nodeMapZoomAt, nodeMapStepZoom, nodeMapPinch, nodeMapLimits, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles,
   nodeMapDegrees, nodeMapRandom, nodeMapHash, nodeMapSwell, nodeMapDotSize, nodeMapLevel, nodeMapStepOut, nodeMapClusterStep, nodeMapClusterCell,
   nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapBall, nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapApart,
-  nodeMapBallDot, nodeMapUnravelLook, nodeMapBounds, nodeMapFitTight, nodeMapSliderRange, nodeMapSliderAt, nodeMapSliderScale, nodeMapPercent, nodeMapHints, nodeMapCardIn, nodeMapGrow, nodeMapIsland, nodeMapNeighbours, nodeMapIslands, nodeMapEase, nodeMapBezier, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapDepth, nodeMapWhere,
+  nodeMapBallDot, nodeMapUnravelLook, nodeMapBounds, nodeMapFitTight, nodeMapSliderRange, nodeMapSliderAt, nodeMapSliderScale, nodeMapPercent, nodeMapHints, nodeMapCardIn, nodeMapGrow, nodeMapIsland, nodeMapNeighbours, nodeMapIslands, nodeMapEase, nodeMapBezier, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapDepth, nodeMapWhere, nodeMapFitPad, nodeMapReveal, nodeMapRevealSize, nodeMapBallTurned, nodeMapSaid,
 } from '../../src/nodeMap';
 
 /** A map like an app's: `n` nodes, most linked to an earlier one (a tree of homes), and one extra link for every three. */
@@ -654,26 +654,38 @@ test('the ball: every node on a sphere, no two on one spot, turning once in 6 s;
   assert.ok(Math.abs(nodeMapBallDot(60, 187) - 17.1) < 0.1);
   assert.ok(nodeMapBallDot(2000, 187) < 4);
   // Its look: fresh maps only, a third, turning, with depth, unless asked.
-  assert.deepEqual(nodeMapUnravelLook(true), { when: 'fresh', size: NODE_MAP.unravelShare, turn: true, depth: true });
-  assert.deepEqual(nodeMapUnravelLook('always'), { when: 'always', size: NODE_MAP.unravelShare, turn: true, depth: true });
-  assert.deepEqual(nodeMapUnravelLook({ when: 'always', size: 0.5, turn: false, depth: false }), { when: 'always', size: 0.5, turn: false, depth: false });
+  assert.deepEqual(nodeMapUnravelLook(true), { when: 'fresh', size: NODE_MAP.unravelShare, turn: true, depth: true, dot: null });
+  assert.deepEqual(nodeMapUnravelLook('always'), { when: 'always', size: NODE_MAP.unravelShare, turn: true, depth: true, dot: null });
+  assert.deepEqual(nodeMapUnravelLook({ when: 'always', size: 0.5, turn: false, depth: false }), { when: 'always', size: 0.5, turn: false, depth: false, dot: null });
+  // A size of the app's own for every dot on the ball: whatever the count, never wider than half the ball.
+  assert.deepEqual(NODE_MAP.unravelDots, [16, 24, 32]);
+  NODE_MAP.unravelDots.forEach((dot) => {
+    assert.ok(SPACING.includes(dot));
+    assert.equal(nodeMapUnravelLook({ dot }).dot, dot);
+    [3, 60, 2000].forEach((count) => assert.equal(nodeMapBallDot(count, 187, dot), dot));
+  });
+  assert.equal(nodeMapBallDot(60, 40, 32), 20);
+  assert.equal(nodeMapUnravelLook({ dot: -4 }).dot, null);
+  assert.equal(nodeMapUnravelLook({ dot: Number.NaN }).dot, null);
+  assert.ok(Math.abs(nodeMapBallDot(60, 187, null) - 17.1) < 0.1);
   assert.equal(nodeMapUnravelMs('always'), nodeMapUnravelMs(true));
 });
 
-test('nodeMapUnravel: on the ball through the hold (1.5 s), the first leaves first, each starts and ends at rest, all there in 3 s', () => {
-  assert.deepEqual(nodeMapUnravelTiming(), { hold: 1500, stagger: 600, travel: 900 });
-  assert.equal(nodeMapUnravelMs(), 3000);
+test('nodeMapUnravel: on the ball through the reveal (0.5 s) and the hold (1.5 s), the first leaves first, each starts and ends at rest, all there in 3.5 s', () => {
+  assert.deepEqual(nodeMapUnravelTiming(), { reveal: 500, hold: 1500, stagger: 600, travel: 900 });
+  assert.equal(nodeMapUnravelMs(), 3500);
+  const START = NODE_MAP.unravelReveal + NODE_MAP.unravelHold;
   assert.equal(nodeMapUnravel(0, 50, 0), 0);
-  assert.equal(nodeMapUnravel(0, 50, NODE_MAP.unravelHold), 0);
-  assert.ok(nodeMapUnravel(0, 50, 1900) > nodeMapUnravel(49, 50, 1900));
-  assert.equal(nodeMapUnravel(49, 50, NODE_MAP.unravelHold + NODE_MAP.unravelStagger), 0);
+  assert.equal(nodeMapUnravel(0, 50, START), 0);
+  assert.ok(nodeMapUnravel(0, 50, 2400) > nodeMapUnravel(49, 50, 2400));
+  assert.equal(nodeMapUnravel(49, 50, START + NODE_MAP.unravelStagger), 0);
   for (let i = 0; i < 50; i += 7) {
-    assert.equal(nodeMapUnravel(i, 50, 3000), 1);
+    assert.equal(nodeMapUnravel(i, 50, 3500), 1);
     let was = 0;
     let fastest = 0;
     let jolt = 0;
     let step = 0;
-    for (let ms = 0; ms <= 3000; ms += 4) {
+    for (let ms = 0; ms <= 3500; ms += 4) {
       const p = nodeMapUnravel(i, 50, ms);
       assert.ok(p >= was && p <= 1, 'never back, never past');
       fastest = Math.max(fastest, p - was);
@@ -684,19 +696,83 @@ test('nodeMapUnravel: on the ball through the hold (1.5 s), the first leaves fir
     }
     assert.ok(jolt < fastest / 20, `its speed changes by ${(jolt / fastest).toFixed(3)} of its fastest at the most`);
     // At rest at both ends: its first and last steps are a small part of its fastest.
-    const start = NODE_MAP.unravelHold + (i / 49) * NODE_MAP.unravelStagger;
+    const start = START + (i / 49) * NODE_MAP.unravelStagger;
     assert.ok(nodeMapUnravel(i, 50, start + 16) < fastest / 20);
     assert.ok(1 - nodeMapUnravel(i, 50, start + NODE_MAP.unravelTravel - 16) < fastest / 20);
   }
-  assert.equal(nodeMapUnravel(0, 1, 3000), 1);
+  assert.equal(nodeMapUnravel(0, 1, 3500), 1);
   // A timing of the app's own, and what it leaves out.
   const quick = { hold: 1000, travel: 700 };
-  assert.deepEqual(nodeMapUnravelTiming(quick), { hold: 1000, stagger: 600, travel: 700 });
-  assert.equal(nodeMapUnravelMs(quick), 2300);
-  assert.equal(nodeMapUnravel(0, 50, 1000, quick), 0);
-  assert.equal(nodeMapUnravel(49, 50, 2300, quick), 1);
+  assert.deepEqual(nodeMapUnravelTiming(quick), { reveal: 500, hold: 1000, stagger: 600, travel: 700 });
+  assert.equal(nodeMapUnravelMs(quick), 2800);
+  assert.equal(nodeMapUnravel(0, 50, 1500, quick), 0);
+  assert.equal(nodeMapUnravel(49, 50, 2800, quick), 1);
   assert.deepEqual(nodeMapUnravelTiming(true), nodeMapUnravelTiming());
   assert.deepEqual(nodeMapUnravelTiming({ hold: -5, travel: Number.NaN }), nodeMapUnravelTiming());
+  // No reveal: the ball is whole at once, and the times are as they were without one.
+  assert.equal(nodeMapUnravelMs({ reveal: 0 }), 3000);
+  assert.equal(nodeMapUnravel(0, 50, 1500, { reveal: 0 }), 0);
+  assert.equal(nodeMapUnravel(49, 50, 3000, { reveal: 0 }), 1);
+});
+
+test('nodeMapReveal: the ball\'s dots come in one after another over 500 ms, each slowing into its place, all whole before it turns or a node leaves', () => {
+  assert.equal(NODE_MAP.unravelReveal, 500);
+  // Nothing at the start; the first is whole after its own share of the time; the last begins last and is whole at the end.
+  for (let i = 0; i < 50; i += 1) assert.equal(nodeMapReveal(i, 50, 0), 0);
+  assert.equal(nodeMapReveal(0, 50, NODE_MAP.unravelReveal * NODE_MAP.unravelRevealEach), 1);
+  assert.equal(nodeMapReveal(49, 50, NODE_MAP.unravelReveal * (1 - NODE_MAP.unravelRevealEach)), 0);
+  for (let i = 0; i < 50; i += 1) assert.equal(nodeMapReveal(i, 50, NODE_MAP.unravelReveal), 1);
+  // In their order, never back, never past.
+  for (let ms = 0; ms <= 500; ms += 10) {
+    for (let i = 1; i < 50; i += 1) assert.ok(nodeMapReveal(i, 50, ms) <= nodeMapReveal(i - 1, 50, ms));
+    if (ms) for (let i = 0; i < 50; i += 10) assert.ok(nodeMapReveal(i, 50, ms) >= nodeMapReveal(i, 50, ms - 10));
+  }
+  // It slows into its place: the second half of its time moves it less than the first.
+  const half = nodeMapReveal(0, 50, 100);
+  assert.ok(half > 0.5 && half < 1);
+  // One node, and a reveal of the app's own; none at all is whole at once.
+  assert.equal(nodeMapReveal(0, 1, 200), 1);
+  assert.equal(nodeMapReveal(49, 50, 1000, { reveal: 1000 }), 1);
+  assert.ok(nodeMapReveal(49, 50, 900, { reveal: 1000 }) < 1);
+  assert.equal(nodeMapReveal(49, 50, 0, { reveal: 0 }), 1);
+  // It grows from 0.4 of its size to whole.
+  assert.equal(nodeMapRevealSize(0), NODE_MAP.unravelRevealFrom);
+  assert.equal(nodeMapRevealSize(1), 1);
+  assert.ok(nodeMapRevealSize(0.5) > nodeMapRevealSize(0.25));
+  // The ball holds still while its dots come in, and turns with the clock after.
+  assert.equal(nodeMapBallTurned(0), 0);
+  assert.equal(nodeMapBallTurned(500), 0);
+  assert.equal(nodeMapBallTurned(1500), 1000);
+  assert.equal(nodeMapBallTurned(300, { reveal: 0 }), 300);
+  // No node leaves the ball before the last dot is whole.
+  for (let i = 0; i < 50; i += 1) assert.equal(nodeMapUnravel(i, 50, NODE_MAP.unravelReveal), 0);
+});
+
+test('nodeMapFitPad: what Fit keeps is 16 unless the app asks, on the spacing scale, and never more than a quarter of the map\'s shorter side', () => {
+  assert.equal(nodeMapFitPad(), NODE_MAP.fit);
+  assert.equal(nodeMapFitPad(undefined, 800, 600), 16);
+  assert.deepEqual(NODE_MAP.fitPads, [16, 32, 48, 64]);
+  NODE_MAP.fitPads.forEach((pad) => { assert.ok([...SPACING, 64].includes(pad)); assert.equal(nodeMapFitPad(pad, 1128, 708), pad); });
+  assert.equal(nodeMapFitPad(0, 800, 600), 0);
+  assert.equal(nodeMapFitPad(-8, 800, 600), 16);
+  assert.equal(nodeMapFitPad(Number.NaN, 800, 600), 16);
+  assert.equal(nodeMapFitPad(64, 320, 200), 50);
+  assert.equal(nodeMapFitPad(64), 64);
+  // Fit with it: exactly that between the outermost dot and the stage on the axis that binds.
+  const dot = () => [4, 4, 4, 4] as [number, number, number, number];
+  const x = [0, 400, 0, 400];
+  const y = [0, 0, 300, 300];
+  [16, 32, 48, 64].forEach((pad) => {
+    const to = nodeMapFitTight(x, y, 4, 800, 600, dot, 4, nodeMapFitPad(pad, 800, 600));
+    const left = Math.min(...x.map((each) => each * to.scale + to.x - 4));
+    const top = Math.min(...y.map((each) => each * to.scale + to.y - 4));
+    assert.ok(Math.abs(Math.min(left, top) - pad) < 0.01, `${pad}: ${Math.min(left, top)}`);
+  });
+  // The places of things are data, not the stylesheet alone: a phone's map reads the same.
+  assert.equal(NODE_MAP.hintsAlign, 'end');
+  assert.equal(NODE_MAP.controlsAlign, 'end');
+  assert.equal(NODE_MAP.stepIcon, 16);
+  assert.equal(NODE_MAP.ringOutPicked, 0);
 });
 
 test('nodeMapApart: boxes in the order given, each kept only when it is clear of those kept before, 12 at the most', () => {
@@ -893,4 +969,16 @@ test('nodeMapCardIn and nodeMapGrow: on the way between two looks a node is neve
   // Past the ends it holds.
   assert.deepEqual(nodeMapGrow(-1), nodeMapGrow(0));
   assert.deepEqual(nodeMapGrow(2), nodeMapGrow(1));
+});
+
+test('nodeMapSaid: what is said when the keyboard lands on a node names it and its island, and what Enter does only on coming to the map', () => {
+  const at = { title: 'Cabinets', island: 'Kitchen plan + 8', count: 9, together: 1, first: false, enter: 'open' as const };
+  assert.equal(nodeMapSaid(at), 'Cabinets, in Kitchen plan + 8');
+  assert.equal(nodeMapSaid({ ...at, island: null, count: 0 }), 'Cabinets');
+  assert.equal(nodeMapSaid({ ...at, first: true }), 'Cabinets, in Kitchen plan + 8. Enter opens it');
+  assert.equal(nodeMapSaid({ ...at, first: true, enter: 'island' }), 'Cabinets, in Kitchen plan + 8. Enter shows only its group');
+  assert.equal(nodeMapSaid({ ...at, first: true, enter: 'both' }), 'Cabinets, in Kitchen plan + 8. Enter shows only its group and opens it');
+  assert.equal(nodeMapSaid({ title: '12 notes', island: null, count: 0, together: 12, first: true, enter: 'body' }), '12 notes. Enter shows them apart');
+  // No line ends with dots.
+  (['open', 'island', 'both', 'body'] as const).forEach((enter) => assert.ok(!/\.\.\.|\u2026|\.$/.test(nodeMapSaid({ ...at, first: true, enter }))));
 });

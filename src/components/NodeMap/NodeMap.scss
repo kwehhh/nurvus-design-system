@@ -45,10 +45,12 @@
     &[data-over="true"] { cursor: pointer; }
     &[data-dragging="true"] { cursor: grabbing; }
 
-    // The ring is drawn round the node the keyboard is on, in the canvas: the stage itself shows a hairline in the
-    // accent, inside its edge, so it is clear the keys are the map's while no node is in view.
-    &:focus { outline: none; }
-    &:focus-visible { box-shadow: inset 0 0 0 2px var(--nv-accent); }
+    // The stage has no ring of its own, in any state. The keyboard's focus is shown where it is: on the node the keys
+    // are on, drawn in the canvas (the focus lands on a node the moment the keyboard comes to the map), or round the
+    // active full card. A ring round the whole map says only that the map has the focus, which the node's ring says
+    // better, and it showed after a press too.
+    &:focus,
+    &:focus-visible { outline: none; }
   }
 
   // The canvas reads its colours from these (src/nodeMapStage.ts): they draw nothing here, the canvas has no edge,
@@ -113,11 +115,17 @@
     // as it does in the app's own list. The map draws no mark of its own on it.
   }
   // The keyboard's ring, the one thing the map draws round a full card: outside it, 2 out, with the card's corner
-  // (--node-map-card-radius, when the app's card has another), only while the keys are on the map.
-  .node-map-stage:focus-visible ~ .node-map-cards .node-map-card[data-active="true"] {
+  // (--node-map-card-radius, when the app's card has another), only while the keys are on the map (data-keys, which
+  // the stage sets itself: true when the focus comes by the keyboard or a key the map answers is pressed, false at a
+  // press on the map and when the focus leaves). A card that is
+  // also selected carries the app's own mark at its edge: the ring is then drawn on that edge, not 2 out from it, so
+  // the two read as one ring and not one inside another.
+  .node-map-stage[data-keys="true"] ~ .node-map-cards .node-map-card[data-active="true"] {
     border-radius: var(--node-map-card-radius, #{corner($node-map-full-radius)});
     outline: $node-map-ring solid var(--nv-accent);
     outline-offset: $node-map-ring-out;
+
+    &[data-selected="true"] { outline-offset: $node-map-ring-out-picked; }
   }
 
   // What to hold, the first time a plain wheel is turned over a map that zooms with a key: 8 from its top, in its middle.
@@ -153,15 +161,17 @@
     .node-map-tip-line + .node-map-tip-line { font-weight: 400; opacity: 0.8; }
   }
 
-  // The row of key hints: in the map's top corner, the bar's own look, wrapping where the map is narrow. Not where
-  // there is no keyboard or mouse to use them with, nor on a map too narrow for the bar's slider.
+  // The row of key hints: in the map's top corner at the end of the line (hintsAlign "end", as it comes), away from
+  // the Loader at the start; the bar's own look, wrapping where the map is narrow, its rows kept to that end. Not
+  // where there is no keyboard or mouse to use them with, nor on a map too narrow for the bar's slider.
   .node-map-hints {
     position: absolute;
     inset-block-start: $node-map-controls-inset;
-    inset-inline-start: $node-map-controls-inset;
+    inset-inline-end: $node-map-controls-inset;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
     gap: $--space--4 $--space--12;
     box-sizing: border-box;
     max-width: calc(100% - 2 * #{$node-map-controls-inset});
@@ -185,6 +195,14 @@
     white-space: nowrap;
   }
   .node-map-stage[data-narrow="true"] ~ .node-map-hints { display: none; }
+  // hintsAlign "start": the row at the start of the map's top, and the Loader at the end, so the two never share a corner.
+  &[data-hints="start"] {
+    .node-map-hints {
+      inset-inline: $node-map-controls-inset auto;
+      justify-content: flex-start;
+    }
+    .node-map-settling { inset-inline: auto $node-map-controls-inset; }
+  }
 
   // Kept on the node the keyboard is on, or the one whose Panel is open: the Panel is placed beside it.
   .node-map-anchor {
@@ -226,9 +244,14 @@
     flex: none;
     width: $node-map-slider-width;
   }
+  // The percent: as wide as its widest value ("400%": three digits of one width and the sign, which no font draws
+  // wider than 1em), whatever it says, so the bar is one width at every zoom and its buttons hold still under the pointer.
   .node-map-zoom-said {
-    min-width: 4ch;
+    box-sizing: content-box;
+    flex: none;
+    width: calc(3ch + 1em);
     padding-inline: $--space--4;
+    white-space: nowrap;
     color: var(--nv-text-muted);
     font-size: $node-map-title-size;
     font-variant-numeric: tabular-nums;
@@ -249,11 +272,27 @@
 
     &[hidden] { display: none; }
   }
+  // Between the steps of where the map is (Show All, the island, what is shown): a chevron, 16, so the row reads as a
+  // way down and not as three things side by side. It points the way the line runs.
+  .node-map-step {
+    flex: none;
+    color: var(--nv-text-muted);
+
+    &:dir(rtl) { transform: scaleX(-1); }
+  }
   // A map under 480 wide (a phone's): no slider and no percent, so the bar stays in its corner and off the map's middle.
   .node-map-stage[data-narrow="true"] ~ .node-map-controls {
     .node-map-zoom,
     .node-map-zoom-said,
-    .node-map-where { display: none; }
+    .node-map-where,
+    .node-map-step[data-to="where"] { display: none; }
+  }
+  // controlsAlign "center": the bar in the middle of the map's foot, still 8 from it. Placed with margins, not a
+  // transform, so its tooltips are placed as ever.
+  &[data-controls="center"] .node-map-controls {
+    inset-inline: $node-map-controls-inset;
+    width: fit-content;
+    margin-inline: auto;
   }
 
   // The plain-DOM twin hides its Pause button and its Loader with the hidden attribute, which a display of their own

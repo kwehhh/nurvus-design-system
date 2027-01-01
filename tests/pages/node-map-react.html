@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NodeMap (React) · full cards while the zoom changes · stress</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+<style>
+  body { margin: 0; }
+  .home { padding: 16px; }
+  .note { box-sizing: border-box; width: 240px; padding: 12px; border: 1px solid var(--nv-border-strong); border-radius: 8px; background: var(--nv-surface); }
+  .note .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .note .tag { padding: 0 4px; border: 1px solid var(--nv-border); border-radius: 4px; font-size: 11px; line-height: 16px; }
+</style>
+</head>
+<body>
+<div class="home" id="app"></div>
+<script src="/vendor/react/react.production.min.js"></script>
+<script src="/vendor/react-dom/react-dom.production.min.js"></script>
+<script>window.react = window.React; window['react-dom'] = window.ReactDOM; // the names dist/index.js asks for</script>
+<script src="/dist/index.js"></script>
+<script>
+  // The React NodeMap with an app's full cards, as an app renders them: 19 notes in four islands (9, 5, 3 and 2), each
+  // full card a real component with ?tags= tags in it (48), so a card costs something to render. The app's own state
+  // (what is selected) is kept above the map, and renderNode is one function for the page's life, as an app that
+  // cares gives it. What a test reads: window.renders (how many times a card was rendered, by note), window.maps (how
+  // many times the page's own component was), and the stage's own words (zoom, level, running).
+  // ?old=1: the comparison. The page itself renders the map again on every zoom the map tells of, with a renderNode
+  // made new each time, which is what the map's own state did before: every card rendered again each frame of a zoom.
+  const h = React.createElement;
+  const Q = new URLSearchParams(location.search);
+  const TAGS = Number(Q.get('tags') || 48);
+  const OLD = Q.has('old');
+  window.addEventListener('error', (e) => console.error(e.message));
+  const nodes = [];
+  const links = [];
+  let next = 0;
+  [9, 5, 3, 2].forEach((size) => {
+    const first = next;
+    for (let i = 0; i < size; i += 1) {
+      nodes.push({ id: `n${next}`, title: `Note ${next + 1}`, color: ['#FFD02D', '#008CFF', '#00BF6E', '#FF3C78'][next % 4] });
+      if (i > 0) links.push({ from: `n${i < 4 ? first : next - 2}`, to: `n${next}` });
+      next += 1;
+    }
+  });
+  window.renders = {};
+  window.maps = 0;
+  window.opened = [];
+  function Note({ node, active, selected }) {
+    window.renders[node.id] = (window.renders[node.id] || 0) + 1;
+    const tags = [];
+    for (let i = 0; i < TAGS; i += 1) tags.push(h('span', { key: i, className: 'tag' }, `tag ${i + 1}`));
+    return h('div', { className: 'note', 'data-on': active ? 'active' : selected ? 'selected' : 'rest' },
+      h(ui.Text, { variant: 'label' }, node.title),
+      h('div', { className: 'tags' }, tags),
+      h(ui.Button, { size: 'small', onClick: () => window.opened.push(node.id) }, `Open ${node.title}`));
+  }
+  const renderNote = (node, state) => h(Note, { node, active: state.active, selected: state.selected });
+  function App() {
+    window.maps += 1;
+    const [, again] = React.useState(0);
+    React.useEffect(() => {
+      if (!OLD) return undefined;
+      // The comparison: the page renders again at every change of the stage's zoom.
+      const stage = document.querySelector('.node-map-stage');
+      const watch = new MutationObserver(() => again((n) => n + 1));
+      watch.observe(stage, { attributes: true, attributeFilter: ['data-zoom'] });
+      return () => watch.disconnect();
+    }, []);
+    return h(ui.NodeMap, {
+      label: `Map of ${nodes.length} notes and ${links.length} links. The list shows the same notes.`,
+      height: Number(Q.get('height') || 600),
+      nodes,
+      links,
+      drift: 0,
+      pointer: 0,
+      unravel: false,
+      renderNode: OLD ? (node, state) => h(Note, { node, active: state.active, selected: state.selected }) : renderNote,
+      onOpen: (id) => window.opened.push(id),
+    });
+  }
+  ReactDOM.render(h(App), document.getElementById('app'));
+  window.read = () => {
+    const stage = document.querySelector('.node-map-stage');
+    const slider = document.querySelector('.node-map-zoom .slider-input');
+    const total = Object.values(window.renders).reduce((a, b) => a + b, 0);
+    return {
+      settled: stage.dataset.settled === 'true', running: stage.dataset.running === 'true', drawn: stage.nodeMapDrawn || 0,
+      zoom: Number(stage.dataset.zoom || 0), level: Number(stage.dataset.level || 0), maps: window.maps, renders: total,
+      cards: document.querySelectorAll('.node-map-card').length,
+      said: document.querySelector('.node-map-zoom-said').textContent,
+      slider: slider ? { min: Number(slider.min), max: Number(slider.max), value: Number(slider.value), text: slider.getAttribute('aria-valuetext'), box: (() => { const b = slider.getBoundingClientRect(); return [b.left, b.top + b.height / 2, b.right]; })() } : null,
+    };
+  };
+</script>
+</body>
+</html>

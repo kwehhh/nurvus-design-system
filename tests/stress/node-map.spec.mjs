@@ -110,7 +110,8 @@ test('one Tab stop: an arrow goes to a node and reads it out, Enter opens it, + 
   expect(on.focus).toBe('stage');
   // The first arrow lands on the current node; the live line says it.
   expect(on.node).toBe('n0');
-  expect(on.live).toBe('Note 1');
+  // Said on coming to the map, with what Enter does there; an arrow says the node alone.
+  expect(on.live).toMatch(/^Note 1(\. Enter opens it)?$/);
   await page.keyboard.press('ArrowRight');
   await page.waitForFunction(() => window.read().node !== 'n0');
   const next = await read(page);
@@ -217,7 +218,7 @@ for (const width of [320, 1440]) {
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => window.read().panel !== null);
     const shown = await read(page);
-    expect(shown.panel.title).toBe(shown.live);
+    expect(shown.live.startsWith(shown.panel.title), 'the live line began with the node the Panel is named by').toBe(true);
     expect(shown.panel.left, 'the window bounds it: 8 from its side').toBeGreaterThanOrEqual(8);
     expect(shown.panel.right).toBeLessThanOrEqual(shown.window - 8);
     expect(shown.panel.bottom).toBeLessThanOrEqual(shown.windowHeight - 8);
@@ -352,7 +353,7 @@ test('the swell: with a drift the map is drawn every frame and has its Pause; a 
   expect(span, 'slow: in 1.5 s it has gone a few px at the most').toBeLessThanOrEqual(8);
 });
 
-test('a fresh map opens from a ball, once: it sits for a second and a half and is open in three; a timing of the app\'s own is kept; saved places and less motion have none', async ({ page, isMobile }, info) => {
+test('a fresh map opens from a ball, once: its dots come in over half a second, it sits for a second and a half and is open in three and a half; a timing of the app\'s own is kept; saved places and less motion have none', async ({ page, isMobile }, info) => {
   if (!isMobile) await page.setViewportSize({ width: 1440, height: 760 });
   await page.goto('/pages/node-map.html?defaults=1&count=60');
   await page.waitForFunction(() => typeof window.read === 'function' && window.read().drawn > 0);
@@ -366,19 +367,26 @@ test('a fresh map opens from a ball, once: it sits for a second and a half and i
   await page.waitForFunction(() => !window.read().unravel);
   const took = Date.now() - from;
   note(info, 'measured', `the ball: open ${took} ms after the first drawing`);
-  expect(took, 'not before the ball has sat and its last node has travelled').toBeGreaterThanOrEqual(2700);
-  expect(took, 'open three seconds after the first drawing, and a little for the frames').toBeLessThanOrEqual(3600);
+  expect(took, 'not before the ball has come in and sat, and its last node has travelled').toBeGreaterThanOrEqual(3200);
+  expect(took, 'open three and a half seconds after the first drawing, and a little for the frames').toBeLessThanOrEqual(4100);
   await rest(page);
   const open = await read(page);
   await page.waitForTimeout(300);
   expect((await read(page)).drawn, 'and then it is still').toBe(open.drawn);
-  // A timing of the app's own: half a second on the ball, then 500 ms more.
-  await page.goto('/pages/node-map.html?defaults=1&count=60&hold=500&stagger=200&travel=300');
+  // A timing of the app's own: no reveal, half a second on the ball, then 500 ms more.
+  await page.goto('/pages/node-map.html?defaults=1&count=60&reveal=0&hold=500&stagger=200&travel=300');
   await page.waitForFunction(() => typeof window.read === 'function' && window.read().drawn > 0);
   const quick = Date.now();
   await page.waitForFunction(() => !window.read().unravel);
   expect(Date.now() - quick).toBeGreaterThanOrEqual(800);
   expect(Date.now() - quick).toBeLessThanOrEqual(1600);
+  // The same with the reveal as it comes: half a second more.
+  await page.goto('/pages/node-map.html?defaults=1&count=60&hold=500&stagger=200&travel=300');
+  await page.waitForFunction(() => typeof window.read === 'function' && window.read().drawn > 0);
+  const revealed = Date.now();
+  await page.waitForFunction(() => !window.read().unravel);
+  expect(Date.now() - revealed).toBeGreaterThanOrEqual(1300);
+  expect(Date.now() - revealed).toBeLessThanOrEqual(2100);
   // Saved places: the map is simply there.
   await page.goto('/pages/node-map.html?defaults=1&count=60&places=saved');
   await page.waitForFunction(() => typeof window.read === 'function' && window.read().drawn > 0);
@@ -533,7 +541,8 @@ test('500 nodes: far out, nodes too near to tell apart are bodies with their cou
     // To a body of two or three: the arrows go from body to body.
     for (let i = 0; i < 60 && (now.together < 2 || now.together > 3); i += 1) { await page.keyboard.press(i % 2 ? 'ArrowDown' : 'ArrowRight'); await rest(page); now = await read(page); }
     expect(now.together, 'the keys are on a body').toBeGreaterThan(1);
-    expect(now.live).toBe(`${now.together} notes`);
+    // Said on coming to the map with what Enter does there; an arrow says the count alone.
+    expect(now.live).toMatch(new RegExp(`^${now.together} notes(\\. Enter shows them apart)?$`));
     return { at, now };
   };
   const { at, now } = await toBody('');
@@ -1189,7 +1198,7 @@ test('2,000 nodes: Fit, showing only a node with what it links to, and every nod
 });
 
 
-test('two depths: with enter, a press on a note while every island is shown goes into its island and then opens it; Escape, Show All and zooming out a notch go back out', async ({ page, isMobile }, info) => {
+test('two depths: with enter, a press on a note while every island is shown goes into its island in one move and opens it there; Escape, Show All and zooming out a notch go back out', async ({ page, isMobile }, info) => {
   const press = async (id) => { const box = await stageBox(page); const at = await page.evaluate((i) => document.querySelector('.node-map-stage').nodeMapSpot(i), id); if (isMobile) await page.touchscreen.tap(box.x + at[0], box.y + at[1]); else await page.mouse.click(box.x + at[0], box.y + at[1]); };
   // With full cards, so the note that comes closer goes in past the island's own Fit.
   const all = await quiet(page, 'defaults=1&islands=1&enter=open&open=arrive&full=1&height=560', isMobile ? undefined : 1440);
@@ -1202,13 +1211,23 @@ test('two depths: with enter, a press on a note while every island is shown goes
   await rest(page);
   const inside = await read(page);
   expect(inside.nodes, 'only its island is on the map').toBe(9);
-  expect(inside.zoom, 'it opened once the island was in view and the note had come closer').toBeGreaterThan(all.zoom);
+  expect(inside.zoom, 'the island is closer than every island was').toBeGreaterThan(all.zoom);
   if (!inside.narrow) expect(inside.where, 'the bar says where').toBe('Note 1 + 8');
-  // Escape: first back to the island's own Fit, then out to every island, where they were.
+  // One move: it opened at the island's own Fit, where the map then rests, with where the note is drawn there. No second move closer.
+  const openedAt = await page.evaluate(() => window.openedAt[0]);
+  expect(openedAt.zoom, 'opened at the zoom the map rests at: the island\'s Fit').toBe(inside.zoom);
+  expect(Math.min(...gaps(inside)), 'which is its Fit: 16 at the least round the island').toBeGreaterThanOrEqual(15.4);
+  if (inside.zoom < 200) expect(Math.min(...gaps(inside))).toBeLessThanOrEqual(16.6);
+  expect(inside.level, 'short of the full cards: the note was not brought a level closer').toBeLessThan(3);
+  const spot = await page.evaluate(() => document.querySelector('.node-map-stage').nodeMapSpot('n0'));
+  const box0 = await stageBox(page);
+  expect(openedAt.rect.width).toBeGreaterThan(0);
+  expect(Math.abs(openedAt.rect.x + openedAt.rect.width / 2 - (box0.x + spot[0])), 'the rect is where the note is drawn').toBeLessThan(2);
+  await page.waitForTimeout(400);
+  expect((await read(page)).zoom, 'and the map stays there').toBe(inside.zoom);
+  expect(await page.evaluate(() => window.opened.length), 'opened once').toBe(1);
+  // Escape: at the island's own Fit already, so one step out to every island, where they were.
   await page.locator('.node-map-stage').focus();
-  await page.keyboard.press('Escape');
-  await rest(page);
-  expect((await read(page)).nodes).toBe(9);
   await page.keyboard.press('Escape');
   await page.waitForFunction((z) => window.read().nodes === 19 && window.read().zoom === z && !window.read().running, all.zoom);
   expect((await read(page)).drawnBox.slice(0, 4).map(Math.round), 'nothing was laid out again').toEqual(all.drawnBox.slice(0, 4).map(Math.round));
@@ -1408,9 +1427,10 @@ test('a full card\'s holder draws nothing of its own at rest, under the pointer,
   }, which);
   const none = { border: '0px 0px 0px 0px', ground: 'rgba(0, 0, 0, 0)', image: 'none', shadow: 'none', corner: '0px', outline: 'none', overflow: 'visible', padding: '0px', filter: 'none' };
   const seen = {};
-  // The keyboard is on the map: the active card has the ring, 2 thick and 2 out, and nothing else.
+  // The keyboard is on the map: the active card has the ring, 2 thick, and nothing else. It is selected too, so the
+  // ring is on its own edge (0 out), where the app's selected mark is: one ring, not one inside another.
   seen.keys = await holder('.node-map-card[data-active="true"]');
-  expect(seen.keys, 'keys').toMatchObject({ ...none, corner: '8px', outline: '2px solid 2px', selected: 'true' });
+  expect(seen.keys, 'keys').toMatchObject({ ...none, corner: '8px', outline: '2px solid 0px', selected: 'true' });
   seen.restKeys = await holder('.node-map-card:not([data-active="true"])');
   expect(seen.restKeys, 'another card, selected, while the keys are on the map').toMatchObject({ ...none, selected: 'true' });
   // The pointer: on a card, which makes it the active one; no ring (the keys are not in use).
@@ -1435,7 +1455,7 @@ test('a full card\'s holder draws nothing of its own at rest, under the pointer,
   note(info, 'measured', `holder: rest, hover, active, selected: border ${seen.rest.border}, ground ${seen.rest.ground}, shadow ${seen.rest.shadow}, corner ${seen.rest.corner}, outline ${seen.rest.outline}; with the keys: outline ${seen.keys.outline}, corner ${seen.keys.corner}, shadow ${seen.keys.shadow}`);
 });
 
-test('a map asked to open from the ball every time: its first drawn frame is the ball, saved places or not, never the map laid out', async ({ page, isMobile }, info) => {
+test('a map asked to open from the ball every time: its first drawn frames are the ball coming in, saved places or not, never the map laid out', async ({ page, isMobile }, info) => {
   if (!isMobile) await page.setViewportSize({ width: 1440, height: 760 });
   await page.addInitScript(() => {
     window.firsts = [];
@@ -1455,23 +1475,25 @@ test('a map asked to open from the ball every time: its first drawn frame is the
         const box = stage.getBoundingClientRect();
         window.firsts.push({ drawn: stage.nodeMapDrawn, unravel: stage.dataset.unravel === 'true', ink, stage: [Math.round(box.width), Math.round(box.height)], cards: document.querySelectorAll('.node-map-card').length, layer: Number(getComputedStyle(document.querySelector('.node-map-cards')).opacity) });
       }
-      if (window.firsts.length < 40) requestAnimationFrame(go);
+      if (window.firsts.length < 80) requestAnimationFrame(go);
     };
     requestAnimationFrame(go);
   });
   const said = [];
   for (const [query, name] of [['defaults=1&count=60&places=saved&when=always&height=560', 'saved places, always'], ['defaults=1&count=60&height=560', 'a fresh map'], ['defaults=1&count=60&places=saved&when=always&height=560&full=1', 'saved places, always, with full cards']]) {
     await page.goto(`/pages/node-map.html?${query}`);
-    await page.waitForFunction(() => window.firsts.length >= 12);
+    await page.waitForFunction(() => window.firsts.length >= 80);
     const firsts = await page.evaluate(() => window.firsts);
     expect(firsts[0].unravel, `${name}: the first drawn frame is the ball`).toBe(true);
     // The ball is a third of the stage's short side across (and a dot's width more); the map laid out would fill that side.
     const short = Math.min(...firsts[0].stage);
-    expect(Math.max(...firsts[0].ink), `${name}: what is painted on it is the ball, ${firsts[0].ink.join(' x ')} in a stage ${firsts[0].stage.join(' x ')}`).toBeLessThanOrEqual(short / 3 * 1.05 + 34);
-    expect(Math.max(...firsts[0].ink)).toBeGreaterThan(short / 3 * 0.7);
-    expect(firsts.slice(0, 6).every((f) => f.unravel), `${name}: and the frames after it`).toBe(true);
+    // Its dots come in over the first half second: no frame paints more than the ball, and it is whole before it opens.
+    const most = Math.max(...firsts.map((f) => Math.max(...f.ink)));
+    expect(most, `${name}: what is painted is the ball at the most, ${most} in a stage ${firsts[0].stage.join(' x ')}`).toBeLessThanOrEqual(short / 3 * 1.05 + 34);
+    expect(most, `${name}: and the ball comes in whole`).toBeGreaterThan(short / 3 * 0.7);
+    expect(firsts.every((f) => f.unravel), `${name}: and every frame of them is the ball`).toBe(true);
     expect(firsts[0].cards === 0 || firsts[0].layer === 0, `${name}: no full card over the ball`).toBe(true);
-    said.push(`${name}: frame 1 paints ${firsts[0].ink.join(' x ')} in a stage ${firsts[0].stage.join(' x ')}`);
+    said.push(`${name}: frame 1 paints ${firsts[0].ink.join(' x ')}, the ball whole ${most} across, in a stage ${firsts[0].stage.join(' x ')}`);
   }
   // Without "always", saved places open as they are: no ball.
   await page.goto('/pages/node-map.html?defaults=1&count=60&places=saved&height=560');
@@ -1488,7 +1510,9 @@ test('hints: a row of what the pointer and the keys do, for the props the map ha
   expect(at.hints.shown).toBe(true);
   expect(at.hints.label).toBe('Keys');
   expect(at.hints.items).toEqual(['Drag Move', 'Shift+Drag Select', 'Shift+Click Add or Remove', 'Scroll Zoom', 'Arrows Next', 'Enter Open', 'Esc Back', 'Hide Key Hints']);
-  expect(at.hints.box.slice(0, 2), '8 from the corner, as the bar').toEqual([8, 8]);
+  expect([at.stage[0] - at.hints.box[2], at.hints.box[1]], '8 from the top corner at the end of the line, as the bar is from the bottom one').toEqual([8, 8]);
+  expect(at.settlingAt.slice(0, 2), 'the Loader keeps the start of the top, clear of the row').toEqual([8, 8]);
+  expect(at.hints.box[0], 'the row ends before the Loader\'s corner').toBeGreaterThan(8 + 24 + 8);
   const clear = (now) => { for (let i = 6; i < now.drawnBox.length; i += 4) { const [l, t, r, b] = now.drawnBox.slice(i, i + 4); if (r > now.hints.box[0] - 15.4 && l < now.hints.box[2] + 15.4 && b > now.hints.box[1] - 15.4 && t < now.hints.box[3] + 15.4) return false; } return true; };
   expect(clear(at), 'the first view: nothing within 16 of the hints').toBe(true);
   expect(underControls(at, 15.4)).toBe(false);
@@ -1505,6 +1529,11 @@ test('hints: a row of what the pointer and the keys do, for the props the map ha
   expect((await quiet(page, 'defaults=1&count=60&height=560&hints=1&drag=drag')).hints.items.slice(0, 3)).toEqual(['Drag Select', 'Space+Drag Move', 'Shift+Click Add or Remove']);
   expect((await quiet(page, 'defaults=1&count=60&height=560&hints=own')).hints.items).toEqual(['G Go']);
   expect((await quiet(page, 'defaults=1&count=60&height=560')).hints, 'none unless asked').toBe(null);
+  // hintsAlign "start": the row at the start of the top, the Loader at the end; Fit still leaves the row 16 clear.
+  const start = await quiet(page, 'defaults=1&count=60&height=560&hints=1&drag=shift&halign=start');
+  expect(start.hints.box.slice(0, 2), '"start": 8 from the top corner at the start').toEqual([8, 8]);
+  expect(start.settlingAt.slice(1), 'and the Loader 8 from the corner at the end').toEqual([8, 8]);
+  expect(clear(start), '"start": nothing within 16 of the hints').toBe(true);
   // A narrow map: none, as the bar's slider.
   const narrow = await quiet(page, 'defaults=1&count=60&height=560&hints=1', 390);
   expect(narrow.hints.shown, '390 wide: no hints').toBe(false);
@@ -1679,4 +1708,386 @@ test('2,000 nodes, all selected, with a tooltip: moving the pointer across the m
   else expect(left, 'a Shift press that missed leaves the selection').toBe(2000);
   expect(seen.timer, 'the page\'s own code is never held up').toBeLessThanOrEqual(BUDGET);
   note(info, 'measured', `2,000 all selected: pointer across the map with the tooltip shown at ${shown} of 24 stops, then a Shift press (${2000 - left} taken out): longest frame ${seen.frame} ms, timer ${seen.timer} ms over ${seen.frames} frames`);
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Round nine: the stage's ring is the keyboard's alone; chevrons between the steps of where the map is; the map uses
+// the whole of its box; Fit keeps what the app asks; the bar in the middle of the foot; the ball's dots come in, at a
+// size the app may give.
+
+test('no ring round the map itself, ever: Tab puts the keyboard on a node at once, with the ring there; a press shows none; what is said names the node, its island and what Enter does', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a phone has no keyboard');
+  // The accent's ring on the canvas, round node `id`: how many of 16 points on a circle round its middle are the accent.
+  const ringAt = (id) => page.evaluate((id) => {
+    const stage = document.querySelector('.node-map-stage'); const c = stage.querySelector('canvas'); const k = c.width / c.clientWidth; const g = c.getContext('2d');
+    const at = stage.nodeMapSpot(id); const parse = (v) => v.match(/[\d.]+/g).slice(0, 3).map(Number); const accent = parse(getComputedStyle(c).borderLeftColor);
+    const near = (p) => Math.abs(p[0] - accent[0]) + Math.abs(p[1] - accent[1]) + Math.abs(p[2] - accent[2]) < 60 && p[3] > 100;
+    let best = 0;
+    for (let r = 4; r <= 20; r += 0.5) { let n = 0; for (let t = 0; t < 16; t += 1) { const x = Math.round((at[0] + Math.cos(t * Math.PI / 8) * r) * k); const y = Math.round((at[1] + Math.sin(t * Math.PI / 8) * r) * k); if (near([...g.getImageData(x, y, 1, 1).data])) n += 1; } best = Math.max(best, n); }
+    return best;
+  }, id);
+  const stageLook = () => page.evaluate(() => { const k = getComputedStyle(document.querySelector('.node-map-stage')); return `${k.boxShadow} ${k.outlineStyle} ${k.borderTopWidth}`; });
+  await quiet(page, 'defaults=1&islands=1&height=560&style=dot', 1440);
+  await page.evaluate(() => { const b = document.createElement('button'); b.id = 'before'; b.textContent = 'Before'; document.body.prepend(b); });
+  // Tab, the real key: the focus is the map's and the keyboard is on a node at once, with the ring round it.
+  await page.locator('#before').focus();
+  await page.keyboard.press('Tab');
+  await page.waitForFunction(() => window.read().ringOn !== '' && !window.read().running);
+  let at = await read(page);
+  expect(at.focus).toBe('stage');
+  expect(at.keys).toBe(true);
+  expect(at.ringOn, 'Tab: the keyboard is on a node at once').toBe(at.node);
+  expect(await ringAt(at.ringOn), 'the accent\'s ring is drawn round that node').toBeGreaterThanOrEqual(14);
+  expect(await stageLook(), 'and the map itself has no ring, line or edge').toBe('none none 0px');
+  // What is said: the node, the island it is in, and what Enter does there (once, on coming to the map).
+  const first = at.ringOn;
+  expect(at.live, 'Tab in').toMatch(/^Note \d+, in Note \d+ \+ \d+\. Enter opens it$/);
+  const tabIn = at.live;
+  // An arrow: the next node, its island, no more about Enter.
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction((was) => window.read().ringOn !== was && !window.read().running, first);
+  at = await read(page);
+  expect(at.live, 'an arrow').toMatch(/^Note \d+, in Note \d+ \+ \d+$/);
+  const arrow = at.live;
+  expect(await ringAt(at.ringOn)).toBeGreaterThanOrEqual(14);
+  expect(await ringAt(first), 'the ring has left the first node').toBeLessThan(14);
+  expect(await stageLook()).toBe('none none 0px');
+  // A press on an empty spot of the map: it keeps the focus, and no ring is drawn anywhere.
+  const box = await stageBox(page);
+  await page.mouse.click(box.x + 4, box.y + 4);
+  await frames(page, 3);
+  at = await read(page);
+  expect(at.focus).toBe('stage');
+  expect([at.keys, at.ringOn], 'a press: no ring on a node').toEqual([false, '']);
+  expect(await stageLook(), 'and none round the map').toBe('none none 0px');
+  // The next key the map answers brings the ring back, on the node it was on.
+  await page.keyboard.press('ArrowLeft');
+  await page.waitForFunction(() => window.read().ringOn !== '' && !window.read().running);
+  expect((await read(page)).keys).toBe(true);
+  // A map first focused by a press: no ring until a key.
+  await quiet(page, 'defaults=1&islands=1&height=560&style=dot&enter=open');
+  const box2 = await stageBox(page);
+  await page.mouse.click(box2.x + 4, box2.y + 4);
+  await frames(page, 3);
+  at = await read(page);
+  expect([at.focus, at.keys, at.ringOn, await stageLook()]).toEqual(['stage', false, '', 'none none 0px']);
+  // With enter="open", what is said on coming to the map names what Enter does: into the island, and open.
+  await page.evaluate(() => { const b = document.createElement('button'); b.id = 'before'; b.textContent = 'Before'; document.body.prepend(b); b.focus(); });
+  await page.keyboard.press('Tab');
+  await page.waitForFunction(() => window.read().ringOn !== '' && !window.read().running);
+  const both = (await read(page)).live;
+  expect(both).toMatch(/^Note \d+, in Note \d+ \+ \d+\. Enter shows only its group and opens it$/);
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.opened.length === 1 && !window.read().running, null, { timeout: 15_000 });
+  const entered = (await read(page)).live;
+  expect(entered, 'Enter: said that only the island is shown').toMatch(/^Showing \d+ of 19$/);
+  // Inside the island an arrow says the node alone: every node here is in the one island.
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowLeft');
+  await rest(page);
+  const inside = (await read(page)).live;
+  expect(inside).toMatch(/^Note \d+$/);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => window.read().nodes === 19 && !window.read().running);
+  expect((await read(page)).live).toBe('Showing all 19');
+  // enter="island": Enter only goes in.
+  await quiet(page, 'defaults=1&islands=1&height=560&style=dot&enter=island');
+  await page.evaluate(() => { const b = document.createElement('button'); b.id = 'before'; b.textContent = 'Before'; document.body.prepend(b); b.focus(); });
+  await page.keyboard.press('Tab');
+  await page.waitForFunction(() => window.read().ringOn !== '' && !window.read().running);
+  const goesIn = (await read(page)).live;
+  expect(goesIn).toMatch(/^Note \d+, in Note \d+ \+ \d+\. Enter shows only its group$/);
+  console.log(`said: Tab in "${tabIn}"; arrow "${arrow}"; Tab in with enter="open" "${both}"; Enter "${entered}"; arrow inside "${inside}"; Tab in with enter="island" "${goesIn}"`);
+});
+
+test('a full card that is the active one and selected has one ring from the map, on its own edge; after a press no card has a ring; the percent keeps the bar one width', async ({ page, isMobile }, info) => {
+  test.skip(isMobile, 'a phone has no keyboard');
+  await quiet(page, 'defaults=1&count=12&height=560&full=1&picked=n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11', 1440);
+  const wide = [];
+  const bar = async () => { const c = (await read(page)).controls; wide.push(`${(await read(page)).zoom}%: ${c[0]} to ${c[2]}`); return c[2] - c[0]; };
+  const first = await bar();
+  await byKeys(page);
+  for (let i = 0; i < 8 && (await read(page)).level < 3; i += 1) { await page.keyboard.press('+'); await rest(page); expect(await bar(), 'the bar is one width whatever the percent says').toBe(first); }
+  expect((await read(page)).level).toBe(3);
+  for (let i = 0; i < 12; i += 1) { await page.keyboard.press('-'); await rest(page); expect(await bar()).toBe(first); }
+  expect((await read(page)).zoom, 'down to two digits').toBeLessThan(100);
+  for (let i = 0; i < 12 && (await read(page)).level < 3; i += 1) { await page.keyboard.press('+'); await rest(page); }
+  await page.keyboard.press('ArrowRight');
+  await rest(page);
+  const ring = () => page.evaluate(() => [...document.querySelectorAll('.node-map-card')].map((c) => { const k = getComputedStyle(c); return { active: c.dataset.active === 'true', selected: c.dataset.selected === 'true', outline: k.outlineStyle, wide: k.outlineWidth, out: k.outlineOffset }; }));
+  let cards = await ring();
+  const on = cards.find((c) => c.active);
+  expect(on.selected).toBe(true);
+  expect([on.outline, on.wide, on.out], 'active and selected: the ring on the card\'s edge').toEqual(['solid', '2px', '0px']);
+  expect(cards.filter((c) => c.outline !== 'none').length, 'one card has a ring').toBe(1);
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.node-map-stage')).boxShadow), 'and the map has none').toBe('none');
+  // Not selected: 2 out, as ever.
+  await page.evaluate(() => window.pick([]));
+  await frames(page, 3);
+  cards = await ring();
+  expect([cards.find((c) => c.active).outline, cards.find((c) => c.active).out]).toEqual(['solid', '2px']);
+  // The pointer on the cards: no ring on any.
+  const mid = await middle(page);
+  await page.mouse.move(mid[0], mid[1] - 100);
+  await page.mouse.down();
+  await page.mouse.up();
+  await frames(page, 3);
+  expect((await ring()).filter((c) => c.outline !== 'none').length, 'after a press: no card has a ring').toBe(0);
+  note(info, 'measured', `the bar ${first} wide at every zoom read: ${wide.filter((w, i) => wide.indexOf(w) === i).join('; ')}`);
+});
+
+test('the bar says where the map is as steps with a chevron between each: Show All, the island, what is shown; none on a narrow map', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'the keys: F and Shift F');
+  await quiet(page, 'defaults=1&islands=1&height=560', 1440);
+  expect((await read(page)).steps, 'every island: no steps').toEqual([]);
+  await byKeys(page);
+  await page.keyboard.press('Shift+F');
+  await page.waitForFunction(() => window.read().nodes < 19 && !window.read().running);
+  let at = await read(page);
+  expect(at.steps, 'an island: one chevron, 16, spared a screen reader').toEqual(['where:16x16:true:chevron-right']);
+  expect(at.row.slice(0, 3)).toEqual(['Show All', '>', at.where]);
+  // A node of it and what it links to: the island a step back, and a chevron before each.
+  await byKeys(page);
+  await page.keyboard.press('f');
+  await page.waitForFunction(() => window.focused.at(-1).why === 'node' && !window.read().running);
+  at = await read(page);
+  expect(at.steps).toEqual(['back:16x16:true:chevron-right', 'where:16x16:true:chevron-right']);
+  expect(at.row).toEqual(['Show All', '>', at.where.split(' > ')[0], '>', at.where.split(' > ')[1]]);
+  const look = await page.evaluate(() => { const e = document.querySelector('.node-map-step'); const w = document.querySelector('.node-map-where'); return [getComputedStyle(e).color, getComputedStyle(w).color]; });
+  expect(look[0], 'muted, as the name after it').toBe(look[1]);
+  // The island's button goes a step back: one chevron again.
+  await page.locator('.node-map-controls .node-map-back').click();
+  await page.waitForFunction(() => window.focused.at(-1).why === 'island' && !window.read().running);
+  expect((await read(page)).steps).toEqual(['where:16x16:true:chevron-right']);
+  await page.locator('.node-map-controls button', { hasText: 'Show All' }).click();
+  await page.waitForFunction(() => window.read().nodes === 19 && !window.read().running);
+  expect((await read(page)).steps).toEqual([]);
+  // A map under 480 wide draws no name, so no chevron before one.
+  await quiet(page, 'defaults=1&islands=1&height=560', 390);
+  await byKeys(page);
+  await page.keyboard.press('Shift+F');
+  await page.waitForFunction(() => window.read().nodes < 19 && !window.read().running);
+  at = await read(page);
+  expect(at.narrow).toBe(true);
+  expect(at.steps).toEqual([]);
+});
+
+for (const surface of ['', 'ground']) {
+  test(`the map uses the whole of its box${surface ? ', with a ground of its own too' : ''}: the stage, the canvas and the full cards' layer are its size, 0 in at every side, and a card is cut by the map's edge alone`, async ({ page, isMobile }, info) => {
+    const at = await quiet(page, `defaults=1&count=12&height=560&full=1${surface ? `&surface=${surface}` : ''}`, isMobile ? undefined : 1440);
+    expect(at.inside, 'the stage, the canvas, the cards\' layer: 0 from the map\'s box at the left, top, right and bottom').toEqual([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]);
+    expect(at.pads, 'no padding and no border of the map\'s own; the layer cuts at the map\'s edge').toBe('0px 0px 0px 0px 0px hidden');
+    if (isMobile) return;
+    // Close up, a card dragged past the edge is cut there and nowhere before it.
+    await byKeys(page);
+    for (let i = 0; i < 8 && (await read(page)).level < 3; i += 1) { await page.keyboard.press('+'); await rest(page); }
+    await page.waitForFunction(() => document.querySelectorAll('.node-map-card').length > 0);
+    const box = await stageBox(page);
+    await page.mouse.move(box.x + 6, box.y + box.h - 100);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 6 + 400, box.y + box.h - 100, { steps: 8 });
+    await page.mouse.up();
+    await rest(page);
+    const cut = await page.evaluate(() => {
+      const root = document.querySelector('.node-map').getBoundingClientRect();
+      const layer = document.querySelector('.node-map-cards').getBoundingClientRect();
+      const cards = [...document.querySelectorAll('.node-map-card')].map((c) => c.getBoundingClientRect());
+      return { layer: [layer.left - root.left, root.right - layer.right], past: cards.filter((c) => c.right > root.right || c.left < root.left).length, most: Math.max(...cards.map((c) => c.right)) - root.right, count: cards.length };
+    });
+    expect(cut.layer).toEqual([0, 0]);
+    note(info, 'measured', `stage ${at.stage.join(' x ')}: stage, canvas and cards' layer 0 px in from the map at every side; ${cut.count} cards, ${cut.past} reaching the map's edge (the furthest ${Math.round(cut.most)} past it, cut there)`);
+  });
+}
+
+for (const pad of [32, 48, 64]) {
+  test(`fitPadding ${pad}: the first view, Fit, the 0 key and an island's Fit leave ${pad} between what is drawn and the map's edge on the axis that binds`, async ({ page, isMobile }, info) => {
+    const check = (at, when) => {
+      const g = gaps(at);
+      const least = Math.min(...g);
+      expect(least, `${when}: nothing nearer the edge than ${pad} (${g.map((v) => v.toFixed(1)).join(', ')})`).toBeGreaterThanOrEqual(pad - 0.6);
+      if (at.zoom < 200) expect(least, `${when}: ${pad} on the binding axis at ${at.zoom}%`).toBeLessThanOrEqual(pad + 0.6);
+      expect(underControls(at, 15.4), `${when}: nothing within 16 of the controls`).toBe(false);
+      return g;
+    };
+    const first = await quiet(page, `defaults=1&islands=1&names=1&height=560&pad=${pad}`, isMobile ? undefined : 1440);
+    const g = check(first, 'the first view');
+    const plain = await quiet(page, 'defaults=1&islands=1&names=1&height=560', isMobile ? undefined : 1440);
+    expect(first.zoom, 'further out than with 16').toBeLessThan(plain.zoom + (first.zoom >= 200 ? 1 : 0));
+    await quiet(page, `defaults=1&islands=1&names=1&height=560&pad=${pad}`);
+    await page.locator('.node-map-controls button[aria-label="Zoom In"]').click();
+    await rest(page);
+    await page.locator('.node-map-controls button', { hasText: 'Fit' }).click();
+    await page.waitForFunction((z) => window.read().zoom === z && !window.read().running, first.zoom);
+    check(await read(page), 'after Fit');
+    // An island's Fit.
+    const box = await stageBox(page);
+    const name = first.names[0];
+    if (isMobile) await page.touchscreen.tap(box.x + name.x, box.y + name.y); else await page.mouse.click(box.x + name.x, box.y + name.y);
+    await page.waitForFunction(() => window.read().nodes === 9 && !window.read().running);
+    const island = await read(page);
+    const gi = check(island, 'an island\'s Fit');
+    if (!isMobile) {
+      // The 0 key.
+      await page.locator('.node-map-controls button[aria-label="Zoom In"]').click();
+      await rest(page);
+      await page.locator('.node-map-stage').focus();
+      await page.keyboard.press('0');
+      await page.waitForFunction((z) => window.read().zoom === z && !window.read().running, island.zoom);
+      check(await read(page), 'the 0 key');
+    }
+    note(info, 'measured', `fitPadding ${pad} in ${first.stage.join(' x ')}: Fit ${first.zoom}% (16: ${plain.zoom}%), gaps ${g.map((v) => v.toFixed(1)).join(', ')}; an island ${island.zoom}%, gaps ${gi.map((v) => v.toFixed(1)).join(', ')}`);
+  });
+}
+
+test('controlsAlign "center": the bar is in the middle of the map\'s foot, 8 from it, and Fit still keeps 16 clear of it; as it comes it is at the end', async ({ page, isMobile }, info) => {
+  const end = await quiet(page, 'defaults=1&count=60&height=560', isMobile ? undefined : 1440);
+  expect([end.stage[0] - end.controls[2], end.stage[1] - end.controls[3]], 'as it comes: 8 from the bottom corner at the end').toEqual([8, 8]);
+  const at = await quiet(page, 'defaults=1&count=60&height=560&calign=center');
+  const mid = (at.controls[0] + at.controls[2]) / 2;
+  expect(Math.abs(mid - at.stage[0] / 2), 'its middle is the map\'s').toBeLessThanOrEqual(1);
+  expect(at.stage[1] - at.controls[3], '8 from the foot').toBe(8);
+  expect(Math.abs(at.controls[2] - at.controls[0] - (end.controls[2] - end.controls[0])), 'as wide as it was (to the px its place is rounded to)').toBeLessThanOrEqual(1);
+  expect(underControls(at, 15.4), 'the first view: nothing within 16 of the bar').toBe(false);
+  await page.locator('.node-map-controls button[aria-label="Zoom In"]').click();
+  await rest(page);
+  await page.locator('.node-map-controls button', { hasText: 'Fit' }).click();
+  await page.waitForFunction((z) => window.read().zoom === z && !window.read().running, at.zoom);
+  expect(underControls(await read(page), 15.4), 'Fit: nothing within 16 of the bar').toBe(false);
+  note(info, 'measured', `the bar ${at.controls[2] - at.controls[0]} wide: at the end ${end.controls[0]} to ${end.controls[2]} of ${end.stage[0]}; centred ${at.controls[0]} to ${at.controls[2]}`);
+});
+
+for (const dot of [16, 24, 32]) {
+  test(`the ball's dots come in, then it turns, then they leave; with unravel.dot ${dot} every dot on it is ${dot} at the front`, async ({ page, isMobile }, info) => {
+    if (!isMobile) await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/pages/node-map.html?defaults=1&count=60&height=708&dot=${dot}&hold=1500`);
+    await page.waitForFunction(() => typeof window.read === 'function' && window.read().drawn > 0 && window.read().ball);
+    // Coming in: the first dot is ahead of the last, and the ball has not turned.
+    const early = (await read(page)).ball;
+    expect(early[5], 'read while its dots come in').toBeLessThan(500);
+    expect(early[2], 'the first dot is ahead of the last').toBeGreaterThanOrEqual(early[3]);
+    expect(early[3]).toBeLessThan(1);
+    expect(early[4], 'the ball holds still while its dots come in').toBe(0);
+    // In: every dot whole, the biggest (the front one) the size asked for and the back ones 0.7 of it; now it turns.
+    await page.waitForFunction(() => { const b = window.read().ball; return b && b[5] > 700; });
+    const whole = (await read(page)).ball;
+    expect(whole.slice(2, 4)).toEqual([1, 1]);
+    expect(whole[0], `the front dot is ${dot}`).toBeGreaterThan(dot * 0.97);
+    expect(whole[0]).toBeLessThanOrEqual(dot + 0.01);
+    expect(whole[1], 'the back one 0.7 of it').toBeGreaterThanOrEqual(dot * 0.7 - 0.01);
+    expect(whole[4], 'and the ball turns').toBeGreaterThan(0);
+    expect((await read(page)).unravel).toBe(true);
+    await page.waitForFunction(() => !window.read().unravel, null, { timeout: 30_000 });
+    expect((await read(page)).ball, 'open: no ball').toBe(null);
+    note(info, 'measured', `unravel.dot ${dot}: while coming in the first dot ${early[2].toFixed(2)}, the last ${early[3].toFixed(2)}, turned ${early[4]}; whole: front ${whole[0].toFixed(1)}, back ${whole[1].toFixed(1)}`);
+  });
+}
+
+test('a theme changed without setTheme (an attribute or a class on the root, a token on the body, a themed box round the map): the map reads its colours again and draws in them, with no ball, nothing laid out and the view where it was', async ({ page, isMobile }, info) => {
+  const at = await quiet(page, 'defaults=1&count=12&height=560&style=card&surface=ground', isMobile ? undefined : 1440);
+  // The three most common opaque colours on the canvas, as one word: the small cards' ground and the titles' ink are
+  // the theme's (a colour that is the same in both, a node's own, may be among them).
+  const inks = async () => [(await inks3()).join(' | ')];
+  const inks3 = () => page.evaluate(() => {
+    const c = document.querySelector('.node-map-canvas'); const px = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; const seen = new Map();
+    for (let i = 0; i < px.length; i += 16) if (px[i + 3] === 255) { const key = `${px[i]},${px[i + 1]},${px[i + 2]}`; seen.set(key, (seen.get(key) || 0) + 1); }
+    return [...seen.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map((e) => e[0]);
+  });
+  const light = await inks();
+  const drawn = at.drawn;
+  const spot = await page.evaluate(() => document.querySelector('.node-map-stage').nodeMapSpot('n0').slice(0, 2).map(Math.round));
+  const said = [`as it comes ${light[0]}`];
+  const check = async (how, change, undo, arg) => {
+    await page.evaluate(change, arg);
+    await page.waitForFunction((was) => window.read().drawn > was, (await read(page)).drawn - 0, { timeout: 5000 }).catch(() => {});
+    await frames(page, 3);
+    const now = await read(page);
+    const dark = await inks();
+    expect(dark[0], `${how}: the canvas is drawn in the new colours (was ${light[0]})`).not.toBe(light[0]);
+    expect(now.unravel, `${how}: no ball`).toBe(false);
+    expect([now.zoom, ...(await page.evaluate(() => document.querySelector('.node-map-stage').nodeMapSpot('n0').slice(0, 2).map(Math.round)))], `${how}: the view and the nodes are where they were`).toEqual([at.zoom, ...spot]);
+    said.push(`${how} ${dark[0]}`);
+    await page.evaluate(undo, arg);
+    await frames(page, 4);
+    expect((await inks())[0], `${how}: and back`).toBe(light[0]);
+  };
+  const css = '--nv-surface: #24172a; --nv-bg: #1a1020; --nv-text: #f4eefc; --nv-text-muted: #b9a8c8; --nv-border: #4a3a55; --nv-border-strong: #8a7a95;';
+  await page.evaluate((rules) => { const s = document.createElement('style'); s.textContent = `[data-theme="mine"], .mine { ${rules} }`; document.head.append(s); }, css);
+  await check('data-theme on the root', () => document.documentElement.setAttribute('data-theme', 'mine'), () => document.documentElement.removeAttribute('data-theme'));
+  await check('a class on the root', () => document.documentElement.classList.add('mine'), () => document.documentElement.classList.remove('mine'));
+  await check('a class on the body', () => document.body.classList.add('mine'), () => document.body.classList.remove('mine'));
+  await check('data-theme on the box round the map', () => document.getElementById('home').setAttribute('data-theme', 'mine'), () => document.getElementById('home').removeAttribute('data-theme'));
+  // Taken away one by one: WebKit tells no watcher of removeAttribute('style') after a token was set through the style object.
+  const TOKENS = { '--nv-surface': '#24172a', '--nv-text': '#f4eefc', '--nv-bg': '#1a1020' };
+  await check('tokens set inline on the root', (tokens) => { Object.keys(tokens).forEach((name) => document.documentElement.style.setProperty(name, tokens[name])); }, (tokens) => { Object.keys(tokens).forEach((name) => document.documentElement.style.removeProperty(name)); }, TOKENS);
+  // Still: nothing is drawn again while nothing changes.
+  const rested = (await read(page)).drawn;
+  await page.waitForTimeout(300);
+  expect((await read(page)).drawn, 'and then it is still').toBe(rested);
+  note(info, 'measured', `the three most common opaque colours on the canvas: ${said.join('; ')} (${rested - drawn} drawings for five changes and back)`);
+});
+
+// The React part with an app's full cards (pages/node-map-react.html): the zoom is not the map's state, so dragging
+// the slider renders no card that is already there. ?old=1 is the comparison: the page renders the map, with a new
+// renderNode, at every zoom it tells of, as the map's own state did, and the check must see every card rendered again.
+async function slide(page, { slow = 0 } = {}) {
+  await page.setViewportSize({ width: 1440, height: 820 });
+  await page.waitForFunction(() => typeof window.read === 'function' && window.read().settled && window.read().drawn > 0 && !window.read().running);
+  let cdp = null;
+  if (slow) { cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: slow }); }
+  const was = await page.evaluate(() => window.read());
+  const [left, y, right] = was.slider.box;
+  const stop = await watchFrames(page);
+  await page.mouse.move(left + 2, y);
+  await page.mouse.down();
+  const steps = 90;
+  const seen = { cards: 0, level: 0, least: was.zoom, most: was.zoom };
+  for (const way of [1, -1]) {
+    for (let i = 1; i <= steps; i += 1) {
+      const k = way > 0 ? i / steps : 1 - i / steps;
+      await page.mouse.move(left + 2 + (right - left - 4) * k, y);
+      await page.waitForTimeout(16);
+      if (i % 6 === 0) { const now = await page.evaluate(() => window.read()); seen.cards = Math.max(seen.cards, now.cards); seen.level = Math.max(seen.level, now.level); seen.least = Math.min(seen.least, now.zoom); seen.most = Math.max(seen.most, now.zoom); }
+    }
+  }
+  await page.mouse.up();
+  const frames = await stop();
+  if (cdp) await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  await page.waitForFunction(() => !window.read().running);
+  const now = await page.evaluate(() => window.read());
+  return { was, now, frames, seen, renders: now.renders - was.renders };
+}
+
+test('React, an app\'s full cards: dragging the zoom slider across its range and back renders each card when it comes, not at every frame; the slider and the percent keep step', async ({ page, isMobile }, info) => {
+  test.skip(isMobile, 'a map under 480 wide draws no slider');
+  await page.goto('/pages/node-map-react.html');
+  const ran = await slide(page);
+  expect(ran.seen.level, 'the drag went through the full cards').toBe(3);
+  expect(ran.seen.cards, 'and full cards were in the page').toBeGreaterThan(0);
+  expect(ran.seen.most - ran.seen.least, 'across the range').toBeGreaterThan(200);
+  // Each card is rendered when it becomes a full card and when it becomes or stops being the active one: a few times
+  // each over two passes, never once a frame (the drag is 180 steps and more frames).
+  expect(ran.renders, `cards rendered ${ran.renders} times over ${ran.frames.frames} frames`).toBeLessThanOrEqual(19 * 6);
+  expect(ran.now.maps, 'the page above the map was not rendered again').toBe(ran.was.maps);
+  expect(ran.now.said, 'the percent says the zoom').toBe(`${ran.now.zoom}%`);
+  expect(ran.now.slider.text, 'and the slider with it').toBe(`${ran.now.zoom}%`);
+  expect(ran.frames.timer, 'the page was never held up').toBeLessThanOrEqual(BUDGET);
+  note(info, 'measured', `slider across and back, 19 notes of 48 tags: ${ran.renders} card renders over ${ran.frames.frames} frames (${ran.seen.least}% to ${ran.seen.most}%, ${ran.seen.cards} cards at the most); longest frame ${ran.frames.frame} ms, timer ${ran.frames.timer} ms, frames over ${BUDGET} ms: ${ran.frames.over.length}`);
+  // The comparison: rendered at every zoom, every card is rendered again each time.
+  await page.goto('/pages/node-map-react.html?old=1');
+  const old = await slide(page);
+  expect(old.renders, `the comparison renders the cards at every zoom: ${old.renders} times`).toBeGreaterThan(ran.renders * 4);
+  note(info, 'measured', `the comparison (the map rendered at every zoom): ${old.renders} card renders over ${old.frames.frames} frames; longest frame ${old.frames.frame} ms, frames over ${BUDGET} ms: ${old.frames.over.length}`);
+});
+
+test('React, an app\'s full cards, on a machine four times slower: the slider\'s drag, measured', async ({ page, isMobile, browserName }, info) => {
+  test.skip(isMobile || browserName !== 'chromium', 'only Chrome can be slowed down from a test');
+  // Cards that cost more to render (300 tags each), as an app's note with its text does.
+  await page.goto('/pages/node-map-react.html?tags=300');
+  const ran = await slide(page, { slow: 4 });
+  await page.goto('/pages/node-map-react.html?tags=300&old=1');
+  const old = await slide(page, { slow: 4 });
+  note(info, 'measured', `CPU 4 times slower, 19 notes of 300 tags, slider across and back: ${ran.renders} card renders, ${ran.frames.frames} frames, longest frame ${ran.frames.frame} ms, ${ran.frames.over.length} frames over ${BUDGET} ms (${ran.frames.over.slice(0, 12).join(', ')}); the comparison: ${old.renders} card renders, ${old.frames.frames} frames, longest ${old.frames.frame} ms, ${old.frames.over.length} over ${BUDGET} ms`);
+  console.log(`slow x4: now renders ${ran.renders}, frames ${ran.frames.frames}, longest ${ran.frames.frame}, over50 ${ran.frames.over.length} [${ran.frames.over.join(',')}]; comparison renders ${old.renders}, frames ${old.frames.frames}, longest ${old.frames.frame}, over50 ${old.frames.over.length}`);
+  expect(ran.renders).toBeLessThan(old.renders);
+  expect(ran.frames.over.length, 'fewer frames over the budget than the comparison').toBeLessThanOrEqual(old.frames.over.length);
 });

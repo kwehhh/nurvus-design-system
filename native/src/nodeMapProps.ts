@@ -4,7 +4,7 @@
 // be typed, and so the native part, when it comes, changes nothing in the app.
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import type { NodeMapDotSizes, NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces, NodeMapUnravelTiming, NodeMapGlide, NodeMapHint } from './shared/nodeMap';
+import type { NodeMapDotSizes, NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces, NodeMapUnravelTiming, NodeMapGlide, NodeMapHint, NodeMapSaidAt } from './shared/nodeMap';
 
 /** How a node is drawn: by the zoom ("auto": dots, dots with titles, small cards, the app's full cards), or always a dot or a small card. */
 export type NodeMapNodeStyle = 'auto' | 'dot' | 'card';
@@ -32,6 +32,8 @@ export interface NodeMapProps {
   clusterSteps?: 'whole' | 'double';
   /** The closest Fit and the first view go: 2 (200%) if you leave it out, so a map of a few nodes fills its room as small cards. 1 keeps it at 100% at the most. */
   fitMax?: number;
+  /** What Fit keeps between the outermost thing drawn and the map's edge, in px (`nodeMapFitPad`). 16 if you leave it out; 32, 48 and 64 are the next steps of the spacing scale. */
+  fitPadding?: number;
   /** What a drag with a mouse does beside moving the map. Left out, nothing: a drag moves the map. "shift": a drag with Shift held draws a box, and the nodes in it are selected. "drag": a drag from an empty spot draws the box, and the map is moved with Space held, the middle button, a drag that starts on a node, or two fingers. A finger always moves the map. */
   dragSelect?: false | 'shift' | 'drag';
   /** Called with the ids of the nodes a box has selected, each time that changes, and with none when a press on an empty spot or Escape lets go of them. */
@@ -50,6 +52,8 @@ export interface NodeMapProps {
   hintsLabel?: string;
   /** The name of the button that closes the hints. "Hide Key Hints" if you leave it out. */
   hintsDismissLabel?: string;
+  /** Which top corner the hints are in: "end" (the default) or "start". */
+  hintsAlign?: 'start' | 'end';
   /** When a pressed node opens. "press" (the default): at once. "arrive": the map first brings it to the middle, one level closer, over 280 ms, and opens it when it is there (at once when less motion is asked for). "second": the first press only brings it there, and a second press on it, or Enter, opens it. */
   openOn?: 'press' | 'arrive' | 'second';
   /** A map that places its own nodes opens from a ball of them, once. On if you leave it out; an object gives its timing in ms. */
@@ -80,10 +84,14 @@ export interface NodeMapProps {
   showAllLabel?: string;
   /** What a screen reader hears when what is shown changes. "Showing 4 of 22", and "Showing all 22", if you leave it out. */
   focusLabel?: (shown: number, all: number) => string;
+  /** What a screen reader hears when the keyboard lands on a node (`nodeMapSaid` gives the English one). */
+  keysOnLabel?: (at: NodeMapSaidAt) => string;
   /** The zoom slider and the percent between − and +. On if you leave it out; a map under 480 wide draws neither. */
   zoomSlider?: boolean;
   /** The slider's name for a screen reader. "Zoom" if you leave it out. */
   zoomLabel?: string;
+  /** Where the bar is at the map's foot: its corner at the end of the line ("end", the default) or the middle ("center"). */
+  controlsAlign?: 'end' | 'center';
   /** What the map is drawn on. "none" (the default): nothing of its own. "ground": the page's colour with a Panel's corners. */
   surface?: 'none' | 'ground';
   /** A dot grows with how many links its node has: 4 to 24 at 16 links, by the root. On if you leave it out; an object gives the sizes; false makes every dot 8. */

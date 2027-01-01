@@ -16,7 +16,7 @@ import {
   NODE_MAP, nodeMapCardIn, nodeMapGrow, nodeMapLayout, nodeMapApart, nodeMapSwell, nodeMapPush, nodeMapFollow, nodeMapLimits, nodeMapZoomAt,
   nodeMapStepZoom, nodeMapPinch, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles, nodeMapLevel, nodeMapStepOut,
   nodeMapClusterStep, nodeMapClusterCell, nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapDotSize, nodeMapBall,
-  nodeMapBallSize, nodeMapBallDot, nodeMapEase, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapUnravelLook, nodeMapFitTight, nodeMapIslands, nodeMapIsland, nodeMapNeighbours,
+  nodeMapFitPad, nodeMapBallSize, nodeMapBallDot, nodeMapBallTurned, nodeMapReveal, nodeMapRevealSize, nodeMapEase, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapUnravelLook, nodeMapFitTight, nodeMapIslands, nodeMapIsland, nodeMapNeighbours,
 } from './nodeMap';
 import type { NodeMapInsets, NodeMapGlide, NodeMapRect, NodeMapBox, NodeMapClusters, NodeMapDotSizes, NodeMapLayout, NodeMapUnravelTiming, NodeMapLink, NodeMapNode, NodeMapPlaces, NodeMapView } from './nodeMap';
 import { easeOut, pinchOf, wheelScale } from './imageViewer';
@@ -51,6 +51,8 @@ export interface NodeMapStageProps {
   clusterSteps?: 'whole' | 'double';
   /** The closest Fit and the first view go on a map of a few nodes. NODE_MAP.fitMax (2) if left out. */
   fitMax?: number;
+  /** What Fit, the first view and an island's Fit keep between the outermost thing drawn and the map's edge, in px. NODE_MAP.fit (16) if left out. */
+  fitPadding?: number;
   /** What a drag with a mouse does beside moving the map: false (if left out) nothing; "shift": with Shift held it draws a box that selects; "drag": on an empty spot it draws the box, and Space held, the middle button or a drag from a node moves the map. */
   dragSelect?: false | 'shift' | 'drag';
   /** A pressed node opens at once ("press", if left out); or the map first brings it to the middle, one level closer, and opens it when it is there ("arrive"); or the first press only does that and a second opens it ("second"). */
@@ -97,8 +99,12 @@ export interface NodeMapStageProps {
   held?: string | null;
   /** A node was pressed (its id), or a spot with no node (null): with the pointer, or with Enter on the focused node. */
   onPress?: (id: string | null, by: 'pointer' | 'key', rect?: NodeMapRect) => void;
-  /** The keyboard moved to a node (for the live line), or left the map (null). `together`: how many nodes the body it is in holds (1: itself). */
-  onFocusNode?: (node: NodeMapNode | null, together: number) => void;
+  /**
+   * The keyboard moved to a node (for the live line), or left the map (null). `together`: how many nodes the body it is
+   * in holds (1: itself). `at`: its island's name and size while every island is shown (null and 0 otherwise), whether
+   * the keyboard has just come to the map (`first`), and what Enter does there.
+   */
+  onFocusNode?: (node: NodeMapNode | null, together: number, at?: { island: string | null; count: number; first: boolean; enter: 'open' | 'island' | 'both' | 'body' }) => void;
   /** Settling has passed NODE_MAP.loaderAfter (true), or is over (false). */
   onSettling?: (settling: boolean) => void;
   /** New nodes were placed: every node's place. */
@@ -115,6 +121,8 @@ export interface NodeMapStageProps {
   onTip?: (tip: NodeMapTip | null) => void;
   /** The map carries its row of key hints (it is left clear by Fit). */
   hints?: boolean;
+  /** Which end of the map's top the row of key hints is at: Fit is found again when it changes. */
+  hintsAlign?: 'start' | 'end';
 }
 
 /** What a tooltip is for: the node, how many nodes the body it is in holds (1: itself), whether its title is drawn cut short, by what it was reached, and its box on the stage. */
@@ -303,6 +311,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   let radMost = NODE_MAP.dot / 2;
   let opening: '' | 'ball' | 'open' = '';
   let openMs = 0;
+  // How long the ball has turned, in ms: it starts when its dots have come in.
+  let turnedMs = 0;
   // The app's full cards: which rows, each one's size, and what was last told to the wrapper.
   let domRows: number[] = [];
   let dom = new Uint8Array(0);
@@ -332,8 +342,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     return { left: a.left - b.left, top: a.top - b.top, right: a.right - b.left, bottom: a.bottom - b.top };
   }
   /**
-   * Fit: everything drawn, with NODE_MAP.fit (16) between the outermost of it and the stage's edge on the axis that
-   * binds, and 16 clear of the controls. What is drawn depends on the zoom (titles, small cards, bodies, which titles
+   * Fit: everything drawn, with NODE_MAP.fit (16, or the app's fitPadding) between the outermost of it and the stage's
+   * edge on the axis that binds, and 16 clear of the controls and the key hints. What is drawn depends on the zoom (titles, small cards, bodies, which titles
    * have room), so it is found, then found again for what would be drawn there. `quick`: dots only, for the frames
    * while the map is still settling.
    */
@@ -380,7 +390,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       }
       return out;
     };
-    const keep: NodeMapInsets = { left: NODE_MAP.fit, right: NODE_MAP.fit, top: NODE_MAP.fit, bottom: NODE_MAP.fit };
+    const pad = nodeMapFitPad(props.fitPadding, width, height);
+    const keep: NodeMapInsets = { left: pad, right: pad, top: pad, bottom: pad };
     let all = things(null, null);
     const run = () => nodeMapFitTight(all.X, all.Y, all.X.length, width, height, (i, scale) => all.E[i](scale), props.fitMax, keep);
     let to = run();
@@ -445,6 +456,13 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   const levelNow = () => nodeMapLevel(view.scale, fitted && !tween && !opening ? REST : level, !!props.full);
   const drifting = () => props.drift > 0 && !props.paused && !props.held && !reduced() && !document.hidden && onScreen && layout.done && fullMix < 1;
   const say = (name: string, value: string) => { if (stage.getAttribute(name) !== value) stage.setAttribute(name, value); };
+  /**
+   * The keyboard is on the map, or a pointer is: `data-keys` on the stage, which the stylesheet hangs the stage's own
+   * ring and a full card's ring on. True when the focus comes by the keyboard and when a key the map answers is
+   * pressed; false at a press on the map and when the focus leaves. A browser's own :focus-visible stays on after a
+   * press on a map that already has the focus, and is on in a page the app focused from script, so it is not the sign.
+   */
+  const byKeys = (keys: boolean) => say('data-keys', keys ? 'true' : 'false');
   /** How many nodes the body node `i` is in holds: 1 when it is by itself. */
   const together = (i: number) => (bodies && i >= 0 && i < n ? bodies.size[bodies.of[i]] : 1);
   const bodyKey = (lead: number, size: number) => lead * 8192 + Math.min(size, 8191);
@@ -592,6 +610,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       opening = props.unravel !== false && !reduced() && n > 1 && !refocusing && (layout.placing === n || (ballDue && nodeMapUnravelLook(props.unravel).when === 'always')) ? 'ball' : '';
       if (!refocusing) ballDue = false;
       openMs = 0;
+      turnedMs = 0;
       islands = nodeMapIslands(layout.island, layout.degree, n);
       chips = [];
       pill = null;
@@ -891,13 +910,17 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const k = inOut(bodyK);
     const timing = nodeMapUnravelTiming(props.unravel);
     // How far the ball has opened as a whole, from when the first node leaves it: links and bodies come in with it.
-    const openK = opening === 'ball' ? 0 : opening === 'open' ? Math.min(1, Math.max(0, (openMs - timing.hold) / (timing.stagger + timing.travel))) : 1;
+    const openK = opening === 'ball' ? 0 : opening === 'open' ? Math.min(1, Math.max(0, (openMs - timing.reveal - timing.hold) / (timing.stagger + timing.travel))) : 1;
     const ballLook = nodeMapUnravelLook(props.unravel);
     const ballWide = nodeMapBallSize(n, width, height, ballLook.size);
     const ball = ballWide / 2;
-    const ballDot = nodeMapBallDot(n, ballWide) / 2;
-    // The ball turns while it sits and opens, unless it is asked to hold still.
-    const turned = ballLook.turn ? seconds : 0;
+    const ballDot = nodeMapBallDot(n, ballWide, ballLook.dot) / 2;
+    // The ball turns while it sits and opens, unless it is asked to hold still: from when its dots have come in, so it
+    // is first seen still, then turning.
+    const turned = ballLook.turn ? turnedMs / 1000 : 0;
+    // How far each dot has come in on the ball (they come one after another, before it turns): whole once the reveal is over.
+    const revealing = !!opening && openMs < timing.reveal;
+    const shown = (i: number) => (revealing ? nodeMapReveal(i, n, openMs, props.unravel) : 1);
     const front = (i: number) => (ballLook.depth ? (nodeMapBall(i, n, turned).z + 1) / 2 : 1);
     for (let i = 0; i < n; i += 1) {
       const mx = k >= 1 ? ax[i] : pax[i] + (ax[i] - pax[i]) * k;
@@ -1040,6 +1063,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       // On the ball a dot at the back is paler (NODE_MAP.unravelDepth), and comes to full strength as it travels.
       if (opening === 'open') { const p = nodeMapUnravel(i, n, openMs, props.unravel); a = many(i) ? 1 - p : p >= 1 ? 1 : NODE_MAP.unravelDepth + (1 - NODE_MAP.unravelDepth) * Math.max(p, front(i)); }
       if (opening === 'ball') a = NODE_MAP.unravelDepth + (1 - NODE_MAP.unravelDepth) * front(i);
+      // Coming in on the ball: from nothing to its strength there.
+      if (revealing) a *= shown(i);
       // A node that lands as a small card is a dot on the ball and grows into its card over the second half of its way.
       if (titledCard[i]) a *= 1 - cardIn(cardM(i));
       if (fullOn(i) > 0) a *= nodeMapGrow(fullOn(i)).title;
@@ -1051,8 +1076,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       if (!opening) return rad[i];
       const p = opening === 'ball' ? 0 : nodeMapUnravel(i, n, openMs, props.unravel);
       if (p >= 1) return rad[i];
-      const big = Math.max(rad[i], ballDot);
-      return (big + (rad[i] - big) * p) * (0.7 + 0.3 * Math.max(p, front(i)));
+      // A size the app gave for the ball's dots is every dot's there; left out, a dot is never under its own size.
+      const big = ballLook.dot ? ballDot : Math.max(rad[i], ballDot);
+      return (big + (rad[i] - big) * p) * (0.7 + 0.3 * Math.max(p, front(i))) * (revealing ? nodeMapRevealSize(shown(i)) : 1);
     };
     // Dots: every dot of one colour in one path, then every dot's edge in one more.
     const paths = (alpha: number, pick: (i: number) => boolean) => {
@@ -1395,9 +1421,20 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       const el = layer ? layer.querySelector<HTMLElement>(`[data-node="${id.replace(/"/g, '\\"')}"]`) : null;
       return [dotAlpha(i), cardMix > 0 && titledCard[i] ? cardIn(m) * nodeMapGrow(f).small : f > 0 && f < 1 ? nodeMapGrow(f).small : 0, m, f, el ? (el.style.opacity === '' ? 1 : Number(el.style.opacity)) : 0];
     };
+    // The ball, for tests: how wide its biggest and smallest dots are drawn now, how far its first and last dots have
+    // come in, how far it has turned (seconds), and how long it has been up (ms). null when there is none.
+    (stage as HTMLElement & { nodeMapBallNow?: () => number[] | null }).nodeMapBallNow = () => {
+      if (!opening || !n) return null;
+      let most = 0;
+      let least = Infinity;
+      for (let i = 0; i < n; i += 1) { const wide = 2 * dotR(i); most = Math.max(most, wide); least = Math.min(least, wide); }
+      return [most, least, shown(0), shown(n - 1), turned, openMs];
+    };
     (stage as HTMLElement & { nodeMapPicked?: () => string[] }).nodeMapPicked = () => [...picked].filter((i) => i < n).sort((a, b) => a - b).map((i) => layout.ids[i]);
     (stage as HTMLElement & { nodeMapControl?: () => number[] | null }).nodeMapControl = () => (pill ? [pill.x + pill.w / 2, pill.y + CHIP_TALL / 2] : null);
     say('data-zoom', String(Math.round(view.scale * 100)));
+    // The node the keyboard's ring is on now ('' for none): the ring is drawn on the canvas, so this is how a test knows.
+    say('data-ring', focusShown && focus >= 0 && focus < n ? layout.ids[focus] : '');
     // For the slider: the zoom, its limits, and whether this is Fit.
     const lim = limits();
     const zoomNow = `${Math.round(view.scale * 1000)}|${lim.min}|${lim.max}|${fitted ? 1 : 0}`;
@@ -1462,16 +1499,25 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     if (beneath && beneathK < 1) { beneathK = reduced() ? 1 : Math.min(1, beneathK + (ms || 16) / NODE_MAP.focusFadeMs); dirty = true; }
     if (leaving && (!beneath || beneathK >= 1) && !tween) wholeAgain();
     // A node pressed while every island was shown: its island is in view now, so it opens as openOn says.
-    if (pendingOpen && isNarrow && !leaving && !narrowLater && !tween) { const p = pendingOpen; pendingOpen = null; const i = layout.ids.indexOf(p.id); if (i >= 0) { focus = i; open(i, p.by); } }
+    if (pendingOpen && isNarrow && !leaving && !narrowLater && !tween) { const p = pendingOpen; pendingOpen = null; const i = layout.ids.indexOf(p.id); if (i >= 0) {
+        focus = i;
+        // "arrive": the move into its island was the way there, so it opens where it is, with no second move closer.
+        if (props.openOn === 'arrive') { chosen = i; fire(i, p.by); } else open(i, p.by);
+      }
+    }
     // The ball: it turns while the sums run, and opens once they are done and the map has a size.
     if (opening) {
       if (reduced()) opening = '';
       else {
         seconds += ms / 1000;
-        // The ball sits for its hold from when it is first shown, the sums running meanwhile: a map that needs longer
-        // for its sums opens as soon as they are done.
-        if (opening === 'ball') { openMs = Math.min(openMs + ms, nodeMapUnravelTiming(props.unravel).hold); if (layout.done && width > 0) opening = 'open'; }
+        // The ball's dots come in, then it sits for its hold, the sums running meanwhile: a map that needs longer for
+        // its sums opens as soon as they are done. It turns from when its dots are in (turnedMs), not before.
+        const timing = nodeMapUnravelTiming(props.unravel);
+        const was = openMs;
+        if (opening === 'ball') { openMs = Math.min(openMs + ms, timing.reveal + timing.hold); if (layout.done && width > 0) opening = 'open'; }
         else { openMs += ms; if (openMs >= nodeMapUnravelMs(props.unravel)) opening = ''; }
+        // Past the hold with the sums still running, it goes on turning with the clock.
+        turnedMs += openMs > was ? nodeMapBallTurned(openMs, props.unravel) - nodeMapBallTurned(was, props.unravel) : ms;
       }
       if (!opening) { say('data-unravel', 'false'); titlesDirty = true; }
       dirty = true;
@@ -1632,7 +1678,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     focusShown = shown;
     dirty = true;
     titlesDirty = true;
-    if (shown && i >= 0 && i !== was) props.onFocusNode?.(props.nodes[i], together(i));
+    if (shown && i >= 0 && i !== was) props.onFocusNode?.(props.nodes[i], together(i), saidAt(i, together(i), false));
     if (shown && i >= 0) reveal(i);
     wake();
   }
@@ -1664,7 +1710,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const cell = nodeMapClusterCell(nodeMapClusterStep(to.scale, step));
     const square = (r: number) => `${Math.floor(layout.x[r] / cell)},${Math.floor(layout.y[r] / cell)}`;
     const mine = square(lead);
-    props.onFocusNode?.(props.nodes[lead], rows.filter((r) => square(r) === mine).length);
+    const leadWith = rows.filter((r) => square(r) === mine).length;
+    props.onFocusNode?.(props.nodes[lead], leadWith, saidAt(lead, leadWith, false));
     props.onMove?.('view');
     wake();
   }
@@ -1758,6 +1805,12 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   };
   const press = (to: number) => { if (pressed !== to) { pressed = to; dirty = true; } };
 
+  /** Where the keyboard is, for what is said of node `i`: its island while every island is shown, and what Enter does there. */
+  function saidAt(i: number, with_: number, first: boolean): { island: string | null; count: number; first: boolean; enter: 'open' | 'island' | 'both' | 'body' } {
+    const at = narrowed() ? -1 : islandOf(i);
+    const goesIn = at >= 0 && !!props.enter && !!props.onFocus;
+    return { island: at >= 0 ? chipText(at) : null, count: at >= 0 ? islands[at].rows.length : 0, first, enter: with_ > 1 ? 'body' : goesIn ? (props.enter === 'open' ? 'both' : 'island') : 'open' };
+  }
   /** One step back out: from a node and what it links to, to its island when it was entered from there; else to every node. */
   function back(): void {
     pendingOpen = null;
@@ -1874,6 +1927,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     if (mouse && event.button !== 0 && !middle) return;
     if (own(event)) return;
     if (middle) event.preventDefault();
+    // A press on the map: the keyboard's rings go, the stage's and the one on the node the keys were on.
+    byKeys(false);
+    if (focusShown) { focusShown = false; dirty = true; props.onFocusNode?.(null, 0); }
     arriving = null;
     const at = spot(event);
     fingers.set(event.pointerId, at);
@@ -2056,6 +2112,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     } else to = nodeMapMove(event.key, focusShown ? focus : -1, layout.x, layout.y, n, cx, cy);
     if (to !== null) {
       event.preventDefault();
+      byKeys(true);
       // The first arrow lands on the node the keyboard was last on, else the current one, else the one nearest the middle.
       if (to >= 0) focusOn(focusShown ? to : start(), true);
       return;
@@ -2069,6 +2126,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     }
     const action = nodeMapKey(event.key);
     if (!action) return;
+    byKeys(true);
     if (action === 'open') {
       if (!focusShown || focus < 0) return;
       event.preventDefault();
@@ -2120,11 +2178,12 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     // Handed back by a Panel that a key closed: the ring goes back on its node, whatever the browser makes of a focus from script.
     if (!keys && !wanted) return;
     wanted = false;
+    byKeys(true);
     focus = start();
     focusShown = true;
     dirty = true;
     titlesDirty = true;
-    if (focus >= 0) { props.onFocusNode?.(props.nodes[focus], together(focus)); reveal(focus); }
+    if (focus >= 0) { props.onFocusNode?.(props.nodes[focus], together(focus), saidAt(focus, together(focus), true)); reveal(focus); }
     wake();
   };
   /** Where the keyboard starts: the node it was last on, else the current one, else the one nearest the middle of what shows. */
@@ -2137,6 +2196,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   const onKeyUp = (event: KeyboardEvent) => { if (event.key === ' ' || event.key === 'Spacebar') { spaceHeld = false; say('data-space', 'false'); } };
   const onBlur = () => {
     if (spaceHeld) { spaceHeld = false; say('data-space', 'false'); }
+    byKeys(false);
     if (!focusShown) return;
     focusShown = false;
     dirty = true;
@@ -2172,6 +2232,31 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   document.addEventListener('visibilitychange', seen);
   document.addEventListener(THEME_CHANGE_EVENT, again);
   still?.addEventListener?.('change', again);
+  // A theme changed by other means than setTheme (an app's own themes: an attribute, a class or an inline token on
+  // the page's root, its body or any element round the map; or the device going to Dark Mode under a stylesheet that
+  // follows it) sends no event. The canvas keeps no link to the stylesheet, so the map watches for those itself and
+  // reads its colours again; it draws again only when one of them is another colour. Nothing is laid out and the view
+  // does not move.
+  let recolorLater = 0;
+  const recolorNow = () => {
+    const was = JSON.stringify(colors) + family;
+    look();
+    if (JSON.stringify(colors) + family !== was) wake();
+  };
+  // Now, and once more at the next frame: an engine may tell of the change before its styles have caught up with it.
+  const recolor = () => {
+    recolorNow();
+    if (!recolorLater && typeof requestAnimationFrame === 'function') recolorLater = requestAnimationFrame(() => { recolorLater = 0; if (!dead) recolorNow(); });
+  };
+  const scheme = typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  scheme?.addEventListener?.('change', recolor);
+  // Anywhere in the page: data-theme, which is how NURVUS and most apps name a theme. On the root and the body: a
+  // class or an inline style too, where an app's own dark mode is most often set. Two watchers, because one watcher
+  // keeps one set of options for an element.
+  const themed = typeof MutationObserver === 'undefined' ? null : new MutationObserver(recolor);
+  const themedRoot = typeof MutationObserver === 'undefined' ? null : new MutationObserver(recolor);
+  themed?.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme'] });
+  [document.documentElement, document.body].forEach((el) => { if (el) themedRoot?.observe(el, { attributes: true, attributeFilter: ['class', 'style'] }); });
   const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(size);
   sizes?.observe(stage);
   const watch = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; wake(); });
@@ -2187,7 +2272,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       const styleChanged = next.nodeStyle !== props.nodeStyle;
       const heldChanged = next.held !== props.held;
       const sized = JSON.stringify(next.sizeByLinks ?? true) !== JSON.stringify(props.sizeByLinks ?? true);
-      const fitChanged = next.fitMax !== props.fitMax || !!next.islandLabels !== !!props.islandLabels || !!next.hints !== !!props.hints;
+      const fitChanged = next.fitMax !== props.fitMax || next.fitPadding !== props.fitPadding || !!next.islandLabels !== !!props.islandLabels || !!next.hints !== !!props.hints || next.hintsAlign !== props.hintsAlign;
       const again = next.unravelKey !== given.unravelKey;
       if (!next.dragSelect && picked.size && !Array.isArray(next.selected)) picked = new Set();
       given = next;
@@ -2278,6 +2363,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       if (props.unravel === false || reduced() || n < 2) return;
       opening = 'ball';
       openMs = 0;
+      turnedMs = 0;
       say('data-unravel', 'true');
       dirty = true;
       titlesDirty = true;
@@ -2292,6 +2378,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       stage.focus();
       // Already there (the focus never left): the ring still shows.
       if (wanted) { wanted = false; focus = start(); focusShown = true; dirty = true; wake(); }
+      if (document.activeElement === stage) byKeys(true);
     },
     cards(): void {
       placeCards(true);
@@ -2321,6 +2408,10 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       document.removeEventListener('visibilitychange', seen);
       document.removeEventListener(THEME_CHANGE_EVENT, again);
       still?.removeEventListener?.('change', again);
+      scheme?.removeEventListener?.('change', recolor);
+      themed?.disconnect();
+      if (recolorLater && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(recolorLater);
+      themedRoot?.disconnect();
       sizes?.disconnect();
       watch?.disconnect();
     },

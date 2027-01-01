@@ -127,6 +127,15 @@ export const NODE_MAP = {
   glideMaxMs: metrics.glide.maxMs,
   focusFadeMs: metrics.focus.fadeMs,
   hintShowMs: metrics.hint.showMs,
+  ringOutPicked: metrics.ringOutPicked,
+  stepIcon: metrics.stepIcon,
+  unravelReveal: metrics.unravel.reveal,
+  unravelRevealEach: metrics.unravel.revealEach,
+  unravelRevealFrom: metrics.unravel.revealFrom,
+  unravelDots: metrics.unravel.dots as readonly number[],
+  fitPads: metrics.fitPads as readonly number[],
+  hintsAlign: metrics.hints.align as 'start' | 'end',
+  controlsAlign: metrics.controls.align as 'end' | 'center',
 } as const;
 
 /**
@@ -544,6 +553,17 @@ export function nodeMapFollow(from: number, to: number, ms: number, ease: number
 /** What Fit keeps round what is drawn: 16 at every width (NODE_MAP.fit). */
 export const nodeMapPad = (width: number): number => (width < 640 ? metrics.fitPhone : metrics.fit);
 
+/**
+ * What Fit keeps between the outermost thing drawn and the map's edge, in px: `given` (an app's `fitPadding`: 16, 32,
+ * 48 or 64 are the ones on the spacing scale), or NODE_MAP.fit (16) when it is left out or is not a number of 0 or
+ * more. Never more than a quarter of the map's shorter side, so a small map keeps at least half of itself to draw in.
+ */
+export function nodeMapFitPad(given?: number | null, width: number = 0, height: number = 0): number {
+  const pad = typeof given === 'number' && Number.isFinite(given) && given >= 0 ? given : metrics.fit;
+  const short = Math.min(width, height);
+  return short > 0 ? Math.min(pad, short / 4) : pad;
+}
+
 /** The room a node takes round its middle, in px on the screen: its dot and its title under it, or its card. */
 export function nodeMapRoom(card: boolean = false): { left: number; right: number; top: number; bottom: number } {
   if (card) {
@@ -776,6 +796,35 @@ export function nodeMapWhere(
   const first = by.get(focus[0]);
   const wider = island.length > focus.length && island.length < nodes.length;
   return { depth, name: first ? first.title : '', island: wider ? island : null, islandName: wider ? named(island) : '' };
+}
+
+/** Where the keyboard has landed, for what a screen reader is told: see nodeMapSaid. */
+export interface NodeMapSaidAt {
+  /** What the keys are on: the node's label or title, or a body's count as the app words it ("12 notes"). */
+  title: string;
+  /** Its island's name ("Kitchen plan + 8"), while every island is shown and it is in one of two nodes or more; else null. */
+  island: string | null;
+  /** How many nodes that island holds (0 with no island). */
+  count: number;
+  /** How many nodes the body it is in holds (1: itself). */
+  together: number;
+  /** True when the keyboard has just come to the map (Tab), false when an arrow moved it on. */
+  first: boolean;
+  /** What Enter does there: "open" opens the node; "island" shows only its island; "both" shows its island and opens it; "body" takes a body apart. */
+  enter: 'open' | 'island' | 'both' | 'body';
+}
+
+/**
+ * What a screen reader hears when the keyboard lands on a node: its title, and the island it is in while every island
+ * is shown ("Cabinets, in Kitchen plan + 8"). When the keyboard has just come to the map it also says what Enter does
+ * there, once, so it is not repeated at every arrow ("Cabinets, in Kitchen plan + 8. Enter shows only its group").
+ * English: an app in another language gives its own (`keysOnLabel`).
+ */
+export function nodeMapSaid(at: NodeMapSaidAt): string {
+  const what = at.island ? `${at.title}, in ${at.island}` : at.title;
+  if (!at.first) return what;
+  const enter = at.enter === 'body' ? 'Enter shows them apart' : at.enter === 'island' ? 'Enter shows only its group' : at.enter === 'both' ? 'Enter shows only its group and opens it' : 'Enter opens it';
+  return `${what}. ${enter}`;
 }
 
 /** The ids of every node with a path of links to `id`, itself first: its island. A node with no link is an island of one. */
@@ -1222,9 +1271,12 @@ export function nodeMapBallSize(count: number, width: number = 0, height: number
 /**
  * How wide a dot is drawn while it is on the ball: 0.4 of the way to its neighbour on a ball `size` across holding
  * `count` (so a few nodes are big dots and many are small ones, and either way it reads as a ball), 32 at the most.
- * The map never draws it under the dot's own size.
+ * The map never draws it under the dot's own size. With `fixed` (an app's `unravel.dot`: 16, 24 or 32 are the ones on
+ * the spacing scale) every dot on the ball is that wide whatever the count and the dot's own size, never wider than
+ * half the ball.
  */
-export function nodeMapBallDot(count: number, size: number): number {
+export function nodeMapBallDot(count: number, size: number, fixed?: number | null): number {
+  if (typeof fixed === 'number' && Number.isFinite(fixed) && fixed > 0) return size > 0 ? Math.min(fixed, size / 2) : fixed;
   const apart = (size / 2) * Math.sqrt((4 * Math.PI) / Math.max(1, count));
   return Math.min(metrics.unravel.dotMax, metrics.unravel.dot * apart);
 }
@@ -1245,13 +1297,16 @@ export function nodeMapBall(index: number, count: number, seconds: number = 0): 
 }
 
 /**
- * The ball: its timing in ms (how long it sits, over how long the nodes leave it one after another, how long each
- * travels), and its look. `when`: "fresh" (if left out) plays it only for a map that places every node itself;
- * "always" plays it each time the map is shown, saved places or not (the nodes travel to their saved places).
- * `size`: its width as a share of the map's shorter side (a third if left out). `turn`: it turns while it sits
- * (on if left out). `depth`: the dots at its back are smaller and paler (on if left out).
+ * The ball: its timing in ms (over how long its dots come in, how long it then sits and turns, over how long the nodes
+ * leave it one after another, how long each travels), and its look. `when`: "fresh" (if left out) plays it only for a
+ * map that places every node itself; "always" plays it each time the map is shown, saved places or not (the nodes
+ * travel to their saved places). `size`: its width as a share of the map's shorter side (a third if left out).
+ * `turn`: it turns while it sits (on if left out). `depth`: the dots at its back are smaller and paler (on if left
+ * out). `dot`: how wide every dot on the ball is, in px (16, 24 or 32 keep to the spacing scale); left out, a dot is
+ * 0.4 of the way to its neighbour, 32 at the most. `reveal`: 0 shows the ball whole at once.
  */
 export interface NodeMapUnravelTiming {
+  reveal?: number;
   hold?: number;
   stagger?: number;
   travel?: number;
@@ -1259,36 +1314,63 @@ export interface NodeMapUnravelTiming {
   size?: number;
   turn?: boolean;
   depth?: boolean;
+  dot?: number;
 }
 
 /** The ball's look in use: what is given ("always" alone is `{ when: 'always' }`), and NODE_MAP's for the rest. */
-export function nodeMapUnravelLook(given?: NodeMapUnravelTiming | boolean | 'always' | null): { when: 'fresh' | 'always'; size: number; turn: boolean; depth: boolean } {
+export function nodeMapUnravelLook(given?: NodeMapUnravelTiming | boolean | 'always' | null): { when: 'fresh' | 'always'; size: number; turn: boolean; depth: boolean; dot: number | null } {
   const own: NodeMapUnravelTiming = given === 'always' ? { when: 'always' } : given && typeof given === 'object' ? given : {};
   const size = typeof own.size === 'number' && Number.isFinite(own.size) && own.size > 0 ? Math.min(1, own.size) : metrics.unravel.share;
-  return { when: own.when === 'always' ? 'always' : 'fresh', size, turn: own.turn !== false, depth: own.depth !== false };
+  const dot = typeof own.dot === 'number' && Number.isFinite(own.dot) && own.dot > 0 ? own.dot : null;
+  return { when: own.when === 'always' ? 'always' : 'fresh', size, turn: own.turn !== false, depth: own.depth !== false, dot };
 }
 
-/** The timing in use: what is given, and NODE_MAP's for the rest (1,500, 600 and 900). */
-export function nodeMapUnravelTiming(given?: NodeMapUnravelTiming | boolean | 'always' | null): { hold: number; stagger: number; travel: number } {
+/** The timing in use: what is given, and NODE_MAP's for the rest (500, 1,500, 600 and 900). */
+export function nodeMapUnravelTiming(given?: NodeMapUnravelTiming | boolean | 'always' | null): { reveal: number; hold: number; stagger: number; travel: number } {
   const u = metrics.unravel;
   const own = given && typeof given === 'object' ? given : {};
   const pick = (value: number | undefined, or: number) => (typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : or);
-  return { hold: pick(own.hold, u.hold), stagger: pick(own.stagger, u.stagger), travel: Math.max(1, pick(own.travel, u.travel)) };
+  return { reveal: pick(own.reveal, u.reveal), hold: pick(own.hold, u.hold), stagger: pick(own.stagger, u.stagger), travel: Math.max(1, pick(own.travel, u.travel)) };
 }
 
-/** How long the ball is there before every node is in its place, in ms, from when it is first shown: 3,000 (it sits, the nodes leave in turn, the last one travels). */
-export const nodeMapUnravelMs = (timing?: NodeMapUnravelTiming | boolean | 'always' | null): number => { const t = nodeMapUnravelTiming(timing); return t.hold + t.stagger + t.travel; };
+/** How long the ball is there before every node is in its place, in ms, from when it is first shown: 3,500 (its dots come in, it sits and turns, the nodes leave in turn, the last one travels). */
+export const nodeMapUnravelMs = (timing?: NodeMapUnravelTiming | boolean | 'always' | null): number => { const t = nodeMapUnravelTiming(timing); return t.reveal + t.hold + t.stagger + t.travel; };
+
+/**
+ * How far the dot of node `index` of `count` has come in on the ball, `ms` after the ball was first shown: 0 not
+ * there yet, 1 whole. The dots come in one after another along the ball's line, from its top to its bottom, the last
+ * one whole when the reveal (NODE_MAP.unravelReveal, 500 ms) is over; each takes NODE_MAP.unravelRevealEach (0.4) of
+ * that time and slows into its place (an ease out). Only then does the ball turn. A reveal of 0: every dot is whole
+ * at once.
+ */
+export function nodeMapReveal(index: number, count: number, ms: number, timing?: NodeMapUnravelTiming | boolean | 'always' | null): number {
+  const reveal = nodeMapUnravelTiming(timing).reveal;
+  if (!(reveal > 0)) return 1;
+  const each = reveal * metrics.unravel.revealEach;
+  const from = count > 1 ? (index / (count - 1)) * (reveal - each) : 0;
+  const t = (ms - from) / each;
+  if (!(t > 0)) return 0;
+  if (t >= 1) return 1;
+  return 1 - (1 - t) ** 3;
+}
+
+/** How big a dot is drawn as it comes in on the ball, as a share of its size there: from NODE_MAP.unravelRevealFrom (0.4) to whole, with `shown` (nodeMapReveal). */
+export const nodeMapRevealSize = (shown: number): number => metrics.unravel.revealFrom + (1 - metrics.unravel.revealFrom) * Math.min(1, Math.max(0, shown));
+
+/** How long the ball has turned, in ms, `ms` after it was first shown: not at all while its dots come in, then with the clock. */
+export const nodeMapBallTurned = (ms: number, timing?: NodeMapUnravelTiming | boolean | 'always' | null): number => Math.max(0, ms - nodeMapUnravelTiming(timing).reveal);
 
 /**
  * How far node `index` of `count` has come from the ball to its place, `ms` after the ball was first shown: 0 on the
- * ball, 1 in its place. The ball sits for NODE_MAP.unravelHold (1,500 ms); then the nodes leave in their order along
+ * ball, 1 in its place. The ball's dots come in over NODE_MAP.unravelReveal (500 ms) and it sits, turning, for
+ * NODE_MAP.unravelHold (1,500 ms); then the nodes leave in their order along
  * its line, the last NODE_MAP.unravelStagger (600 ms) after the first, and each travels for NODE_MAP.unravelTravel
  * (900 ms). It starts and ends at rest and its speed changes without a step (the fifth-power ease, 6t⁵ − 15t⁴ + 10t³),
  * so a node neither jumps off the ball nor snaps into its place.
  */
 export function nodeMapUnravel(index: number, count: number, ms: number, timing?: NodeMapUnravelTiming | boolean | 'always' | null): number {
   const u = nodeMapUnravelTiming(timing);
-  const from = u.hold + (count > 1 ? (index / (count - 1)) * u.stagger : 0);
+  const from = u.reveal + u.hold + (count > 1 ? (index / (count - 1)) * u.stagger : 0);
   const t = (ms - from) / u.travel;
   if (!(t > 0)) return 0;
   if (t >= 1) return 1;

@@ -78,6 +78,16 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   ring whole; Delete hands the focus to the card in its place; an arrow only at an end with more (none under a
   finger); 200 cards walked end to end with the page's own code never held up over 50 ms. Its twin, the list showing
   what passes its edge, makes the page 3,000 px wider than the window.
+- `stress/node-map.spec.mjs`, round nine (pages `node-map.html` and `node-map-react.html`): Tab puts the keyboard on
+  a node at once with the accent's ring drawn round it (read from the canvas), the stage has no ring in any state, a
+  press draws none, and the live line names the node, its island and what Enter does; a full card that is active and
+  selected has one ring, on its edge; the bar is one width at every percent; chevrons between the steps of where the
+  map is; the stage, the canvas and the cards' layer are 0 px in from the map's box; `fitPadding` 32, 48 and 64 at the
+  first view, Fit, an island's Fit and the 0 key; `controlsAlign="center"`; the ball's dots come in before it turns,
+  at 16, 24 and 32 with `unravel.dot`; a theme changed by an attribute, a class or an inline token draws the canvas
+  in the new colours with the view where it was; and, with the React part and an app's full cards, dragging the slider
+  across its range renders each card when it comes and not at every frame. Its twin is the page rendering the map at
+  every zoom with a new `renderNode`: every card is then rendered again each time, and the check must see it.
 - `stress/node-map.spec.mjs`, round six: Fit and the first view leave 16 between what is drawn and the stage at 3, 19,
   60 and 500 nodes and stay 16 clear of the bar; an island's name, F and Shift F show only some nodes and Show All,
   Escape and zooming out bring the rest back where they were; `enter` goes into an island and then opens the note;

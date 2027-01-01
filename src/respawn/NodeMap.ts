@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
 import Button from './Button';
+import Icon from './Icon';
 import Kbd from './Kbd';
 import Loader from './Loader';
 import Panel from './Panel';
@@ -10,8 +11,8 @@ import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import { newFieldId } from '../fieldId';
 import { FLOATS, placeFloat, followFloat } from '../float';
-import { NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapPercent, nodeMapSliderAt, nodeMapSliderRange, nodeMapSliderScale, nodeMapWhere, nodeMapHints } from '../nodeMap';
-import type { NodeMapGlide, NodeMapHint } from '../nodeMap';
+import { NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapPercent, nodeMapSliderAt, nodeMapSliderRange, nodeMapSliderScale, nodeMapWhere, nodeMapHints, nodeMapSaid } from '../nodeMap';
+import type { NodeMapGlide, NodeMapHint, NodeMapSaidAt } from '../nodeMap';
 import { sliderAt } from '../slider';
 import type { NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces } from '../nodeMap';
 import { nodeMapStage } from '../nodeMapStage';
@@ -48,6 +49,8 @@ export interface NodeMapProps extends ElementProps {
   clusterSteps?: 'whole' | 'double';
   /** The closest Fit and the first view go: 2 (200%) if you leave it out, so a map of a few nodes fills its room as small cards. 1 keeps it at 100% at the most. */
   fitMax?: number;
+  /** What Fit keeps between the outermost thing drawn and the map's edge, in px: the first view, Fit, an island's Fit and the 0 key. 16 if you leave it out; 32, 48 and 64 are the next steps of the spacing scale, for a map that should sit further in from its box. Never more than a quarter of the map's shorter side. */
+  fitPadding?: number;
   /** What a drag with a mouse does beside moving the map. Left out, nothing: a drag moves the map. "shift": a drag with Shift held draws a box, and the nodes in it are selected. "drag": a drag from an empty spot draws the box, and the map is moved with Space held, the middle button, a drag that starts on a node, or two fingers. A finger always moves the map. */
   dragSelect?: false | 'shift' | 'drag';
   /** Called with the ids of the nodes a box has selected, each time that changes, and with none when a press on an empty spot or Escape lets go of them. */
@@ -58,7 +61,7 @@ export interface NodeMapProps extends ElementProps {
   selectedIds?: string[];
   /** A line for a node's tooltip, under its whole title when the map draws it cut short: "3 links · edited today". The tooltip shows when the pointer rests on a node or the keys are on it; a body's says how many it holds. Nothing: no line. */
   nodeTip?: (node: NodeMapNode) => string | undefined;
-  /** A row of key hints on the map, top left: what a drag, the wheel and the keys do with the props it has. `true` for the map's own list (in English: `nodeMapHints` gives it), or your own list. Not on a touch screen, nor on a map under 480 wide. Fit leaves it clear. */
+  /** A row of key hints in the map's top corner: what a drag, the wheel and the keys do with the props it has. `true` for the map's own list (in English: `nodeMapHints` gives it), or your own list. Not on a touch screen, nor on a map under 480 wide. Fit leaves it clear. */
   hints?: boolean | NodeMapHint[];
   /** With `hints`, the row has a button that closes it: called when it is pressed. Keep the answer and pass `hints: false`. */
   onHintsDismiss?: () => void;
@@ -66,9 +69,11 @@ export interface NodeMapProps extends ElementProps {
   hintsLabel?: string;
   /** The name of the button that closes the hints. "Hide Key Hints" if you leave it out. */
   hintsDismissLabel?: string;
+  /** Which top corner the hints are in. "end" (the default): the end of the line, top right in English, away from the Loader a big map shows at the start while it settles. "start": the start of the line, and the Loader goes to the end. */
+  hintsAlign?: 'start' | 'end';
   /** When a pressed node opens. "press" (the default): at once. "arrive": the map first brings it to the middle, one level closer, over 280 ms, and opens it when it is there (at once when less motion is asked for). "second": the first press only brings it there, and a second press on it, or Enter, opens it. */
   openOn?: 'press' | 'arrive' | 'second';
-  /** A map that places its own nodes opens from a ball of them, once (it sits 1.5 s, all there after 3 s). On if you leave it out; `{ hold, stagger, travel }` (ms) gives your own timing. */
+  /** A map that places its own nodes opens from a ball of them, once (its dots come in over 0.5 s, it sits and turns 1.5 s, all there after 3.5 s). On if you leave it out; `{ reveal, hold, stagger, travel }` (ms) gives your own timing, and `{ dot: 24 }` makes every dot on the ball that wide (16, 24 and 32 keep to the spacing scale). */
   unravel?: boolean | 'always' | NodeMapUnravelTiming;
   /** The ball plays again each time this changes (the map's tab shown again). Nothing with less motion asked for. */
   unravelKey?: string | number;
@@ -96,10 +101,14 @@ export interface NodeMapProps extends ElementProps {
   showAllLabel?: string;
   /** What a screen reader hears when what is shown changes. "Showing 4 of 22" and "Showing all 22" if left out. */
   focusLabel?: (shown: number, all: number) => string;
+  /** What a screen reader hears when the keyboard lands on a node. It is given the node's name (`title`: its `label` or title, or a body's count from `clusterLabel`), its island's name and size while every island is shown (`island`, `count`), whether the keyboard has just come to the map (`first`) and what Enter does there (`enter`: "open", "island", "both" or "body"). If you leave it out: "Cabinets, in Kitchen plan + 8", and on coming to the map what Enter does too ("Enter opens it"), in English (`nodeMapSaid`). */
+  keysOnLabel?: (at: NodeMapSaidAt) => string;
   /** The zoom slider and the percent between − and +. On if left out; a map under 480 wide draws neither. */
   zoomSlider?: boolean;
   /** The slider's name for a screen reader. "Zoom" if left out. */
   zoomLabel?: string;
+  /** Where the bar is at the map's foot. "end" (the default): its bottom corner at the end of the line. "center": the middle of its foot, for a map that is the whole page, where the corner is far from the eye. */
+  controlsAlign?: 'end' | 'center';
   /** What the map is drawn on: "none" (the default), nothing of its own; "ground", the page's colour with a Panel's corners. */
   surface?: 'none' | 'ground';
   /** A dot grows with how many links its node has, so the nodes many lead to read as the bigger ones: 4 across with no link to 24 at 16 links or more, by the links' root. On if you leave it out; `{ from, to, links, curve }` gives your own sizes (`curve` "root" or "line"); `false` makes every dot 8. A press reaches the whole of a big dot, and a small one keeps a reach of 12 (22 under a finger). */
@@ -206,6 +215,9 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
   let showAll: ReturnType<typeof Button>;
   let backTo: ReturnType<typeof Button>;
   let whereEl: HTMLSpanElement;
+  // The chevrons between the steps of where the map is: one before the island a step back, one before what is shown.
+  let stepBack: ReturnType<typeof Icon>;
+  let stepWhere: ReturnType<typeof Icon>;
   let backIds: string[] | null = null;
   let zoomSlider: HTMLElement | null = null;
   let zoomSaid: HTMLSpanElement | null = null;
@@ -280,11 +292,11 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
   function stageProps(): NodeMapStageProps {
     const {
       nodes = [], links = [], nodeStyle = 'auto', drift = NODE_MAP_MOTION.pointer.drift, pointer = NODE_MAP_MOTION.pointer.pointer,
-      clusters = true, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, openOn, unravel = true, unravelKey, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks = true, places, seed, wheelNeedsKey = false,
+      clusters = true, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, dragSelect, openOn, unravel = true, unravelKey, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks = true, places, seed, wheelNeedsKey = false,
     } = now;
     const shown = shownNow();
     return {
-      nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, selected: now.selectedIds, hints: !!now.hints, onTip: showTip, openOn, unravel, unravelKey, focus: shown.only ? shown.ids : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!now.renderNode, places, seed, wheelNeedsKey, paused,
+      nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, dragSelect, selected: now.selectedIds, hints: !!now.hints, hintsAlign: now.hintsAlign || NODE_MAP.hintsAlign, onTip: showTip, openOn, unravel, unravelKey, focus: shown.only ? shown.ids : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!now.renderNode, places, seed, wheelNeedsKey, paused,
       onFocus: (ids, why) => { if (now.focus === undefined) { ownFocus = ids; dress(); stage?.update(stageProps()); } now.onFocusChange?.(ids, why); },
       onZoom: (scale, limits) => { zoomAt = { scale, min: limits.min, max: limits.max }; syncZoom(); },
       held: open ? open.id : null,
@@ -294,7 +306,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
         else now.onOpen?.(id, { rect: rect || { x: 0, y: 0, width: 0, height: 0 }, by });
       },
       onSelect: (ids) => { if (now.selectedIds === undefined) { ownPicked = ids; if (live) live.textContent = (now.selectedLabel || SELECTED)(ids.length); showCards(asked.ids, asked.active); } now.onSelection?.(ids); },
-      onFocusNode: (node, together) => { if (node && live) live.textContent = together > 1 ? (now.clusterLabel || TOGETHER)(together) : node.label || node.title; },
+      onFocusNode: (node, together, at) => { if (node && live) live.textContent = (now.keysOnLabel || nodeMapSaid)({ title: together > 1 ? (now.clusterLabel || TOGETHER)(together) : node.label || node.title, island: at ? at.island : null, count: at ? at.count : 0, together, first: !!at && at.first, enter: at ? at.enter : 'open' }); },
       onSettling: (on) => { if (settling) settling.hidden = !on; },
       onPlacesChange: (all) => now.onPlacesChange?.(all),
       onMove: () => { if (open) setOpen(null); },
@@ -349,9 +361,10 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     const backName = where && where.island ? where.islandName : '';
     if (said.back !== backName) { said.back = backName; backTo = backTo.update({ children: backName }); }
     // In the bar only while they have something to say, as the React one renders them.
-    if (backName) { if (!backTo.isConnected) showAll.after(backTo); } else backTo.remove();
+    // Each with its chevron before it, so the row reads as a way down.
+    if (backName) { if (!backTo.isConnected) { showAll.after(stepBack); stepBack.after(backTo); } } else { stepBack.remove(); backTo.remove(); }
     whereEl.textContent = where ? where.name : '';
-    if (where && where.name) { if (!whereEl.isConnected) (backTo.isConnected ? backTo : showAll).after(whereEl); } else whereEl.remove();
+    if (where && where.name) { if (!whereEl.isConnected) { (backTo.isConnected ? backTo : showAll).after(stepWhere); stepWhere.after(whereEl); } } else { stepWhere.remove(); whereEl.remove(); }
     const state = `${shown.only ? shown.count : all}/${all}`;
     if (shownSaid !== null && shownSaid !== state && (shown.only || shownSaid.split('/')[0] !== shownSaid.split('/')[1]) && live) live.textContent = (now.focusLabel || SHOWING)(shown.only ? shown.count : all, all);
     shownSaid = state;
@@ -363,7 +376,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     now = next;
     const {
       nodes = [], links, label = '', nodeStyle, drift, pointer, places, onPlacesChange, onOpen, panel, empty, height, wheelNeedsKey, seed,
-      clusters, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, onSelection, selectedLabel, selectedIds, nodeTip, hints = false, onHintsDismiss, hintsLabel = 'Keys', hintsDismissLabel = 'Hide Key Hints', openOn, clusterLabel, unravel, unravelKey, focus, onFocusChange, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, showAllLabel = 'Show All', focusLabel, zoomSlider: withSlider = true, zoomLabel = 'Zoom', surface = 'none', sizeByLinks, renderNode,
+      clusters, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, dragSelect, onSelection, selectedLabel, selectedIds, nodeTip, hints = false, onHintsDismiss, hintsLabel = 'Keys', hintsDismissLabel = 'Hide Key Hints', hintsAlign = NODE_MAP.hintsAlign, controlsAlign = NODE_MAP.controlsAlign, openOn, clusterLabel, unravel, unravelKey, focus, onFocusChange, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, showAllLabel = 'Show All', focusLabel, keysOnLabel, zoomSlider: withSlider = true, zoomLabel = 'Zoom', surface = 'none', sizeByLinks, renderNode,
       fitLabel = 'Fit', zoomInLabel = 'Zoom In', zoomOutLabel = 'Zoom Out', pauseLabel = 'Pause', playLabel, settlingLabel = 'Arranging', keysLabel = KEYS,
       wheelHintLabel = 'Hold Alt and scroll to zoom',
       className, style, ...rest
@@ -375,7 +388,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     const sayPicked = pickedCount >= 0 && pickedSaid !== null && pickedSaid !== pickedCount;
     pickedSaid = pickedCount < 0 ? null : pickedCount;
     // What the shell is made from: when none of it has changed, the map is told of the change and stays as it is.
-    const key = JSON.stringify([has, className, style, height, zoomInLabel, zoomOutLabel, settlingLabel, wheelHintLabel, withSlider, zoomLabel, surface, hintItems, hintsLabel, hintsDismissLabel, !!onHintsDismiss, Object.keys(rest).map((name) => [name, typeof rest[name] === 'function' ? 'fn' : rest[name]])]);
+    const key = JSON.stringify([has, className, style, height, zoomInLabel, zoomOutLabel, settlingLabel, wheelHintLabel, withSlider, zoomLabel, surface, hintItems, hintsLabel, hintsDismissLabel, !!onHintsDismiss, hintsAlign, controlsAlign, Object.keys(rest).map((name) => [name, typeof rest[name] === 'function' ? 'fn' : rest[name]])]);
     if (root && key === shell && has && stage) {
       if (open && !nodes.some((node) => node.id === open!.id)) setOpen(null);
       dress();
@@ -433,6 +446,8 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     const toFocus = (ids: string[] | null, why: 'island' | 'all') => { if (now.focus === undefined) { ownFocus = ids; dress(); stage?.update(stageProps()); } now.onFocusChange?.(ids, why); };
     backTo = Button({ htmlType: 'button', type: 'ghost', size: 'small', className: 'node-map-back', children: '', onClick: () => toFocus(backIds, 'island') });
     whereEl = spawn<HTMLSpanElement>({ tag: 'span', className: 'node-map-where' });
+    stepBack = Icon({ name: 'chevron-right', size: NODE_MAP.stepIcon, className: 'node-map-step', 'data-to': 'back' });
+    stepWhere = Icon({ name: 'chevron-right', size: NODE_MAP.stepIcon, className: 'node-map-step', 'data-to': 'where' });
     showAll = Button({ htmlType: 'button', type: 'ghost', size: 'small', children: showAllLabel, onClick: () => toFocus(null, 'all') });
     pause = Button({ htmlType: 'button', type: 'ghost', size: 'small', children: pauseLabel, onClick: () => { paused = !paused; dress(); stage?.update(stageProps()); } });
     fit = Button({ htmlType: 'button', type: 'ghost', size: 'small', children: fitLabel, onClick: () => stage?.fit() });
@@ -454,6 +469,8 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
       className: classNames(className, 'node-map', CONSTANT.CLASS_PREFIX),
       style: styled,
       'data-surface': surface === 'ground' ? 'ground' : undefined,
+      'data-hints': hintsAlign === 'start' ? 'start' : undefined,
+      'data-controls': controlsAlign === 'center' ? 'center' : undefined,
       ...rest,
       tag: 'div',
       children: [stageEl, cardsEl, keys, live, hintEl, tipEl, hintsEl, settling, { className: 'node-map-controls', children: [showAll, pause, zoom(-1, zoomOutLabel), zoomSlider, zoom(1, zoomInLabel), zoomSaid, fit].filter(Boolean) }].filter(Boolean) as Child[],
