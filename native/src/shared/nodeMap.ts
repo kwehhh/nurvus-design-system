@@ -111,6 +111,8 @@ export const NODE_MAP = {
   fullRadius: metrics.fullRadius,
   fullMost: metrics.full.most,
   fullGap: metrics.full.gap,
+  fullKept: metrics.full.kept,
+  fullPerFrame: metrics.full.perFrame,
   hintInset: metrics.hintInset,
   controlsPad: metrics.controlsPad,
   controlsRadius: metrics.controlsRadius,

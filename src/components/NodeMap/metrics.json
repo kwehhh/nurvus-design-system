@@ -155,7 +155,9 @@
   },
   "full": {
     "most": 12,
-    "gap": 8
+    "gap": 8,
+    "kept": 24,
+    "perFrame": 2
   },
   "hint": {
     "showMs": 2400

@@ -308,6 +308,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   let dom = new Uint8Array(0);
   const domSize = new Map<number, { w: number; h: number }>();
   let told = '';
+  let toldRows = new Set<number>();
   let lastEmpty: { x: number; y: number; at: number } | null = null;
   const still = reducedQuery();
   const reduced = () => !!still && still.matches;
@@ -768,7 +769,20 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   /** Tells the wrapper which full cards to make, when that has changed. */
   function tell(): void {
     // The full ones, and those still on their way out.
-    const rows = domLive.length ? [...new Set([...domRows, ...domLive])].sort((a, b) => a - b) : domRows;
+    const all = domLive.length ? [...new Set([...domRows, ...domLive])].sort((a, b) => a - b) : domRows;
+    // A page makes its cards a few a frame (NODE_MAP.fullPerFrame; the one the keys are on first), so a level that
+    // asks for many at once does not hold one frame for all of them: each grows out of its small card as it is made.
+    let fresh = 0;
+    let waits = false;
+    const rows = all.filter((i) => {
+      if (toldRows.has(i) || i === focus) return true;
+      fresh += 1;
+      if (fresh <= NODE_MAP.fullPerFrame) return true;
+      waits = true;
+      return false;
+    });
+    toldRows = new Set(rows);
+    if (waits) { dirty = true; wake(); }
     const ids = rows.map((i) => layout.ids[i]);
     const active = focus >= 0 && focus < n && dom[focus] ? layout.ids[focus] : null;
     const next = `${ids.join('\u0001')}\u0000${active}`;
@@ -790,6 +804,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const cards = layer.children;
     for (let c = 0; c < cards.length; c += 1) {
       const el = cards[c] as HTMLElement;
+      // One the app's page keeps for later (hidden): not a card yet.
+      if (el.hidden) continue;
       const i = el.dataset.node === undefined ? -1 : layout.ids.indexOf(el.dataset.node);
       if (i < 0) continue;
       domEl.add(i);

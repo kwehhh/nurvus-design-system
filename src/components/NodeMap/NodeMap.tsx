@@ -161,6 +161,42 @@ function useReducedMotion(): boolean {
   return reduced;
 }
 
+/** The zoom as the bar reads it: set by the stage on every frame of a zoom, read by the slider and the percent alone. */
+interface ZoomStore { at: { scale: number; min: number; max: number }; subs: Set<() => void>; set: (scale: number, min: number, max: number) => void }
+function newZoomStore(): ZoomStore {
+  const store: ZoomStore = {
+    at: { scale: 1, min: NODE_MAP_LIMITS.min, max: NODE_MAP_LIMITS.max },
+    subs: new Set(),
+    set(scale, min, max) {
+      const was = store.at;
+      if (Math.abs(was.scale - scale) < 0.0005 && was.min === min && was.max === max) return;
+      store.at = { scale, min, max };
+      store.subs.forEach((tell) => tell());
+    },
+  };
+  return store;
+}
+function useZoom(store: ZoomStore): ZoomStore['at'] {
+  const [at, setAt] = React.useState(store.at);
+  React.useEffect(() => {
+    const tell = () => setAt(store.at);
+    store.subs.add(tell);
+    tell();
+    return () => { store.subs.delete(tell); };
+  }, [store]);
+  return at;
+}
+function ZoomSlide({ store, label, onZoom }: { store: ZoomStore; label: string; onZoom: (scale: number) => void }) {
+  const at = useZoom(store);
+  const limits = { min: at.min, max: at.max };
+  const slide = nodeMapSliderRange(limits);
+  return <Slider className="node-map-zoom" label={ label } hideLabel min={ slide.min } max={ slide.max } step={ slide.step } value={ nodeMapSliderAt(at.scale, limits) } format={ () => nodeMapPercent(at.scale) } onChange={ (value) => onZoom(nodeMapSliderScale(value, limits)) } />;
+}
+function ZoomSaid({ store }: { store: ZoomStore }) {
+  const at = useZoom(store);
+  return <span className="node-map-zoom-said" aria-hidden="true">{ nodeMapPercent(at.scale) }</span>;
+}
+
 /**
  * A map of things joined by lines, to zoom in and out of: dots far out, their titles closer, small cards closer
  * still, and from 300% your own full cards. Nothing moves by itself unless you ask for a drift; the nodes near the
@@ -253,7 +289,10 @@ export default function NodeMap({
   const [ownPicked, setOwnPicked] = React.useState<string[]>([]);
   const pickedIds = selectedIds !== undefined ? selectedIds : ownPicked;
   const [ownFocus, setOwnFocus] = React.useState<string[] | null>(null);
-  const [zoomAt, setZoomAt] = React.useState({ scale: 1, min: NODE_MAP_LIMITS.min, max: NODE_MAP_LIMITS.max });
+  // The zoom, kept beside the component and not in its state: it changes on every frame of a zoom, and only the bar's
+  // slider and percent read it, so a zoom never renders the map (nor the app's cards) again.
+  const zoomStore = React.useRef<ZoomStore | null>(null);
+  if (!zoomStore.current) zoomStore.current = newZoomStore();
   // Only these are shown: the app's list, or the map's own when the app gives none. Counted among the nodes there are.
   const shown = focus !== undefined ? focus : ownFocus;
   const shownCount = shown && shown.length ? nodes.reduce((count, node) => count + (shown.includes(node.id) ? 1 : 0), 0) : 0;
@@ -277,7 +316,7 @@ export default function NodeMap({
   const stageProps: NodeMapStageProps = {
     nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, openOn, unravel, unravelKey, focus: only ? shown : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held, selected: selectedIds, hints: !!hints,
     onFocus: (ids, why) => { if (latest.current.focus === undefined) setOwnFocus(ids); latest.current.onFocusChange?.(ids, why); },
-    onZoom: (scale, limits) => setZoomAt((was) => (Math.abs(was.scale - scale) < 0.0005 && was.min === limits.min && was.max === limits.max ? was : { scale, min: limits.min, max: limits.max })),
+    onZoom: (scale, limits) => zoomStore.current?.set(scale, limits.min, limits.max),
     onPress: (id, by, rect) => {
       if (id === null) { setOpen(null); return; }
       if (latest.current.panel) setOpen((was) => (was && was.id === id ? null : { id, by }));
@@ -302,7 +341,6 @@ export default function NodeMap({
   }, [has]);
   React.useLayoutEffect(() => { stage.current?.update(stageProps); });
   // The full cards React has just made are measured and put on their nodes before they are painted.
-  React.useLayoutEffect(() => { stage.current?.cards(); });
   // What is shown has changed: said for a screen reader. Not the first time: the map's own sentence says what it is.
   const said = React.useRef<string | null>(null);
   React.useEffect(() => {
@@ -355,9 +393,34 @@ export default function NodeMap({
   }, [held]);
 
   const drifts = drift > 0 && !reduced;
-  const limits = { min: zoomAt.min, max: zoomAt.max };
-  const slide = nodeMapSliderRange(limits);
-  const percent = nodeMapPercent(zoomAt.scale);
+  // The app's full cards. A zoom changes which notes are full cards many times on its way, and making an app's card
+  // (and taking it away) is the dearest thing the map asks of a page, so: a card whose note, state and renderNode are
+  // as they were is not rendered again (the same element is handed back to React), and a card that is no longer shown
+  // is kept in the page, hidden, for when the zoom comes back to it (the last NODE_MAP.fullKept of them).
+  const kept = React.useRef(new Map<string, { node: NodeMapNode; active: boolean; selected: boolean; render: unknown; content: React.ReactNode }>());
+  const cardEls = React.useMemo(() => {
+    const all = kept.current;
+    if (!renderNode) { all.clear(); return null; }
+    const byId = new Map(nodes.map((node, at) => [node.id, { node, at }]));
+    const live = new Set<string>();
+    cards.ids.forEach((id) => {
+      const found = byId.get(id);
+      if (!found) return;
+      live.add(id);
+      const active = id === cards.active;
+      const selected = pickedIds.includes(id);
+      const had = all.get(id);
+      const same = had && had.node === found.node && had.active === active && had.selected === selected && had.render === renderNode;
+      // Newest last: the oldest hidden ones are the first let go.
+      all.delete(id);
+      all.set(id, same ? had : { node: found.node, active, selected, render: renderNode, content: renderNode(found.node, { active, selected }) });
+    });
+    [...all.keys()].forEach((id) => { if (!byId.has(id) || (!live.has(id) && all.size > live.size + NODE_MAP.fullKept)) all.delete(id); });
+    return [...all.entries()].sort((one, two) => byId.get(one[0])!.at - byId.get(two[0])!.at).map(([id, card]) => (live.has(id)
+      ? <div key={ id } className="node-map-card" data-node={ id } role="group" aria-label={ card.node.label || card.node.title }>{ card.content }</div>
+      : <div key={ id } className="node-map-kept" data-node={ id } hidden aria-hidden="true">{ card.content }</div>));
+  }, [cards, renderNode, nodes, pickedIds]);
+  React.useLayoutEffect(() => { stage.current?.cards(); }, [cardEls]);
   return (
     <div
       className={ classNames(className, 'node-map', CONSTANT.CLASS_PREFIX) }
@@ -372,10 +435,7 @@ export default function NodeMap({
             <span ref={ anchorEl } className="node-map-anchor" hidden />
           </div>
           <div ref={ cardsEl } className="node-map-cards">
-            { renderNode ? cards.ids.map((id) => {
-              const node = nodes.find((each) => each.id === id);
-              return node ? <div key={ id } className="node-map-card" data-node={ id } role="group" aria-label={ node.label || node.title }>{ renderNode(node, { active: id === cards.active, selected: pickedIds.includes(id) }) }</div> : null;
-            }) : null }
+            { cardEls }
           </div>
           <p id={ `${made.current}-keys` } className="node-map-keys">{ keysLabel }</p>
           <p className="node-map-live" aria-live="polite">{ live }</p>
@@ -411,23 +471,11 @@ export default function NodeMap({
             <Tooltip id={ `${made.current}-out` } content={ zoomOutLabel } placement="top">
               <Button htmlType="button" type="ghost" tone="muted" size="small" icon="zoom-out" aria-label={ zoomOutLabel } onClick={ () => stage.current?.zoom(-1) } />
             </Tooltip>
-            { zoomSlider ? (
-              <Slider
-                className="node-map-zoom"
-                label={ zoomLabel }
-                hideLabel
-                min={ slide.min }
-                max={ slide.max }
-                step={ slide.step }
-                value={ nodeMapSliderAt(zoomAt.scale, limits) }
-                format={ () => percent }
-                onChange={ (value) => stage.current?.zoomTo(nodeMapSliderScale(value, limits)) }
-              />
-            ) : null }
+            { zoomSlider ? <ZoomSlide store={ zoomStore.current } label={ zoomLabel } onZoom={ (scale) => stage.current?.zoomTo(scale) } /> : null }
             <Tooltip id={ `${made.current}-in` } content={ zoomInLabel } placement="top">
               <Button htmlType="button" type="ghost" tone="muted" size="small" icon="zoom-in" aria-label={ zoomInLabel } onClick={ () => stage.current?.zoom(1) } />
             </Tooltip>
-            { zoomSlider ? <span className="node-map-zoom-said" aria-hidden="true">{ percent }</span> : null }
+            { zoomSlider ? <ZoomSaid store={ zoomStore.current } /> : null }
             <Button htmlType="button" type="ghost" size="small" onClick={ () => stage.current?.fit() }>{ fitLabel }</Button>
           </div>
           { held && openNode && panel ? (
