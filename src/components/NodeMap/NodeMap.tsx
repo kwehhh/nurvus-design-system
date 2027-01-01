@@ -10,7 +10,7 @@ import Slider from '../Slider/Slider';
 import Tooltip from '../Tooltip/Tooltip';
 import { newFieldId } from '../../fieldId';
 import { FLOATS, placeFloat, followFloat } from '../../float';
-import { NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapPercent, nodeMapSliderAt, nodeMapSliderRange, nodeMapSliderScale, nodeMapWhere, nodeMapHints, nodeMapSaid } from '../../nodeMap';
+import { NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapPercent, nodeMapSliderAt, nodeMapSliderRange, nodeMapSliderScale, nodeMapWhere, nodeMapHints, nodeMapSaid, nodeMapControlsInset } from '../../nodeMap';
 import type { NodeMapGlide, NodeMapHint, NodeMapSaidAt } from '../../nodeMap';
 import type { NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces } from '../../nodeMap';
 import { nodeMapStage } from '../../nodeMapStage';
@@ -19,7 +19,7 @@ import './NodeMap.scss';
 
 export type { NodeMapNode, NodeMapLink, NodeMapPlaces, NodeMapPlace, NodeMapMotionName } from '../../nodeMap';
 export type { NodeMapNodeStyle } from '../../nodeMapStage';
-export type { NodeMapDotSizes, NodeMapUnravelTiming, NodeMapOpening, NodeMapRect, NodeMapHint } from '../../nodeMap';
+export type { NodeMapDotSizes, NodeMapBallDots, NodeMapUnravelTiming, NodeMapOpening, NodeMapRect, NodeMapHint } from '../../nodeMap';
 import type { NodeMapDotSizes, NodeMapUnravelTiming } from '../../nodeMap';
 
 export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
@@ -71,7 +71,7 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   hintsAlign?: 'start' | 'end';
   /** When a pressed node opens. "press" (the default): at once. "arrive": the map first brings it to the middle, one level closer, over 280 ms, and opens it when it is there (at once when less motion is asked for). "second": the first press only brings it there, and a second press on it, or Enter, opens it. */
   openOn?: 'press' | 'arrive' | 'second';
-  /** A map that places its own nodes opens from a ball of them, once: its dots come in one after another over 0.5 s, the ball then sits and turns for 1.5 s, then the nodes leave in turn and travel to their places, all there after 3.5 s. On if you leave it out; `{ reveal, hold, stagger, travel }` (ms) gives your own timing, and `{ dot: 24 }` makes every dot on the ball that wide (16, 24 and 32 keep to the spacing scale; left out, a dot follows how many there are, 32 at the most). Never with saved `places` for every node, and never with less motion asked for. */
+  /** A map that places its own nodes opens from a ball of them, once: its dots come in one after another over 0.5 s, the ball then sits and turns for 1.5 s, then the nodes leave in turn and travel to their places, all there after 3.5 s. On if you leave it out; `{ reveal, hold, stagger, travel }` (ms) gives your own timing, and `{ dot: 24 }` makes every dot on the ball that wide (16, 24 and 32 keep to the spacing scale; left out, a dot follows how many there are, 32 at the most). `{ dot: { from: 4, to: 64 } }` sizes each dot by its node's links instead, by the root as `sizeByLinks` does: `from` with none, `to` for the most linked node on the map (or at `links` links, when you give it), the smaller dots drawn over the bigger; a `to` over about a quarter of the ball's width crowds it. Never with saved `places` for every node, and never with less motion asked for. */
   unravel?: boolean | 'always' | NodeMapUnravelTiming;
   /** The ball plays again each time this changes: give it a number you add to when the map's tab is shown again. Nothing with less motion asked for. */
   unravelKey?: string | number;
@@ -107,6 +107,8 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   zoomLabel?: string;
   /** Where the bar is at the map's foot. "end" (the default): its bottom corner at the end of the line. "center": the middle of its foot, for a map that is the whole page, where the corner is far from the eye. */
   controlsAlign?: 'end' | 'center';
+  /** How far everything the map floats over its drawing is from the map's edge, in px: the key hints, the bar, the Loader and the wheel's hint, all together. 8 if you leave it out; 16 lines them up with a page's own margin when the map fills the page, and 24 is the next step of the spacing scale. Fit keeps clear of the hints and the bar wherever this puts them. */
+  controlsInset?: number;
   /** What the map is drawn on. "none" (the default): nothing of its own, so the page shows through and the map has no corner. "ground": the page's colour with a Panel's corners, as a box of its own. Either way set `--node-map-bg` to the colour behind the map when that is not the page's: the titles' letters are edged with it. */
   surface?: 'none' | 'ground';
   /** A dot grows with how many links its node has, so the nodes many lead to read as the bigger ones: 4 across with no link to 24 at 16 links or more, by the links' root. On if you leave it out; `{ from, to, links, curve }` gives your own sizes (`curve` "root" or "line"); `false` makes every dot 8. A press reaches the whole of a big dot, and a small one keeps a reach of 12 (22 under a finger). */
@@ -257,6 +259,7 @@ export default function NodeMap({
   hintsDismissLabel = 'Hide Key Hints',
   hintsAlign = NODE_MAP.hintsAlign,
   controlsAlign = NODE_MAP.controlsAlign,
+  controlsInset,
   openOn,
   unravel = true,
   unravelKey,
@@ -343,7 +346,7 @@ export default function NodeMap({
   }, []);
 
   const stageProps: NodeMapStageProps = {
-    nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, dragSelect, openOn, unravel, unravelKey, focus: only ? shown : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held, selected: selectedIds, hints: !!hints, hintsAlign,
+    nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, controlsInset, dragSelect, openOn, unravel, unravelKey, focus: only ? shown : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held, selected: selectedIds, hints: !!hints, hintsAlign,
     onFocus: (ids, why) => { if (latest.current.focus === undefined) setOwnFocus(ids); latest.current.onFocusChange?.(ids, why); },
     onZoom: (scale, limits) => zoomStore.current?.set(scale, limits.min, limits.max),
     onPress: (id, by, rect) => {
@@ -422,6 +425,11 @@ export default function NodeMap({
   }, [held]);
 
   const drifts = drift > 0 && !reduced;
+  // The map's own lengths, for its stylesheet: its height, and how far in its hints and its bar are (in rem, as the stylesheet's own 8 is).
+  const inset = controlsInset === undefined ? null : nodeMapControlsInset(controlsInset);
+  const own: Record<string, string> = {};
+  if (height !== undefined) own['--node-map-height'] = typeof height === 'number' ? `${height}px` : height;
+  if (inset !== null) own['--node-map-inset'] = `${+(inset / 16).toFixed(4)}rem`;
   // The app's full cards. Which notes are full cards changes many times on the way through a zoom, and an app's card
   // is the dearest thing the map asks a page to render, so a card whose node, state and renderNode are as they were
   // is not rendered again: the element it gave last time is handed back to React, which then leaves it alone.
@@ -453,7 +461,7 @@ export default function NodeMap({
       data-surface={ surface === 'ground' ? 'ground' : undefined }
       data-hints={ hintsAlign === 'start' ? 'start' : undefined }
       data-controls={ controlsAlign === 'center' ? 'center' : undefined }
-      style={ height === undefined ? style : { '--node-map-height': typeof height === 'number' ? `${height}px` : height, ...style } as React.CSSProperties }
+      style={ height === undefined && inset === null ? style : { ...own, ...style } as React.CSSProperties }
       { ...restProps }
     >
       { !has ? <div className="node-map-empty">{ empty }</div> : (

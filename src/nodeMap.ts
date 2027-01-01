@@ -134,6 +134,9 @@ export const NODE_MAP = {
   unravelRevealFrom: metrics.unravel.revealFrom,
   unravelDots: metrics.unravel.dots as readonly number[],
   fitPads: metrics.fitPads as readonly number[],
+  controlsInsets: metrics.controlsInsets as readonly number[],
+  unravelByLinks: metrics.unravel.byLinks as { readonly from: number; readonly to: number },
+  unravelCrowd: metrics.unravel.crowd,
   hintsAlign: metrics.hints.align as 'start' | 'end',
   controlsAlign: metrics.controls.align as 'end' | 'center',
 } as const;
@@ -549,6 +552,13 @@ export function nodeMapFollow(from: number, to: number, ms: number, ease: number
   if (!(ms > 0)) return from;
   return to + (from - to) * Math.exp(-ms / ease);
 }
+
+/**
+ * How far everything the map floats over its drawing (the key hints, the bar, the Loader, the wheel's hint) is from
+ * the map's edge, in px: `given` (an app's `controlsInset`: 8, 16 or 24 are the ones on the spacing scale), or
+ * NODE_MAP.controlsInset (8) when it is left out or is not a number of 0 or more.
+ */
+export const nodeMapControlsInset = (given?: number | null): number => (typeof given === 'number' && Number.isFinite(given) && given >= 0 ? given : metrics.controlsInset);
 
 /** What Fit keeps round what is drawn: 16 at every width (NODE_MAP.fit). */
 export const nodeMapPad = (width: number): number => (width < 640 ? metrics.fitPhone : metrics.fit);
@@ -1282,6 +1292,33 @@ export function nodeMapBallDot(count: number, size: number, fixed?: number | nul
 }
 
 /**
+ * The ball's dots sized by their links (an app's `unravel.dot` as sizes): `from` across with no link, `to` across at
+ * `links` links or more. `links` left out: the most links any node on the map has, so the most linked node is always
+ * `to` across.
+ */
+export interface NodeMapBallDots {
+  from: number;
+  to: number;
+  links?: number;
+}
+
+/**
+ * How wide a node's dot is on the ball when the ball's dots go by their links: `by.from` (4) with none to `by.to` (64)
+ * at `by.links` links, or at `most` (the most links any node on this map has) when `by.links` is left out, by the
+ * links' root: nodeMapDotSize's own sum, so a dot on the ball and a dot on the map grow alike. Never wider than half
+ * the ball (`size`, when given). A `to` over a quarter of the ball's width (NODE_MAP.unravelCrowd) crowds it.
+ */
+export function nodeMapBallDotBy(links: number, by: NodeMapBallDots, most: number = 0, size: number = 0): number {
+  const pick = (value: number | undefined, or: number) => (typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : or);
+  const from = pick(by.from, metrics.unravel.byLinks.from);
+  const to = Math.max(from, pick(by.to, metrics.unravel.byLinks.to));
+  const at = typeof by.links === 'number' && Number.isFinite(by.links) && by.links >= 1 ? by.links : Math.max(1, most);
+  const part = Math.min(Math.max(links > 0 ? links : 0, 0), at) / at;
+  const wide = from + (to - from) * Math.sqrt(part);
+  return size > 0 ? Math.min(wide, size / 2) : wide;
+}
+
+/**
  * Where node `index` of `count` is on the ball at `seconds`: evenly round a sphere, along one line that winds from
  * its top to its bottom (so the nodes can leave along it, as a thread unwinds), turning once in NODE_MAP.unravelTurn
  * (6 s). x and y are from the ball's middle in units of its radius (-1 to 1); z is how near it is, -1 at the back to
@@ -1302,8 +1339,9 @@ export function nodeMapBall(index: number, count: number, seconds: number = 0): 
  * map that places every node itself; "always" plays it each time the map is shown, saved places or not (the nodes
  * travel to their saved places). `size`: its width as a share of the map's shorter side (a third if left out).
  * `turn`: it turns while it sits (on if left out). `depth`: the dots at its back are smaller and paler (on if left
- * out). `dot`: how wide every dot on the ball is, in px (16, 24 or 32 keep to the spacing scale); left out, a dot is
- * 0.4 of the way to its neighbour, 32 at the most. `reveal`: 0 shows the ball whole at once.
+ * out). `dot`: how wide every dot on the ball is, in px (16, 24 or 32 keep to the spacing scale), or `{ from, to,
+ * links }`, a dot by its node's links (nodeMapBallDotBy: 4 to 64 shows which nodes the others lead to); left out, a
+ * dot is 0.4 of the way to its neighbour, 32 at the most. `reveal`: 0 shows the ball whole at once.
  */
 export interface NodeMapUnravelTiming {
   reveal?: number;
@@ -1314,15 +1352,18 @@ export interface NodeMapUnravelTiming {
   size?: number;
   turn?: boolean;
   depth?: boolean;
-  dot?: number;
+  dot?: number | NodeMapBallDots;
 }
 
 /** The ball's look in use: what is given ("always" alone is `{ when: 'always' }`), and NODE_MAP's for the rest. */
-export function nodeMapUnravelLook(given?: NodeMapUnravelTiming | boolean | 'always' | null): { when: 'fresh' | 'always'; size: number; turn: boolean; depth: boolean; dot: number | null } {
+export function nodeMapUnravelLook(given?: NodeMapUnravelTiming | boolean | 'always' | null): { when: 'fresh' | 'always'; size: number; turn: boolean; depth: boolean; dot: number | null; dots: NodeMapBallDots | null } {
   const own: NodeMapUnravelTiming = given === 'always' ? { when: 'always' } : given && typeof given === 'object' ? given : {};
   const size = typeof own.size === 'number' && Number.isFinite(own.size) && own.size > 0 ? Math.min(1, own.size) : metrics.unravel.share;
   const dot = typeof own.dot === 'number' && Number.isFinite(own.dot) && own.dot > 0 ? own.dot : null;
-  return { when: own.when === 'always' ? 'always' : 'fresh', size, turn: own.turn !== false, depth: own.depth !== false, dot };
+  // Sizes by links: both ends must be numbers over 0, or the dots are as if nothing was given.
+  const ends = own.dot && typeof own.dot === 'object' ? own.dot : null;
+  const dots = ends && [ends.from, ends.to].every((end) => typeof end === 'number' && Number.isFinite(end) && end > 0) ? ends : null;
+  return { when: own.when === 'always' ? 'always' : 'fresh', size, turn: own.turn !== false, depth: own.depth !== false, dot, dots };
 }
 
 /** The timing in use: what is given, and NODE_MAP's for the rest (500, 1,500, 600 and 900). */

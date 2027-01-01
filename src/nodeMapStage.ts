@@ -16,7 +16,7 @@ import {
   NODE_MAP, nodeMapCardIn, nodeMapGrow, nodeMapLayout, nodeMapApart, nodeMapSwell, nodeMapPush, nodeMapFollow, nodeMapLimits, nodeMapZoomAt,
   nodeMapStepZoom, nodeMapPinch, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles, nodeMapLevel, nodeMapStepOut,
   nodeMapClusterStep, nodeMapClusterCell, nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapDotSize, nodeMapBall,
-  nodeMapFitPad, nodeMapBallSize, nodeMapBallDot, nodeMapBallTurned, nodeMapReveal, nodeMapRevealSize, nodeMapEase, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapUnravelLook, nodeMapFitTight, nodeMapIslands, nodeMapIsland, nodeMapNeighbours,
+  nodeMapFitPad, nodeMapBallSize, nodeMapBallDot, nodeMapBallDotBy, nodeMapBallTurned, nodeMapReveal, nodeMapRevealSize, nodeMapEase, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapUnravelLook, nodeMapFitTight, nodeMapIslands, nodeMapIsland, nodeMapNeighbours,
 } from './nodeMap';
 import type { NodeMapInsets, NodeMapGlide, NodeMapRect, NodeMapBox, NodeMapClusters, NodeMapDotSizes, NodeMapLayout, NodeMapUnravelTiming, NodeMapLink, NodeMapNode, NodeMapPlaces, NodeMapView } from './nodeMap';
 import { easeOut, pinchOf, wheelScale } from './imageViewer';
@@ -53,6 +53,8 @@ export interface NodeMapStageProps {
   fitMax?: number;
   /** What Fit, the first view and an island's Fit keep between the outermost thing drawn and the map's edge, in px. NODE_MAP.fit (16) if left out. */
   fitPadding?: number;
+  /** How far the key hints and the bar are from the map's edge, in px. The stylesheet places them; the stage is told so that a view at rest on Fit is fitted again when it changes. */
+  controlsInset?: number;
   /** What a drag with a mouse does beside moving the map: false (if left out) nothing; "shift": with Shift held it draws a box that selects; "drag": on an empty spot it draws the box, and Space held, the middle button or a drag from a node moves the map. */
   dragSelect?: false | 'shift' | 'drag';
   /** A pressed node opens at once ("press", if left out); or the map first brings it to the middle, one level closer, and opens it when it is there ("arrive"); or the first press only does that and a second opens it ("second"). */
@@ -915,6 +917,10 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const ballWide = nodeMapBallSize(n, width, height, ballLook.size);
     const ball = ballWide / 2;
     const ballDot = nodeMapBallDot(n, ballWide, ballLook.dot) / 2;
+    // The ball's dots by their links: each node's own size there, the most linked the biggest.
+    const ballBy = opening ? ballLook.dots : null;
+    let mostLinks = 0;
+    if (ballBy) for (let i = 0; i < n; i += 1) mostLinks = Math.max(mostLinks, layout.degree[i]);
     // The ball turns while it sits and opens, unless it is asked to hold still: from when its dots have come in, so it
     // is first seen still, then turning.
     const turned = ballLook.turn ? turnedMs / 1000 : 0;
@@ -1077,7 +1083,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       const p = opening === 'ball' ? 0 : nodeMapUnravel(i, n, openMs, props.unravel);
       if (p >= 1) return rad[i];
       // A size the app gave for the ball's dots is every dot's there; left out, a dot is never under its own size.
-      const big = ballLook.dot ? ballDot : Math.max(rad[i], ballDot);
+      const big = ballBy ? nodeMapBallDotBy(layout.degree[i], ballBy, mostLinks, ballWide) / 2 : ballLook.dot ? ballDot : Math.max(rad[i], ballDot);
       return (big + (rad[i] - big) * p) * (0.7 + 0.3 * Math.max(p, front(i))) * (revealing ? nodeMapRevealSize(shown(i)) : 1);
     };
     // Dots: every dot of one colour in one path, then every dot's edge in one more.
@@ -1113,7 +1119,31 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       ctx.globalAlpha = 1;
     };
     if (plain) paths(1, (i) => dotAlpha(i) === 1);
-    else {
+    else if (ballBy) {
+      // The ball's dots by their links: big dots lie over their neighbours, so the dots are drawn one at a time, the
+      // biggest first and the smallest last, and none is hidden under a bigger one.
+      const byId = new Map<number, { color: string; faded: boolean }>();
+      groups.forEach((group) => group.rows.forEach((i) => byId.set(i, group)));
+      const rows: number[] = [];
+      const wide = new Float32Array(n);
+      for (let i = 0; i < n; i += 1) { if (on(i) && dotAlpha(i) > 0) { rows.push(i); wide[i] = dotR(i); } }
+      rows.sort((a, b) => wide[b] - wide[a] || a - b);
+      ctx.lineWidth = NODE_MAP.borderWidth;
+      ctx.strokeStyle = colors.line;
+      rows.forEach((i) => {
+        const group = byId.get(i);
+        const a = dotAlpha(i);
+        ctx.beginPath();
+        ctx.arc(sx[i], sy[i], wide[i], 0, TAU);
+        ctx.fillStyle = colors.muted;
+        if (group && group.color) ctx.fillStyle = group.color;
+        ctx.globalAlpha = (group && group.faded ? NODE_MAP.fadedAlpha : 1) * a;
+        ctx.fill();
+        ctx.globalAlpha = a;
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+    } else {
       // While something fades: the dots by how strongly each is drawn, a path a strength (a few at the most).
       const levels = new Map<number, Uint8Array>();
       for (let i = 0; i < n; i += 1) {
@@ -1429,6 +1459,12 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       let least = Infinity;
       for (let i = 0; i < n; i += 1) { const wide = 2 * dotR(i); most = Math.max(most, wide); least = Math.min(least, wide); }
       return [most, least, shown(0), shown(n - 1), turned, openMs];
+    };
+    // For tests: how wide one node's dot is drawn on the ball now, by its id, and where its middle is on the stage.
+    // null when there is no ball or no such node.
+    (stage as HTMLElement & { nodeMapBallDotOf?: (id: string) => number[] | null }).nodeMapBallDotOf = (id) => {
+      const i = layout.ids.indexOf(id);
+      return !opening || i < 0 || i >= n ? null : [2 * dotR(i), sx[i], sy[i]];
     };
     (stage as HTMLElement & { nodeMapPicked?: () => string[] }).nodeMapPicked = () => [...picked].filter((i) => i < n).sort((a, b) => a - b).map((i) => layout.ids[i]);
     (stage as HTMLElement & { nodeMapControl?: () => number[] | null }).nodeMapControl = () => (pill ? [pill.x + pill.w / 2, pill.y + CHIP_TALL / 2] : null);
@@ -2272,7 +2308,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       const styleChanged = next.nodeStyle !== props.nodeStyle;
       const heldChanged = next.held !== props.held;
       const sized = JSON.stringify(next.sizeByLinks ?? true) !== JSON.stringify(props.sizeByLinks ?? true);
-      const fitChanged = next.fitMax !== props.fitMax || next.fitPadding !== props.fitPadding || !!next.islandLabels !== !!props.islandLabels || !!next.hints !== !!props.hints || next.hintsAlign !== props.hintsAlign;
+      const fitChanged = next.fitMax !== props.fitMax || next.fitPadding !== props.fitPadding || next.controlsInset !== props.controlsInset || !!next.islandLabels !== !!props.islandLabels || !!next.hints !== !!props.hints || next.hintsAlign !== props.hintsAlign;
       const again = next.unravelKey !== given.unravelKey;
       if (!next.dragSelect && picked.size && !Array.isArray(next.selected)) picked = new Set();
       given = next;

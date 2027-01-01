@@ -7,7 +7,7 @@ import {
   nodeMapZoomAt, nodeMapStepZoom, nodeMapPinch, nodeMapLimits, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles,
   nodeMapDegrees, nodeMapRandom, nodeMapHash, nodeMapSwell, nodeMapDotSize, nodeMapLevel, nodeMapStepOut, nodeMapClusterStep, nodeMapClusterCell,
   nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapBall, nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapApart,
-  nodeMapBallDot, nodeMapUnravelLook, nodeMapBounds, nodeMapFitTight, nodeMapSliderRange, nodeMapSliderAt, nodeMapSliderScale, nodeMapPercent, nodeMapHints, nodeMapCardIn, nodeMapGrow, nodeMapIsland, nodeMapNeighbours, nodeMapIslands, nodeMapEase, nodeMapBezier, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapDepth, nodeMapWhere, nodeMapFitPad, nodeMapReveal, nodeMapRevealSize, nodeMapBallTurned, nodeMapSaid,
+  nodeMapBallDot, nodeMapBallDotBy, nodeMapControlsInset, nodeMapUnravelLook, nodeMapBounds, nodeMapFitTight, nodeMapSliderRange, nodeMapSliderAt, nodeMapSliderScale, nodeMapPercent, nodeMapHints, nodeMapCardIn, nodeMapGrow, nodeMapIsland, nodeMapNeighbours, nodeMapIslands, nodeMapEase, nodeMapBezier, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapDepth, nodeMapWhere, nodeMapFitPad, nodeMapReveal, nodeMapRevealSize, nodeMapBallTurned, nodeMapSaid,
 } from '../../src/nodeMap';
 
 /** A map like an app's: `n` nodes, most linked to an earlier one (a tree of homes), and one extra link for every three. */
@@ -654,9 +654,9 @@ test('the ball: every node on a sphere, no two on one spot, turning once in 6 s;
   assert.ok(Math.abs(nodeMapBallDot(60, 187) - 17.1) < 0.1);
   assert.ok(nodeMapBallDot(2000, 187) < 4);
   // Its look: fresh maps only, a third, turning, with depth, unless asked.
-  assert.deepEqual(nodeMapUnravelLook(true), { when: 'fresh', size: NODE_MAP.unravelShare, turn: true, depth: true, dot: null });
-  assert.deepEqual(nodeMapUnravelLook('always'), { when: 'always', size: NODE_MAP.unravelShare, turn: true, depth: true, dot: null });
-  assert.deepEqual(nodeMapUnravelLook({ when: 'always', size: 0.5, turn: false, depth: false }), { when: 'always', size: 0.5, turn: false, depth: false, dot: null });
+  assert.deepEqual(nodeMapUnravelLook(true), { when: 'fresh', size: NODE_MAP.unravelShare, turn: true, depth: true, dot: null, dots: null });
+  assert.deepEqual(nodeMapUnravelLook('always'), { when: 'always', size: NODE_MAP.unravelShare, turn: true, depth: true, dot: null, dots: null });
+  assert.deepEqual(nodeMapUnravelLook({ when: 'always', size: 0.5, turn: false, depth: false }), { when: 'always', size: 0.5, turn: false, depth: false, dot: null, dots: null });
   // A size of the app's own for every dot on the ball: whatever the count, never wider than half the ball.
   assert.deepEqual(NODE_MAP.unravelDots, [16, 24, 32]);
   NODE_MAP.unravelDots.forEach((dot) => {
@@ -746,6 +746,65 @@ test('nodeMapReveal: the ball\'s dots come in one after another over 500 ms, eac
   assert.equal(nodeMapBallTurned(300, { reveal: 0 }), 300);
   // No node leaves the ball before the last dot is whole.
   for (let i = 0; i < 50; i += 1) assert.equal(nodeMapUnravel(i, 50, NODE_MAP.unravelReveal), 0);
+});
+
+test('nodeMapControlsInset: the hints and the bar are 8 from the map\'s edge unless the app asks, on the spacing scale', () => {
+  assert.equal(NODE_MAP.controlsInset, 8);
+  assert.equal(nodeMapControlsInset(), 8);
+  assert.equal(nodeMapControlsInset(null), 8);
+  assert.deepEqual(NODE_MAP.controlsInsets, [8, 16, 24]);
+  assert.equal(NODE_MAP.controlsInsets[0], NODE_MAP.controlsInset);
+  NODE_MAP.controlsInsets.forEach((inset) => { assert.ok(SPACING.includes(inset)); assert.equal(nodeMapControlsInset(inset), inset); });
+  assert.equal(nodeMapControlsInset(0), 0);
+  assert.equal(nodeMapControlsInset(-8), 8);
+  assert.equal(nodeMapControlsInset(Number.NaN), 8);
+  assert.equal(nodeMapControlsInset(Infinity), 8);
+});
+
+test('nodeMapBallDotBy: a dot on the ball by its links, 4 with none to 64 for the most linked, by the root as a dot on the map', () => {
+  assert.deepEqual(NODE_MAP.unravelByLinks, { from: 4, to: 64 });
+  assert.equal(NODE_MAP.unravelCrowd, 0.25);
+  const by = { from: 4, to: 64 };
+  // The ends: none is `from`, the most linked on the map is `to`, whatever that count is.
+  [1, 2, 6, 40].forEach((most) => {
+    assert.equal(nodeMapBallDotBy(0, by, most), 4);
+    assert.equal(nodeMapBallDotBy(most, by, most), 64);
+    assert.equal(nodeMapBallDotBy(most + 5, by, most), 64);
+  });
+  // Between them by the root: a quarter of the most links is half the way, and each link more counts for less.
+  assert.equal(nodeMapBallDotBy(1, by, 4), 34);
+  assert.equal(nodeMapBallDotBy(4, by, 16), 34);
+  assert.ok(Math.abs(nodeMapBallDotBy(3, by, 6) - (4 + 60 * Math.sqrt(0.5))) < 1e-9);
+  for (let links = 1; links < 9; links += 1) {
+    assert.ok(nodeMapBallDotBy(links, by, 9) > nodeMapBallDotBy(links - 1, by, 9));
+    if (links > 1) assert.ok(nodeMapBallDotBy(links, by, 9) - nodeMapBallDotBy(links - 1, by, 9) < nodeMapBallDotBy(links - 1, by, 9) - nodeMapBallDotBy(links - 2, by, 9));
+  }
+  // The same sum as a dot on the map (sizeByLinks): the two agree for the same ends and count.
+  for (let links = 0; links <= 20; links += 1) {
+    assert.ok(Math.abs(nodeMapBallDotBy(links, { from: 4, to: 24, links: 16 }) - nodeMapDotSize(links)) < 1e-9);
+    assert.ok(Math.abs(nodeMapBallDotBy(links, by, 7) - nodeMapDotSize(links, { from: 4, to: 64, links: 7 })) < 1e-9);
+  }
+  // `links`: the count `to` is reached at, in place of the map's most.
+  assert.equal(nodeMapBallDotBy(8, { from: 4, to: 64, links: 8 }, 3), 64);
+  assert.equal(nodeMapBallDotBy(2, { from: 4, to: 64, links: 8 }, 3), 34);
+  assert.equal(nodeMapBallDotBy(3, { from: 4, to: 64, links: 0 }, 3), 64);
+  // A map with no links: every dot is `from`.
+  assert.equal(nodeMapBallDotBy(0, by, 0), 4);
+  assert.equal(nodeMapBallDotBy(0, by), 4);
+  // Never wider than half the ball, and never `to` under `from`.
+  assert.equal(nodeMapBallDotBy(6, by, 6, 96), 48);
+  assert.equal(nodeMapBallDotBy(6, by, 6, 236), 64);
+  assert.equal(nodeMapBallDotBy(6, { from: 16, to: 8 }, 6), 16);
+  // What the ball is told: sizes as an object are `dots`, a number is still every dot's size, and half-given sizes are nothing.
+  assert.deepEqual(nodeMapUnravelLook({ dot: by }).dots, by);
+  assert.equal(nodeMapUnravelLook({ dot: by }).dot, null);
+  assert.equal(nodeMapUnravelLook({ dot: 24 }).dots, null);
+  assert.equal(nodeMapUnravelLook({ dot: 24 }).dot, 24);
+  assert.equal(nodeMapUnravelLook(true).dots, null);
+  assert.equal(nodeMapUnravelLook({ dot: { from: 4 } as never }).dots, null);
+  assert.equal(nodeMapUnravelLook({ dot: { from: 0, to: 64 } }).dots, null);
+  assert.equal(nodeMapUnravelLook({ dot: { from: 4, to: Number.NaN } }).dots, null);
+  assert.deepEqual(nodeMapUnravelLook({ dot: { from: 4, to: 64, links: 10 } }).dots, { from: 4, to: 64, links: 10 });
 });
 
 test('nodeMapFitPad: what Fit keeps is 16 unless the app asks, on the spacing scale, and never more than a quarter of the map\'s shorter side', () => {

@@ -78,6 +78,13 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   ring whole; Delete hands the focus to the card in its place; an arrow only at an end with more (none under a
   finger); 200 cards walked end to end with the page's own code never held up over 50 ms. Its twin, the list showing
   what passes its edge, makes the page 3,000 px wider than the window.
+- `stress/node-map.spec.mjs`, round ten: with `controlsInset` 16 and 24 the key hints, the bar, the Loader and the
+  wheel's hint are that far from the map's own box (8 when it is left out), with `hintsAlign="start"`,
+  `controlsAlign="center"`, on a map 390 wide, changed on a map that is up, and in the React part; Fit still keeps 16
+  clear of the row and the bar. With `unravel.dot` from 4 to 64 a note with no link is 4 across on the ball and the
+  most linked 64 (half the ball at the most, on a phone's narrow map), the others by the root between, and where a
+  smaller dot's middle lies inside a bigger one the canvas shows the smaller one's colour. Its twin is the dots
+  drawn smallest first: the bigger one's colour is then read there, and the check must see it.
 - `stress/node-map.spec.mjs`, round nine (pages `node-map.html` and `node-map-react.html`): Tab puts the keyboard on
   a node at once with the accent's ring drawn round it (read from the canvas), the stage has no ring in any state, a
   press draws none, and the live line names the node, its island and what Enter does; a full card that is active and

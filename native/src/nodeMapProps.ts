@@ -56,7 +56,7 @@ export interface NodeMapProps {
   hintsAlign?: 'start' | 'end';
   /** When a pressed node opens. "press" (the default): at once. "arrive": the map first brings it to the middle, one level closer, over 280 ms, and opens it when it is there (at once when less motion is asked for). "second": the first press only brings it there, and a second press on it, or Enter, opens it. */
   openOn?: 'press' | 'arrive' | 'second';
-  /** A map that places its own nodes opens from a ball of them, once. On if you leave it out; an object gives its timing in ms. */
+  /** A map that places its own nodes opens from a ball of them, once. On if you leave it out; an object gives its timing in ms, and `dot` the size of every dot on the ball (a number) or of each by its node's links (`{ from: 4, to: 64 }`, `nodeMapBallDotBy`). */
   unravel?: boolean | 'always' | NodeMapUnravelTiming;
   /** The ball plays again each time this changes: give it a number you add to when the map's tab is shown again. Nothing with less motion asked for. */
   unravelKey?: string | number;
@@ -92,6 +92,8 @@ export interface NodeMapProps {
   zoomLabel?: string;
   /** Where the bar is at the map's foot: its corner at the end of the line ("end", the default) or the middle ("center"). */
   controlsAlign?: 'end' | 'center';
+  /** How far everything the map floats over its drawing (the key hints, the bar, the Loader) is from the map's edge, in px (`nodeMapControlsInset`). 8 if you leave it out; 16 lines them up with a screen's own margin, and 24 is the next step of the spacing scale. */
+  controlsInset?: number;
   /** What the map is drawn on. "none" (the default): nothing of its own. "ground": the page's colour with a Panel's corners. */
   surface?: 'none' | 'ground';
   /** A dot grows with how many links its node has: 4 to 24 at 16 links, by the root. On if you leave it out; an object gives the sizes; false makes every dot 8. */

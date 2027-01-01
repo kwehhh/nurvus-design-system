@@ -36,6 +36,10 @@
   // (hintsAlign), ?calign=center (controlsAlign). read().keys and read().ringOn are what the stage says of the keyboard
   // (data-keys, data-ring), read().inside how far the stage, the canvas and the cards' layer are in from the map's box,
   // read().steps the chevrons in the bar, read().ball the ball as it is drawn now.
+  // Round ten: ?inset= (controlsInset; read().inset is how far the hints, the bar, the Loader and the wheel's hint are
+  // from the map's own box), ?dotfrom= and ?dotto= with ?dotlinks= (unravel.dot as sizes by links), ?lone= (that many
+  // notes more with no link). window.degrees holds each note's links, window.ballDot(id) how wide its dot is on the
+  // ball now and where its middle is on the stage, window.inkAt(x, y) the canvas's colour at a spot of the stage.
   const r = nurvusRespawn;
   const q = new URLSearchParams(location.search);
   const count = Number(q.get('count') || 60);
@@ -59,6 +63,8 @@
     const b3 = add(3); join(b3, b3 + 1); join(b3, b3 + 2);
     const two = add(2); join(two, two + 1);
   }
+  for (let i = 0; i < num('lone', 0); i += 1) nodes.push({ id: `n${nodes.length}`, title: `Note ${nodes.length + 1}`, text: 'A line', color: COLOURS[nodes.length % 6] });
+  window.degrees = r.nodeMapDegrees(nodes, links);
   window.focused = [];
   window.opened = [];
   window.openedAt = [];
@@ -86,7 +92,9 @@
   if (q.get('size') !== null) timing.size = Number(q.get('size'));
   if (q.get('turn') === '0') timing.turn = false;
   if (q.get('depth') === '0') timing.depth = false;
+  if (q.get('dotfrom') !== null) { timing.dot = { from: Number(q.get('dotfrom')), to: Number(q.get('dotto')) }; if (q.get('dotlinks') !== null) timing.dot.links = Number(q.get('dotlinks')); }
   if (Object.keys(timing).length) asked.unravel = timing;
+  if (q.get('inset') !== null) asked.controlsInset = Number(q.get('inset'));
   if (q.get('names')) asked.islandLabels = true;
   if (q.get('pad') !== null) asked.fitPadding = Number(q.get('pad'));
   if (q.get('halign')) asked.hintsAlign = q.get('halign');
@@ -142,6 +150,9 @@
   let played = 0;
   window.replay = () => { played += 1; map = map.update({ unravelKey: played }); window.map = map; };
   window.pick = (ids) => { map = map.update({ selectedIds: ids }); window.map = map; };
+  window.ballDot = (id) => { const s = document.querySelector('.node-map-stage'); return s.nodeMapBallDotOf ? s.nodeMapBallDotOf(id) : null; };
+  window.inkAt = (x, y) => { const c = document.querySelector('.node-map-canvas'); const k = c.width / c.getBoundingClientRect().width; return [...c.getContext('2d').getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data]; };
+  window.setInset = (inset) => { map = map.update({ controlsInset: inset }); window.map = map; };
   window.hide = (away) => { document.getElementById('home').style.display = away ? 'none' : ''; };
   // What a test reads: the page's and the window's widths, what the stage says of itself, the node the keyboard or
   // the Panel is on and where it is in the window, the live line, the Panel's box, the buttons.
@@ -205,6 +216,13 @@
       row: [...root.querySelector('.node-map-controls').children].filter((e) => getComputedStyle(e).display !== 'none').slice(0, 5).map((e) => (e.classList.contains('node-map-step') ? '>' : e.textContent.trim())),
       settlingAt: (() => { const e = root.querySelector('.node-map-settling'); const was = e.hidden; e.hidden = false; const b = e.getBoundingClientRect(); e.hidden = was; return [Math.round(b.left - box.left), Math.round(b.top - box.top), Math.round(box.right - b.right)]; })(),
       ball: stage.nodeMapBallNow ? stage.nodeMapBallNow() : null,
+      // How far each thing the map floats over its drawing is from the map's own box: the hints (top, right, left), the
+      // bar (bottom, right, left), the Loader (top, left, right) and the wheel's hint (top). null for one that is not there or not shown.
+      inset: (() => {
+        const o = root.getBoundingClientRect();
+        const of = (name, sides, show) => { const e = root.querySelector(name); if (!e) return null; const was = e.hidden; if (show) e.hidden = false; const shown = getComputedStyle(e).display !== 'none'; const b = e.getBoundingClientRect(); if (show) e.hidden = was; if (!shown) return null; const all = { top: b.top - o.top, right: o.right - b.right, bottom: o.bottom - b.bottom, left: b.left - o.left }; return sides.map((side) => Math.round(all[side] * 100) / 100); };
+        return { hints: of('.node-map-hints', ['top', 'right', 'left']), controls: of('.node-map-controls', ['bottom', 'right', 'left']), settling: of('.node-map-settling', ['top', 'left', 'right'], true), hint: of('.node-map-hint', ['top'], true), map: [Math.round(o.width), Math.round(o.height)], said: root.style.getPropertyValue('--node-map-inset') };
+      })(),
       marked: stage.nodeMapPicked ? stage.nodeMapPicked() : [],
       cardStates: [...root.querySelectorAll('.node-map-card')].map((card) => `${card.dataset.node}:${card.dataset.selected === 'true' ? 'S' : '-'}:${(card.querySelector('.state') || {}).textContent || ''}`),
       tip: (() => { const t = root.querySelector('.node-map-tip'); if (!t) return null; const b = t.querySelector('.tooltip-bubble').getBoundingClientRect(); const a = t.getBoundingClientRect(); return { open: t.dataset.open === 'true', lines: [...t.querySelectorAll('.node-map-tip-line')].map((e) => e.textContent), box: [Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom)], on: [Math.round(a.left), Math.round(a.top), Math.round(a.right), Math.round(a.bottom)], hidden: t.getAttribute('aria-hidden') }; })(),

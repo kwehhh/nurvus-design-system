@@ -11,7 +11,7 @@ import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import { newFieldId } from '../fieldId';
 import { FLOATS, placeFloat, followFloat } from '../float';
-import { NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapPercent, nodeMapSliderAt, nodeMapSliderRange, nodeMapSliderScale, nodeMapWhere, nodeMapHints, nodeMapSaid } from '../nodeMap';
+import { NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapPercent, nodeMapSliderAt, nodeMapSliderRange, nodeMapSliderScale, nodeMapWhere, nodeMapHints, nodeMapSaid, nodeMapControlsInset } from '../nodeMap';
 import type { NodeMapGlide, NodeMapHint, NodeMapSaidAt } from '../nodeMap';
 import { sliderAt } from '../slider';
 import type { NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces } from '../nodeMap';
@@ -22,7 +22,7 @@ import '../components/NodeMap/NodeMap.scss';
 
 export type { NodeMapNode, NodeMapLink, NodeMapPlaces, NodeMapPlace, NodeMapMotionName } from '../nodeMap';
 export type { NodeMapNodeStyle } from '../nodeMapStage';
-export type { NodeMapDotSizes, NodeMapUnravelTiming, NodeMapOpening, NodeMapRect, NodeMapHint } from '../nodeMap';
+export type { NodeMapDotSizes, NodeMapBallDots, NodeMapUnravelTiming, NodeMapOpening, NodeMapRect, NodeMapHint } from '../nodeMap';
 
 export interface NodeMapProps extends ElementProps {
   /** The things on the map. */
@@ -73,7 +73,7 @@ export interface NodeMapProps extends ElementProps {
   hintsAlign?: 'start' | 'end';
   /** When a pressed node opens. "press" (the default): at once. "arrive": the map first brings it to the middle, one level closer, over 280 ms, and opens it when it is there (at once when less motion is asked for). "second": the first press only brings it there, and a second press on it, or Enter, opens it. */
   openOn?: 'press' | 'arrive' | 'second';
-  /** A map that places its own nodes opens from a ball of them, once (its dots come in over 0.5 s, it sits and turns 1.5 s, all there after 3.5 s). On if you leave it out; `{ reveal, hold, stagger, travel }` (ms) gives your own timing, and `{ dot: 24 }` makes every dot on the ball that wide (16, 24 and 32 keep to the spacing scale). */
+  /** A map that places its own nodes opens from a ball of them, once (its dots come in over 0.5 s, it sits and turns 1.5 s, all there after 3.5 s). On if you leave it out; `{ reveal, hold, stagger, travel }` (ms) gives your own timing, and `{ dot: 24 }` makes every dot on the ball that wide (16, 24 and 32 keep to the spacing scale). `{ dot: { from: 4, to: 64 } }` sizes each dot by its node's links instead, by the root as `sizeByLinks` does: `from` with none, `to` for the most linked node on the map (or at `links` links), the smaller dots drawn over the bigger; a `to` over about a quarter of the ball's width crowds it. */
   unravel?: boolean | 'always' | NodeMapUnravelTiming;
   /** The ball plays again each time this changes (the map's tab shown again). Nothing with less motion asked for. */
   unravelKey?: string | number;
@@ -109,6 +109,8 @@ export interface NodeMapProps extends ElementProps {
   zoomLabel?: string;
   /** Where the bar is at the map's foot. "end" (the default): its bottom corner at the end of the line. "center": the middle of its foot, for a map that is the whole page, where the corner is far from the eye. */
   controlsAlign?: 'end' | 'center';
+  /** How far everything the map floats over its drawing is from the map's edge, in px: the key hints, the bar, the Loader and the wheel's hint, all together. 8 if you leave it out; 16 lines them up with a page's own margin when the map fills the page, and 24 is the next step of the spacing scale. Fit keeps clear of the hints and the bar wherever this puts them. */
+  controlsInset?: number;
   /** What the map is drawn on: "none" (the default), nothing of its own; "ground", the page's colour with a Panel's corners. */
   surface?: 'none' | 'ground';
   /** A dot grows with how many links its node has, so the nodes many lead to read as the bigger ones: 4 across with no link to 24 at 16 links or more, by the links' root. On if you leave it out; `{ from, to, links, curve }` gives your own sizes (`curve` "root" or "line"); `false` makes every dot 8. A press reaches the whole of a big dot, and a small one keeps a reach of 12 (22 under a finger). */
@@ -292,11 +294,11 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
   function stageProps(): NodeMapStageProps {
     const {
       nodes = [], links = [], nodeStyle = 'auto', drift = NODE_MAP_MOTION.pointer.drift, pointer = NODE_MAP_MOTION.pointer.pointer,
-      clusters = true, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, dragSelect, openOn, unravel = true, unravelKey, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks = true, places, seed, wheelNeedsKey = false,
+      clusters = true, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, controlsInset, dragSelect, openOn, unravel = true, unravelKey, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks = true, places, seed, wheelNeedsKey = false,
     } = now;
     const shown = shownNow();
     return {
-      nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, dragSelect, selected: now.selectedIds, hints: !!now.hints, hintsAlign: now.hintsAlign || NODE_MAP.hintsAlign, onTip: showTip, openOn, unravel, unravelKey, focus: shown.only ? shown.ids : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!now.renderNode, places, seed, wheelNeedsKey, paused,
+      nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, controlsInset, dragSelect, selected: now.selectedIds, hints: !!now.hints, hintsAlign: now.hintsAlign || NODE_MAP.hintsAlign, onTip: showTip, openOn, unravel, unravelKey, focus: shown.only ? shown.ids : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!now.renderNode, places, seed, wheelNeedsKey, paused,
       onFocus: (ids, why) => { if (now.focus === undefined) { ownFocus = ids; dress(); stage?.update(stageProps()); } now.onFocusChange?.(ids, why); },
       onZoom: (scale, limits) => { zoomAt = { scale, min: limits.min, max: limits.max }; syncZoom(); },
       held: open ? open.id : null,
@@ -376,7 +378,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     now = next;
     const {
       nodes = [], links, label = '', nodeStyle, drift, pointer, places, onPlacesChange, onOpen, panel, empty, height, wheelNeedsKey, seed,
-      clusters, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, dragSelect, onSelection, selectedLabel, selectedIds, nodeTip, hints = false, onHintsDismiss, hintsLabel = 'Keys', hintsDismissLabel = 'Hide Key Hints', hintsAlign = NODE_MAP.hintsAlign, controlsAlign = NODE_MAP.controlsAlign, openOn, clusterLabel, unravel, unravelKey, focus, onFocusChange, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, showAllLabel = 'Show All', focusLabel, keysOnLabel, zoomSlider: withSlider = true, zoomLabel = 'Zoom', surface = 'none', sizeByLinks, renderNode,
+      clusters, clusterOpen, clusterMark, clusterSteps, fitMax, fitPadding, controlsInset, dragSelect, onSelection, selectedLabel, selectedIds, nodeTip, hints = false, onHintsDismiss, hintsLabel = 'Keys', hintsDismissLabel = 'Hide Key Hints', hintsAlign = NODE_MAP.hintsAlign, controlsAlign = NODE_MAP.controlsAlign, openOn, clusterLabel, unravel, unravelKey, focus, onFocusChange, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, showAllLabel = 'Show All', focusLabel, keysOnLabel, zoomSlider: withSlider = true, zoomLabel = 'Zoom', surface = 'none', sizeByLinks, renderNode,
       fitLabel = 'Fit', zoomInLabel = 'Zoom In', zoomOutLabel = 'Zoom Out', pauseLabel = 'Pause', playLabel, settlingLabel = 'Arranging', keysLabel = KEYS,
       wheelHintLabel = 'Hold Alt and scroll to zoom',
       className, style, ...rest
@@ -388,7 +390,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     const sayPicked = pickedCount >= 0 && pickedSaid !== null && pickedSaid !== pickedCount;
     pickedSaid = pickedCount < 0 ? null : pickedCount;
     // What the shell is made from: when none of it has changed, the map is told of the change and stays as it is.
-    const key = JSON.stringify([has, className, style, height, zoomInLabel, zoomOutLabel, settlingLabel, wheelHintLabel, withSlider, zoomLabel, surface, hintItems, hintsLabel, hintsDismissLabel, !!onHintsDismiss, hintsAlign, controlsAlign, Object.keys(rest).map((name) => [name, typeof rest[name] === 'function' ? 'fn' : rest[name]])]);
+    const key = JSON.stringify([has, className, style, height, zoomInLabel, zoomOutLabel, settlingLabel, wheelHintLabel, withSlider, zoomLabel, surface, hintItems, hintsLabel, hintsDismissLabel, !!onHintsDismiss, hintsAlign, controlsAlign, controlsInset, Object.keys(rest).map((name) => [name, typeof rest[name] === 'function' ? 'fn' : rest[name]])]);
     if (root && key === shell && has && stage) {
       if (open && !nodes.some((node) => node.id === open!.id)) setOpen(null);
       dress();
@@ -411,7 +413,12 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     still?.removeEventListener?.('change', onStill);
     shell = key;
     const tall = height === undefined ? null : typeof height === 'number' ? `${height}px` : height;
-    const styled = tall === null ? style : typeof style === 'string' ? `--node-map-height: ${tall}; ${style}` : { '--node-map-height': tall, ...style };
+    // The map's own lengths, for its stylesheet: its height, and how far in its hints and its bar are (in rem, as the stylesheet's own 8 is).
+    const own: Record<string, string> = {};
+    if (tall !== null) own['--node-map-height'] = tall;
+    if (controlsInset !== undefined) own['--node-map-inset'] = `${+(nodeMapControlsInset(controlsInset) / 16).toFixed(4)}rem`;
+    const lengths = Object.keys(own);
+    const styled = !lengths.length ? style : typeof style === 'string' ? `${lengths.map((name) => `${name}: ${own[name]}; `).join('')}${style}` : { ...own, ...style };
     if (!has) {
       root = spawn<HTMLDivElement>({ className: classNames(className, 'node-map', CONSTANT.CLASS_PREFIX), style: styled, ...rest, tag: 'div', children: { className: 'node-map-empty', children: empty } });
       return root;

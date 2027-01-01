@@ -2091,3 +2091,156 @@ test('React, an app\'s full cards, on a machine four times slower: the slider\'s
   expect(ran.renders).toBeLessThan(old.renders);
   expect(ran.frames.over.length, 'fewer frames over the budget than the comparison').toBeLessThanOrEqual(old.frames.over.length);
 });
+
+// Round ten.
+for (const inset of [16, 24]) {
+  test(`controlsInset ${inset}: the key hints, the bar, the Loader and the wheel's hint are ${inset} from the map's own box, together; Fit still keeps 16 clear of the hints and the bar`, async ({ page, isMobile }, info) => {
+    const plain = await quiet(page, 'defaults=1&count=60&height=560&hints=1&drag=shift&wheelkey=1', isMobile ? undefined : 1440);
+    const at = await quiet(page, `defaults=1&count=60&height=560&hints=1&drag=shift&wheelkey=1&inset=${inset}`);
+    expect(at.inside, 'the map still uses the whole of its box').toEqual(plain.inside);
+    expect(at.inset.said, 'the stylesheet is told in rem').toBe(`${inset / 16}rem`);
+    expect(plain.inset.said, 'and nothing when the app asks for nothing').toBe('');
+    expect(plain.inset.controls.slice(0, 2), 'as it comes: the bar 8 from the bottom corner').toEqual([8, 8]);
+    expect(at.inset.controls.slice(0, 2), `the bar ${inset} from the bottom corner`).toEqual([inset, inset]);
+    expect(plain.inset.settling.slice(0, 2)).toEqual([8, 8]);
+    expect(at.inset.settling.slice(0, 2), `the Loader ${inset} from the top corner at the start`).toEqual([inset, inset]);
+    expect(plain.inset.hint).toEqual([8]);
+    expect(at.inset.hint, `the wheel's hint ${inset} from the top`).toEqual([inset]);
+    if (isMobile) {
+      expect(at.inset.hints, 'a touch screen: no hints').toBe(null);
+      // A narrow map: the bar is never wider than the map less the inset at each side.
+      expect(at.inset.controls[2]).toBeGreaterThanOrEqual(inset);
+      note(info, 'measured', `controlsInset ${inset} on a map ${at.inset.map.join(' x ')}: the bar ${at.inset.controls.join(', ')} (bottom, end, start), the Loader ${at.inset.settling.slice(0, 2).join(', ')}, the wheel's hint ${at.inset.hint[0]}`);
+      return;
+    }
+    expect(plain.inset.hints.slice(0, 2), 'as it comes: the hints 8 from the top corner').toEqual([8, 8]);
+    expect(at.inset.hints.slice(0, 2), `the hints ${inset} from the top corner at the end`).toEqual([inset, inset]);
+    expect(at.inset.hints[2], 'the row is never wider than the map less the inset at each side').toBeGreaterThanOrEqual(inset);
+    // Fit: worked out from where the row and the bar now are.
+    const clear = (now) => { for (let i = 6; i < now.drawnBox.length; i += 4) { const [l, t, r, b] = now.drawnBox.slice(i, i + 4); if (r > now.hints.box[0] - 15.4 && l < now.hints.box[2] + 15.4 && b > now.hints.box[1] - 15.4 && t < now.hints.box[3] + 15.4) return false; } return true; };
+    expect(clear(at), 'the first view: nothing within 16 of the hints').toBe(true);
+    expect(underControls(at, 15.4), 'nor of the bar').toBe(false);
+    await page.locator('.node-map-controls button[aria-label="Zoom In"]').click();
+    await rest(page);
+    await page.locator('.node-map-controls button', { hasText: 'Fit' }).click();
+    await page.waitForFunction((z) => window.read().zoom === z && !window.read().running, at.zoom);
+    const fit = await read(page);
+    expect(clear(fit), 'Fit: nothing within 16 of the hints').toBe(true);
+    expect(underControls(fit, 15.4), 'nor of the bar').toBe(false);
+    // hintsAlign "start": the row at the start and the Loader at the end, both at the inset.
+    const start = await quiet(page, `defaults=1&count=60&height=560&hints=1&drag=shift&halign=start&inset=${inset}`);
+    expect([start.inset.hints[0], start.inset.hints[2]], `"start": the hints ${inset} from the top corner at the start`).toEqual([inset, inset]);
+    expect([start.inset.settling[0], start.inset.settling[2]], `and the Loader ${inset} from the corner at the end`).toEqual([inset, inset]);
+    expect(clear(start), '"start": nothing within 16 of the hints').toBe(true);
+    // controlsAlign "center": still in the middle, the inset from the foot.
+    const mid = await quiet(page, `defaults=1&count=60&height=560&calign=center&inset=${inset}`);
+    expect(mid.inset.controls[0], `"center": ${inset} from the foot`).toBe(inset);
+    expect(Math.abs(mid.inset.controls[1] - mid.inset.controls[2]), 'and its middle is the map\'s').toBeLessThanOrEqual(1);
+    expect(underControls(mid, 15.4), '"center": nothing within 16 of the bar').toBe(false);
+    // Changed while the map is up: everything moves, and a view at rest on Fit is fitted again.
+    const live = await quiet(page, 'defaults=1&count=60&height=560&hints=1&drag=shift');
+    await page.evaluate((to) => window.setInset(to), inset);
+    await page.waitForFunction((to) => { const now = window.read(); return now.inset.controls[0] === to && now.settled && now.drawn > 0 && !!now.drawnBox && !now.unravel && !now.running; }, inset);
+    const moved = await read(page);
+    expect([moved.inset.hints.slice(0, 2), moved.inset.controls.slice(0, 2)], 'changed on a map that is up').toEqual([[inset, inset], [inset, inset]]);
+    expect(clear(moved), 'and nothing within 16 of the hints where they now are').toBe(true);
+    expect(underControls(moved, 15.4)).toBe(false);
+    // A narrow map: the bar keeps to the inset, and the map is no wider than the window.
+    const narrow = await quiet(page, `defaults=1&count=60&height=560&hints=1&inset=${inset}`, 390);
+    expect(narrow.inset.hints, '390 wide: no hints').toBe(null);
+    expect(narrow.inset.controls.slice(0, 2)).toEqual([inset, inset]);
+    expect(narrow.inset.controls[2]).toBeGreaterThanOrEqual(inset);
+    expect(narrow.page).toBeLessThanOrEqual(narrow.window);
+    note(info, 'measured', `controlsInset ${inset} on a map ${at.inset.map.join(' x ')}: the hints ${at.inset.hints.slice(0, 2).join(', ')} (top, end), the bar ${at.inset.controls.slice(0, 2).join(', ')} (bottom, end), the Loader ${at.inset.settling.slice(0, 2).join(', ')}, the wheel's hint ${at.inset.hint[0]}; Fit ${at.zoom}% (at 8: ${plain.zoom}%); centred bar ${mid.inset.controls.join(', ')} (bottom, end, start); changed live from 8: Fit ${live.zoom}% to ${moved.zoom}%`);
+  });
+}
+
+test('React: controlsInset 16 puts the hints and the bar 16 from the map\'s own box, and 8 when it is left out', async ({ page, isMobile }, info) => {
+  const go = async (query) => {
+    if (!isMobile) await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/pages/node-map-react.html?tags=2&${query}`);
+    await page.waitForFunction(() => typeof window.read === 'function' && window.read().settled && window.read().drawn > 0 && !window.read().running, null, { timeout: 30_000 });
+    return page.evaluate(() => window.read().inset);
+  };
+  const plain = await go('hints=1');
+  const at = await go('hints=1&inset=16');
+  const mid = await go('hints=1&inset=16&calign=center');
+  expect(plain.controls.slice(1, 3), 'as it comes: the bar 8 from the bottom corner').toEqual([8, 8]);
+  expect(at.controls.slice(1, 3), 'the bar 16 from the bottom corner').toEqual([16, 16]);
+  expect(mid.controls[2], '"center": 16 from the foot').toBe(16);
+  expect(Math.abs(mid.controls[1] - mid.controls[3]), 'in the middle').toBeLessThanOrEqual(1);
+  if (!isMobile) {
+    expect(plain.hints.slice(0, 2)).toEqual([8, 8]);
+    expect(at.hints.slice(0, 2), 'the hints 16 from the top corner').toEqual([16, 16]);
+  }
+  note(info, 'measured', `React, a map ${at.width} wide: at 8 the bar ${plain.controls.slice(1, 3).join(', ')}; at 16 the bar ${at.controls.slice(1, 3).join(', ')} (end, bottom)${at.hints ? `, the hints ${at.hints.slice(0, 2).join(', ')} (top, end)` : ''}`);
+});
+
+test('the ball\'s dots by their links: with unravel.dot from 4 to 64 a note with no link is 4 across and the most linked 64, by the root between; the smaller dots are drawn over the bigger', async ({ page, isMobile }, info) => {
+  if (!isMobile) await page.setViewportSize({ width: 1440, height: 900 });
+  // 19 notes in four islands and one with no link; the ball held, still and without depth, so each dot is its whole size.
+  const go = async (query) => {
+    await page.goto(`/pages/node-map.html?defaults=1&islands=1&lone=1&height=708&hold=60000&${query}`);
+    await page.waitForFunction(() => { const b = typeof window.read === 'function' && window.read().ball; return b && b[5] > 700; });
+  };
+  await go('dotfrom=4&dotto=64&depth=0&turn=0');
+  const degrees = await page.evaluate(() => window.degrees);
+  const ids = Object.keys(degrees);
+  const most = Math.max(...Object.values(degrees));
+  const hub = ids.find((id) => degrees[id] === most);
+  const lone = ids.find((id) => degrees[id] === 0);
+  expect([most, degrees.n19], 'the map: its most linked note has 5 links, and one has none').toEqual([5, 0]);
+  const wide = await page.evaluate((all) => Object.fromEntries(all.map((id) => [id, window.ballDot(id)])), ids);
+  const whole = (await read(page)).ball;
+  const stageSize = (await read(page)).stage;
+  // The ball is a third of the stage's shorter side, and no dot is wider than half of it: 64 on a desk, less on a phone's narrow map.
+  const ball = Math.max(96, Math.min(...stageSize) / 3);
+  const top = Math.min(64, ball / 2);
+  if (!isMobile) expect(top, 'a desk\'s ball has room for 64').toBe(64);
+  expect(wide[lone][0], 'a note with no link: 4').toBeCloseTo(4, 3);
+  expect(wide[hub][0], `the most linked: ${top}`).toBeCloseTo(top, 1);
+  ids.forEach((id) => expect(wide[id][0], `${id}, ${degrees[id]} links`).toBeCloseTo(Math.min(top, 4 + 60 * Math.sqrt(degrees[id] / most)), 1));
+  expect(whole[0], 'the biggest dot drawn').toBeCloseTo(top, 1);
+  expect(whole[1], 'the smallest').toBeCloseTo(4, 3);
+  // Drawn: the canvas has ink 64 wide where the hub is. Its middle is its own colour unless a smaller dot lies on it.
+  const inks = await page.evaluate(([x, y]) => [window.inkAt(x, y)[3], window.inkAt(x + 29, y)[3], window.inkAt(x - 29, y)[3], window.inkAt(x, y + 29)[3], window.inkAt(x, y - 29)[3]], wide[hub].slice(1));
+  if (!isMobile) inks.forEach((alpha) => expect(alpha, 'the hub\'s dot is drawn to 29 from its middle each way').toBeGreaterThan(200));
+  // A smaller dot whose middle lies inside a bigger one is drawn over it: the canvas shows the smaller one's colour there.
+  const COLOURS = ['#FFD02D', '#008CFF', '#00BF6E', '#FF3C78', '#8A4DFF'];
+  const rgb = (hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+  const near = (a, b) => a.every((v, i) => Math.abs(v - b[i]) <= 12);
+  const over = async () => {
+    const now = await page.evaluate((all) => Object.fromEntries(all.map((id) => [id, window.ballDot(id)])), ids);
+    const found = [];
+    for (const small of ids) for (const big of ids) {
+      const s = now[small]; const b = now[big];
+      const si = Number(small.slice(1)) % 6; const bi = Number(big.slice(1)) % 6;
+      // Its middle well inside the bigger one, both with a colour of their own, and no third dot over the spot.
+      if (small === big || s[0] >= b[0] || s[0] < 12 || si === 5 || bi === 5 || si === bi) continue;
+      if (Math.hypot(s[1] - b[1], s[2] - b[2]) > b[0] / 2 - 3) continue;
+      if (ids.some((id) => id !== small && id !== big && now[id][0] <= s[0] && Math.hypot(now[id][1] - s[1], now[id][2] - s[2]) < now[id][0] / 2 + 2)) continue;
+      found.push({ small, big, ink: await page.evaluate(([x, y]) => window.inkAt(x, y).slice(0, 3), s.slice(1)), want: rgb(COLOURS[si]), not: rgb(COLOURS[bi]) });
+    }
+    return found;
+  };
+  // A small ball, so its dots lie over each other.
+  await go('dotfrom=4&dotto=64&depth=0&turn=0&size=0.1');
+  const pairs = await over();
+  expect(pairs.length, 'on a crowded ball some dot\'s middle lies inside a bigger one').toBeGreaterThan(0);
+  pairs.forEach((pair) => expect(near(pair.ink, pair.want), `${pair.small} over ${pair.big}: ${pair.ink} is ${pair.small}'s ${pair.want}, not ${pair.not}`).toBe(true));
+  // With depth (as it comes) a dot at the back is 0.7 of its size, so the two ends are between 0.7 of theirs and whole.
+  await go('dotfrom=4&dotto=64');
+  const deep = await page.evaluate(([a, b]) => [window.ballDot(a)[0], window.ballDot(b)[0]], [hub, lone]);
+  expect(deep[0]).toBeGreaterThanOrEqual(top * 0.7 - 0.1); expect(deep[0]).toBeLessThanOrEqual(top + 0.1);
+  expect(deep[1]).toBeGreaterThanOrEqual(4 * 0.7 - 0.01); expect(deep[1]).toBeLessThanOrEqual(4.01);
+  // `links`: the count `to` is reached at. At 10, the hub's 5 links are half of it: 4 + 60 * root(0.5).
+  await go('dotfrom=4&dotto=64&dotlinks=10&depth=0&turn=0');
+  const part = await page.evaluate((id) => window.ballDot(id)[0], hub);
+  expect(part).toBeCloseTo(4 + 60 * Math.sqrt(0.5), 3);
+  expect(part).toBeLessThan(top);
+  // It still opens into the map: each dot comes to its own size there.
+  await page.goto('/pages/node-map.html?defaults=1&islands=1&lone=1&height=708&dotfrom=4&dotto=64');
+  await page.waitForFunction(() => typeof window.read === 'function' && window.read().settled && window.read().drawn > 0 && !window.read().unravel && !window.read().running, null, { timeout: 30_000 });
+  expect((await read(page)).ball, 'open: no ball').toBe(null);
+  note(info, 'measured', `a ball a third of a stage ${stageSize.join(' x ')} (${Math.round(ball)} across), unravel.dot 4 to 64: ${lone} (0 links) ${wide[lone][0].toFixed(2)}, ${hub} (${most} links) ${wide[hub][0].toFixed(2)}, n5 (${degrees.n5} links) ${wide.n5[0].toFixed(2)}; with depth ${deep[1].toFixed(2)} and ${deep[0].toFixed(2)}; links 10: hub ${part.toFixed(2)}; drawn over a bigger dot: ${pairs.map((pair) => `${pair.small} over ${pair.big}`).join(', ')}`);
+});

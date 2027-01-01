@@ -76,6 +76,9 @@
       pointer: 0,
       unravel: false,
       renderNode: OLD ? (node, state) => h(Note, { node, active: state.active, selected: state.selected }) : renderNote,
+      hints: !!Q.get('hints'),
+      controlsAlign: Q.get('calign') || undefined,
+      controlsInset: Q.get('inset') === null ? undefined : Number(Q.get('inset')),
       onOpen: (id) => window.opened.push(id),
     });
   }
@@ -88,6 +91,8 @@
       settled: stage.dataset.settled === 'true', running: stage.dataset.running === 'true', drawn: stage.nodeMapDrawn || 0,
       zoom: Number(stage.dataset.zoom || 0), level: Number(stage.dataset.level || 0), maps: window.maps, renders: total,
       cards: document.querySelectorAll('.node-map-card').length,
+      // How far the hints (top, right) and the bar (bottom, right, left) are from the map's own box, and the map's width.
+      inset: (() => { const o = document.querySelector('.node-map').getBoundingClientRect(); const of = (name) => { const e = document.querySelector(name); if (!e || getComputedStyle(e).display === 'none') return null; const b = e.getBoundingClientRect(); return [b.top - o.top, o.right - b.right, o.bottom - b.bottom, b.left - o.left].map((v) => Math.round(v * 100) / 100); }; return { hints: of('.node-map-hints'), controls: of('.node-map-controls'), width: o.width }; })(),
       said: document.querySelector('.node-map-zoom-said').textContent,
       slider: slider ? { min: Number(slider.min), max: Number(slider.max), value: Number(slider.value), text: slider.getAttribute('aria-valuetext'), box: (() => { const b = slider.getBoundingClientRect(); return [b.left, b.top + b.height / 2, b.right]; })() } : null,
     };

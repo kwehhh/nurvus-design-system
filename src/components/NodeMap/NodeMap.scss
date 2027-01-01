@@ -10,9 +10,13 @@
 // --node-map-bg is also the colour the titles' letters are edged with, so an app on another ground sets it to that
 // ground. The stage fills the map and takes the pointer and the keys; the canvas fills the stage. The controls sit
 // over its bottom corner, 8 in, and a pressed node's Panel is fixed to the window, so the map's own edge never cuts it.
+// --node-map-inset is how far everything the map floats over its drawing is from its edge (the key hints, the bar,
+// the Loader, the wheel's hint): 8, or the app's controlsInset, so a map that fills a page can line them up with the
+// page's own margin. One length for all of them, so they always share their lines.
 .#{$cls-prefix}.node-map {
   --node-map-bg: var(--nv-bg);
   --node-map-height: #{$node-map-height};
+  --node-map-inset: #{$node-map-controls-inset};
   position: relative;
   display: flex;
   box-sizing: border-box;
@@ -128,10 +132,10 @@
     &[data-selected="true"] { outline-offset: $node-map-ring-out-picked; }
   }
 
-  // What to hold, the first time a plain wheel is turned over a map that zooms with a key: 8 from its top, in its middle.
+  // What to hold, the first time a plain wheel is turned over a map that zooms with a key: 8 from its top (the map's inset), in its middle.
   .node-map-hint {
     position: absolute;
-    inset-block-start: $node-map-hint-inset;
+    inset-block-start: var(--node-map-inset);
     left: 50%;
     max-width: calc(100% - 2 * #{$--space--16});
     margin: 0;
@@ -166,15 +170,15 @@
   // where there is no keyboard or mouse to use them with, nor on a map too narrow for the bar's slider.
   .node-map-hints {
     position: absolute;
-    inset-block-start: $node-map-controls-inset;
-    inset-inline-end: $node-map-controls-inset;
+    inset-block-start: var(--node-map-inset);
+    inset-inline-end: var(--node-map-inset);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: $--space--4 $--space--12;
     box-sizing: border-box;
-    max-width: calc(100% - 2 * #{$node-map-controls-inset});
+    max-width: calc(100% - 2 * var(--node-map-inset));
     margin: 0;
     padding: $node-map-controls-pad $--space--8;
     border: $node-map-border-width solid var(--nv-border);
@@ -198,10 +202,10 @@
   // hintsAlign "start": the row at the start of the map's top, and the Loader at the end, so the two never share a corner.
   &[data-hints="start"] {
     .node-map-hints {
-      inset-inline: $node-map-controls-inset auto;
+      inset-inline: var(--node-map-inset) auto;
       justify-content: flex-start;
     }
-    .node-map-settling { inset-inline: auto $node-map-controls-inset; }
+    .node-map-settling { inset-inline: auto var(--node-map-inset); }
   }
 
   // Kept on the node the keyboard is on, or the one whose Panel is open: the Panel is placed beside it.
@@ -227,13 +231,13 @@
   // buttons are ghost ones (as ImageViewer's zoom), and lines and dots pass under them.
   .node-map-controls {
     position: absolute;
-    inset-block-end: $node-map-controls-inset;
-    inset-inline-end: $node-map-controls-inset;
+    inset-block-end: var(--node-map-inset);
+    inset-inline-end: var(--node-map-inset);
     display: flex;
     align-items: center;
     gap: $node-map-controls-gap;
     box-sizing: border-box;
-    max-width: calc(100% - 2 * #{$node-map-controls-inset});
+    max-width: calc(100% - 2 * var(--node-map-inset));
     padding: $node-map-controls-pad;
     border: $node-map-border-width solid var(--nv-border);
     border-radius: corner($node-map-controls-radius);
@@ -290,7 +294,7 @@
   // controlsAlign "center": the bar in the middle of the map's foot, still 8 from it. Placed with margins, not a
   // transform, so its tooltips are placed as ever.
   &[data-controls="center"] .node-map-controls {
-    inset-inline: $node-map-controls-inset;
+    inset-inline: var(--node-map-inset);
     width: fit-content;
     margin-inline: auto;
   }
@@ -305,8 +309,8 @@
   // Settling that has taken longer than a blink: a Loader in the map's top corner, out of the nodes' way.
   .node-map-settling {
     position: absolute;
-    inset-block-start: $node-map-controls-inset;
-    inset-inline-start: $node-map-controls-inset;
+    inset-block-start: var(--node-map-inset);
+    inset-inline-start: var(--node-map-inset);
     display: flex;
     color: var(--nv-text-muted);
     pointer-events: none;
