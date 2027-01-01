@@ -147,6 +147,15 @@ export const NODE_MAP = {
   hintsAlign: metrics.hints.align as 'start' | 'end',
   controlsAlign: metrics.controls.align as 'end' | 'center',
   controlsTrail: metrics.controls.trail,
+  handle: metrics.handle,
+  handleOut: metrics.handleOut,
+  handleOver: metrics.handleOver,
+  handleReach: metrics.handleReach,
+  linkReach: metrics.linkReach,
+  linkReachTouch: metrics.linkReachTouch,
+  linkGrow: metrics.linkGrow,
+  unlink: metrics.unlink,
+  unlinkIcon: metrics.unlinkIcon,
 } as const;
 
 /**
@@ -589,6 +598,24 @@ export function nodeMapFitPad(given?: number | null, width: number = 0, height: 
   const pad = typeof given === 'number' && Number.isFinite(given) && given >= 0 ? given : metrics.fit;
   const short = Math.min(width, height);
   return short > 0 ? Math.min(pad, short / 4) : pad;
+}
+
+/** What an app may give as `fitPadding`: one number for every side, or a number a side. */
+export type NodeMapFitPadding = number | { top?: number; right?: number; bottom?: number; left?: number };
+/**
+ * What Fit keeps at each side of the map, from an app's `fitPadding`. A number: that much at every side
+ * (nodeMapFitPad). A number a side: for a map with the app's own controls laid over one edge (a row of buttons at
+ * its top, a bar at its foot), so the drawing stays clear of them without every side being padded; a side left out,
+ * or not a number of 0 or more, keeps NODE_MAP.fit (16). A side is never more than a quarter of the map along it
+ * (top and bottom: its height; left and right: its width), so two opposite sides leave at least half to draw in.
+ */
+export function nodeMapFitPads(given?: NodeMapFitPadding | null, width: number = 0, height: number = 0): NodeMapInsets {
+  if (given === null || given === undefined || typeof given !== 'object') { const pad = nodeMapFitPad(given, width, height); return { left: pad, right: pad, top: pad, bottom: pad }; }
+  const side = (value: number | undefined, along: number) => {
+    const pad = typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : metrics.fit;
+    return along > 0 ? Math.min(pad, along / 4) : pad;
+  };
+  return { left: side(given.left, width), right: side(given.right, width), top: side(given.top, height), bottom: side(given.bottom, height) };
 }
 
 /** The room a node takes round its middle, in px on the screen: its dot and its title under it, or its card. */
@@ -1476,7 +1503,7 @@ export function nodeMapApart(boxes: readonly NodeMapBox[], most: number = metric
 /** One key hint: the keys, as key caps, and what they do. */
 export interface NodeMapHint { keys: string[]; label: string }
 /** What a map with these props answers to, for its row of key hints (`hints`): what a drag does, what selects, what zooms, and the keys. In English: an app in another language gives its own list. */
-export function nodeMapHints(options: { dragSelect?: false | 'shift' | 'drag'; wheelNeedsKey?: boolean } = {}): NodeMapHint[] {
+export function nodeMapHints(options: { dragSelect?: false | 'shift' | 'drag'; wheelNeedsKey?: boolean; linkHandles?: boolean; unlink?: boolean } = {}): NodeMapHint[] {
   const out: NodeMapHint[] = [];
   if (options.dragSelect === 'drag') { out.push({ keys: ['Drag'], label: 'Select' }); out.push({ keys: ['Space', 'Drag'], label: 'Move' }); }
   else { out.push({ keys: ['Drag'], label: 'Move' }); if (options.dragSelect === 'shift') out.push({ keys: ['Shift', 'Drag'], label: 'Select' }); }
@@ -1484,8 +1511,121 @@ export function nodeMapHints(options: { dragSelect?: false | 'shift' | 'drag'; w
   out.push({ keys: options.wheelNeedsKey ? ['Alt', 'Scroll'] : ['Scroll'], label: 'Zoom' });
   out.push({ keys: ['Arrows'], label: 'Next' });
   out.push({ keys: ['Enter'], label: 'Open' });
+  // Links made and taken away by hand: the keys that do it, only on a map that has them.
+  if (options.linkHandles) out.push({ keys: ['L'], label: 'Link' });
+  if (options.unlink) { out.push({ keys: ['Shift', 'L'], label: 'Choose Link' }); out.push({ keys: ['Del'], label: 'Remove Link' }); }
   out.push({ keys: ['Esc'], label: 'Back' });
   return out;
+}
+
+// Links made and taken away by hand (`linkHandles`, `onLink`, `onUnlink`). The map never changes `links` itself: it
+// says what the person asked for, and the app answers with new links. A drag is never the only way: L starts a link
+// from the node the keys are on, the arrow keys choose the other node, Enter links them and Escape cancels; Shift L
+// chooses one of that node's links, again for the next, and Delete or Backspace asks for it to be removed.
+
+/** A link handle: the side of its node it is on, and its middle. */
+export interface NodeMapHandle { side: 'left' | 'right' | 'top' | 'bottom'; x: number; y: number }
+/**
+ * The link handles of a node whose middle is at (x, y) and whose edges are `halfW` and `halfH` from it (a dot: its
+ * radius both ways): one at the middle of each side, its own middle NODE_MAP.handleOut (12) out from the edge, so it
+ * is clear of the keyboard's ring and covers nothing of the node. `sides` 2: left and right only, for a dot, whose
+ * title is under it; 4: every side, for a card.
+ */
+export function nodeMapHandles(x: number, y: number, halfW: number, halfH: number, sides: 2 | 4 = 4): NodeMapHandle[] {
+  const out = metrics.handleOut;
+  const list: NodeMapHandle[] = [{ side: 'left', x: x - halfW - out, y }, { side: 'right', x: x + halfW + out, y }];
+  if (sides === 4) list.push({ side: 'top', x, y: y - halfH - out }, { side: 'bottom', x, y: y + halfH + out });
+  return list;
+}
+/** The handle a press at (px, py) means: the nearest whose middle is within `reach` (NODE_MAP.handleReach, 12: a 24 target, whatever is drawn). Its place in `handles`, or -1. */
+export function nodeMapHandleAt(handles: readonly { x: number; y: number }[], px: number, py: number, reach: number = metrics.handleReach): number {
+  let best = -1;
+  let least = reach * reach;
+  handles.forEach((handle, at) => {
+    const d2 = (handle.x - px) ** 2 + (handle.y - py) ** 2;
+    if (d2 <= least) { least = d2; best = at; }
+  });
+  return best;
+}
+/** True when a link joins `a` and `b`, whichever end it was drawn from. */
+export function nodeMapLinked(links: readonly { from: string; to: string }[], a: string, b: string): boolean {
+  return a !== b && links.some((link) => (link.from === a && link.to === b) || (link.from === b && link.to === a));
+}
+/** Whether a link drawn by hand from `from` may end on `to`: "ok"; "same", a node is not linked to itself; "linked", the two are joined already. Only "ok" calls onLink. */
+export function nodeMapCanLink(links: readonly { from: string; to: string }[], from: string, to: string): 'ok' | 'same' | 'linked' {
+  if (from === to) return 'same';
+  return nodeMapLinked(links, from, to) ? 'linked' : 'ok';
+}
+/** How far (px, py) is from the line between (ax, ay) and (bx, by), its ends included: what a press near a link is measured by (NODE_MAP.linkReach, 8; linkReachTouch, 12). */
+export function nodeMapLinkFar(ax: number, ay: number, bx: number, by: number, px: number, py: number): number {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const long = dx * dx + dy * dy;
+  const t = long > 0 ? Math.min(1, Math.max(0, ((px - ax) * dx + (py - ay) * dy) / long)) : 0;
+  return Math.hypot(px - (ax + dx * t), py - (ay + dy * t));
+}
+/** The links at node `id`, as their places in `links`, in the order given; a link from a node to itself is left out. What Shift L goes through. */
+export function nodeMapLinksOf(links: readonly { from: string; to: string }[], id: string): number[] {
+  const out: number[] = [];
+  links.forEach((link, at) => { if (link.from !== link.to && (link.from === id || link.to === id)) out.push(at); });
+  return out;
+}
+/** The link Shift L chooses next: the one after `now` among `of` (a node's links), the first when `now` is not one of them or is the last. -1 with none. */
+export function nodeMapNextLink(of: readonly number[], now: number = -1): number {
+  if (!of.length) return -1;
+  const at = of.indexOf(now);
+  return of[at < 0 ? 0 : (at + 1) % of.length];
+}
+/** What a key does for links made by hand: "link" (L) starts one from the node the keys are on, "links" (Shift L) chooses one of its links, "unlink" (Delete, Backspace) asks for the chosen link to be removed. null: another key. */
+export type NodeMapLinkAction = 'link' | 'links' | 'unlink';
+export function nodeMapLinkKey(key: string, shift: boolean = false): NodeMapLinkAction | null {
+  if (key === 'l' || key === 'L') return shift ? 'links' : 'link';
+  if (key === 'Delete' || key === 'Backspace') return 'unlink';
+  return null;
+}
+/** What has happened to a link made or taken away by hand, for what a screen reader is told: see nodeMapLinkSaid. */
+export interface NodeMapLinkSaid {
+  /**
+   * "from": L began a link at `from`. "to": the keys are on `to`, which Enter would link. "linked": onLink was called.
+   * "same" and "already": the node the keys are on can't take it (it is the one it starts from; the two are joined
+   * already). "cancelled": it was let go of. "picked": the link from `from` to `to` is chosen, the `at`th of `count` at
+   * its node when the keys chose it. "unlinked": onUnlink was called. "none": Shift L on a node with no link.
+   */
+  what: 'from' | 'to' | 'linked' | 'same' | 'already' | 'cancelled' | 'picked' | 'unlinked' | 'none';
+  /** The node it starts from, by its label or title; '' where there is none. */
+  from: string;
+  /** The other node, by its label or title; '' where there is none. */
+  to: string;
+  /** With "picked" by the keys: which of the node's links it is, from 1. 0 otherwise. */
+  at: number;
+  /** With "picked" by the keys: how many links the node has. 0 otherwise. */
+  count: number;
+  /** Done with the pointer or with the keys. */
+  by: 'pointer' | 'key';
+}
+/**
+ * What a screen reader is told of a link made or taken away by hand, in English: an app in another language gives
+ * its own (`linkLabel`). The map says "Linked" when it has called onLink: an app that may refuse gives its own words.
+ */
+export function nodeMapLinkSaid(said: NodeMapLinkSaid): string {
+  switch (said.what) {
+    case 'from': return `Linking from ${said.from}. Arrow keys choose a node, Enter links, Escape cancels`;
+    case 'to': return `Link ${said.from} to ${said.to}`;
+    case 'linked': return `Linked ${said.from} to ${said.to}`;
+    case 'same': return `${said.from} is where the link starts. Choose another node`;
+    case 'already': return `${said.from} is already linked to ${said.to}`;
+    case 'cancelled': return 'Link cancelled';
+    case 'picked': return `Link from ${said.from} to ${said.to}${said.count > 0 ? `, ${said.at} of ${said.count}` : ''}. Delete removes it`;
+    case 'unlinked': return `Removed the link from ${said.from} to ${said.to}`;
+    default: return `${said.from} has no links`;
+  }
+}
+/** What the keys for links do, as a sentence for the map's own description of its keys (`keysLabel`), after the others: '' on a map with neither. In English. */
+export function nodeMapLinkKeys(options: { linkHandles?: boolean; unlink?: boolean } = {}): string {
+  const out: string[] = [];
+  if (options.linkHandles) out.push('L starts a link from that one: the arrow keys choose the other, Enter links them, Escape cancels.');
+  if (options.unlink) out.push('Shift L chooses one of its links, and Delete removes it.');
+  return out.join(' ');
 }
 
 /** A small card's strength as it grows out of its dot, `way` 0 (the dot) to 1 (the card): whole by a third of the way. The dot has what is left (1 less this), so together they are whole on every frame. */

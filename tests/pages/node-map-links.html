@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NodeMap: links made and taken away by hand, and Fit with a padding a side</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+<style>
+  body { margin: 0; }
+  .home { padding: 16px; }
+  .note { box-sizing: border-box; width: 240px; padding: 12px; border: 1px solid var(--nv-border-strong); border-radius: 8px; background: var(--nv-surface); }
+</style>
+</head>
+<body>
+<div class="home" id="app"></div>
+<script>
+  // Six notes in two rows of three, each at a place the page gives, so every run draws the same map: a b c over d e f,
+  // with a-b, b-c and a-d linked. The Respawn map, or with ?react the React one. The page is the app: it keeps the
+  // links, and answers onLink and onUnlink by handing the map new ones (?hold=1: it answers neither, so a test can
+  // see that the map itself changes nothing).
+  // ?handles=0 (no linkHandles), ?unlink=0 (no onUnlink), ?style=dot|card|auto (dot), ?full=1 (renderNode),
+  // ?pointer= (0.5), ?hints=1, ?control=1 (focusControl), ?drag=shift (dragSelect), ?names=1 (islandLabels),
+  // ?height= (420), ?pad= (fitPadding as a number) or ?padtop=, ?padright=, ?padbottom=, ?padleft= (a number a side).
+  // window.calls: each onLink and onUnlink as it came. window.read(): what the stage says and what is drawn.
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('react')) document.write('<script src="/vendor/react/react.production.min.js"><\/script><script src="/vendor/react-dom/react-dom.production.min.js"><\/script><script>window.react = window.React; window["react-dom"] = window.ReactDOM;<\/script><script src="/dist/index.js"><\/script>');
+  else document.write('<script src="/dist/respawn.js"><\/script>');
+</script>
+<script>
+  window.addEventListener('error', (e) => console.error(e.message));
+  const app = document.getElementById('app');
+  const num = (name, or) => (Q.get(name) === null ? or : Number(Q.get(name)));
+  const nodes = [['a', 'Alder'], ['b', 'Birch'], ['c', 'Cedar'], ['d', 'Dogwood'], ['e', 'Elm'], ['f', 'Fir']].map(([id, title], i) => ({ id, title, current: false, color: ['#FFD02D', '#008CFF', '#00BF6E', undefined][i % 4] }));
+  const places = { a: { x: -150, y: -60 }, b: { x: 0, y: -60 }, c: { x: 150, y: -60 }, d: { x: -150, y: 60 }, e: { x: 0, y: 60 }, f: { x: 150, y: 60 } };
+  let links = [{ from: 'a', to: 'b' }, { from: 'b', to: 'c', style: 'dashed' }, { from: 'a', to: 'd' }];
+  window.calls = [];
+  const pad = {};
+  ['top', 'right', 'bottom', 'left'].forEach((side) => { if (Q.get(`pad${side}`) !== null) pad[side] = Number(Q.get(`pad${side}`)); });
+  const props = () => {
+    const out = {
+      label: 'Map of 6 notes. The list beside it shows the same notes.',
+      nodes, links, places,
+      nodeStyle: Q.get('style') || 'dot',
+      drift: 0,
+      pointer: num('pointer', 0.5),
+      unravel: false,
+      clusters: false,
+      height: num('height', 420),
+      linkHandles: Q.get('handles') !== '0',
+      onLink: (from, to) => { window.calls.push(['link', from, to]); if (!Q.get('hold')) { links = [...links, { from, to }]; render(); } },
+    };
+    if (Q.get('unlink') !== '0') out.onUnlink = (from, to) => { window.calls.push(['unlink', from, to]); if (!Q.get('hold')) { links = links.filter((link) => !(link.from === from && link.to === to)); render(); } };
+    if (Q.get('hints')) out.hints = true;
+    if (Q.get('control')) out.focusControl = true;
+    if (Q.get('drag')) out.dragSelect = Q.get('drag');
+    if (Q.get('names')) out.islandLabels = true;
+    if (Q.get('pad') !== null) out.fitPadding = Number(Q.get('pad'));
+    else if (Object.keys(pad).length) out.fitPadding = { ...pad };
+    if (Q.get('full')) {
+      out.renderNode = window.React
+        ? (node) => React.createElement('div', { className: 'note' }, node.title)
+        : (node) => nurvusRespawn.spawn({ className: 'note', children: node.title });
+    }
+    return out;
+  };
+  let map = null;
+  function render() {
+    if (window.React) ReactDOM.render(React.createElement(ui.NodeMap, props()), app);
+    else if (map) map = map.update(props());
+    else { map = nurvusRespawn.NodeMap(props()); app.append(map); }
+  }
+  render();
+  window.setPad = (value) => { Object.keys(pad).forEach((side) => delete pad[side]); Object.assign(pad, value); render(); };
+
+  window.read = () => {
+    const root = document.querySelector('.node-map');
+    const stage = root.querySelector('.node-map-stage');
+    const box = stage.getBoundingClientRect();
+    const at = (id) => (stage.nodeMapSpot ? stage.nodeMapSpot(id) : null);
+    return {
+      settled: stage.getAttribute('data-settled') === 'true',
+      running: stage.getAttribute('data-running') === 'true',
+      drawn: stage.nodeMapDrawn || 0,
+      zoom: Number(stage.getAttribute('data-zoom')),
+      level: Number(stage.getAttribute('data-level')),
+      ring: stage.getAttribute('data-ring'),
+      over: stage.getAttribute('data-over'),
+      handle: stage.getAttribute('data-handle'),
+      handlesOn: stage.getAttribute('data-handles'),
+      linking: stage.getAttribute('data-linking'),
+      target: stage.getAttribute('data-link-target'),
+      dragging: stage.getAttribute('data-dragging'),
+      links: stage.nodeMapLinks ? stage.nodeMapLinks() : null,
+      spots: Object.fromEntries(nodes.map((node) => [node.id, at(node.id)])),
+      control: stage.nodeMapControl ? stage.nodeMapControl() : null,
+      drawnBox: stage.nodeMapDrawnBox ? stage.nodeMapDrawnBox() : null,
+      names: stage.nodeMapNames ? stage.nodeMapNames() : [],
+      stage: [box.left, box.top, box.width, box.height],
+      live: root.querySelector('.node-map-live').textContent,
+      keys: root.querySelector('.node-map-keys').textContent,
+      hints: [...root.querySelectorAll('.node-map-hints-item')].map((li) => li.textContent.trim()),
+      given: links.map((link) => `${link.from}-${link.to}`),
+      calls: window.calls.slice(),
+      cards: [...root.querySelectorAll('.node-map-card')].map((card) => card.dataset.node),
+      page: document.documentElement.scrollWidth,
+      window: window.innerWidth,
+    };
+  };
+  // The canvas's colour at a spot of the stage, as [r, g, b, a].
+  window.inkAt = (x, y) => {
+    const canvas = document.querySelector('.node-map-canvas');
+    const ratio = canvas.width / canvas.getBoundingClientRect().width;
+    return [...canvas.getContext('2d').getImageData(Math.round(x * ratio), Math.round(y * ratio), 1, 1).data];
+  };
+</script>
+</body>
+</html>

@@ -11,8 +11,8 @@ import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import { newFieldId } from '../fieldId';
 import { FLOATS, placeFloat, followFloat } from '../float';
-import { NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapPercent, nodeMapSliderAt, nodeMapSliderRange, nodeMapSliderScale, nodeMapWhere, nodeMapHints, nodeMapSaid, nodeMapControlsInset } from '../nodeMap';
-import type { NodeMapGlide, NodeMapHint, NodeMapSaidAt } from '../nodeMap';
+import { NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapPercent, nodeMapSliderAt, nodeMapSliderRange, nodeMapSliderScale, nodeMapWhere, nodeMapHints, nodeMapSaid, nodeMapControlsInset, nodeMapLinkSaid, nodeMapLinkKeys } from '../nodeMap';
+import type { NodeMapGlide, NodeMapHint, NodeMapSaidAt, NodeMapFitPadding, NodeMapLinkSaid } from '../nodeMap';
 import { sliderAt } from '../slider';
 import type { NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces } from '../nodeMap';
 import { nodeMapStage } from '../nodeMapStage';
@@ -22,7 +22,7 @@ import '../components/NodeMap/NodeMap.scss';
 
 export type { NodeMapNode, NodeMapLink, NodeMapPlaces, NodeMapPlace, NodeMapMotionName } from '../nodeMap';
 export type { NodeMapNodeStyle } from '../nodeMapStage';
-export type { NodeMapDotSizes, NodeMapBallDots, NodeMapUnravelTiming, NodeMapOpening, NodeMapRect, NodeMapHint } from '../nodeMap';
+export type { NodeMapDotSizes, NodeMapBallDots, NodeMapUnravelTiming, NodeMapOpening, NodeMapRect, NodeMapHint, NodeMapFitPadding, NodeMapLinkSaid } from '../nodeMap';
 
 export interface NodeMapProps extends ElementProps {
   /** The things on the map. */
@@ -53,8 +53,16 @@ export interface NodeMapProps extends ElementProps {
   maxZoom?: number;
   /** How wide the links are drawn, in px: 1 if you leave it out; 1.5 and 2 for a map where the links should carry as far as the nodes do (on a busy ground, or seen from further away). A dashed link keeps its dashes. */
   linkWidth?: number;
-  /** What Fit keeps between the outermost thing drawn and the map's edge, in px: the first view, Fit, an island's Fit and the 0 key. 16 if you leave it out; 32, 48 and 64 are the next steps of the spacing scale, for a map that should sit further in from its box. Never more than a quarter of the map's shorter side. */
-  fitPadding?: number;
+  /** What Fit keeps between the outermost thing drawn and the map's edge, in px: the first view, Fit, an island's Fit and the 0 key. 16 if you leave it out; 32, 48 and 64 are the next steps of the spacing scale, for a map that should sit further in from its box. Never more than a quarter of the map's shorter side. Or a number a side, `{ top: 72, bottom: 72 }`, for a map with your own controls laid over an edge (a row of buttons at its top, a bar at its foot): Fit keeps everything drawn, an island's name too, that far from that edge and 16 from a side you leave out; a side is never more than a quarter of the map along it. */
+  fitPadding?: NodeMapFitPadding;
+  /** Links made by hand. The node under the pointer, the one the keys are on and a lone selected one carry small round handles at the middle of their sides (a dot: left and right; a card: all four), 8 across with a 24 target. A drag from a handle draws a dashed line in the accent to the pointer, the node it would join is ringed, and letting go on that node calls `onLink`; on an empty spot, on the node it started from or on one already linked to it, or with Escape, nothing is called. The map does not move and no node moves while it is dragged. A drag is never the only way: a press on a handle, then a press on the other node; or from the keyboard, L on the node the keys are on, the arrow keys to the other node, Enter. Off if you leave it out. */
+  linkHandles?: boolean;
+  /** Called with the two ids when the person asks for a link, from the node it was drawn from to the one it ended on. The map does not change `links`: hand it the new ones. */
+  onLink?: (fromId: string, toId: string) => void;
+  /** Given, a link can be chosen and removed by hand: it answers the pointer within 8 of its line (12 under a finger) and is drawn wider under it; a press chooses it and shows a round button at its middle, and that button, Delete or Backspace calls this with the link's two ids as you gave them. From the keyboard, Shift L chooses the links of the node the keys are on, one after the other. The map does not change `links`: hand it the new ones. */
+  onUnlink?: (fromId: string, toId: string) => void;
+  /** What a screen reader hears as a link is made or removed by hand: it is given what happened (`what`: "from", "to", "linked", "same", "already", "cancelled", "picked", "unlinked", "none"), the two nodes' names, and for a link the keys chose which of its node's links it is (`at` of `count`). In English if you leave it out (`nodeMapLinkSaid`). */
+  linkLabel?: (said: NodeMapLinkSaid) => string;
   /** What a drag with a mouse does beside moving the map. Left out, nothing: a drag moves the map. "shift": a drag with Shift held draws a box, and the nodes in it are selected. "drag": a drag from an empty spot draws the box, and the map is moved with Space held, the middle button, a drag that starts on a node, or two fingers. A finger always moves the map. */
   dragSelect?: false | 'shift' | 'drag';
   /** Called with the ids of the nodes a box has selected, each time that changes, and with none when a press on an empty spot or Escape lets go of them. */
@@ -151,7 +159,7 @@ export interface NodeMapProps extends ElementProps {
   playLabel?: string;
   /** What the Loader says while a big map settles. "Arranging" if you leave it out. */
   settlingLabel?: string;
-  /** What the keys do, read with the map. */
+  /** What the keys do, read with the map. The map's own sentence if you leave it out, in English, with the keys for links on a map that has `linkHandles` or `onUnlink` (`nodeMapLinkKeys`). */
   keysLabel?: string;
   /** With wheelNeedsKey, what the map says the first time a plain wheel is turned over it. */
   wheelHintLabel?: string;
@@ -307,7 +315,11 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     } = now;
     const shown = shownNow();
     return {
-      nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, maxZoom, linkWidth, fitPadding, controlsInset, dragSelect, selected: now.selectedIds, hints: !!now.hints, hintsAlign: now.hintsAlign || NODE_MAP.hintsAlign, onTip: showTip, openOn, unravel, unravelKey, focus: shown.only ? shown.ids : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!now.renderNode, places, seed, wheelNeedsKey, paused,
+      nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, maxZoom, linkWidth, fitPadding, controlsInset, dragSelect, selected: now.selectedIds, hints: !!now.hints, hintsAlign: now.hintsAlign || NODE_MAP.hintsAlign, onTip: showTip, linkHandles: !!now.linkHandles,
+      // Links by hand: the app is told what was asked for, and the live line says what happened.
+      onLink: (from, to) => now.onLink?.(from, to),
+      onUnlink: now.onUnlink ? (from, to) => now.onUnlink?.(from, to) : undefined,
+      onLinkSay: (said) => { if (live) live.textContent = (now.linkLabel || nodeMapLinkSaid)(said); }, openOn, unravel, unravelKey, focus: shown.only ? shown.ids : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!now.renderNode, places, seed, wheelNeedsKey, paused,
       onFocus: (ids, why) => { if (now.focus === undefined) { ownFocus = ids; dress(); stage?.update(stageProps()); } now.onFocusChange?.(ids, why); },
       onZoom: (scale, limits, _fit, going) => { zoomAt = { scale, min: limits.min, max: limits.max, going }; syncZoom(); },
       held: open ? open.id : null,
@@ -356,7 +368,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
   }
   /** The words and what shows of the buttons, in place. */
   function dress(): void {
-    const { label = '', drift = NODE_MAP_MOTION.pointer.drift, fitLabel = 'Fit', pauseLabel = 'Pause', playLabel = 'Play', keysLabel = KEYS, showAllLabel = 'Show All' } = now;
+    const { label = '', drift = NODE_MAP_MOTION.pointer.drift, fitLabel = 'Fit', pauseLabel = 'Pause', playLabel = 'Play', keysLabel = keysNow(), showAllLabel = 'Show All' } = now;
     stageEl.setAttribute('aria-label', label);
     keys.textContent = keysLabel;
     // A Button's words change by update(), which puts a new button in the old one's place.
@@ -389,6 +401,10 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     shownSaid = state;
     pause.hidden = !(drift > 0) || !!(still && still.matches);
   }
+  /** The map's own sentence for its keys, with the keys for links on a map that has them. */
+  function keysNow(): string {
+    return [KEYS, nodeMapLinkKeys({ linkHandles: !!now.linkHandles, unlink: !!now.onUnlink })].filter(Boolean).join(' ');
+  }
   const onStill = () => { if (root) dress(); };
 
   return updatable((next: NodeMapProps) => {
@@ -396,14 +412,14 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     const {
       nodes = [], links, label = '', nodeStyle, drift, pointer, places, onPlacesChange, onOpen, panel, empty, height, wheelNeedsKey, seed,
       clusters, clusterOpen, clusterMark, clusterSteps, fitMax, maxZoom, linkWidth, fitPadding, controlsInset, dragSelect, onSelection, selectedLabel, selectedIds, nodeTip, hints = false, onHintsDismiss, hintsLabel = 'Keys', hintsDismissLabel = 'Hide Key Hints', hintsAlign = NODE_MAP.hintsAlign, controlsAlign = NODE_MAP.controlsAlign, trail, openOn, clusterLabel, unravel, unravelKey, focus, onFocusChange, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, showAllLabel = 'Show All', focusLabel, keysOnLabel, zoomSlider: withSlider = true, zoomLabel = 'Zoom', surface = 'none', sizeByLinks, renderNode,
-      fitLabel = 'Fit', zoomInLabel = 'Zoom In', zoomOutLabel = 'Zoom Out', pauseLabel = 'Pause', playLabel, settlingLabel = 'Arranging', keysLabel = KEYS,
+      fitLabel = 'Fit', zoomInLabel = 'Zoom In', zoomOutLabel = 'Zoom Out', pauseLabel = 'Pause', playLabel, settlingLabel = 'Arranging', keysLabel = keysNow(), linkHandles = false, onLink, onUnlink, linkLabel,
       wheelHintLabel = 'Hold Alt and scroll to zoom',
       className, style, ...rest
     } = next;
-    // The trail is changed in place (dress), so it is not part of what the shell is made from.
-    void trail;
+    // The trail is changed in place (dress), so it is not part of what the shell is made from; the stage is told of links by hand.
+    void trail; void onLink; void linkLabel;
     const has = nodes.length > 0;
-    const hintItems: NodeMapHint[] | null = hints ? (hints === true ? nodeMapHints({ dragSelect, wheelNeedsKey }) : hints) : null;
+    const hintItems: NodeMapHint[] | null = hints ? (hints === true ? nodeMapHints({ dragSelect, wheelNeedsKey, linkHandles, unlink: !!onUnlink }) : hints) : null;
     // A selection the app keeps: said when it changes (its own Select All too). Not the first time.
     const pickedCount = selectedIds ? selectedIds.length : -1;
     const sayPicked = pickedCount >= 0 && pickedSaid !== null && pickedSaid !== pickedCount;

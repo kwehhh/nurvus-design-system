@@ -36,6 +36,19 @@ The measurements go in the report beside each test (`longest: frame … ms, time
 
 ## What is covered
 
+- `stress/node-map-links.spec.mjs` (page `node-map-links.html`: the Respawn NodeMap, with `?react` the React one; six
+  notes at places the page gives, and the page as the app that keeps the links): links by hand. Left out, nothing
+  changes. A dot under the pointer has two handles and a small card four, each 8 across in the accent (12 under the
+  pointer), 12 out from the node's edge, read from the canvas; an app's full card has four, 12 out from its box. A
+  drag from a handle draws a line to the pointer, marks the node it is over, and calls `onLink` once, while the
+  zoom, every node's place and the handles stay where they were; let go on an empty spot, on the node it started
+  from, on one already linked, or after Escape, nothing is called. With the keys: L, the arrows, Enter, and what is
+  read out at each step; Shift L through a node's links, Delete and Backspace. A link answers within 8 of its line
+  and not at 10, is drawn 2 wider under the pointer, and its button is at its middle. An app that answers neither
+  call keeps its links. A finger (pointer events of a finger, sent to the stage): the node last pressed carries the
+  handles and a drag from 10 off a handle's middle links. `fitPadding` with a number a side: the gap at each side of
+  what is drawn after Fit (an island's name included) for `{ top: 72, bottom: 72 }`, `{ top: 72 }`,
+  `{ left: 48, right: 32 }` and 32, changed while the map is up, and after the Fit button.
 - `stress/calendar-months.spec.mjs` (page `calendar-months.html`: the Respawn Calendar, with `?react` the React one):
   a Calendar with `months`. Three months each under its own name, one name ("January – March 2027") and one pair of
   buttons for all, every day drawn once and one tab stop; the arrows, Home and End cross from one month on show into

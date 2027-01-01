@@ -708,8 +708,148 @@ document.getElementById('app').append(Layout({
 }));
 ```
 
+### Links Made by Hand
+Where the links are the person's own to make (notes that point at one another, steps that follow one another), `linkHandles` lets them draw one. The node under the pointer, the node the keys are on, and a node selected by itself carry small round handles at the middle of their sides: a dot has one left and one right, since its title is under it, and a card has four. A drag from a handle draws a dashed line in the accent to the pointer; the node it would join gets the accent ring, and letting go there calls `onLink(fromId, toId)`. Let go on an empty spot, on the node it started from or on one it is already linked to, or press Escape, and nothing is called. The map does not move and no node moves while the line is drawn, so the handle stays under the pointer where it was pressed. A drag is not needed either: a press on a handle begins the link, the line follows the pointer, and a press on the other node ends it there.
+
+`onUnlink` makes a link something to choose. It answers the pointer within 8 of its line and is drawn wider under it; a press chooses it, in the accent, with a round button at its middle, and that button, Delete or Backspace calls `onUnlink(fromId, toId)` with the two ids as you gave them. A press anywhere else, or Escape, lets go of it.
+
+The map never changes `links` itself. It says what was asked for, and the app answers by handing in new links: so the app can refuse, ask first, or save before it shows. A drag is never the only way. With a pointer, a press on a handle and a press on the other node do the same. With the keys on a node, **L** starts a link from it, the arrow keys go to the other node, Enter links the two and Escape cancels; **Shift L** chooses that node's links one after the other, and Delete removes the chosen one. Each step is read out through the live line (`linkLabel` gives your own words), and the keys are in the hint row and in the map's own description of its keys only on a map that has them.
+```jsx
+import { NodeMap } from '@nurvus/ui';
+
+const NODES = [
+  { id: 'kitchen', title: 'Kitchen plan', color: '#FFD02D' },
+  { id: 'cabinets', title: 'Cabinets' },
+  { id: 'tiles', title: 'Tiles', color: '#008CFF' },
+  { id: 'groceries', title: 'Groceries', color: '#00BF6E' },
+  { id: 'recipes', title: 'Recipes', color: '#FF3C78' },
+  { id: 'budget', title: 'Budget', color: '#8A4DFF' },
+];
+const LINKS = [{ from: 'kitchen', to: 'cabinets' }, { from: 'cabinets', to: 'tiles' }, { from: 'groceries', to: 'recipes' }];
+
+function Example() {
+  const [links, setLinks] = React.useState(LINKS);
+  return (
+    <NodeMap
+      label="Map of 6 notes and their links. Drag from a note's handle to another note to link them. The list under it shows the same notes."
+      height={ 420 }
+      wheelNeedsKey
+      nodeStyle="card"
+      nodes={ NODES }
+      links={ links }
+      linkHandles
+      onLink={ (fromId, toId) => setLinks((was) => [...was, { from: fromId, to: toId }]) }
+      onUnlink={ (fromId, toId) => setLinks((was) => was.filter((link) => !(link.from === fromId && link.to === toId))) }
+      hints
+    />
+  );
+}
+
+<Example />
+```
+
+```js respawn
+import { NodeMap } from '@nurvus/ui/respawn';
+
+const NODES = [
+  { id: 'kitchen', title: 'Kitchen plan', color: '#FFD02D' },
+  { id: 'cabinets', title: 'Cabinets' },
+  { id: 'tiles', title: 'Tiles', color: '#008CFF' },
+  { id: 'groceries', title: 'Groceries', color: '#00BF6E' },
+  { id: 'recipes', title: 'Recipes', color: '#FF3C78' },
+  { id: 'budget', title: 'Budget', color: '#8A4DFF' },
+];
+const LINKS = [{ from: 'kitchen', to: 'cabinets' }, { from: 'cabinets', to: 'tiles' }, { from: 'groceries', to: 'recipes' }];
+
+// The app keeps the links: update() hands the new ones to the map, which is not built again.
+let links = LINKS;
+let map = NodeMap({
+  label: "Map of 6 notes and their links. Drag from a note's handle to another note to link them. The list under it shows the same notes.",
+  height: 420,
+  wheelNeedsKey: true,
+  nodeStyle: 'card',
+  nodes: NODES,
+  links,
+  linkHandles: true,
+  onLink: (fromId, toId) => { links = [...links, { from: fromId, to: toId }]; map = map.update({ links }); },
+  onUnlink: (fromId, toId) => { links = links.filter((link) => !(link.from === fromId && link.to === toId)); map = map.update({ links }); },
+  hints: true,
+});
+
+document.getElementById('app').append(map);
+```
+
+### Fit Clear of Your Own Controls
+An app that lays its own controls over an edge of the map (a row of buttons along its top, a bar along its foot) gives `fitPadding` a number a side, so Fit keeps the drawing clear of that edge without padding the others: `{ top: 72, bottom: 72 }` keeps 72 above and below and 16 at the sides. Everything drawn counts, an island's name too, and the first view, Fit, an island's Fit and the 0 key all keep it. A side you leave out keeps 16, and a side is never more than a quarter of the map along it.
+```jsx
+import { Button, Layout, NodeMap } from '@nurvus/ui';
+
+const NODES = [
+  { id: 'kitchen', title: 'Kitchen plan', color: '#FFD02D' },
+  { id: 'cabinets', title: 'Cabinets' },
+  { id: 'tiles', title: 'Tiles', color: '#008CFF' },
+  { id: 'groceries', title: 'Groceries', color: '#00BF6E' },
+  { id: 'recipes', title: 'Recipes', color: '#FF3C78' },
+  { id: 'budget', title: 'Budget', color: '#8A4DFF' },
+];
+const LINKS = [{ from: 'kitchen', to: 'cabinets' }, { from: 'cabinets', to: 'tiles' }, { from: 'groceries', to: 'recipes' }];
+
+<div style={ { position: 'relative' } }>
+  <NodeMap
+    label="Map of 6 notes in two groups. The list under it shows the same notes."
+    height={ 420 }
+    wheelNeedsKey
+    surface="ground"
+    islandLabels
+    nodes={ NODES }
+    links={ LINKS }
+    fitPadding={ { top: 72 } }
+  />
+  <Layout display="flex" itemSpacing={ 8 } style={ { position: 'absolute', top: 16, left: 16 } }>
+    <Button size="small">New Note</Button>
+    <Button size="small" type="ghost">Import</Button>
+  </Layout>
+</div>
+```
+
+```js respawn
+import { Button, Layout, NodeMap, spawn } from '@nurvus/ui/respawn';
+
+const NODES = [
+  { id: 'kitchen', title: 'Kitchen plan', color: '#FFD02D' },
+  { id: 'cabinets', title: 'Cabinets' },
+  { id: 'tiles', title: 'Tiles', color: '#008CFF' },
+  { id: 'groceries', title: 'Groceries', color: '#00BF6E' },
+  { id: 'recipes', title: 'Recipes', color: '#FF3C78' },
+  { id: 'budget', title: 'Budget', color: '#8A4DFF' },
+];
+const LINKS = [{ from: 'kitchen', to: 'cabinets' }, { from: 'cabinets', to: 'tiles' }, { from: 'groceries', to: 'recipes' }];
+
+document.getElementById('app').append(spawn({
+  style: { position: 'relative' },
+  children: [
+    NodeMap({
+      label: 'Map of 6 notes in two groups. The list under it shows the same notes.',
+      height: 420,
+      wheelNeedsKey: true,
+      surface: 'ground',
+      islandLabels: true,
+      nodes: NODES,
+      links: LINKS,
+      fitPadding: { top: 72 },
+    }),
+    Layout({
+      display: 'flex',
+      itemSpacing: 8,
+      style: { position: 'absolute', top: '16px', left: '16px' },
+      children: [Button({ size: 'small', children: 'New Note' }), Button({ size: 'small', type: 'ghost', children: 'Import' })],
+    }),
+  ],
+}));
+```
+
 ### Moving, Zooming and Fit
-Drag the map to move it, with a mouse or a finger. The wheel or a trackpad pinch zooms about the pointer, and two fingers zoom about their middle, from 10% to 400%. `maxZoom` moves the closest zoom, as far as 8 (800%), for a map whose full cards need more room between them than 400% gives; the slider, +, the wheel and a pinch all stop there. The wheel's zoom follows over 70 ms, so a mouse wheel's notches are one smooth move and not steps. Two presses on an empty spot, one soon after the other, zoom in twice as close about that spot. The − and + buttons and keys go 1.5 times further or closer, eased. Fit shows every node again, with exactly 16 between the outermost thing drawn (a dot's edge, a title, a small card, an island's name) and the map's edge on the side that binds, and in the middle on the other; it also keeps 16 clear of the bar in the corner, by leaving the bar's height out of its room when anything would come that near. `fitPadding` gives another distance from the edge, for a map that should sit further in from its box: 32, 48 and 64 are the next steps of the spacing scale. The first view, Fit, an island's Fit and the 0 key all keep it; it is never more than a quarter of the map's shorter side, so a small map keeps room to draw in. Between − and + the bar has a slider, along tenths of a doubling as [ImageViewer](#/Components/ImageViewer)'s in steps of a quarter of one, and the zoom as a percent. The zoom follows the slider's thumb as it follows the wheel, over the same 70 ms, so a drag is one smooth move: each place of the thumb only moves where the zoom is going and no ease begins again, and the thumb stays under the pointer while the map catches up; `zoomSlider={ false }` takes both away, and a map under 480 wide draws neither, so the bar stays in its corner. The percent is as wide as its widest value whatever it says, so the bar is one width at every zoom and its buttons hold still under the pointer. `controlsAlign="center"` puts the bar in the middle of the map's foot, for a map that is the whole page, where the corner is far from the eye. A map of a few nodes goes in as far as 200%, so three nodes are small cards that fill the map and not specks in its middle; it stops there, short of the full cards, where a press chooses a card. `fitMax={ 1 }` keeps Fit at 100% at the most. That limit is the whole map's: inside a group Fit goes as close as the room allows, up to `maxZoom`. A map that has not been moved keeps itself fitted as its box changes size.
+Drag the map to move it, with a mouse or a finger. The wheel or a trackpad pinch zooms about the pointer, and two fingers zoom about their middle, from 10% to 400%. `maxZoom` moves the closest zoom, as far as 8 (800%), for a map whose full cards need more room between them than 400% gives; the slider, +, the wheel and a pinch all stop there. The wheel's zoom follows over 70 ms, so a mouse wheel's notches are one smooth move and not steps. Two presses on an empty spot, one soon after the other, zoom in twice as close about that spot. The − and + buttons and keys go 1.5 times further or closer, eased. Fit shows every node again, with exactly 16 between the outermost thing drawn (a dot's edge, a title, a small card, an island's name) and the map's edge on the side that binds, and in the middle on the other; it also keeps 16 clear of the bar in the corner, by leaving the bar's height out of its room when anything would come that near. `fitPadding` gives another distance from the edge, for a map that should sit further in from its box: 32, 48 and 64 are the next steps of the spacing scale. The first view, Fit, an island's Fit and the 0 key all keep it; it is never more than a quarter of the map's shorter side, so a small map keeps room to draw in. Given as a number a side (`{ top: 72, bottom: 72 }`) it keeps that much at those sides and 16 at the others, for a map with the app's own controls over an edge. Between − and + the bar has a slider, along tenths of a doubling as [ImageViewer](#/Components/ImageViewer)'s in steps of a quarter of one, and the zoom as a percent. The zoom follows the slider's thumb as it follows the wheel, over the same 70 ms, so a drag is one smooth move: each place of the thumb only moves where the zoom is going and no ease begins again, and the thumb stays under the pointer while the map catches up; `zoomSlider={ false }` takes both away, and a map under 480 wide draws neither, so the bar stays in its corner. The percent is as wide as its widest value whatever it says, so the bar is one width at every zoom and its buttons hold still under the pointer. `controlsAlign="center"` puts the bar in the middle of the map's foot, for a map that is the whole page, where the corner is far from the eye. A map of a few nodes goes in as far as 200%, so three nodes are small cards that fill the map and not specks in its middle; it stops there, short of the full cards, where a press chooses a card. `fitMax={ 1 }` keeps Fit at 100% at the most. That limit is the whole map's: inside a group Fit goes as close as the room allows, up to `maxZoom`. A map that has not been moved keeps itself fitted as its box changes size.
 
 A drag that begins on the map is the map's. The map takes hold of the pointer, so the drag goes on outside its edge, and it selects no text. It does not swallow the press: the page still hears it, so a menu that closes on a press outside it still closes. An app with a drag of its own on the page, a box that selects cards, must leave alone a press that begins inside `[data-owns-drag]`, which the map carries: `if (event.target.closest('[data-owns-drag]')) return`.
 
@@ -736,6 +876,7 @@ The numbers are in `metrics.json` (`@nurvus/ui/metrics/node-map.json`), the one 
 - **A title is 12 on a 16 line** at 600, **4** under its dot, cut at **160** wide. The page's colour is drawn round its letters, so a link behind a title does not run through it.
 - **A card is 24 tall**: the title's line with **4** above and below and **8** at its sides inside a hairline, corners **6**. Its fill is the theme's surface with the node's colour mixed in at **20%**, so the title keeps 4.5 to 1 on any colour in every theme.
 - **A link is 1 wide** (or `linkWidth`: **1.5**, **2**), in the theme's strong border colour (3 to 1 on the page); a dashed one is **4** drawn and **4** not, at any width.
+- **A link handle** (`linkHandles`) is a round **8** across in the accent, **12** under the pointer, its middle **12** out from the node's edge (a small card's, a full card's; for a dot, the edge of its 24 wash), so it is clear of the keyboard's ring and covers no title; a press counts within **12** of its middle, a 24 target. A link being drawn is dashed **4** and **4** in the accent. With `onUnlink` a link answers within **8** of its line (**12** under a finger) and is drawn **2** wider under the pointer and when chosen; the button at its middle is a round **24** with a cross of **8**.
 - **The keyboard's ring** is 2 wide and 2 out, in the accent, round the node the keys are on; round a full card that is also selected it is **0** out, on the card's own edge. The map itself has none.
 - **The map is 480 tall** if the app gives no `height`, never under **240**; with `surface="ground"` its corners are **12**, a Panel's.
 - **The bar** is **8** from the map's bottom corner (or `controlsInset`: **16**, **24**; the key hints, the Loader and the wheel's hint move with it): small ghost Buttons **4** apart and **4** in from its hairline, corners **14** (a small Button's 10 and the 4), the slider **128** wide, the chevron between the steps of where the map is **16**. Under **480** of map there is no slider and no percent.
@@ -743,7 +884,7 @@ The numbers are in `metrics.json` (`@nurvus/ui/metrics/node-map.json`), the one 
 - **The Panel** is **240** wide at the most and **8** from its node.
 - **A full card** is **240** wide and **320** tall at the most, with no frame from the map; **12** at once at the most, each **8** clear of the others.
 - **A body** is **16** across for two nodes and grows with the root of its count to **28**; its number is **11**. Its grid is **24** wide at 100%, so 17 to 34 on the screen at any zoom. Pressed, it opens until its two nearest nodes are **16** apart, with **48** between its nodes and the map's edge, and they are marked for **1,600** ms (a pulse ring grows **12** over **600** ms).
-- **Fit** keeps **16** (or `fitPadding`: **32**, **48**, **64**) and goes as close as **200%** with every node shown, and inside a group as close as the room allows, up to the closest zoom (**400%**, or `maxZoom`, **800%** at the most); a node that `openOn` brings to the middle travels for **280** ms (**420** soft, **520** as a spring, **240** to **600** by distance).
+- **Fit** keeps **16** (or `fitPadding`: **32**, **48**, **64**, or a number a side) and goes as close as **200%** with every node shown, and inside a group as close as the room allows, up to the closest zoom (**400%**, or `maxZoom`, **800%** at the most); a node that `openOn` brings to the middle travels for **280** ms (**420** soft, **520** as a spring, **240** to **600** by distance).
 - **The levels** begin at **50%**, **150%** and **300%** and are left **8%** under. A node grows from one look to the next over **240** ms; a title under a dot fades over **160** ms.
 - **The key hints** are **8** from the map's top corner at the end of the line, in the bar's look: each a key cap and a word **4** apart, the hints **12** apart. Fit keeps **16** clear of the row. Under **480** of map, and on a touch screen, there is none.
 - **A node's tooltip** waits **300** ms, a Tooltip's own wait, and sits over the middle of its node.
@@ -754,7 +895,7 @@ The numbers are in `metrics.json` (`@nurvus/ui/metrics/node-map.json`), the one 
 ### Keys and Screen Readers
 The map is a picture (`role="img"`) named by `label`, and the canvas inside it is hidden from screen readers. A drawing of dots has no order to read in and may hold thousands, so a tree, a grid or a list of 2,000 hidden buttons would give a screen reader something slower and worse than the list the app already has. A picture with a sentence that says what it shows and where the list is, is the honest name for it.
 
-The keys are for a keyboard user who sees the map. It is one Tab stop, and Tab puts the keyboard on a node at once: the node it was last on, else the current node, else the one nearest the middle of what shows. That node has the ring, and the arrow keys move the ring to the nearest node that way; the map moves to keep it in view. The map itself has no ring, in any state: a ring round the whole map says only that the focus is somewhere in it, and the ring on the node says where, which is what a focus indicator is for. A press with a pointer draws no ring anywhere; the next key the map answers brings it back. Enter or Space opens the node (with `dragSelect="drag"` Space is the key held to move the map, and Enter alone opens), + and − zoom about it, 0 fits, F shows only the node the ring is on with what it links to and Shift F its whole island, and Escape closes the Panel, sends a tooltip away, lets go of what is selected, then steps back out a level at a time (from the full cards to the small ones, to 100%, to Fit) and at Fit is the page's; inside an island it first goes back to the island's Fit and then a step out. A body of several nodes is one stop: Enter opens it where it is and puts the ring on its lead node, which is read out, and Escape goes back to where it was opened from. Each node the ring lands on is read out through a live line: its `label`, or its title (for a body what `clusterLabel` gives, "12 notes"), and, while every island is shown, the island it is in ("Cabinets, in Kitchen plan + 8"). When the keyboard has just come to the map the line also says what Enter does there, once and not at every arrow: "Enter opens it", "Enter shows only its group" with `enter="island"`, "Enter shows only its group and opens it" with `enter="open"`, "Enter shows them apart" on a body. `keysOnLabel` gives your own words for all of it, in your language and with your own nouns ("Cabinets, in Kitchen plan, 9 notes"). What is selected is read out the same way (`selectedLabel`, "3 selected"), whether a box, a Shift press or the app's own Select All changed it; the box and the Shift press have no keys, so they are never the only way to select. A node's tooltip is for the eye: it is hidden from screen readers, because the live line has already read the node's whole title, and what `nodeTip` adds belongs in the node's `label` too when it matters. The row of key hints is a list named `hintsLabel` ("Keys") that says in sight what `keysLabel` says to a screen reader; its close button is named `hintsDismissLabel`. When what is shown changes the live line says so (`focusLabel`: "Showing 5 of 19", "Showing all 19"). What the keys do is the map's description (`keysLabel`). The bar comes next in the Tab order: Show All and the island's name while only some nodes are shown, Pause, −, the slider (a real range input named `zoomLabel`, its value read as a percent; the arrow keys move it a tenth of a doubling), +, and Fit, each with a name. An island's name and the Focus control are drawn on the canvas for a pointer; F and Shift F are their keys, so neither is the only way.
+The keys are for a keyboard user who sees the map. It is one Tab stop, and Tab puts the keyboard on a node at once: the node it was last on, else the current node, else the one nearest the middle of what shows. That node has the ring, and the arrow keys move the ring to the nearest node that way; the map moves to keep it in view. The map itself has no ring, in any state: a ring round the whole map says only that the focus is somewhere in it, and the ring on the node says where, which is what a focus indicator is for. A press with a pointer draws no ring anywhere; the next key the map answers brings it back. Enter or Space opens the node (with `dragSelect="drag"` Space is the key held to move the map, and Enter alone opens), + and − zoom about it, 0 fits, F shows only the node the ring is on with what it links to and Shift F its whole island, and Escape closes the Panel, sends a tooltip away, lets go of what is selected, then steps back out a level at a time (from the full cards to the small ones, to 100%, to Fit) and at Fit is the page's; inside an island it first goes back to the island's Fit and then a step out. On a map with `linkHandles`, L starts a link from the node the ring is on, the arrow keys choose the other node (each is read out: "Link Cabinets to Tiles", or why it can't be), Enter links them and Escape cancels; with `onUnlink`, Shift L chooses that node's links one after the other ("Link from Cabinets to Tiles, 1 of 2") and Delete or Backspace asks for the chosen one to be removed. Escape lets go of a link being drawn, then of a chosen link, before anything else. A body of several nodes is one stop: Enter opens it where it is and puts the ring on its lead node, which is read out, and Escape goes back to where it was opened from. Each node the ring lands on is read out through a live line: its `label`, or its title (for a body what `clusterLabel` gives, "12 notes"), and, while every island is shown, the island it is in ("Cabinets, in Kitchen plan + 8"). When the keyboard has just come to the map the line also says what Enter does there, once and not at every arrow: "Enter opens it", "Enter shows only its group" with `enter="island"`, "Enter shows only its group and opens it" with `enter="open"`, "Enter shows them apart" on a body. `keysOnLabel` gives your own words for all of it, in your language and with your own nouns ("Cabinets, in Kitchen plan, 9 notes"). What is selected is read out the same way (`selectedLabel`, "3 selected"), whether a box, a Shift press or the app's own Select All changed it; the box and the Shift press have no keys, so they are never the only way to select. A node's tooltip is for the eye: it is hidden from screen readers, because the live line has already read the node's whole title, and what `nodeTip` adds belongs in the node's `label` too when it matters. The row of key hints is a list named `hintsLabel` ("Keys") that says in sight what `keysLabel` says to a screen reader; its close button is named `hintsDismissLabel`. When what is shown changes the live line says so (`focusLabel`: "Showing 5 of 19", "Showing all 19"). What the keys do is the map's description (`keysLabel`). The bar comes next in the Tab order: Show All and the island's name while only some nodes are shown, Pause, −, the slider (a real range input named `zoomLabel`, its value read as a percent; the arrow keys move it a tenth of a doubling), +, and Fit, each with a name. An island's name and the Focus control are drawn on the canvas for a pointer; F and Shift F are their keys, so neither is the only way.
 
 A Panel opened with Enter takes the focus to its first control and is a dialog named by the node; Escape closes it and hands the focus back to the map, on the same node.
 
@@ -772,6 +913,7 @@ A drift is motion that starts by itself and goes on, so a map with one has a Pau
 - **Give a full card its own way to open the thing.** Close up, a press on a card chooses it; its own button opens it.
 - **Do not put the only way to open a thing on the map.** A node is a small target and may have no title drawn.
 - **Do not end a title with dots.** The map cuts a long title itself.
+- **Answer `onLink` and `onUnlink` yourself.** The map asks and changes nothing, so a link shows only when the app hands it in; give the list the same two actions, since a handle is a small target.
 
 ### On a Phone
-`@nurvus/native` has the map's rules and numbers, copied by machine as every part's are: the layout, the swell, the pointer's push, Fit, the zoom, the levels, the bodies, the ball, which node a press means, which titles are drawn, how a node grows from one look to the next (`nodeMapCardIn`, `nodeMapGrow`), the list of key hints (`nodeMapHints`), and `metrics.json`. Its props carry `selectedIds`, `nodeTip` and `hints` as the web's do; a phone has no pointer to rest and no keys, so it shows no tooltip and no hints, and selects through the app's own select mode. It has no `NodeMap` to draw them yet. A phone has no 2D canvas of its own, and drawing 2,000 moving dots with `react-native-svg`, the one drawing library the package asks for, is too slow to ship as the same part; the drawing needs Skia, which the package does not ask an app to install today. Until that is decided, a phone app shows the list, or draws the map itself from the same rules (`nodeMapLayout`, `nodeMapFit`, `nodeMapLevel`, `nodeMapClusters` and the rest are exported).
+`@nurvus/native` has the map's rules and numbers, copied by machine as every part's are: the layout, the swell, the pointer's push, Fit, the zoom, the levels, the bodies, the ball, which node a press means, which titles are drawn, how a node grows from one look to the next (`nodeMapCardIn`, `nodeMapGrow`), the list of key hints (`nodeMapHints`), and `metrics.json`. Its props carry `selectedIds`, `nodeTip`, `hints`, `linkHandles`, `onLink`, `onUnlink` and a `fitPadding` a side as the web's do, with the rules for them (`nodeMapHandles`, `nodeMapHandleAt`, `nodeMapCanLink`, `nodeMapLinkFar`, `nodeMapFitPads`); a phone has no pointer to rest and no keys, so it shows no tooltip and no hints, and selects through the app's own select mode. It has no `NodeMap` to draw them yet. A phone has no 2D canvas of its own, and drawing 2,000 moving dots with `react-native-svg`, the one drawing library the package asks for, is too slow to ship as the same part; the drawing needs Skia, which the package does not ask an app to install today. Until that is decided, a phone app shows the list, or draws the map itself from the same rules (`nodeMapLayout`, `nodeMapFit`, `nodeMapLevel`, `nodeMapClusters` and the rest are exported).

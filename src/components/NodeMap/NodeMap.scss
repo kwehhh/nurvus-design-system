@@ -48,6 +48,8 @@
 
     &[data-over="true"] { cursor: pointer; }
     &[data-dragging="true"] { cursor: grabbing; }
+    // A link handle, and a link being drawn from one: the cursor says a line is drawn, not the map moved.
+    &[data-handle="true"], &[data-linking="pointer"] { cursor: crosshair; }
 
     // The stage has no ring of its own, in any state. The keyboard's focus is shown where it is: on the node the keys
     // are on, drawn in the canvas (the focus lands on a node the moment the keyboard comes to the map), or round the
