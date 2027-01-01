@@ -6,6 +6,8 @@ import Icon from './Icon';
 import type { IconName } from '../icons';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
+import { watchHold } from '../components/Button/holdDom';
+import { HOLD_TIME } from '../hold';
 import '../components/Menu/Menu.scss';
 
 export type { MenuKind, MenuSize };
@@ -19,6 +21,15 @@ export interface MenuItem {
   onSelect?: (event: MouseEvent) => void;
   /** Shows the item but stops it working (actions only). */
   disabled?: boolean;
+  /**
+   * A second action for the same row, when it is held `holdTime` (1 s): the ring a Button draws fills inside the row
+   * from 0.3 s, and letting go does not also follow the link or call onSelect. A shortcut, never the only way: the
+   * keyboard gets no hold. Rows that are a link or a button; not a nested group's title, a tree's rows or a disabled
+   * row. As the React Menu.
+   */
+  onHold?: () => void;
+  /** With onHold: how long to hold, in ms; 1000 (Button's metrics.json hold.time) unless set. */
+  holdTime?: number;
   /** Actions: makes the item a choice, on or off (a radio item); a check marks the one on, at the row's end. */
   checked?: boolean;
   /** A short word or number at the row's end, muted: how many there are ("7"), a shortcut. Navigation and actions. */
@@ -130,6 +141,16 @@ function rowIcon(icon: MenuItem['icon']): Child {
     : spawn({ tag: 'span', className: 'menu-item-icon', 'data-own': '', 'aria-hidden': 'true', children: icon });
 }
 
+// An item's hold on its row (onHold: holdDom.ts, as a Button's), as React's: a disabled row is not held, a link keeps
+// the browser's own menu for a mouse and is not dragged while it can be held.
+function held<T extends HTMLElement>(row: T, item: MenuItem): T {
+  if (!item.onHold || item.disabled) return row;
+  const link = row.tagName === 'A';
+  if (link) row.setAttribute('draggable', 'false');
+  watchHold(row, item.onHold, item.holdTime ?? HOLD_TIME, { keepMenu: link });
+  return row;
+}
+
 /**
  * One component for lists of things to go to, do or pick, the same markup as
  * the React Menu. The items decide what it is, and screen readers hear it so:
@@ -210,7 +231,7 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
       tag: 'li',
       'data-divider': item.divider || undefined,
       children: isGroup(item) ? renderGroup(groupId(item, sid), item.label, item.href, item.items as MenuItem[]) : item.href !== undefined
-        ? spawn({
+        ? held(spawn({
           tag: 'a',
           className: 'menu-item',
           href: item.href,
@@ -220,8 +241,8 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
           'aria-current': current === item.href ? 'page' : undefined,
           events: navigate(item.href),
           children: words(item),
-        })
-        : spawn({
+        }), { ...item, disabled: false })
+        : held(spawn({
           tag: 'button',
           type: 'button',
           className: 'menu-item',
@@ -230,7 +251,7 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
           disabled: item.disabled,
           events: { click: (event: MouseEvent) => { if (item.onSelect) item.onSelect(event); } },
           children: words(item),
-        }),
+        }), item),
     });
     // As React's: an icon before the words, a count (meta) after them, at the row's end.
     const words = (item: MenuItem): Child => (item.icon || item.meta !== undefined
@@ -336,7 +357,7 @@ function MenuActions(props: MenuListProps): NurvusElement<HTMLElement, MenuListP
                     tag: 'li',
                     role: 'none',
                     'data-divider': item.divider || undefined,
-                    children: spawn({
+                    children: held(spawn({
                       tag: 'button',
                       type: 'button',
                       role: item.checked === undefined ? 'menuitem' : 'menuitemradio',
@@ -353,7 +374,7 @@ function MenuActions(props: MenuListProps): NurvusElement<HTMLElement, MenuListP
                         item.meta !== undefined ? spawn({ tag: 'span', className: 'menu-item-meta', children: item.meta }) : null,
                         item.checked !== undefined ? spawn({ tag: 'span', className: 'menu-item-check', 'aria-hidden': 'true', children: item.checked ? Icon({ name: 'check', size: '1em' }) : null }) : null,
                       ],
-                    }),
+                    }), item),
                   });
                 }),
               }),

@@ -1,0 +1,28 @@
+@import "../../styles/hold.scss";
+
+// Press and hold, for whatever is held: the stylesheet useHold.ts and holdDom.ts load, so a Button, a Menu's row and
+// an app's own element all find the sweep here.
+
+// An app's own element (useHold, watchHold): the ring as a Button's, 2px in the accent and 1px out. Its corners are
+// the element's + 3, so say the element's in --nurvus-hold-radius (0 unless set). Nothing here outweighs the app's own
+// styles (:where): an element that places itself keeps its position. A Button and a Menu's row draw their own.
+:where([data-hold]:not(.button, .menu-item)) {
+  position: relative;
+  @include hold-still;
+}
+
+:where([data-holding]:not(.button, .menu-item))::before {
+  @include hold-ring;
+  border-radius: calc(var(--nurvus-hold-radius, 0px) + 0.1875rem);
+}
+
+// The ring's sweep (a percentage, so the conic gradient can animate it).
+@property --nurvus-hold-p {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes nurvus-button-hold {
+  to { --nurvus-hold-p: 100%; }
+}

@@ -43,6 +43,14 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   action's words and colour follow the ticks (red when it only removes, Save Changes when it does both) and Enter applies once; a row's Tag is in its
   description before the hint, not in its name, and stays on the first line of a name that wraps; rows 4 apart, the
   search 12 above, a finger's 44; 126 notes draw 50 rows and say so.
+- `stress/menu-hold.spec.mjs` (page `menu-hold.html`: the Respawn parts, with `?react` the React ones, with
+  `?react18` on React 18): press and hold on a Menu's row (an item's `onHold` and `holdTime`) and on an app's own
+  element (`useHold`, `watchHold`). A press follows the link or calls `onSelect` as ever; held, `onHold` runs and the
+  press that ends it does neither; no ring before 0.3 s, then a Button's ring, inside a row with the row's corners
+  and 3 out round an app's element with its corner + 3, a Button's as it was; moving 10px lets go; a row's own
+  `holdTime`; a disabled row is not held; Enter and Space are the press; with less motion asked for the ring is whole
+  at once; a mouse's right click keeps the browser's own menu on a link row only; `watchHold`'s return takes the
+  hold off again.
 - `stress/divider-fold.spec.mjs` (page `divider-fold.html`: the Respawn Divider, with `?react` the React one, with
   `?react18` on React 18): a Divider with `collapsible`. The section's height is read in every frame: it runs to
   nothing and back in about 0.3 s with more than three heights between and no step over half of it; folded it is

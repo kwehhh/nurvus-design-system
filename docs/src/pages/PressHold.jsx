@@ -20,6 +20,7 @@ const MEASURES = [
   ['Ring starts', `after ${s(ringDelay)}`, `A click is over well before it, so a click never shows a ring (at once, it “looks weird for a single click”).`],
   ['Ring fills', `in ${s(time - ringDelay)}`, 'The time left, from the top, round to the right; full the moment the hold is done.'],
   ['Ring', '2 wide, 1 out, the accent', 'Where the focus ring is, so it reads as “this button”. Its corners are the button’s + 3.'],
+  ['Ring on a row', 'inside the row', 'A list clips what leaves a row, and its rows are 4 apart. Its corners are the row’s.'],
   ['Lets go', `moving ${cancelMove}px`, 'A finger that slides off a button is scrolling or changing its mind.'],
 ];
 
@@ -31,7 +32,25 @@ const CODE = `import { Button, Tooltip } from '@nurvus/ui';
 <Button type="secondary" onClick={ addTen }>Add Ten</Button>
 
 // React Native (@nurvus/native): the same props; onHold is the long press.
-<Button icon="add" onPress={ addOne } onHold={ addTen }>Add</Button>`;
+<Button icon="add" onPress={ addOne } onHold={ addTen }>Add</Button>
+
+// A Menu's row: onHold on the item. A press follows the link; held, onHold runs in its place.
+<Menu sections={ [{ items: [
+  { label: 'Reminders', href: '/reminders', onHold: openCalendar },
+] }] } />
+
+// Your own element: spread the hook's handlers on it, and say its corner for the ring.
+import { useHold } from '@nurvus/ui';
+
+function Card({ onOpen, onPeek }) {
+  const hold = useHold(onPeek, 1000, { onClick: onOpen });
+  return <div role="button" tabIndex={ 0 } style={ { '--nurvus-hold-radius': '12px' } } { ...hold }>Open</div>;
+}
+
+// Respawn: the same on an element you made.
+import { watchHold } from '@nurvus/ui/respawn';
+
+watchHold(card, onPeek);`;
 
 /** The page's own try-out: Add, and held, ten; Add Ten is the other way. */
 function Counter() {
@@ -64,6 +83,17 @@ export default function PressHoldPage() {
       </T></p>
       <Counter />
 
+      <h2 className="gd-h2"><T>Where It Works</T></h2>
+      <ul className="gd-list">
+        <li><T><strong>A Button:</strong> <code>onHold</code>. The ring is drawn round it, 1 out.</T></li>
+        <li><T><strong>A Menu&apos;s row:</strong> <code>onHold</code> on the item, a link or an action. The ring is drawn inside the row, where its focus ring is, as the list clips what leaves a row. Held, a link row is not followed; a mouse&apos;s right click still opens the browser&apos;s own menu on it.</T></li>
+        <li><T><strong>Your own element:</strong> the <code>useHold</code> hook in React, <code>watchHold</code> in Respawn. Both draw the same ring; say the element&apos;s corner in <code>--nurvus-hold-radius</code>.</T></li>
+      </ul>
+      <p className="gd-p"><T>
+        Wherever it is, a hold is only ever a shortcut to something also reachable another way, and the ring is the sign
+        that a hold does something: whatever can be held draws it, and nothing that cannot be held does.
+      </T></p>
+
       <h2 className="gd-h2"><T>When to Use It</T></h2>
       <ul className="gd-list">
         <li><T><strong>More of the same choice:</strong> the Day / Night switch flips between two themes, held it offers all of them.</T></li>
@@ -75,7 +105,7 @@ export default function PressHoldPage() {
       <ul className="gd-list">
         <li><T><strong>The only way to something.</strong> Nobody sees a hold. The same choice must be somewhere else too: a key (↓ on the switch), a menu, a page (Themes).</T></li>
         <li><T><strong>Anything that removes, sends or pays.</strong> Those ask first, with a <a href={ href('Components', 'Button') }>Button</a> that says what happens.</T></li>
-        <li><T><strong>A link.</strong> A held link opens the phone&apos;s own menu (Open in New Tab, Copy); Button&apos;s onHold is off with <code>href</code>.</T></li>
+        <li><T><strong>A link among words, or one drawn as a button.</strong> A held link opens the phone&apos;s own menu (Open in New Tab, Copy); Button&apos;s onHold is off with <code>href</code>. A Menu&apos;s row is the one link that can be held: the hold takes the long press&apos;s place there.</T></li>
         <li><T><strong>Two holds side by side.</strong> One button with a hold per view, so it stays a surprise worth learning.</T></li>
       </ul>
 
@@ -112,6 +142,11 @@ export default function PressHoldPage() {
         <a href={ href('Components', 'Button') }>Button</a>&apos;s <code>onHold</code>, and <code>holdTime</code> when it
         should not be { s(time) }. The ring, the wait before it, the click that is not passed on and the phone&apos;s long
         press are Button&apos;s own.
+      </T></p>
+      <p className="gd-p"><T>
+        A <a href={ href('Components', 'Menu') }>Menu</a> row takes <code>onHold</code> and <code>holdTime</code> on its
+        item. For your own element, spread what <code>useHold(onHold, holdTime)</code> returns on it; in Respawn,
+        call <code>watchHold(element, onHold, holdTime)</code>.
       </T></p>
       <Example owner="Guide" code={ CODE } mode="static" lang="text" />
     </div>

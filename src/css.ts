@@ -5,6 +5,7 @@
 // nurvus.css alone would draw that part bare.
 import './styles/theme.scss';
 import './components/Button/Button.scss';
+import './components/Button/hold.scss';
 import './components/ButtonGroup/ButtonGroup.scss';
 import './components/Badge/Badge.scss';
 import './components/FullPageModal/FullPageModal.scss';

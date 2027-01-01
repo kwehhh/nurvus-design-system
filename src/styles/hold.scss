@@ -1,0 +1,35 @@
+// Press and hold (Patterns › Press and Hold): what every element with a hold draws, the one definition. A Button
+// (onHold), a Menu's row (an item's onHold) and an app's own element (useHold, watchHold) include these, so a hold
+// looks the same wherever it is. The times are Button's metrics.json `hold`; the sweep's keyframes and its property
+// are in components/Button/hold.scss, the stylesheet the hook and the helper load.
+
+// On the element while it can be held (data-hold): no phone menu or text selection on a long press.
+@mixin hold-still {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+// The ring, on a pseudo-element of the element while it is held past the ring's wait (data-holding): 2px in the
+// accent, filling round from the top in the time left (--nurvus-hold-time); with reduced motion it is whole at once.
+// `$out`: how far its outer edge is past the element's. 3px, a Button's: 1px clear of it, its corners the button's
+// + 3. 0: drawn inside the element, where a row's focus ring is, for an element in a list that clips what leaves it.
+// Position the element (relative) and give the pseudo-element its corners.
+@mixin hold-ring($out: 3px) {
+  content: "";
+  position: absolute;
+  inset: 0 - $out;
+  padding: 2px;
+  background: conic-gradient(var(--nv-accent) var(--nurvus-hold-p), transparent 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: nurvus-button-hold var(--nurvus-hold-time, 0.7s) linear forwards;
+  pointer-events: none;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    --nurvus-hold-p: 100%;
+  }
+}

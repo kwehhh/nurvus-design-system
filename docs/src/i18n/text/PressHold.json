@@ -196,13 +196,6 @@
     "zh": "<1>任何会删除、发送或付款的操作。</1>这些操作要先询问，并用一个说明后果的 <2>Button</2>。",
     "pt": "<1>Qualquer coisa que remove, envia ou paga.</1> Essas perguntam primeiro, com um <2>Button</2> que diz o que acontece."
   },
-  "<1>A link.</1> A held link opens the phone's own menu (Open in New Tab, Copy); Button's onHold is off with <2>href</2>.": {
-    "ja": "<1>リンク。</1>リンクを長押しすると、スマートフォン自体のメニュー（新しいタブで開く、コピー）が開きます。Button の onHold は <2>href</2> があると無効になります。",
-    "tr": "<1>Bir bağlantı.</1> Basılı tutulan bağlantı telefonun kendi menüsünü açar (Yeni Sekmede Aç, Kopyala); Button'ın onHold'u <2>href</2> ile birlikte kapalıdır.",
-    "ru": "<1>Ссылка.</1> Удержание ссылки открывает собственное меню телефона (Открыть в новой вкладке, Скопировать); onHold у Button отключён, когда задан <2>href</2>.",
-    "zh": "<1>链接。</1>长按链接会打开手机自带的菜单（在新标签页中打开、复制）；Button 的 onHold 在有 <2>href</2> 时不起作用。",
-    "pt": "<1>Um link.</1> Um link segurado abre o menu do próprio telefone (Abrir em Nova Aba, Copiar); o onHold do Button fica desligado com <2>href</2>."
-  },
   "<1>Two holds side by side.</1> One button with a hold per view, so it stays a surprise worth learning.": {
     "ja": "<1>長押しを 2 つ並べること。</1>長押しのあるボタンは 1 画面に 1 つにします。そうすれば、覚える価値のある発見であり続けます。",
     "tr": "<1>Yan yana iki basılı tutma.</1> Her görünümde basılı tutmalı tek bir düğme olsun; böylece öğrenmeye değer bir sürpriz olarak kalır.",
@@ -300,5 +293,75 @@
     "ru": "<2>onHold</2> у <1>Button</1> и <3>holdTime</3>, когда нужно не 1 s. Кольцо, пауза перед ним, щелчок, который не передаётся дальше, и долгое нажатие на телефоне — забота самой Button.",
     "zh": "使用 <1>Button</1> 的 <2>onHold</2>，不想用 1 s 时再加上 <3>holdTime</3>。圆环、圆环出现前的等待、不再传递的点击以及手机上的长按，都由 Button 自己处理。",
     "pt": "O <2>onHold</2> do <1>Button</1>, e <3>holdTime</3> quando não deve ser 1 s. O anel, a espera antes dele, o clique que não é repassado e o toque longo do telefone ficam por conta do próprio Button."
+  },
+  "Ring on a row": {
+    "ja": "行のリング",
+    "tr": "Satırdaki halka",
+    "ru": "Кольцо на строке",
+    "zh": "行上的圆环",
+    "pt": "Anel em uma linha"
+  },
+  "inside the row": {
+    "ja": "行の内側",
+    "tr": "satırın içinde",
+    "ru": "внутри строки",
+    "zh": "在行内",
+    "pt": "dentro da linha"
+  },
+  "A list clips what leaves a row, and its rows are 4 apart. Its corners are the row’s.": {
+    "ja": "リストは行からはみ出したものを切り取り、行どうしの間隔は 4 です。角は行の角と同じです。",
+    "tr": "Liste, satırın dışına taşanı keser ve satırlar arasında 4 vardır. Köşeleri satırın köşeleridir.",
+    "ru": "Список обрезает то, что выходит за строку, а между строками всего 4. Его углы — углы строки.",
+    "zh": "列表会裁掉超出行的部分，而行与行之间只隔 4。它的圆角就是行的圆角。",
+    "pt": "Uma lista corta o que sai da linha, e suas linhas ficam a 4 uma da outra. Seus cantos são os da linha."
+  },
+  "Where It Works": {
+    "ja": "使える場所",
+    "tr": "Nerede Çalışır",
+    "ru": "Где это работает",
+    "zh": "可以用在哪里",
+    "pt": "Onde Funciona"
+  },
+  "<1>A Button:</1> <2>onHold</2>. The ring is drawn round it, 1 out.": {
+    "ja": "<1>Button：</1><2>onHold</2>。リングはボタンの周り、外側に 1 離して描かれます。",
+    "tr": "<1>Bir Button:</1> <2>onHold</2>. Halka çevresine, 1 dışarıda çizilir.",
+    "ru": "<1>Button:</1> <2>onHold</2>. Кольцо рисуется вокруг неё, с отступом 1 наружу.",
+    "zh": "<1>Button：</1><2>onHold</2>。圆环画在它的外围，向外 1。",
+    "pt": "<1>Um Button:</1> <2>onHold</2>. O anel é desenhado em volta dele, 1 para fora."
+  },
+  "<1>A Menu's row:</1> <2>onHold</2> on the item, a link or an action. The ring is drawn inside the row, where its focus ring is, as the list clips what leaves a row. Held, a link row is not followed; a mouse's right click still opens the browser's own menu on it.": {
+    "ja": "<1>Menu の行：</1>リンクでもアクションでも、項目に <2>onHold</2> を付けます。リストは行からはみ出したものを切り取るので、リングは行の内側、フォーカスリングと同じ位置に描かれます。長押しした場合、リンクの行は開かれません。マウスの右クリックでは、これまでどおりブラウザー自体のメニューが開きます。",
+    "tr": "<1>Bir Menu satırı:</1> öğede <2>onHold</2>; öğe bir bağlantı ya da bir eylem olabilir. Liste satırın dışına taşanı kestiği için halka satırın içine, odak halkasının olduğu yere çizilir. Basılı tutulduğunda bağlantı satırı izlenmez; farenin sağ tıklaması ise onun üzerinde yine tarayıcının kendi menüsünü açar.",
+    "ru": "<1>Строка Menu:</1> <2>onHold</2> у пункта, будь то ссылка или действие. Кольцо рисуется внутри строки, там же, где её кольцо фокуса, потому что список обрезает то, что выходит за строку. После удержания переход по ссылке не происходит; правый щелчок мыши по-прежнему открывает на ней собственное меню браузера.",
+    "zh": "<1>Menu 的行：</1>在项目上加 <2>onHold</2>，链接或操作都可以。因为列表会裁掉超出行的部分，圆环画在行内、焦点环所在的位置。长按之后不会跳转到链接；用鼠标右键点击时，仍然会打开浏览器自带的菜单。",
+    "pt": "<1>Uma linha do Menu:</1> <2>onHold</2> no item, seja um link ou uma ação. O anel é desenhado dentro da linha, onde fica o anel de foco dela, porque a lista corta o que sai da linha. Segurada, uma linha que é link não é seguida; o clique direito do mouse ainda abre nela o menu do próprio navegador."
+  },
+  "<1>Your own element:</1> the <2>useHold</2> hook in React, <3>watchHold</3> in Respawn. Both draw the same ring; say the element's corner in <4>--nurvus-hold-radius</4>.": {
+    "ja": "<1>自分の要素：</1>React では <2>useHold</2> フック、Respawn では <3>watchHold</3> を使います。どちらも同じリングを描きます。要素の角は <4>--nurvus-hold-radius</4> で指定してください。",
+    "tr": "<1>Kendi öğeniz:</1> React'te <2>useHold</2> kancası, Respawn'da <3>watchHold</3>. İkisi de aynı halkayı çizer; öğenin köşesini <4>--nurvus-hold-radius</4> ile belirtin.",
+    "ru": "<1>Ваш собственный элемент:</1> хук <2>useHold</2> в React, <3>watchHold</3> в Respawn. Оба рисуют то же кольцо; угол элемента укажите в <4>--nurvus-hold-radius</4>.",
+    "zh": "<1>你自己的元素：</1>在 React 中使用 <2>useHold</2> 钩子，在 Respawn 中使用 <3>watchHold</3>。两者画的是同一个圆环；请用 <4>--nurvus-hold-radius</4> 指定元素的圆角。",
+    "pt": "<1>Seu próprio elemento:</1> o hook <2>useHold</2> no React, <3>watchHold</3> no Respawn. Os dois desenham o mesmo anel; informe o canto do elemento em <4>--nurvus-hold-radius</4>."
+  },
+  "Wherever it is, a hold is only ever a shortcut to something also reachable another way, and the ring is the sign that a hold does something: whatever can be held draws it, and nothing that cannot be held does.": {
+    "ja": "どこで使う場合でも、長押しは、別の方法でもたどり着けるものへの近道にすぎません。そしてリングは、長押しで何かが起こることを示す印です。長押しできるものは必ずリングを描き、長押しできないものは決して描きません。",
+    "tr": "Nerede olursa olsun, basılı tutma yalnızca başka bir yoldan da ulaşılabilen bir şeye giden kısayoldur; halka da basılı tutmanın bir şey yaptığının işaretidir: basılı tutulabilen her şey onu çizer, tutulamayan hiçbir şey çizmez.",
+    "ru": "Где бы оно ни было, удержание — это всегда лишь быстрый путь к тому, до чего можно добраться и иначе, а кольцо — знак того, что удержание что-то делает: его рисует всё, что можно удерживать, и ничто из того, что удерживать нельзя.",
+    "zh": "无论用在哪里，长按都只是一条捷径，通向用别的方式也能到达的东西；圆环则是“长按会有作用”的标志：凡是可以长按的都会画出它，不能长按的一律不画。",
+    "pt": "Onde quer que esteja, segurar é sempre apenas um atalho para algo que também se alcança de outro jeito, e o anel é o sinal de que segurar faz alguma coisa: tudo o que pode ser segurado o desenha, e nada que não pode ser segurado o faz."
+  },
+  "<1>A link among words, or one drawn as a button.</1> A held link opens the phone's own menu (Open in New Tab, Copy); Button's onHold is off with <2>href</2>. A Menu's row is the one link that can be held: the hold takes the long press's place there.": {
+    "ja": "<1>文中のリンク、またはボタンとして描かれたリンク。</1>リンクを長押しすると、スマートフォン自体のメニュー（新しいタブで開く、コピー）が開きます。Button の onHold は <2>href</2> があると無効になります。長押しできるリンクは Menu の行だけです。そこでは、長押しがロングプレスの代わりになります。",
+    "tr": "<1>Metin içindeki ya da düğme gibi çizilmiş bir bağlantı.</1> Basılı tutulan bağlantı telefonun kendi menüsünü açar (Yeni Sekmede Aç, Kopyala); Button'ın onHold'u <2>href</2> ile birlikte kapalıdır. Basılı tutulabilen tek bağlantı bir Menu satırıdır: orada basılı tutma, uzun basmanın yerini alır.",
+    "ru": "<1>Ссылка в тексте или ссылка в виде кнопки.</1> Удержание ссылки открывает собственное меню телефона (Открыть в новой вкладке, Скопировать); onHold у Button отключён, когда задан <2>href</2>. Строка Menu — единственная ссылка, которую можно удерживать: там удержание занимает место долгого нажатия.",
+    "zh": "<1>文字中的链接，或画成按钮的链接。</1>长按链接会打开手机自带的菜单（在新标签页中打开、复制）；Button 的 onHold 在有 <2>href</2> 时不起作用。Menu 的行是唯一可以长按的链接：在那里，长按取代了系统的长按菜单。",
+    "pt": "<1>Um link no meio do texto, ou um desenhado como botão.</1> Um link segurado abre o menu do próprio telefone (Abrir em Nova Aba, Copiar); o onHold do Button fica desligado com <2>href</2>. Uma linha do Menu é o único link que pode ser segurado: ali, segurar toma o lugar do toque longo."
+  },
+  "A <1>Menu</1> row takes <2>onHold</2> and <3>holdTime</3> on its item. For your own element, spread what <4>useHold(onHold, holdTime)</4> returns on it; in Respawn, call <5>watchHold(element, onHold, holdTime)</5>.": {
+    "ja": "<1>Menu</1> の行は、項目に <2>onHold</2> と <3>holdTime</3> を指定します。自分の要素には、<4>useHold(onHold, holdTime)</4> が返すものを展開して渡します。Respawn では <5>watchHold(element, onHold, holdTime)</5> を呼び出します。",
+    "tr": "Bir <1>Menu</1> satırı, öğesinde <2>onHold</2> ve <3>holdTime</3> alır. Kendi öğeniz için <4>useHold(onHold, holdTime)</4> çağrısının döndürdüklerini öğeye yayın; Respawn'da <5>watchHold(element, onHold, holdTime)</5> çağırın.",
+    "ru": "Строка <1>Menu</1> принимает <2>onHold</2> и <3>holdTime</3> у своего пункта. Для собственного элемента передайте ему то, что возвращает <4>useHold(onHold, holdTime)</4>; в Respawn вызовите <5>watchHold(element, onHold, holdTime)</5>.",
+    "zh": "<1>Menu</1> 的行在项目上接受 <2>onHold</2> 和 <3>holdTime</3>。对于你自己的元素，把 <4>useHold(onHold, holdTime)</4> 返回的内容展开到元素上；在 Respawn 中，调用 <5>watchHold(element, onHold, holdTime)</5>。",
+    "pt": "Uma linha do <1>Menu</1> recebe <2>onHold</2> e <3>holdTime</3> no seu item. Para o seu próprio elemento, espalhe nele o que <4>useHold(onHold, holdTime)</4> retorna; no Respawn, chame <5>watchHold(element, onHold, holdTime)</5>."
   }
 }

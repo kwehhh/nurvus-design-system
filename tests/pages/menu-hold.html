@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press and hold · a Menu row's onHold, useHold and watchHold on an app's own element</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+<style>
+  #own { width: 120px; padding: 12px; border-radius: 12px; --nurvus-hold-radius: 12px; background: var(--nv-surface); }
+</style>
+</head>
+<body>
+<div id="app" style="max-width: 260px; padding: 16px"></div>
+<script>
+  // ?react: the React parts (the repo's own React; ?react18 React 18), else the Respawn ones. window.log: what ran,
+  // in order ("navigate:#/reminders", "hold:reminders", "select:duplicate", "click:own").
+  const Q = new URLSearchParams(location.search);
+  const V = Q.has('react18') ? '-18' : '';
+  if (Q.has('react') || Q.has('react18')) document.write('<script src="/vendor/react' + V + '/react.production.min.js"><\/script><script src="/vendor/react-dom' + V + '/react-dom.production.min.js"><\/script><script>window.react = window.React; window["react-dom"] = window.ReactDOM;<\/script><script src="/dist/index.js"><\/script>');
+  else document.write('<script src="/dist/respawn.js"><\/script>');
+</script>
+<script>
+  window.log = [];
+  const say = (what) => () => window.log.push(what);
+  const app = document.getElementById('app');
+  const lib = window.React ? window.ui : nurvusRespawn;
+  // A side menu: Reminders is a link with a hold; Sync is a button with one; Locked a disabled button with one.
+  const nav = {
+    id: 'nav',
+    size: 'medium',
+    current: '#/notes',
+    onNavigate: (href) => window.log.push(`navigate:${href}`),
+    sections: [{ id: 'places', items: [
+      { label: 'Notes', href: '#/notes', icon: 'note' },
+      { label: 'Reminders', href: '#/reminders', icon: 'alarm', onHold: say('hold:reminders') },
+      { label: 'Sync', onSelect: say('select:sync'), onHold: say('hold:sync'), holdTime: 500 },
+      { label: 'Locked', disabled: true, onSelect: say('select:locked'), onHold: say('hold:locked') },
+    ] }],
+  };
+  // A menu of actions: Duplicate has a hold; Remove is disabled with one.
+  const actions = {
+    id: 'actions',
+    size: 'medium',
+    sections: [{ items: [
+      { label: 'Duplicate', onSelect: say('select:duplicate'), onHold: say('hold:duplicate') },
+      { label: 'Remove', disabled: true, onSelect: say('select:remove'), onHold: say('hold:remove') },
+    ] }],
+  };
+  if (window.React) {
+    const h = React.createElement;
+    function Own() {
+      const hold = lib.useHold(say('hold:own'), lib.HOLD_TIME, { onClick: say('click:own') });
+      return h('div', { id: 'own', role: 'button', tabIndex: 0, ...hold }, 'Own');
+    }
+    function Page() {
+      return h('div', null,
+        h(lib.Menu, nav),
+        h(lib.Menu, actions),
+        h(lib.Button, { id: 'button', onClick: say('click:button'), onHold: say('hold:button') }, 'Add'),
+        h(Own));
+    }
+    if (ReactDOM.createRoot) ReactDOM.createRoot(app).render(h(Page)); else ReactDOM.render(h(Page), app);
+  } else {
+    const r = lib;
+    const own = r.spawn({ id: 'own', role: 'button', tabindex: 0, children: 'Own', events: { click: say('click:own') } });
+    window.unwatch = r.watchHold(own, say('hold:own'));
+    app.append(r.Menu(nav), r.Menu(actions), r.Button({ id: 'button', children: 'Add', onClick: say('click:button'), onHold: say('hold:button') }), own);
+  }
+</script>
+</body>
+</html>

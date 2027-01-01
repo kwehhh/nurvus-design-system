@@ -2,6 +2,7 @@
 @import "../../styles/variables.scss";
 @import "../../styles/wings.scss";
 @import "../../styles/ownMark.scss";
+@import "../../styles/hold.scss";
 // Sizes: from metrics.json (the one copy), through tools/build-tokens.js.
 @import "../../styles/metrics.scss";
 
@@ -229,6 +230,16 @@ $menu-away: 0.12s;
       background: var(--nv-accent);
       transform: translateY(-50%);
     }
+  }
+
+  // A row held for a second action (an item's onHold; Patterns › Press and Hold): the ring a Button draws
+  // (styles/hold.scss), 2px in the accent, filling round from the top. It is drawn inside the row, where the row's
+  // focus ring is: the list clips what leaves a row, and 3px out it would reach the 4px between two rows. Its corners
+  // are the row's. ::after, as ::before is the current page's bar.
+  .menu-item[data-hold] { @include hold-still; }
+  .menu-item[data-holding]::after {
+    @include hold-ring(0px);
+    border-radius: inherit;
   }
 
   // An icon at the row's start (icon), in navigation and actions: 16, the muted text colour (the words lead), 8 from

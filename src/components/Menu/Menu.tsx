@@ -5,6 +5,8 @@ import { sectionId, groupId, isGroup, menuGroups, menuOpenState, ownPageCounts, 
 import MenuTree, { MenuTreeBaseProps, MenuTreeItem } from './MenuTree';
 import Icon from '../Icon/Icon';
 import type { IconName } from '../../icons';
+import { useHold } from '../Button/useHold';
+import { HOLD_TIME } from '../../hold';
 import './Menu.scss';
 
 export type { MenuKind, MenuSize };
@@ -18,6 +20,19 @@ export interface MenuItem {
   onSelect?: (event: React.MouseEvent<HTMLElement>) => void;
   /** Shows the item but stops it working (actions only). */
   disabled?: boolean;
+  /**
+   * A second action for the same row, when it is held: held `holdTime` (1 s), onHold runs. The ring a Button draws
+   * starts after 0.3 s, so a click never shows it, and fills as the hold goes on, inside the row, where its focus
+   * ring is. Letting go after it does not also follow the link or call onSelect; a short press does as it always
+   * did; moving 10px or more lets go. On a link a mouse's right click keeps the browser's own menu; a finger's long
+   * press is the hold. A shortcut, never the only way: the keyboard gets no hold (Enter and Space are the press), so
+   * the same action must be reachable another way (another row, a control on the page the row opens), and the ring
+   * is the only sign a row can be held. Rows that are a link or a button, in navigation and actions; not a nested
+   * group's title, not a tree's rows, and nothing on a disabled row (Patterns › Press and Hold).
+   */
+  onHold?: () => void;
+  /** With onHold: how long to hold, in ms; 1000 (Button's metrics.json hold.time) unless set. */
+  holdTime?: number;
   /**
    * Actions: makes the item a choice, on or off, as a filter is ("In progress"). Screen readers hear a radio
    * item, "checked" or "not checked"; a check marks the one on, at the row's end. Give it to every item of the
@@ -144,6 +159,15 @@ function rowIcon(icon: MenuItem['icon']): React.ReactNode {
   return typeof icon === 'string'
     ? <Icon name={ icon } size="1rem" className="menu-item-icon" />
     : <span className="menu-item-icon" data-own="" aria-hidden="true">{ icon }</span>;
+}
+
+// A row's element: a link (href) or a button, with the item's hold on it when it has one (onHold: useHold.ts, as a
+// Button's). A disabled row is not held (`off`). A held link is not dragged: a drag would end the hold, and on a
+// phone a long press lifts a link to drag it. Its markup is the row's own either way.
+function MenuRow({ item, off = false, ...own }: { item: MenuItem; off?: boolean; href?: string; type?: 'button'; disabled?: boolean } & React.HTMLAttributes<HTMLElement>) {
+  const link = own.href !== undefined;
+  const hold = useHold<HTMLElement>(off ? undefined : item.onHold, item.holdTime ?? HOLD_TIME, own, { keepMenu: link });
+  return React.createElement(link ? 'a' : 'button', { ...own, ...hold, ...(link && hold['data-hold'] !== undefined ? { draggable: false } : null) });
 }
 
 /**
@@ -302,7 +326,8 @@ function MenuNav({
     return (
       <li key={ item.href || i } data-divider={ item.divider || undefined }>
         { isGroup(item) ? renderGroup(groupId(item, gid), item.label, item.href, item.items as MenuItem[]) : item.href !== undefined ? (
-          <a
+          <MenuRow
+            item={ item }
             className="menu-item"
             href={ item.href }
             data-active={ current === item.href }
@@ -312,11 +337,11 @@ function MenuNav({
             onClick={ navigate(item.href) }
           >
             { words }
-          </a>
+          </MenuRow>
         ) : (
-          <button type="button" className="menu-item" data-icon={ item.icon ? '' : undefined } data-end={ end || undefined } disabled={ item.disabled } onClick={ item.onSelect }>
+          <MenuRow item={ item } off={ item.disabled } type="button" className="menu-item" data-icon={ item.icon ? '' : undefined } data-end={ end || undefined } disabled={ item.disabled } onClick={ item.onSelect }>
             { words }
-          </button>
+          </MenuRow>
         ) }
       </li>
     );
@@ -370,7 +395,9 @@ function MenuActions({
                   first = false;
                   return (
                     <li key={ i } role="none" data-divider={ item.divider || undefined }>
-                      <button
+                      <MenuRow
+                        item={ item }
+                        off={ item.disabled }
                         type="button"
                         role={ item.checked === undefined ? 'menuitem' : 'menuitemradio' }
                         aria-checked={ item.checked }
@@ -385,7 +412,7 @@ function MenuActions({
                         { item.checked !== undefined || item.meta !== undefined || item.icon ? <span className="menu-item-label">{ item.label }</span> : item.label }
                         { item.meta !== undefined ? <span className="menu-item-meta">{ item.meta }</span> : null }
                         { item.checked !== undefined ? <span className="menu-item-check" aria-hidden="true">{ item.checked ? <Icon name="check" size="1em" /> : null }</span> : null }
-                      </button>
+                      </MenuRow>
                     </li>
                   );
                 }) }

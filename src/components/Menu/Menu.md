@@ -461,3 +461,72 @@ document.getElementById('app').append(Layout({
   }),
 }));
 ```
+
+### A Row Held for a Second Action
+`onHold` on an item gives its row a second action when it is held: after 1 s (`holdTime`), onHold runs. The ring a [Button](#/Components/Button) draws starts at 0.3 s, so a press never shows it, and fills as the hold goes on; it is drawn inside the row, where the row's focus ring is, as the list clips what leaves a row. Letting go after it does not also follow the link or call `onSelect`; a short press does what it always did, and moving 10px or more lets go. A row that is a link or an action takes it, in navigation and in a menu of actions; a nested group's title and a tree's rows do not, and a disabled row is never held. On a link, a mouse's right click still opens the browser's own menu; on a phone the hold is the long press.
+
+A hold is a shortcut, never the only way. The keyboard gets no hold (Enter and Space are the press), so give the same action another way: here, the button under the menu. The ring is the only sign that a row can be held, so hold one row of a menu, not every one. When to use it: [Patterns › Press and Hold](#/Patterns/Press%20and%20hold).
+```jsx
+import React from 'react';
+import { Button, Layout, Menu } from '@nurvus/ui';
+
+function Places() {
+  const [page, setPage] = React.useState('#/notes');
+  const [calendar, setCalendar] = React.useState(false);
+  return (
+    <Layout style={ { maxWidth: 260 } }>
+      <Menu
+        size="medium"
+        current={ page }
+        onNavigate={ (href, event) => { event.preventDefault(); setPage(href); } }
+        sections={ [
+          { id: 'places', items: [
+            { label: 'Notes', href: '#/notes', icon: 'note' },
+            // A press opens Reminders; held 1 s, it opens them the other way round.
+            { label: 'Reminders', href: '#/reminders', icon: 'alarm', onHold: () => { setPage('#/reminders'); setCalendar((on) => !on); } },
+            { label: 'Archive', href: '#/archive', icon: 'archive' },
+          ] },
+        ] }
+      />
+      <Layout display="flex" alignItems="center" itemSpacing={ 8 }>
+        <Button type="secondary" size="small" onClick={ () => setCalendar((on) => !on) }>{ calendar ? 'Show as a List' : 'Show as a Calendar' }</Button>
+        <span role="status">{ page === '#/reminders' ? `Reminders, as a ${calendar ? 'calendar' : 'list'}` : page.slice(2) }</span>
+      </Layout>
+    </Layout>
+  );
+}
+
+<Places />
+```
+```js respawn
+import { Button, Layout, Menu, spawn } from '@nurvus/ui/respawn';
+
+// A press on Reminders opens it; held 1 s, it opens the other way round. The button does the same as the hold.
+let page = '#/notes';
+let calendar = false;
+const shown = spawn({ tag: 'span', role: 'status', children: 'notes' });
+const other = Button({ type: 'secondary', size: 'small', children: 'Show as a Calendar', onClick: () => show(page, !calendar) });
+const menu = Menu({
+  size: 'medium',
+  current: page,
+  onNavigate: (href, event) => { event.preventDefault(); show(href, calendar); },
+  sections: [
+    { id: 'places', items: [
+      { label: 'Notes', href: '#/notes', icon: 'note' },
+      { label: 'Reminders', href: '#/reminders', icon: 'alarm', onHold: () => show('#/reminders', !calendar) },
+      { label: 'Archive', href: '#/archive', icon: 'archive' },
+    ] },
+  ],
+});
+function show(href, asCalendar) {
+  page = href;
+  calendar = asCalendar;
+  menu.update({ current: page });
+  other.update({ children: calendar ? 'Show as a List' : 'Show as a Calendar' });
+  shown.textContent = page === '#/reminders' ? `Reminders, as a ${calendar ? 'calendar' : 'list'}` : page.slice(2);
+}
+document.getElementById('app').append(Layout({
+  style: { maxWidth: '260px' },
+  children: [menu, Layout({ display: 'flex', alignItems: 'center', itemSpacing: 8, children: [other, shown] })],
+}));
+```

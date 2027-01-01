@@ -38,6 +38,11 @@ export { ICONS, ICON_NAMES, ICON_WEIGHTS, iconWeight } from './icons';
 export type { IconName, IconNode } from './icons';
 export { CAP_HEIGHT, ICON_BESIDE_WORDS, ICON_DEFAULT_SIZE, iconBesideWords } from './iconSize';
 export { flushPull } from './components/Button/iconLook';
+// Press and hold on an app's own element (Patterns › Press and Hold): Button's onHold and a Menu row's are this hook.
+export { useHold } from './components/Button/useHold';
+export type { HoldHandlers } from './components/Button/useHold';
+export { HOLD_TIME } from './hold';
+export type { HoldOptions } from './hold';
 export { default as Loader } from './components/Loader/Loader';
 export type { LoaderProps } from './components/Loader/Loader';
 export { default as Anchor } from './components/Anchor/Anchor';

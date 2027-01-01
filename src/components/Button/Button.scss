@@ -6,6 +6,7 @@
 @import "../../styles/metrics.scss";
 @import "../../styles/closeGrow.scss";
 @import "../../styles/wings.scss";
+@import "../../styles/hold.scss";
 
 .#{$cls-prefix}.button {
   // A row: a leading icon, the label, a count (Badge), 8 apart, centered.
@@ -69,30 +70,10 @@
 
   // onHold (useHold.ts): no phone menu or text selection on a long press. Held past the ring's wait (metrics.json
   // hold.ringDelay), a 2px ring in the accent, 1px out, fills round from the top in the time left; with reduced motion
-  // it is whole at once. ::before, as ::after is the finger's reach.
-  &[data-hold] {
-    -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    user-select: none;
-    touch-action: manipulation;
-  }
-  &[data-holding]::before {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    padding: 2px;
-    background: conic-gradient(var(--nv-accent) var(--nurvus-hold-p), transparent 0);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    animation: nurvus-button-hold var(--nurvus-hold-time, 0.7s) linear forwards;
-    pointer-events: none;
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-      --nurvus-hold-p: 100%;
-    }
-  }
+  // it is whole at once. ::before, as ::after is the finger's reach. The ring is styles/hold.scss's, which a Menu's
+  // row draws too.
+  &[data-hold] { @include hold-still; }
+  &[data-holding]::before { @include hold-ring; }
 
   // Flush (a ghost's): it hangs out by --nurvus-button-flush, its padding with words, the room round its drawing for
   // an icon alone, on both sides or the one named. --nurvus-button-flush-on: 0 where a part can't let it hang (a
@@ -455,16 +436,7 @@
   }
 }
 
-// The hold ring's sweep (a percentage, so the conic gradient can animate it).
-@property --nurvus-hold-p {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 0%;
-}
-
-@keyframes nurvus-button-hold {
-  to { --nurvus-hold-p: 100%; }
-}
+// The hold ring's sweep (its keyframes and its property): hold.scss, beside this file.
 
 @keyframes nurvus-button-busy {
   to { transform: rotate(360deg); }
