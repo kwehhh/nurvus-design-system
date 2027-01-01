@@ -16,13 +16,19 @@
 <div class="home" id="home"></div>
 <p id="said"></p>
 <div class="tall"></div>
-<script src="/dist/respawn.js"></script>
+<script>
+  // ?react: the React CardStrip (the repo's own React), else the Respawn one.
+  if (new URLSearchParams(location.search).has('react')) document.write('<script src="/vendor/react/react.production.min.js"><\/script><script src="/vendor/react-dom/react-dom.production.min.js"><\/script><script>window.react = window.React; window["react-dom"] = window.ReactDOM;<\/script><script src="/dist/index.js"><\/script>');
+  else document.write('<script src="/dist/respawn.js"><\/script>');
+</script>
 <script>
   // ?count= cards (20), ?bleed= px (0), ?dir=rtl, ?after=1 (a button after the cards), ?pinned=1 (a button that
   // stays, "Link a Note"; ?pinned=icon for an icon alone), ?menu=1 (each card its own menu: Move Earlier, Move
   // Later, Remove; ?menu=one for one action, Remove, drawn as a button on the card), ?titles=notes (the titles of
-  // WordMe.sh's linked notes), ?box=1 (the strip's home cuts what passes it, as a Modal's body does).
-  const r = nurvusRespawn;
+  // WordMe.sh's linked notes), ?box=1 (the strip's home cuts what passes it, as a Modal's body does), ?position=1
+  // (the caption that says where the person is, and onPosition; ?position=tell for onPosition alone; with
+  // ?words=own the caption's words are the page's). window.positions: each onPosition, as [index, count].
+  const r = window.nurvusRespawn;
   const q = new URLSearchParams(location.search);
   const count = Number(q.get('count') || 20);
   const bleed = Number(q.get('bleed') || 0);
@@ -34,6 +40,13 @@
   window.removed = [];
   window.acted = [];
   window.pressed = [];
+  window.positions = [];
+  // What `position` adds to the strip's props: nothing without ?position.
+  const where = !q.get('position') ? {} : {
+    ...(q.get('position') === 'tell' ? {} : { position: true }),
+    ...(q.get('words') === 'own' ? { positionLabel: (index, all) => `Linked note ${index + 1}, which is one of the ${all} notes that are linked to the note that is open now` } : {}),
+    onPosition: (index, all) => { window.positions.push([index, all]); },
+  };
   let strip;
   // A card's menu: Remove takes it out, Move Earlier and Move Later swap it with its neighbour.
   const move = (id, by) => {
@@ -56,10 +69,31 @@
     ],
   })) : items);
   if (q.get('box')) { document.getElementById('home').style.overflow = 'hidden'; document.getElementById('home').style.height = '90px'; }
+  if (window.React) {
+    // The React strip: the same cards, bleed, controls and position; Delete takes a card out of its state.
+    const e = React.createElement;
+    const button = (id, props, children) => e(ui.Button, { size: 'small', id, onClick: () => { window.pressed.push(id); }, ...props }, children);
+    const App = () => {
+      const [list, setList] = React.useState(items);
+      return e(ui.CardStrip, {
+        label: 'Cards',
+        bleed,
+        items: list,
+        ...where,
+        onOpen: (id) => { window.opened.push(id); },
+        onRemove: (id) => { window.removed.push(id); setList((was) => was.filter((item) => item.id !== id)); },
+        after: q.get('after') ? button('add', { type: 'secondary' }, 'Add') : null,
+        pinned: q.get('pinned') === 'icon' ? button('pin', { type: 'ghost', tone: 'accent', icon: 'add', 'aria-label': 'Link a Note' })
+          : q.get('pinned') ? button('pin', { type: 'ghost', tone: 'accent', icon: 'add' }, 'Link a Note') : null,
+      });
+    };
+    ReactDOM.render(e(App), document.getElementById('home'));
+  } else {
   strip = r.CardStrip({
     label: 'Cards',
     bleed,
     items: withMenus(),
+    ...where,
     onOpen: (id) => { window.opened.push(id); },
     onRemove: (id) => { window.removed.push(id); items = items.filter((item) => item.id !== id); strip = strip.update({ items: withMenus() }); },
     after: q.get('after') ? r.Button({ size: 'small', type: 'secondary', id: 'add', children: 'Add', onClick: () => { window.pressed.push('add'); } }) : null,
@@ -67,6 +101,7 @@
       : q.get('pinned') ? r.Button({ size: 'small', type: 'ghost', tone: 'accent', icon: 'add', id: 'pin', children: 'Link a Note', onClick: () => { window.pressed.push('pin'); } }) : null,
   });
   document.getElementById('home').appendChild(strip);
+  }
   // What a test reads: the page's and the window's widths, what scrolls, the cards, the focus, the arrows.
   window.read = () => {
     const root = document.querySelector('.card-strip');
@@ -87,10 +122,23 @@
     const pinBox = pin && pin.getBoundingClientRect();
     const popup = root.querySelector('.dropdown-popup');
     const menuBox = popup && root.querySelector('.card-strip-menu').dataset.open === 'true' ? popup.getBoundingClientRect() : null;
+    const caption = root.querySelector('.card-strip-position');
+    const captionBox = caption && caption.getBoundingClientRect();
+    const sides = (b) => [b.left, b.top, b.right, b.bottom].map((n) => Math.round(n * 100) / 100);
     // Words of a card that are drawn: its title and its line, cut to what of the list is drawn.
     const words = cards.flatMap((c) => [...c.querySelectorAll('.card-strip-title, .card-strip-line')]).map((w) => w.getBoundingClientRect()).map((w) => ({ left: Math.max(w.left, seen.left), right: Math.min(w.right, seen.right), top: w.top, bottom: w.bottom })).filter((w) => w.right > w.left);
     const over = (a, b) => a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;
     return {
+      // The caption that says where the person is: its words, its box, how it is drawn, what a screen reader is told.
+      position: caption ? caption.textContent : null,
+      positionBox: captionBox ? sides(captionBox) : null,
+      positionWidth: captionBox ? Math.round(captionBox.width * 100) / 100 : null,
+      positionLook: caption ? (() => { const c = getComputedStyle(caption); return { size: c.fontSize, line: c.lineHeight, figures: c.fontVariantNumeric, hidden: caption.getAttribute('aria-hidden'), muted: c.color === getComputedStyle(root.querySelector('.card-strip-text')).color, live: root.querySelectorAll('[aria-live], [role="status"], [role="alert"]').length, moves: `${c.transitionDuration} ${c.animationName}` }; })() : null,
+      positions: window.positions.slice(),
+      marked: root.hasAttribute('data-position'),
+      // Every box that must be where it is with no caption: the cards in view, what they are seen through, the arrows, the control that stays.
+      boxes: { cards: cards.slice(0, 8).map((c) => sides(c.getBoundingClientRect())), seen: sides(seen), view: sides(root.querySelector('.card-strip-view').getBoundingClientRect()), arrows: shownArrows.map(sides), pin: pinBox ? sides(pinBox) : null },
+      rootBox: sides(root.getBoundingClientRect()),
       // An arrow, the control that stays, or a card's menu button over a card's drawn words: how many.
       covered: words.filter((w) => shownArrows.some((a) => over(a, w)) || (pinBox && over(pinBox, w)) || mores.some((m) => over(m.getBoundingClientRect(), w))).length,
       // The middle of each shown arrow is the arrow's own: no card is pressed through it.

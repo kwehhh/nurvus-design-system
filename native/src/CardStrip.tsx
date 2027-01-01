@@ -1,5 +1,5 @@
 import React from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text as RNText, View, useWindowDimensions, type GestureResponderEvent, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, Text as RNText, View, useWindowDimensions, type GestureResponderEvent, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Button from './Button';
 import Menu from './Menu';
@@ -9,7 +9,7 @@ import Tag, { type TagTone } from './Tag';
 import { OUTLINE_MIX, mix, seeThrough } from './color';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { byKeys } from './byKeys';
-import { CARD_STRIP, cardStripControl, cardStripPad, cardStripPinned } from './shared/cardStrip';
+import { CARD_STRIP, cardStripControl, cardStripPad, cardStripPinned, cardStripPosition } from './shared/cardStrip';
 
 /** One small card: its id, its title, and what else it says. */
 export interface CardStripItem {
@@ -88,6 +88,20 @@ export interface CardStripProps extends Omit<ViewProps, 'children'> {
   menuLabel?: string;
   /** With onRemove: the name of the action a screen reader offers on a card. "Remove" if you leave it out. */
   removeLabel?: string;
+  /**
+   * Says where the person is among the cards, in a short caption under them, at their end edge ("3 of 8"): the card
+   * the row is slid to. For a long row, where how many more there are matters. Not read by a screen reader, which is
+   * told the same by the list.
+   */
+  position?: boolean;
+  /** The caption's words, from the card's place in `items` (0 for the first) and how many there are. "3 of 8" if you leave it out. */
+  positionLabel?: (index: number, count: number) => string;
+  /**
+   * Called with the card the person is at (its place in `items`, 0 for the first) and how many there are: once it is
+   * known, and each time either changes. With or without `position`, so an app can say it somewhere of its own.
+   * Never called with no cards.
+   */
+  onPosition?: (index: number, count: number) => void;
   /** React Native styles for the strip, after NURVUS's. */
   style?: StyleProp<ViewStyle>;
 }
@@ -101,7 +115,11 @@ export interface CardStripProps extends Omit<ViewProps, 'children'> {
 // A card with actions keeps 40 at its end (4 + the 32 button + 4) and the button stands over that room, beside the
 // card's own Pressable in the list item: the words end before it. The control that stays (`pinned`) is beside what
 // scrolls, 8 from it, or under it, 8 below, by the web's own rule (shared/cardStrip.ts cardStripPinned).
-const { cardWidth, gap, padding, paddingWide, wideFrom, line, borderWidth, minHeight, radius, tagGap, ringRoom, pinnedGap, actionButton, actionInset, actionGap } = CARD_STRIP;
+// `position` adds the caption that says where the person is ("3 of 8"): under the cards, 8 below, at their end edge,
+// in the muted colour, its figures all one width; where the control that stays is under the cards, on that control's
+// line, at its end. Which card it is comes from how far the row is slid, by the web's own rule (cardStripPosition),
+// with each card's edges from the same numbers (the room at the start, then 160 and 8 for each).
+const { cardWidth, gap, padding, paddingWide, wideFrom, line, borderWidth, minHeight, radius, tagGap, ringRoom, pinnedGap, actionButton, actionInset, actionGap, positionGap } = CARD_STRIP;
 const HEX = /^#[0-9a-f]{6}$/i;
 const MENU_GAP = FLOATS.dropdown ? FLOATS.dropdown.gap : 4;
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
@@ -151,9 +169,25 @@ function CardMenu({ at, actions, label, onClose }: { at: { x: number; y: number;
  * button; a double tap opens, and with onRemove a card offers Remove as an action. `bleed` lets the cards run under
  * the padding of the window they are in. A card can have its own actions (`actions`: one is a button on the card, more
  * are a menu), and one control can stay in view while the cards slide (`pinned`). A phone has no arrow keys and no
- * pointer: the web's keys and arrows are the web's, and a card's button always shows.
+ * pointer: the web's keys and arrows are the web's, and a card's button always shows. `position` says where the person
+ * is among the cards ("3 of 8").
  */
-export default function CardStrip({ items = [], label, onOpen, onRemove, bleed = 0, after, pinned, menuLabel = 'More', removeLabel = 'Remove', style, ...restProps }: CardStripProps) {
+export default function CardStrip({
+  items = [],
+  label,
+  onOpen,
+  onRemove,
+  bleed = 0,
+  after,
+  pinned,
+  menuLabel = 'More',
+  removeLabel = 'Remove',
+  position = false,
+  positionLabel = (index, count) => `${index + 1} of ${count}`,
+  onPosition,
+  style,
+  ...restProps
+}: CardStripProps) {
   const { colors, look, bevelShadows } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
@@ -171,13 +205,42 @@ export default function CardStrip({ items = [], label, onOpen, onRemove, bleed =
   const [menu, setMenu] = React.useState<{ id: string; at: { x: number; y: number; width: number; height: number } } | null>(null);
   const buttons = React.useRef<Record<string, View | null>>({});
   const shown = menu ? items.find((item) => item.id === menu.id) : undefined;
+  // Where the person is among the cards: read only when it is asked for (`position` or `onPosition`), as the row is
+  // slid, laid out, or given more or fewer cards. The first card until then, which is where a row at rest is. `told`
+  // is what onPosition was last called with.
+  const count = items.length;
+  const tracks = position || !!onPosition;
+  const [at, setAt] = React.useState(0);
+  const here = count ? Math.min(at, count - 1) : -1;
+  const row = React.useRef({ slid: 0, view: 0, all: 0 });
+  const where = (now: { slid?: number; view?: number; all?: number }) => {
+    const { slid, view, all } = Object.assign(row.current, now);
+    const starts = items.map((_, i) => pad + i * (cardWidth + gap));
+    const index = cardStripPosition(slid, view, all - view, starts, starts.map((start) => start + cardWidth));
+    if (index >= 0) setAt(index);
+  };
+  const told = React.useRef<{ index: number; count: number } | null>(null);
+  const tell = React.useRef(onPosition);
+  tell.current = onPosition;
+  React.useEffect(() => {
+    if (!tracks || here < 0) { told.current = null; return; }
+    if (told.current && told.current.index === here && told.current.count === count) return;
+    told.current = { index: here, count };
+    tell.current?.(here, count);
+  }, [tracks, here, count]);
+  const captioned = position && count > 0;
+  // With the caption the strip's boxes wrap as the web's do: the cards and, beside them, the control that stays on
+  // the first line; the caption on the next, under the cards. Without it the strip is laid out as it always was.
+  const laidOut: ViewStyle | null = captioned
+    ? { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: pinnedGap, rowGap: positionGap }
+    : hasPinned ? { flexDirection: place === 'under' ? 'column' : 'row', alignItems: place === 'under' ? 'stretch' : 'center', gap: pinnedGap } : null;
   return (
     <View
       onLayout={ hasPinned ? (event) => setRoom(event.nativeEvent.layout.width) : undefined }
-      style={ [{ alignSelf: 'stretch', minWidth: 0 }, hasPinned ? { flexDirection: place === 'under' ? 'column' : 'row', alignItems: place === 'under' ? 'stretch' : 'center', gap: pinnedGap } : null, style] }
+      style={ [{ alignSelf: 'stretch', minWidth: 0 }, laidOut, style] }
       { ...restProps }
     >
-      <View style={ hasPinned && place !== 'under' ? { flex: 1, minWidth: 0 } : { alignSelf: 'stretch', minWidth: 0 } }>
+      <View style={ captioned && !(hasPinned && place !== 'under') ? { flexBasis: '100%', minWidth: 0 } : hasPinned && place !== 'under' ? { flex: 1, minWidth: 0 } : { alignSelf: 'stretch', minWidth: 0 } }>
       <ScrollView
         horizontal
         role="list"
@@ -187,6 +250,10 @@ export default function CardStrip({ items = [], label, onOpen, onRemove, bleed =
         snapToInterval={ cardWidth + gap }
         snapToAlignment="start"
         decelerationRate="fast"
+        scrollEventThrottle={ tracks ? 16 : undefined }
+        onScroll={ tracks ? (event: NativeSyntheticEvent<NativeScrollEvent>) => { const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent; where({ slid: contentOffset.x, view: layoutMeasurement.width, all: contentSize.width }); } : undefined }
+        onLayout={ tracks ? (event) => where({ view: event.nativeEvent.layout.width }) : undefined }
+        onContentSizeChange={ tracks ? (all) => where({ all }) : undefined }
         style={ { marginStart: -pad, marginEnd: -padEnd, marginVertical: -ringRoom, flexGrow: 0 } }
         contentContainerStyle={ { paddingStart: pad, paddingEnd: padEnd, paddingVertical: ringRoom, gap, alignItems: 'stretch' } }
       >
@@ -285,6 +352,19 @@ export default function CardStrip({ items = [], label, onOpen, onRemove, bleed =
       </View>
       { hasPinned ? (
         <View onLayout={ (event) => setPinnedWidth(event.nativeEvent.layout.width) } style={ { flexDirection: 'row', alignItems: 'center', alignSelf: place === 'under' ? 'flex-start' : 'center', gap, flexShrink: 0, maxWidth: '100%' } }>{ pinned }</View>
+      ) : null }
+      { captioned ? (
+        // Hidden from a screen reader: the list has told it the card's place and how many there are already. Beside
+        // the control that stays it ends where the cards do, not under that control; with the control under the
+        // cards it takes what is left of the control's line (the control at the top of that line, as without it).
+        <View
+          aria-hidden
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={ [{ alignItems: 'flex-end', minWidth: 0 }, place === 'under' ? { flexGrow: 1, flexShrink: 1, flexBasis: 0 } : { flexBasis: '100%' }, place === 'beside' ? { paddingEnd: pinnedWidth + pinnedGap } : null] }
+        >
+          <RNText aria-hidden accessibilityElementsHidden importantForAccessibility="no" style={ [caption, { color: colors['text-muted'], fontVariant: ['tabular-nums'] }] }>{ positionLabel(here, count) }</RNText>
+        </View>
       ) : null }
       { menu && shown && shown.actions && cardStripControl(shown) === 'menu' ? (
         <CardMenu at={ menu.at } actions={ shown.actions } label={ shown.menuLabel ?? `${menuLabel}, ${shown.title}` } onClose={ () => setMenu(null) } />

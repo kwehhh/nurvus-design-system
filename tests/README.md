@@ -49,6 +49,15 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   handles and a drag from 10 off a handle's middle links. `fitPadding` with a number a side: the gap at each side of
   what is drawn after Fit (an island's name included) for `{ top: 72, bottom: 72 }`, `{ top: 72 }`,
   `{ left: 48, right: 32 }` and 32, changed while the map is up, and after the Fit button.
+- `stress/card-strip.spec.mjs`, round three (the Respawn CardStrip, and with `?react` the React one): `position`, the
+  caption that says where the person is among the cards. Off unless asked for, with nothing of it in the strip; "1 of
+  20" at rest and "20 of 20" at the end, left to right and right to left, never back a card on the way; it follows
+  the keyboard's focus and goes back to the slide when the focus leaves; `onPosition` with no caption, never the same
+  pair twice running, never with no cards; the caption as wide at every place of one figure, its end edge still at
+  "10 of 20", 14 on a line of 20 in the muted colour, hidden from a screen reader; every card, arrow and `pinned`
+  control where it is without it at 320, 700 and 1440, with `bleed`, `after` and `pinned` beside and under; the
+  app's own long words on more lines with the page no wider; 200 cards walked end to end with the caption on, the
+  Respawn strip's own code never held up over 50 ms (the React strip's time is noted).
 - `stress/calendar-months.spec.mjs` (page `calendar-months.html`: the Respawn Calendar, with `?react` the React one):
   a Calendar with `months`. Three months each under its own name, one name ("January – March 2027") and one pair of
   buttons for all, every day drawn once and one tab stop; the arrows, Home and End cross from one month on show into

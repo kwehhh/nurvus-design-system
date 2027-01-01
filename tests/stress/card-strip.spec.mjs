@@ -441,3 +441,201 @@ test('under a finger: one action always shows, takes a press 44 across, and remo
   await page.waitForFunction(() => window.read().cards === 3);
   expect(await page.evaluate(() => [window.acted, window.opened])).toEqual([['remove:c2'], []]);
 });
+
+// Round three: `position`, the caption that says where the person is among the cards ("3 of 20"), and onPosition. In
+// both twins: the Respawn strip, and with ?react the React one.
+const TWINS = [['Respawn', ''], ['React', '&react']];
+const slideTo = (page, x) => page.evaluate((to) => { const t = document.querySelector('.card-strip-track'); t.scrollLeft = getComputedStyle(t).direction === 'rtl' ? -to : to; }, x);
+const repeats = (pairs) => pairs.filter((pair, i) => i > 0 && pair[0] === pairs[i - 1][0] && pair[1] === pairs[i - 1][1]).length;
+const says = (page, words) => page.waitForFunction((w) => window.read().position === w, words);
+
+for (const [twin, react] of TWINS) {
+  test(`position, ${twin}: off unless asked for, and nothing of it is in the strip`, async ({ page }) => {
+    for (const query of ['count=20', 'count=20&pinned=1&menu=1', 'count=0']) {
+      if (react && query.includes('menu')) continue; // the page's menus are the Respawn strip's
+      await page.setViewportSize({ width: 700, height: 700 });
+      await page.goto(`/pages/card-strip.html?${query}${react}`);
+      await page.waitForFunction(() => typeof window.read === 'function' && document.querySelector('.card-strip-track'));
+      await settle(page);
+      const at = await page.evaluate(() => ({ html: document.querySelector('.card-strip').outerHTML, positions: window.positions }));
+      expect(at.html, query).not.toMatch(/card-strip-position|data-position/);
+      expect(at.positions).toEqual([]);
+    }
+  });
+
+  for (const dir of ['', '&dir=rtl']) {
+    test(`position, ${twin}${dir ? ', right to left' : ''}: "1 of 20" at rest, "20 of 20" at the end, never back a card on the way, and no pair told twice`, async ({ page }, info) => {
+      let at = await open(page, `count=20&position=1${dir}${react}`, 390);
+      expect(at.position).toBe('1 of 20');
+      expect(at.positions).toEqual([[0, 20]]);
+      const first = at.positionBox;
+      const seen = [1];
+      for (let to = EACH; to < at.most + EACH; to += EACH) {
+        await slideTo(page, to);
+        await settle(page);
+        at = await read(page);
+        seen.push(Number(at.position.split(' ')[0]));
+        expect(at.position).toMatch(/^\d+ of 20$/);
+        expect([at.positionBox[1], at.positionBox[3]], 'the caption does not move as the cards slide').toEqual([first[1], first[3]]);
+        expect(dir ? at.positionBox[0] : at.positionBox[2], 'nor does its end edge').toBe(dir ? first[0] : first[2]);
+      }
+      expect(at.slid, 'slid to the end').toBeGreaterThanOrEqual(at.most - 1);
+      expect(at.position).toBe('20 of 20');
+      expect(seen.every((n, i) => i === 0 || n >= seen[i - 1]), `never back: ${seen.join(' ')}`).toBe(true);
+      expect(at.positions[at.positions.length - 1]).toEqual([19, 20]);
+      expect(repeats(at.positions), 'no pair told twice running').toBe(0);
+      expect(at.positions.every((pair, i) => i === 0 || pair[0] > at.positions[i - 1][0]), 'each pair told is further on').toBe(true);
+      expect(at.page).toBeLessThanOrEqual(at.window);
+      // And back to the start.
+      await slideTo(page, 0);
+      await says(page, '1 of 20');
+      note(info, 'measured', `at each place the row rests on the way: ${seen.join(' ')}`);
+    });
+  }
+
+  test(`position, ${twin}: it follows the keyboard's focus, and says where the row is slid once the focus has left`, async ({ page }) => {
+    await open(page, `count=20&position=1${react}`, 700);
+    await page.locator('.card-strip-card').first().focus();
+    for (let i = 2; i <= 4; i += 1) { await page.keyboard.press('ArrowRight'); await says(page, `${i} of 20`); }
+    await page.keyboard.press('ArrowLeft');
+    await says(page, '3 of 20');
+    await page.keyboard.press('End');
+    await says(page, '20 of 20');
+    await page.keyboard.press('Home');
+    await says(page, '1 of 20');
+    await page.keyboard.press('ArrowRight');
+    await says(page, '2 of 20');
+    // The focus gone: the row is at its start, so the first card.
+    await page.evaluate(() => document.activeElement.blur());
+    await says(page, '1 of 20');
+    const at = await read(page);
+    expect(at.positions.map((pair) => pair[0])).toEqual([0, 1, 2, 3, 2, 19, 0, 1, 0]);
+    expect(repeats(at.positions)).toBe(0);
+    // Right to left: ← goes on.
+    await open(page, `count=20&position=1&dir=rtl${react}`, 700);
+    await page.locator('.card-strip-card').first().focus();
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowLeft');
+    await says(page, '3 of 20');
+  });
+
+  test(`position, ${twin}: onPosition with no caption, and as cards go: the pair when either number changes, never with no cards`, async ({ page }) => {
+    let at = await open(page, `count=20&position=tell${react}`, 700);
+    expect(at.position, 'no caption').toBe(null);
+    expect(at.marked).toBe(false);
+    expect(at.positions).toEqual([[0, 20]]);
+    await slideTo(page, 99999);
+    await page.waitForFunction(() => window.positions.length > 1 && window.positions[window.positions.length - 1][0] === 19);
+    // Three cards: the second takes the focus and is removed, then the next, then the last.
+    await open(page, `count=3&position=1${react}`, 700);
+    // (It is told a frame after each change: the next key waits for that.)
+    const told = (n) => page.waitForFunction((count) => window.positions.length === count, n);
+    await page.locator('.card-strip-card').nth(1).focus();
+    await says(page, '2 of 3');
+    await told(2);
+    await page.keyboard.press('Delete');
+    await page.waitForFunction(() => window.read().cards === 2 && window.read().focus === 1);
+    await says(page, '2 of 2');
+    await told(3);
+    await page.keyboard.press('Delete');
+    await page.waitForFunction(() => window.read().cards === 1 && window.read().focus === 0);
+    await says(page, '1 of 1');
+    await told(4);
+    await page.keyboard.press('Delete');
+    await page.waitForFunction(() => window.read().cards === 0);
+    await settle(page);
+    at = await read(page);
+    expect(at.position, 'no cards, no caption').toBe(null);
+    expect(at.marked).toBe(false);
+    expect(at.positions).toEqual([[0, 3], [1, 3], [1, 2], [0, 1]]);
+  });
+
+  test(`position, ${twin}: the caption is as wide at every place of one figure, a figure more is added at its start, and it is a muted caption a screen reader is not told`, async ({ page }, info) => {
+    let at = await open(page, `count=20&position=1${react}`, 700);
+    expect(at.positionLook).toEqual({ size: '14px', line: '20px', figures: 'tabular-nums', hidden: 'true', muted: true, live: 0, moves: '0s none' });
+    await page.locator('.card-strip-card').first().focus();
+    const widths = [at.positionWidth];
+    const ends = [at.positionBox[2]];
+    for (let i = 2; i <= 10; i += 1) {
+      await page.keyboard.press('ArrowRight');
+      await says(page, `${i} of 20`);
+      at = await read(page);
+      widths.push(at.positionWidth);
+      ends.push(at.positionBox[2]);
+    }
+    expect(new Set(widths.slice(0, 9)).size, `"1 of 20" to "9 of 20": ${widths.join(' ')}`).toBe(1);
+    expect(widths[9], '"10 of 20" is a figure wider').toBeGreaterThan(widths[8]);
+    expect(new Set(ends).size, 'its end edge never moves').toBe(1);
+    note(info, 'measured', `the caption's width at 1 to 10 of 20: ${widths.join(' ')}`);
+  });
+
+  test(`position, ${twin}: the cards, the arrows and the control that stays are where they are without it; the caption 8 under the cards, at their end`, async ({ page }, info) => {
+    const told = [];
+    for (const width of [320, 700, 1440]) {
+      for (const query of ['count=20', 'count=20&bleed=16', 'count=20&dir=rtl', 'count=3', 'count=20&after=1', 'count=20&pinned=1', 'count=20&pinned=1&bleed=16', 'count=20&pinned=1&dir=rtl', 'count=20&pinned=icon']) {
+        const why = `${width} ${query}`;
+        const bare = await open(page, `${query}${react}`, width);
+        const at = await open(page, `${query}&position=1${react}`, width);
+        const rtl = query.includes('rtl');
+        expect(at.boxes, `${why}: every box where it was`).toEqual(bare.boxes);
+        expect(at.pinned).toBe(bare.pinned);
+        expect(at.arrows).toBe(bare.arrows);
+        expect(at.position).toBe(`1 of ${at.cards}`);
+        expect(at.page, why).toBeLessThanOrEqual(at.window);
+        const [left, top, right, bottom] = at.positionBox;
+        const end = rtl ? left : right;
+        expect(bottom - top, `${why}: one line of 20`).toBe(20);
+        expect([at.rootBox[0], at.rootBox[1], at.rootBox[2]], `${why}: the strip's own box starts where it did`).toEqual([bare.rootBox[0], bare.rootBox[1], bare.rootBox[2]]);
+        if (at.pinned === 'under') {
+          // On the control's own line, 8 under the cards: at its end, and centred on the control.
+          expect(at.boxes.pin[1] - at.boxes.cards[0][3], `${why}: the control 8 under the cards`).toBe(8);
+          expect(Math.abs((top + bottom) / 2 - (at.boxes.pin[1] + at.boxes.pin[3]) / 2), `${why}: on the control's line`).toBeLessThanOrEqual(0.5);
+          expect(end, `${why}: at the strip's end`).toBe(rtl ? at.rootBox[0] : at.rootBox[2]);
+          expect(rtl ? at.boxes.pin[0] - right : left - at.boxes.pin[2], `${why}: clear of the control`).toBeGreaterThanOrEqual(8);
+          expect(at.rootBox[3], `${why}: the strip is no taller`).toBe(bare.rootBox[3]);
+        } else {
+          expect(top - at.boxes.cards[0][3], `${why}: 8 under the cards`).toBe(8);
+          expect(end, `${why}: at the cards' end edge`).toBe(rtl ? at.boxes.view[0] : at.boxes.view[2]);
+          expect(at.rootBox[3] - bare.rootBox[3], `${why}: the strip is 28 taller (8 and a line of 20)`).toBe(28);
+          if (!at.pinned) expect(end, `${why}: which is the strip's`).toBe(rtl ? at.rootBox[0] : at.rootBox[2]);
+          else expect(Math.round(((rtl ? end - at.boxes.pin[2] : at.boxes.pin[0] - end)) * 100) / 100, `${why}: 8 before the control that stays`).toBe(8);
+        }
+        if (query === 'count=20' || query.includes('pinned=1&bleed')) told.push(`${why}: ${at.pinned || 'no control'}, caption ${at.positionBox.join(' ')}, first card ${at.boxes.cards[0].join(' ')}`);
+      }
+    }
+    note(info, 'measured', told.join('; '));
+  });
+
+  test(`position, ${twin}: 200 cards walked end to end with the caption on, the place told at each and the page not held up`, async ({ page }, info) => {
+    await open(page, `count=200&position=1${react}`, 390);
+    await page.locator('.card-strip-card').first().focus();
+    await page.waitForTimeout(300);
+    const stop = await watchFrames(page);
+    for (let i = 0; i < 40; i += 1) await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('End');
+    await says(page, '200 of 200');
+    for (let i = 0; i < 20; i += 1) await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('Home');
+    await says(page, '1 of 200');
+    await page.waitForTimeout(300);
+    const seen = await stop();
+    note(info, 'measured', `longest: frame ${seen.frame} ms, timer ${seen.timer} ms, over ${seen.frames} frames`);
+    // The React strip draws its 200 cards again at each key, with the caption or without: its time is noted, and
+    // the Respawn strip's is held to the budget, as it is without the caption.
+    if (!react) expect(seen.timer, 'the page\'s own code is never held up').toBeLessThanOrEqual(BUDGET);
+    expect(repeats((await read(page)).positions)).toBe(0);
+  });
+
+  test(`position, ${twin}: the app's own long words go onto more lines, move no card and never widen the page`, async ({ page }) => {
+    for (const query of ['count=20', 'count=20&pinned=1']) {
+      const bare = await open(page, `${query}${react}`, 320);
+      const at = await open(page, `${query}&position=1&words=own${react}`, 320);
+      expect(at.position).toBe('Linked note 1, which is one of the 20 notes that are linked to the note that is open now');
+      expect(at.boxes).toEqual(bare.boxes);
+      expect(at.positionBox[3] - at.positionBox[1], 'more than one line').toBeGreaterThan(20);
+      expect(at.positionBox[0]).toBeGreaterThanOrEqual(at.rootBox[0]);
+      expect(at.positionBox[2]).toBeLessThanOrEqual(at.rootBox[2]);
+      expect(at.page).toBeLessThanOrEqual(at.window);
+    }
+  });
+}

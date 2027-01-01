@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CARD_STRIP, cardStripAfterAction, cardStripAfterRemove, cardStripArrowRoom, cardStripControl, cardStripEdges, cardStripMove, cardStripPad, cardStripPage, cardStripPinned, cardStripRemoves, cardStripReveal, cardStripSlide, cardStripStep, cardStripStop, cardStripStopAt, cardStripStops } from '../../src/cardStrip';
+import { CARD_STRIP, cardStripAfterAction, cardStripAfterRemove, cardStripArrowRoom, cardStripControl, cardStripEdges, cardStripMove, cardStripPad, cardStripPage, cardStripPinned, cardStripPosition, cardStripRemoves, cardStripReveal, cardStripSlide, cardStripStep, cardStripStop, cardStripStopAt, cardStripStops } from '../../src/cardStrip';
 
 test('CARD_STRIP: the card and its gap are spacing steps; two lines, the padding and the edge make 58 on a phone, 66 on a desk', () => {
   assert.equal(CARD_STRIP.cardWidth, 160);
@@ -209,4 +209,86 @@ test('cardStripSlide: an arrow lands where a card rests, clear of Previous; the 
   assert.equal(cardStripSlide(128, -1, 296, 4, 3000), 0);
   // Slid by hand to between two rests: from the nearest.
   assert.equal(cardStripSlide(150, 1, 296, 4, 3000), 296);
+});
+
+// 20 cards of 160, 8 apart, 4 before the first and after the last (3360 in all), seen through 366: it slides 2994.
+const edgesOf = (count: number, pad: number = 4) => {
+  const starts = Array.from({ length: count }, (_, i) => pad + i * (CARD_STRIP.cardWidth + CARD_STRIP.gap));
+  return { starts, ends: starts.map((start) => start + CARD_STRIP.cardWidth), all: pad * 2 + count * (CARD_STRIP.cardWidth + CARD_STRIP.gap) - CARD_STRIP.gap };
+};
+
+test('CARD_STRIP.positionGap: the caption is a spacing step under the cards, clear of the focus ring', () => {
+  assert.equal(CARD_STRIP.positionGap, 8);
+  assert.ok(CARD_STRIP.positionGap > CARD_STRIP.ringRoom);
+});
+
+test('cardStripPosition: the first card at rest, the last at the end, whatever fits in the view', () => {
+  for (const view of [288, 366, 700, 1408]) {
+    const { starts, ends, all } = edgesOf(20);
+    const most = all - view;
+    assert.equal(cardStripPosition(0, view, most, starts, ends), 0, `${view}: at rest`);
+    assert.equal(cardStripPosition(most, view, most, starts, ends), 19, `${view}: at the end`);
+    // Past an end (a browser's bounce): still the end.
+    assert.equal(cardStripPosition(most + 80, view, most, starts, ends), 19);
+    assert.equal(cardStripPosition(-80, view, most, starts, ends), 0);
+  }
+});
+
+test('cardStripPosition: every card is passed on the way, in order, and sliding on never goes back', () => {
+  for (const [count, view] of [[20, 366], [8, 624], [3, 288], [200, 366], [12, 1408]] as const) {
+    const { starts, ends, all } = edgesOf(count);
+    const most = all - view;
+    if (most <= 0) continue;
+    const seen: number[] = [];
+    for (let slid = 0; slid <= most; slid += 1) {
+      const at = cardStripPosition(slid, view, most, starts, ends);
+      if (seen[seen.length - 1] !== at) seen.push(at);
+    }
+    assert.deepEqual(seen, Array.from({ length: count }, (_, i) => i), `${count} cards in ${view}`);
+  }
+});
+
+test('cardStripPosition: the point crosses the view with the slide; in a gap, the nearer card', () => {
+  const { starts, ends, all } = edgesOf(20);
+  const most = all - 366;
+  // Half way: the point is half across the view, 1497 + 183 = 1680, in the gap after the tenth card (1516 to 1676):
+  // 4 from it, and 4 from the eleventh (1684). As near: the earlier.
+  assert.equal(cardStripPosition(most / 2, 366, most, starts, ends), 9);
+  assert.equal(cardStripPosition(most / 2 + 1, 366, most, starts, ends), 10);
+  // A sixth of the way: 499 + 61 = 560, on the fourth card (508 to 668).
+  assert.equal(cardStripPosition(most / 6, 366, most, starts, ends), 3);
+  // The bleed (16 before the first card): at rest the point is before the first card, and it is the first.
+  const wide = edgesOf(20, 16);
+  assert.equal(cardStripPosition(0, 390, wide.all - 390, wide.starts, wide.ends), 0);
+  // Something after the last card (120 more): at the end the point is past the last card, and it is the last.
+  assert.equal(cardStripPosition(most + 120, 366, most + 120, starts, ends), 19);
+});
+
+test('cardStripPosition: a row that fits whole is at its first card; no cards, no place', () => {
+  const { starts, ends, all } = edgesOf(3);
+  assert.equal(cardStripPosition(0, 1408, all - 1408, starts, ends), 0);
+  assert.equal(cardStripPosition(0, all, 0, starts, ends), 0);
+  // Not measured yet.
+  assert.equal(cardStripPosition(0, 0, 0, starts, ends), 0);
+  assert.equal(cardStripPosition(NaN, NaN, NaN, starts, ends), 0);
+  assert.equal(cardStripPosition(0, 366, 100, [], []), -1);
+  assert.equal(cardStripPosition(50, 366, 100, [], [], 2), -1);
+});
+
+test('cardStripPosition: the card with the keyboard\'s focus is the one while any of it shows', () => {
+  const { starts, ends, all } = edgesOf(20);
+  const most = all - 366;
+  // At rest the first two cards show whole and 26 of the third (340 to 366).
+  assert.equal(cardStripPosition(0, 366, most, starts, ends, 1), 1);
+  assert.equal(cardStripPosition(0, 366, most, starts, ends, 2), 2);
+  // The fourth starts at 508, out of sight: the row says where it is slid to.
+  assert.equal(cardStripPosition(0, 366, most, starts, ends, 3), 0);
+  // Slid on by a finger until the focused card has gone: the slide again.
+  assert.equal(cardStripPosition(331, 366, most, starts, ends, 1), 1);
+  assert.equal(cardStripPosition(333, 366, most, starts, ends, 1), 2);
+  // A card that is not there, and no focus.
+  assert.equal(cardStripPosition(0, 366, most, starts, ends, 20), 0);
+  assert.equal(cardStripPosition(0, 366, most, starts, ends, -1), 0);
+  // Not measured yet: the focus is all there is to go by.
+  assert.equal(cardStripPosition(0, 0, 0, starts, ends, 5), 5);
 });

@@ -12,7 +12,7 @@ import { updatable, NurvusElement } from './update';
 import { newFieldId } from '../fieldId';
 import { focusItem, triggerKey } from '../dropdown';
 import { FLOATS, placeFloat, followFloat } from '../float';
-import { CARD_STRIP, cardStripAfterAction, cardStripAfterRemove, cardStripEdges, cardStripControl, cardStripMove, cardStripPad, cardStripSlide, cardStripPinned, cardStripRemoves, cardStripReveal, cardStripStopAt, cardStripStops } from '../cardStrip';
+import { CARD_STRIP, cardStripAfterAction, cardStripAfterRemove, cardStripEdges, cardStripControl, cardStripMove, cardStripPad, cardStripSlide, cardStripPinned, cardStripPosition, cardStripRemoves, cardStripReveal, cardStripStopAt, cardStripStops } from '../cardStrip';
 import '../components/Dropdown/Dropdown.scss';
 import '../components/CardStrip/CardStrip.scss';
 
@@ -76,6 +76,12 @@ export interface CardStripProps extends ElementProps {
   previousLabel?: string;
   /** The name of the arrow that slides on. "Next" if you leave it out. */
   nextLabel?: string;
+  /** Says where the person is among the cards, in a short caption under them, at their end edge ("3 of 8"): the card that holds the keyboard's focus, else the one the row is slid to. Not read by a screen reader, which is told the same by the list. */
+  position?: boolean;
+  /** The caption's words, from the card's place in items (0 for the first) and how many there are. "3 of 8" if you leave it out. */
+  positionLabel?: (index: number, count: number) => string;
+  /** Called with the card the person is at (its place in items, 0 for the first) and how many there are: once it is known, and each time either changes. With or without position. Never called with no cards. */
+  onPosition?: (index: number, count: number) => void;
 }
 
 type Root = NurvusElement<HTMLDivElement, CardStripProps>;
@@ -100,6 +106,30 @@ const reveal = (track: HTMLElement, el: Element) => {
   const by = cardStripReveal(rtl ? box.right - at.right : at.left - box.left, rtl ? box.right - at.left : at.right - box.left, box.width, parseFloat(style.scrollPaddingInlineStart) || 0, parseFloat(style.scrollPaddingInlineEnd) || 0);
   if (by) track.scrollBy({ left: rtl ? -by : by });
 };
+/** What is kept of the cards (the list items, and cardStripPosition's `starts` and `ends`) for one size of the row. An empty `key` has them read again. */
+interface Edges { key: string; items: Element[]; starts: number[]; ends: number[] }
+/**
+ * Which card the person is at (cardStripPosition), -1 with none. The cards and their edges are read once for a size
+ * of the row and kept in `kept`, so sliding reads only how far it is slid. `held` is a card whose menu is open (-1 for
+ * none): the focus is in that menu, and the person is still at that card.
+ */
+const whereIn = (track: HTMLElement, kept: Edges, held: number): number => {
+  const slid = Math.abs(track.scrollLeft);
+  const view = track.clientWidth;
+  const rtl = rtlOf(track);
+  const key = `${track.children.length} ${track.scrollWidth} ${view} ${rtl}`;
+  if (kept.key !== key) {
+    const box = track.getBoundingClientRect();
+    kept.key = key;
+    kept.items = [...track.children].filter((each) => each.classList.contains('card-strip-item'));
+    const edges = kept.items.map((each) => { const at = each.getBoundingClientRect(); return rtl ? [box.right - at.right + slid, box.right - at.left + slid] : [at.left - box.left + slid, at.right - box.left + slid]; });
+    kept.starts = edges.map((each) => each[0]);
+    kept.ends = edges.map((each) => each[1]);
+  }
+  const has = (track.getRootNode() as Document | ShadowRoot).activeElement;
+  const focused = has && track.contains(has) ? has.closest('.card-strip-item') : null;
+  return cardStripPosition(slid, view, track.scrollWidth - view, kept.starts, kept.ends, held >= 0 ? held : focused ? kept.items.indexOf(focused) : -1);
+};
 const CARD = '.card-strip-card';
 const PLACES = '.card-strip-card, .card-strip-more button';
 const FOCUSABLE = ':is(a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"]))';
@@ -113,14 +143,21 @@ const FOCUSABLE = ':is(a[href], button:not([disabled]), input, select, textarea,
 export default function CardStrip(props: CardStripProps = {}): Root {
   const made = newFieldId('card-strip');
   // Kept from one build to the next: the Tab stop (a card's id and which part), how far it was slid, a card just
-  // removed by a key, and the card whose menu just did something.
+  // removed by a key, the card whose menu just did something, the card the person was last at (`position`) and what
+  // onPosition was last called with.
   let active: { id: string; part: 'card' | 'actions' } | null = null;
   let slid = 0;
   let removed: number | null = null;
   let acted: { id: string; at: number } | null = null;
   let stopWatch = () => {};
-  return updatable(({ items = [], label = '', onOpen, onRemove, bleed = 0, after, pinned, menuLabel = 'More', previousLabel = 'Previous', nextLabel = 'Next', className, style, ...rest }: CardStripProps) => {
+  let at = 0;
+  let told: { index: number; count: number } | null = null;
+  return updatable(({ items = [], label = '', onOpen, onRemove, bleed = 0, after, pinned, menuLabel = 'More', previousLabel = 'Previous', nextLabel = 'Next', position = false, positionLabel = (index: number, count: number) => `${index + 1} of ${count}`, onPosition, className, style, ...rest }: CardStripProps) => {
     stopWatch();
+    // Where the person is among the cards: read only when it is asked for.
+    const tracks = position || !!onPosition;
+    let reread = () => {};
+    if (!items.length) told = null;
     const stop = cardStripStopAt(items, active);
     const stops = cardStripStops(items);
     const anyMenu = items.some((item) => cardStripControl(item) === 'menu');
@@ -184,6 +221,7 @@ export default function CardStrip(props: CardStripProps = {}): Root {
       button?.setAttribute('aria-expanded', 'false');
       document.removeEventListener('pointerdown', away);
       if (refocus) button?.focus();
+      reread();
     }
     function show(id: string, which: 'first' | 'last') {
       const at = items.findIndex((item) => item.id === id);
@@ -208,6 +246,7 @@ export default function CardStrip(props: CardStripProps = {}): Root {
       // pointerdown: a finger on a part of the page that takes no press sends no mousedown.
       document.addEventListener('pointerdown', away);
       focusItem(home, which);
+      reread();
     }
 
     track = spawn<HTMLUListElement>({
@@ -222,7 +261,9 @@ export default function CardStrip(props: CardStripProps = {}): Root {
           const part = (event.target as Element).closest('.card-strip-item, .card-strip-after');
           if (part && byKeys(event.target as Element)) reveal(track, part);
           else keepStill(track, pressedAt);
+          reread();
         },
+        focusout: () => reread(),
         // Where the row is as a press begins: a browser slides a pressed control that is cut by the edge into view
         // as it takes the focus, which moved the cards from under the pointer. The row stays where it was pressed.
         pointerdown: () => { pressedAt = track.scrollLeft; },
@@ -350,6 +391,9 @@ export default function CardStrip(props: CardStripProps = {}): Root {
       ],
     });
     if (hasPinned) slot = spawn<HTMLDivElement>({ className: 'card-strip-pinned', children: pinned });
+    // The caption: the card the person was last at until the row is read (the first, in a new strip: where a row at
+    // rest is). Hidden from a screen reader: the list has told it the card's place and how many there are already.
+    const said = position && items.length ? spawn<HTMLDivElement>({ className: 'card-strip-position', 'aria-hidden': 'true', children: positionLabel(Math.min(at, items.length - 1), items.length) }) : null;
     if (anyMenu) {
       popup = spawn<HTMLDivElement>({ className: 'dropdown-popup', children: Menu({ kind: 'actions', id: `${made}-menu`, sections: [{ items: [] }] }) });
       home = spawn<HTMLDivElement>({
@@ -371,6 +415,7 @@ export default function CardStrip(props: CardStripProps = {}): Root {
     // (with each one's room, which the stylesheet cuts from the cards). An open menu whose button has slid out of
     // sight closes.
     let frame = 0;
+    const kept: Edges = { key: '', items: [], starts: [], ends: [] };
     const view = spawn<HTMLDivElement>({ className: 'card-strip-view' });
     const flag = (name: string, on: boolean) => { if (on) view.setAttribute(name, 'true'); else view.removeAttribute(name); };
     const read = () => {
@@ -380,8 +425,18 @@ export default function CardStrip(props: CardStripProps = {}): Root {
       next.hidden = !edges.on;
       flag('data-back', edges.back);
       flag('data-on', edges.on);
+      if (!tracks || !track.isConnected) return;
+      // Where the person is: read here, with the ends, a frame after a slide, a new size or the focus moving.
+      const index = whereIn(track, kept, open === null ? -1 : items.findIndex((item) => item.id === open));
+      if (index < 0) { told = null; return; }
+      at = index;
+      if (said) { const words = positionLabel(index, items.length); if (said.textContent !== words) said.textContent = words; }
+      if (told && told.index === index && told.count === items.length) return;
+      told = { index, count: items.length };
+      onPosition?.(index, items.length);
     };
     const soon = () => { if (typeof requestAnimationFrame === 'undefined') return; cancelAnimationFrame(frame); frame = requestAnimationFrame(read); };
+    if (tracks) reread = soon;
     track.addEventListener('scroll', () => {
       // Slid since it was pressed (by a finger, a wheel, an arrow): where it was pressed is no longer where it stays.
       if (pressedAt !== null && track.scrollLeft !== pressedAt) pressedAt = null;
@@ -399,10 +454,11 @@ export default function CardStrip(props: CardStripProps = {}): Root {
     root = spawn<HTMLDivElement>({
       className: classNames(className, 'card-strip', CONSTANT.CLASS_PREFIX),
       'data-pinned': hasPinned ? place : undefined,
+      'data-position': said ? 'true' : undefined,
       style: bleed > 0 ? (typeof style === 'string' ? `--card-strip-bleed: ${bleed}px; ${style}` : { '--card-strip-bleed': `${bleed}px`, ...style }) : style,
       ...rest,
       tag: 'div',
-      children: [view, slot, home],
+      children: [view, slot, said, home],
     });
     // The control that stays: beside the cards while they keep their room, else under them. Read as soon as the strip
     // is in the page (a size watcher tells before the first drawing), and whenever the strip or the control changes width.

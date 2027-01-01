@@ -19,6 +19,12 @@
 // end, 8 from them, and the cards are then cut at their own end (the ring's 4 past it), not at the window's; where it
 // would leave the cards less than a whole card and 32 of the next (src/cardStrip.ts cardStripPinned, which the script
 // writes as data-pinned), it is under them, 8 below, and the cards have the whole row again.
+//
+// `position` adds a caption that says where the person is among the cards ("3 of 8"): under the cards, 8 below, at
+// their end edge, on a line of its own, so the cards, the arrows and the control that stays are where they are without
+// it. The strip is then a grid of the same boxes (data-position): the view and, beside it, the control that stays in
+// the first row; the caption in the second, under the view. Where that control is under the cards the second row is
+// its own, and the caption is at that row's end.
 $card-strip-arrow-room: $card-strip-arrow + $card-strip-arrow-gap;
 
 .#{$cls-prefix}.card-strip {
@@ -58,6 +64,51 @@ $card-strip-arrow-room: $card-strip-arrow + $card-strip-arrow-gap;
     align-items: center;
     gap: $card-strip-gap;
     max-width: 100%;
+  }
+
+  // Where the person is among the cards: a caption in the muted colour. Its figures are all one width, so it is as
+  // wide at "3 of 8" as at "4 of 8", and it ends on the cards' end edge, so a figure more is added at its start and
+  // nothing else moves. No width is kept for it: the app's own words (positionLabel) can be long, and go onto a
+  // second line. Nothing about it is animated.
+  &[data-position] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: $card-strip-position-gap;
+
+    .card-strip-view { grid-area: 1 / 1 / auto / -1; }
+    .card-strip-position { grid-area: 2 / 1 / auto / -1; }
+  }
+
+  &[data-position][data-pinned="beside"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    .card-strip-view { grid-area: 1 / 1; }
+    .card-strip-pinned { grid-area: 1 / 2; }
+    .card-strip-position { grid-area: 2 / 1; }
+  }
+
+  &[data-position][data-pinned="under"] {
+    grid-template-columns: auto minmax(0, 1fr);
+
+    // The control keeps to the top of its line, 8 under the cards as without the caption, however many lines the
+    // app's own words take beside it; one line of them is at the control's middle.
+    .card-strip-pinned { grid-area: 2 / 1; align-self: start; }
+    .card-strip-position { grid-area: 2 / 2; }
+  }
+
+  .card-strip-position {
+    justify-self: end;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    color: var(--nv-text-muted);
+    font-size: var(--nv-type-caption-size);
+    font-weight: var(--nv-type-caption-weight);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--nv-type-caption-tracking);
+    line-height: var(--nv-type-caption-line);
+    text-align: end;
+    overflow-wrap: anywhere;
   }
 
   // What the cards are seen through: as wide as the list, less an arrow's room at an end that shows one (below). It

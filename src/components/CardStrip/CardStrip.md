@@ -327,6 +327,56 @@ let strip = CardStrip({ label: 'Linked notes', items: withActions(), onRemove: r
 document.getElementById('app').append(strip);
 ```
 
+### How Far Along
+`position` adds a short caption that says which card the person is at and how many there are: "3 of 12". Use it for a long row where how many more there are matters: a cut card at the edge says there are more, not how many. A row whose cards all fit does not need it.
+
+The card is the one that holds the keyboard's focus. With the focus elsewhere it goes by how far the row is slid: the first card at rest, the last at the end, and every card on the way, so it reaches "12 of 12" even where four cards show at once. The caption is under the cards, 8 below, at their end edge, and moves nothing: the cards, the arrows and a control that stays are where they are without it. Its figures are all one width, so it does not change width from one card to the next.
+
+`positionLabel` gives the caption other words, from the card's place in `items` (0 for the first) and the count. `onPosition` is called with the same two numbers when either changes, with or without `position`, so an app can say it somewhere of its own: in a heading, or beside a title.
+```jsx
+import React from 'react';
+import { CardStrip, Text } from '@nurvus/ui';
+
+const NOTES = ['Weekend plan', 'Packing list', 'Flight details', 'Groceries', 'Budget', 'Hotel'];
+const items = Array.from({ length: 12 }, (_, i) => ({ id: `n${i + 1}`, title: NOTES[i % 6], text: i % 2 ? 'Edited today' : 'Edited last week' }));
+
+const Linked = () => {
+  const [at, setAt] = React.useState(0);
+  return (
+    <>
+      <Text as="p" variant="caption" tone="muted">{ `Showing ${items[at].title}` }</Text>
+      <CardStrip
+        label="Linked notes"
+        items={ items }
+        position
+        positionLabel={ (index, count) => `Note ${index + 1} of ${count}` }
+        onPosition={ (index) => setAt(index) }
+      />
+    </>
+  );
+};
+<Linked />
+```
+
+```js respawn
+import { CardStrip, Text } from '@nurvus/ui/respawn';
+
+const NOTES = ['Weekend plan', 'Packing list', 'Flight details', 'Groceries', 'Budget', 'Hotel'];
+const items = Array.from({ length: 12 }, (_, i) => ({ id: `n${i + 1}`, title: NOTES[i % 6], text: i % 2 ? 'Edited today' : 'Edited last week' }));
+
+// onPosition changes the app's own line in place; the strip is not rebuilt.
+const line = Text({ as: 'p', variant: 'caption', tone: 'muted', children: `Showing ${items[0].title}` });
+const strip = CardStrip({
+  label: 'Linked notes',
+  items,
+  position: true,
+  positionLabel: (index, count) => `Note ${index + 1} of ${count}`,
+  onPosition: (index) => { line.textContent = `Showing ${items[index].title}`; },
+});
+
+document.getElementById('app').append(line, strip);
+```
+
 ### Its Sizes
 The numbers are in `metrics.json` (`@nurvus/ui/metrics/card-strip.json`), the one copy the stylesheet, Respawn and React Native read.
 
@@ -338,6 +388,7 @@ The numbers are in `metrics.json` (`@nurvus/ui/metrics/card-strip.json`), the on
 - **4 kept round the cards** inside what scrolls, for the focus ring (2 wide, 2 out): a box that scrolls cuts what passes its edge, the ring too. The strip reaches that 4 past its own box on every side, so the cards stand where they would without it. Give it a home with at least 4 of padding (every NURVUS frame has more), or the 4 shows past the window's edge.
 - **Arrows**: a small round outline Button, 32, on the strip's own edge, at the row's middle, with **8** to the card that rests beside it: room of 40 of its own. While an arrow shows, the cards are cut 4 before it, so no card is ever under it; a card comes to rest clear of it. One that is not showing is not drawn, and its room is the cards' again. Nothing moves when an arrow comes or goes.
 - **The control that stays**: **8** from the cards, at the row's middle. The cards keep at least **200** beside it (one whole card and 32 of the next); where they would not, it is under them, **8** below.
+- **The caption** (`position`): **8** under the cards, on a line of its own (the caption size, 14 on a line of 20), ending on the cards' end edge. So a strip with it is 28 taller. Where the control that stays is under the cards, the caption is on that control's line, at its end, and the strip is no taller.
 - **A card's own button** (its one action, or "more"): a small round ghost Button, **32**, **4** from the card's end, with **4** from the card's words to it. A card with actions keeps that 40 at its end, so its words are 106 wide from 640 up and 110 on a phone. To a finger the button is **44**, which reaches 2 past the card's end, inside the 8 between cards.
 
 ### Keys and Screen Readers
@@ -351,6 +402,8 @@ A press never slides the row: a control that is cut by the row's end is pressed 
 
 It is a list of buttons with a moving Tab stop, not a toolbar, a listbox or a grid. A toolbar would lose the count and the place a list gives; a listbox says its items are choices, and these are places to go; a grid would have a screen reader read a table of one row. A list keeps the arrow keys an extra for the keyboard: a screen reader that takes the arrow keys for itself still reaches, reads and opens every card.
 
+The caption that `position` adds is not read by a screen reader (`aria-hidden`): the list has said the card's place and how many there are already, and saying it again at every card would be noise. Nothing is announced as it changes.
+
 The two arrows are for a mouse. They are not Tab stops, because the arrow keys already do their work, and they are not drawn on a touch screen, where a finger slides the row.
 
 With less motion asked for, the arrows move the row at once, and nothing fades.
@@ -362,6 +415,7 @@ On a phone (`@nurvus/native`, the same props but the arrows' names): the row sli
 - **Keep the cards alike.** A title, a line, a tag, and at most one small button. A card that needs two buttons side by side, a picture or three lines is a [Panel](#/Components/Panel) in a Grid.
 - **One action or a menu, the same on every card.** A strip where some cards have a cross and others have "more" makes the eye check each one.
 - **Use `pinned` for the one control that must always be at hand**, and `after` for what belongs at the end of the list. Not both for the same thing.
+- **Use `position` for a long row**, where "how many more" is the question. Not on a row of three or four.
 - **Say what is hidden.** The row shows that it goes on by cutting a card at the edge, so do not size its home to fit a whole number of cards.
 - **Do not put the only way to do something in `after`** if the strip may be empty and not drawn: with no cards, draw the control where the strip would be.
 - **Do not hide a faded card's reason.** Faded with no tag reads as broken.

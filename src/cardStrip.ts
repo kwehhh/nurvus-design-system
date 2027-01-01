@@ -23,6 +23,7 @@ export const CARD_STRIP = {
   actionButton: metrics.actionButton,
   actionInset: metrics.actionInset,
   actionGap: metrics.actionGap,
+  positionGap: metrics.positionGap,
 } as const;
 
 /**
@@ -203,4 +204,31 @@ export function cardStripSlide(slid: number, way: 1 | -1, clientWidth: number, p
   const next = first + way * cards;
   const to = next <= 0 ? 0 : next * each - room;
   return Math.max(0, Math.min(Math.max(0, most), to));
+}
+
+/**
+ * Which card the person is at, for "3 of 8" (0 for the first; -1 with no cards). `slid` is how far the row is slid
+ * from its start (0 to `most`, the furthest it slides), `view` the width of what shows, `starts` and `ends` each
+ * card's two edges from the start of what slides, in px along the way the page reads. One point is watched, and it
+ * crosses the view as the row is slid: at the row's start it is the view's start, at the row's end the view's end, and
+ * in between it is as far across the view as the row is slid of its way. The card under that point is the one (in a
+ * gap, the nearer; the earlier when as near). So the first card is the one at rest and the last at the end, whatever
+ * fits in the view; every card is passed on the way, and sliding on never goes back a card. A row that fits whole
+ * does not slide, and is at its first card. `focus` is the card that holds the keyboard's focus (its own button too),
+ * -1 for none: it is the one while any of it shows, since that is where the person is; slid out of sight, the row says
+ * where it is slid to.
+ */
+export function cardStripPosition(slid: number, view: number, most: number, starts: readonly number[], ends: readonly number[], focus: number = -1): number {
+  const count = Math.min(starts.length, ends.length);
+  if (count < 1) return -1;
+  const far = Number.isFinite(most) && most > 0 ? most : 0;
+  const gone = Math.max(0, Math.min(far, Number.isFinite(slid) ? slid : 0));
+  const wide = Number.isFinite(view) && view > 0 ? view : 0;
+  if (focus >= 0 && focus < count && (!wide || (ends[focus] > gone && starts[focus] < gone + wide))) return focus;
+  const point = gone + (far ? gone / far : 0) * wide;
+  for (let i = 0; i < count; i += 1) {
+    if (point < starts[i]) return i > 0 && point - ends[i - 1] <= starts[i] - point ? i - 1 : i;
+    if (point <= ends[i]) return i;
+  }
+  return count - 1;
 }
