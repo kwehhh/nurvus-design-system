@@ -6,7 +6,8 @@ import Button from './Button';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import {
-  Day, dayForKey, dayLabel, formatDay, parseDay, sameDay, sameMonth, stepFrom, toYmd, todayOf, viewFits, weekStart, weekdays, weeksOf,
+  Day, dayForKey, dayLabel, firstOf, formatDay, monthShown, monthsFrom, monthsLabel, monthsOf, parseDay, sameDay, sameMonth, stepFrom, toYmd, todayOf,
+  turnsMonths, viewAfter, viewFits, weekStart, weekdays, weeksOf,
 } from '../components/Calendar/month';
 import '../components/Calendar/Calendar.scss';
 
@@ -44,13 +45,23 @@ export interface CalendarProps extends ElementProps {
    * week. (Spelled out: a Respawn type file imports nothing from the React side.)
    */
   view?: 'month' | 'week' | 'auto';
-  /** The focused day (or its month), YYYY-MM-DD or YYYY-MM. The calendar keeps it here as it moves. */
+  /**
+   * How many months are drawn side by side: 1 (the default), 2 or 3, the month it opens on first, then the next one or
+   * two. Each has its name over its own grid; one name for them all ("January – March 2027") and the one pair of
+   * buttons sit over them, and turn them a month at a time. They share the width in equal columns and wrap onto the
+   * next line where a month would be under seven days of 44 (309). The week view draws its one week whatever this is.
+   */
+  months?: 1 | 2 | 3;
+  /**
+   * The focused day (or its month), YYYY-MM-DD or YYYY-MM. The calendar keeps it here as it moves. With several
+   * months it opens with this one first; after that a day given here that is not on show becomes the first month.
+   */
   month?: string;
   /** Today, YYYY-MM-DD; the reader's own date if left out. */
   today?: string;
   /** Names of the months and days, and the first day of the week. */
   locale?: string;
-  /** Called with YYYY-MM when the month on show changes. */
+  /** Called with YYYY-MM when the month on show changes: with several months, the first of them. */
   onMonthChange?: (month: string) => void;
   /** Something of the app's in the header, between the month's name and the two buttons: a switch of views, say. */
   headerExtra?: Child;
@@ -68,7 +79,10 @@ export default function Calendar(props: CalendarProps = {}): Root {
   // view="auto": the view its width fits, measured once it is on the page (the month until then), and its watcher.
   let fits: 'month' | 'week' = 'month';
   let watch: ResizeObserver | null = null;
-  return updatable(({ value, onChange, marks = {}, view: asked = 'auto', month, today, locale, onMonthChange, headerExtra, legend, className, id, events, ...rest }: CalendarProps) => {
+  // With several months: the first one on show, kept from one build to the next. It moves only when the day leaves
+  // them, or the months are turned.
+  let kept: Day | null = null;
+  return updatable(({ value, onChange, marks = {}, view: asked = 'auto', months, month, today, locale, onMonthChange, headerExtra, legend, className, id, events, ...rest }: CalendarProps) => {
     const view = asked === 'auto' ? fits : asked;
     const lang = locale || (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
     const now = parseDay(today) ?? todayOf();
@@ -78,10 +92,21 @@ export default function Calendar(props: CalendarProps = {}): Root {
     const titleId = `${rootId}-title`;
     const firstDay = weekStart(lang);
     const unit = view === 'week' ? 'week' : 'month';
+    // Several months are the month view's: a week is one week whatever `months` says.
+    const count = view === 'month' ? monthsOf(months) : 1;
+    // The first month on show: the one kept, unless the focused day is not in them (the app gave another `month`).
+    const first = kept && monthShown(kept, count, focus) ? kept : firstOf(focus);
+    kept = first;
+    const several = count > 1 ? monthsFrom(first, count) : null;
 
     // Moves the focused day (and chooses it), rebuilds, and puts the focus back where it was: on the day, or a button.
-    const move = (root: Root, day: Day, how: { choose?: boolean; refocus: string }) => {
-      if (!sameMonth(day, focus)) onMonthChange?.(toYmd(day).slice(0, 7));
+    // `turn`: the two buttons and Page Up and Down turn the months with the day; an arrow or a click moves them only
+    // when the day leaves the months on show.
+    const move = (root: Root, day: Day, how: { choose?: boolean; refocus: string; turn?: boolean }) => {
+      const start = viewAfter(first, count, focus, day, !!how.turn);
+      // The month on show: the first of several; with one month or a week, the focused day's.
+      if (!sameMonth(several ? start : day, several ? first : focus)) onMonthChange?.(toYmd(several ? start : day).slice(0, 7));
+      kept = start;
       const next = root.update(how.choose ? { month: toYmd(day), value: toYmd(day) } : { month: toYmd(day) });
       next.querySelector<HTMLElement>(how.refocus)?.focus();
       if (how.choose) onChange?.(toYmd(day));
@@ -96,10 +121,10 @@ export default function Calendar(props: CalendarProps = {}): Root {
       icon: n < 0 ? 'chevron-left' : 'chevron-right',
       'aria-label': `${n < 0 ? 'Previous' : 'Next'} ${unit}`,
       'data-step': String(n),
-      onClick: (event: Event) => move(rootOf(event), stepFrom(focus, view, n), { refocus: `[data-step="${n}"]` }),
+      onClick: (event: Event) => move(rootOf(event), stepFrom(focus, view, n), { refocus: `[data-step="${n}"]`, turn: view === 'month' }),
     });
 
-    const rows = weeksOf(focus, view, firstDay).map((week) => ({
+    const rowsOf = (of: Day) => weeksOf(of, view, firstDay).map((week) => ({
       tag: 'tr',
       children: week.map((day) => {
         if (!day) return { tag: 'td' };
@@ -128,10 +153,24 @@ export default function Calendar(props: CalendarProps = {}): Root {
       }),
     }));
 
+    // One month's grid (or the one week's), named by the title with this id.
+    const gridOf = (of: Day, labelledBy: string) => ({
+      tag: 'table',
+      className: 'calendar-grid',
+      role: 'grid',
+      'aria-labelledby': labelledBy,
+      children: [
+        { tag: 'thead', children: { tag: 'tr', children: weekdays(lang, firstDay).map((w) => ({ tag: 'th', scope: 'col', abbr: w.long, children: w.short })) } },
+        { tag: 'tbody', children: rowsOf(of) },
+      ],
+    });
+
     const root = spawn<HTMLDivElement>({
       className: classNames(className, 'calendar', CONSTANT.CLASS_PREFIX),
       id: rootId,
       'data-view': view,
+      // Several months are a group named by the months it shows; one month is named by its grid, as before.
+      ...(several ? { 'data-months': String(count), role: 'group', 'aria-labelledby': titleId } : null),
       ...rest,
       events: {
         ...events,
@@ -148,7 +187,7 @@ export default function Calendar(props: CalendarProps = {}): Root {
               move(el as Root, focus, { choose: true, refocus: cell });
             } else {
               const next = dayForKey(event.key, event.shiftKey, focus, firstDay);
-              if (next) { event.preventDefault(); move(el as Root, next, { refocus: cell }); }
+              if (next) { event.preventDefault(); move(el as Root, next, { refocus: cell, turn: turnsMonths(event.key) }); }
             }
           }
           if (events && events.keydown) events.keydown(event, el);
@@ -159,22 +198,24 @@ export default function Calendar(props: CalendarProps = {}): Root {
         {
           className: 'calendar-head',
           children: [
-            { tag: 'span', className: 'calendar-title', id: titleId, 'aria-live': 'polite', children: formatDay(lang, { month: 'long', year: 'numeric' }, focus) },
+            { tag: 'span', className: 'calendar-title', id: titleId, 'aria-live': 'polite', children: monthsLabel(lang, several ? first : focus, count) },
             headerExtra ?? null,
             step(-1),
             step(1),
           ],
         },
-        {
-          tag: 'table',
-          className: 'calendar-grid',
-          role: 'grid',
-          'aria-labelledby': titleId,
-          children: [
-            { tag: 'thead', children: { tag: 'tr', children: weekdays(lang, firstDay).map((w) => ({ tag: 'th', scope: 'col', abbr: w.long, children: w.short })) } },
-            { tag: 'tbody', children: rows },
-          ],
-        },
+        // Several: each month under its own name, in equal columns that wrap (Calendar.scss).
+        several ? {
+          className: 'calendar-months',
+          children: several.map((of, i) => ({
+            className: 'calendar-month',
+            'data-month': toYmd(of).slice(0, 7),
+            children: [
+              { className: 'calendar-month-title', id: `${titleId}-${i}`, children: formatDay(lang, { month: 'long', year: 'numeric' }, of) },
+              gridOf(of, `${titleId}-${i}`),
+            ],
+          })),
+        } : gridOf(focus, titleId),
         // The key: each mark as the grid draws it, then its word; hidden from a screen reader (each day says its marks).
         legend ? {
           className: 'calendar-legend',

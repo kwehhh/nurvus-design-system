@@ -68,7 +68,7 @@ export type { SegmentedControlOption, SegmentedControlProps, SegmentedControlSiz
 export { default as Select } from './Select';
 export type { SelectOption, SelectOptionState, SelectProps } from './Select';
 export { default as Calendar } from './Calendar';
-export type { CalendarLegend, CalendarMark, CalendarProps, CalendarView } from './Calendar';
+export type { CalendarLegend, CalendarMark, CalendarMonths, CalendarProps, CalendarView } from './Calendar';
 export { default as DateField } from './DateField';
 export type { DateFieldProps } from './DateField';
 export { default as TimeField } from './TimeField';

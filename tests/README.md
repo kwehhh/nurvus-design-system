@@ -36,6 +36,14 @@ The measurements go in the report beside each test (`longest: frame … ms, time
 
 ## What is covered
 
+- `stress/calendar-months.spec.mjs` (page `calendar-months.html`: the Respawn Calendar, with `?react` the React one):
+  a Calendar with `months`. Three months each under its own name, one name ("January – March 2027") and one pair of
+  buttons for all, every day drawn once and one tab stop; the arrows, Home and End cross from one month on show into
+  the next and nothing else moves; past the first or the last the months move by one; Page Up, Page Down and the
+  buttons turn them all, the day in its column; a click in the last month chooses there and the view stays. The
+  columns: three of 331 at 1040, two and one at 700, a row at 642 and a column at 641 for two, a column at 311 on a
+  393 phone with the page no wider than the window, the week under 309; one month is the markup it was. Its twin:
+  with the wrap taken away the page is wider than the window again.
 - `stress/pick-list.spec.mjs` (page `pick-list.html`: the Respawn parts, with `?react` the React ones, with
   `?react18` on React 18): a list to pick several from, made of a TextField, Checkboxes with `trailing` and one
   Button, with `pickListOrder`, `pickListShown` and `pickListKey`. Ticked rows first and no row moves as it is

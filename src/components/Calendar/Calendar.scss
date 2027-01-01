@@ -28,6 +28,28 @@
     white-space: nowrap;
   }
 
+  // Several months (`months`: 2 or 3): equal columns, 24 between them and between their rows. A column is never
+  // narrower than a month's seven days of 44 and its line (309, month.ts MONTH_MIN): where the next month would be,
+  // it goes onto the next line, so a phone has them in a column, and a month alone on its line is as wide as the
+  // others. In a box narrower than 309 (view="month" given) a month is as wide as the box. The stylesheet does the
+  // wrap: nothing is measured.
+  .calendar-months {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19.3125rem), 1fr));
+    gap: $--space--24;
+  }
+
+  .calendar-month { min-width: 0; }
+
+  // A month's own name over its grid, 4 above the days of the week: the calendar's text (14 on 20) at the title's weight.
+  .calendar-month-title {
+    margin-bottom: $--space--4;
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .calendar-grid {
     width: 100%;
     table-layout: fixed;

@@ -17,7 +17,7 @@
    ]
   },
   "4": {
-   "uses": 77,
+   "uses": 78,
    "parts": [
     "Anchor",
     "Badge",
@@ -154,8 +154,9 @@
    ]
   },
   "24": {
-   "uses": 16,
+   "uses": 17,
    "parts": [
+    "Calendar",
     "ColumnChart",
     "HistoryList",
     "ImageViewer",

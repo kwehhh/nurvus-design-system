@@ -5,11 +5,12 @@ import { useFieldId } from '../../useFieldId';
 import Badge from '../Badge/Badge';
 import Button from '../Button/Button';
 import {
-  CalendarView, Day, dayForKey, dayLabel, formatDay, parseDay, sameDay, sameMonth, stepFrom, toYmd, todayOf, viewFits, weekStart, weekdays, weeksOf,
+  CalendarMonths, CalendarView, Day, dayForKey, dayLabel, firstOf, formatDay, monthShown, monthsFrom, monthsLabel, monthsOf, parseDay, sameDay, sameMonth, stepFrom, toYmd, todayOf,
+  turnsMonths, viewAfter, viewFits, weekStart, weekdays, weeksOf,
 } from './month';
 import './Calendar.scss';
 
-export type { CalendarView } from './month';
+export type { CalendarMonths, CalendarView } from './month';
 
 // Measured before the browser shows it (and not on a server, where React warns of it).
 const useLayout = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
@@ -54,13 +55,24 @@ export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>
    * width. week: the one week that holds the focused day.
    */
   view?: CalendarView | 'auto';
-  /** Where it opens, YYYY-MM or YYYY-MM-DD: the chosen day's month, or today's, if you leave it out. */
+  /**
+   * How many months are drawn side by side: 1 (the default), 2 or 3, the month it opens on first, then the next one or
+   * two. Each has its name over its own grid; one name for them all ("January – March 2027") and the one pair of
+   * buttons sit over them, and turn them a month at a time. They share the width in equal columns and wrap onto the
+   * next line where a month would be under seven days of 44 (309), so a phone has them in a column. The week view
+   * draws its one week whatever this is.
+   */
+  months?: CalendarMonths;
+  /** Where it opens, YYYY-MM or YYYY-MM-DD: the chosen day's month, or today's, if you leave it out. With several months, the first of them. */
   month?: string;
   /** Today, YYYY-MM-DD, ringed. The reader's own date if you leave it out (give one to fix it, as in a test). */
   today?: string;
   /** Names of the months and days, and the first day of the week. The browser's language if you leave it out. */
   locale?: string;
-  /** Called with YYYY-MM when the month on show changes (the buttons, Page Up and Down, or an arrow across its edge). */
+  /**
+   * Called with YYYY-MM when the month on show changes (the buttons, Page Up and Down, or an arrow across its edge).
+   * With several months, the first of them, when it changes: not when the day moves between months on show.
+   */
   onMonthChange?: (month: string) => void;
   /**
    * Something of the app's in the header, between the month's name and the two buttons: a switch of views (Week, Month)
@@ -88,6 +100,7 @@ export default function Calendar({
   onChange,
   marks = {},
   view = 'auto',
+  months = 1,
   month,
   today,
   locale,
@@ -103,7 +116,8 @@ export default function Calendar({
   const [own, setOwn] = React.useState<string | null>(null);
   const chosen = parseDay(value === undefined ? own : value);
   const [focus, setFocus] = React.useState<Day>(() => parseDay(month) ?? chosen ?? now);
-  const grid = React.useRef<HTMLTableElement>(null);
+  // With several months: the first one on show. It moves only when the day leaves them, or the months are turned.
+  const [start, setStart] = React.useState<Day>(() => firstOf(focus));
   const moved = React.useRef(false);
   const rootId = useFieldId(id, 'calendar');
   const titleId = `${rootId}-title`;
@@ -128,13 +142,22 @@ export default function Calendar({
   React.useEffect(() => {
     if (!moved.current) return;
     moved.current = false;
-    grid.current?.querySelector<HTMLElement>('[role="gridcell"][tabindex="0"]')?.focus();
+    box.current?.querySelector<HTMLElement>('[role="gridcell"][tabindex="0"]')?.focus();
   });
 
-  const go = (day: Day, follow: boolean) => {
-    if (!sameMonth(day, focus)) onMonthChange?.(toYmd(day).slice(0, 7));
+  // Several months are the month view's: a week is one week whatever `months` says.
+  const count = drawn === 'month' ? monthsOf(months) : 1;
+  // The first month on show: the one kept, unless the focused day is not in them (`months` itself changed).
+  const first = monthShown(start, count, focus) ? start : firstOf(focus);
+  // `turn`: the two buttons and Page Up and Down turn the months with the day; an arrow or a click moves them only
+  // when the day leaves the months on show.
+  const go = (day: Day, follow: boolean, turn = false) => {
+    const next = viewAfter(first, count, focus, day, turn);
+    // The month on show: the first of several; with one month or a week, the focused day's.
+    if (!sameMonth(count > 1 ? next : day, count > 1 ? first : focus)) onMonthChange?.(toYmd(count > 1 ? next : day).slice(0, 7));
     moved.current = follow;
     setFocus(day);
+    setStart(next);
   };
   const choose = (day: Day) => {
     if (value === undefined) setOwn(toYmd(day));
@@ -142,63 +165,87 @@ export default function Calendar({
   };
   const unit = drawn;
 
-  return (
-    <div ref={ box } className={ classNames(className, 'calendar', CONSTANT.CLASS_PREFIX) } id={ rootId } data-view={ drawn } { ...restProps }>
-      <div className="calendar-head">
-        <span className="calendar-title" id={ titleId } aria-live="polite">{ formatDay(lang, { month: 'long', year: 'numeric' }, focus) }</span>
-        { headerExtra }
-        <Button type="ghost" tone="muted" size="small" icon="chevron-left" aria-label={ `Previous ${unit}` } data-step="-1" onClick={ () => go(stepFrom(focus, drawn, -1), false) } />
-        <Button type="ghost" tone="muted" size="small" icon="chevron-right" aria-label={ `Next ${unit}` } data-step="1" onClick={ () => go(stepFrom(focus, drawn, 1), false) } />
-      </div>
-      <table
-        ref={ grid }
-        className="calendar-grid"
-        role="grid"
-        aria-labelledby={ titleId }
-        onKeyDown={ (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(focus); return; }
-          const next = dayForKey(e.key, e.shiftKey, focus, firstDay);
-          if (!next) return;
-          e.preventDefault();
-          go(next, true);
-        } }
-      >
-        <thead>
-          <tr>
-            { weekdays(lang, firstDay).map((w) => <th key={ w.long } scope="col" abbr={ w.long }>{ w.short }</th>) }
+  const several = count > 1 ? monthsFrom(first, count) : null;
+  const label = monthsLabel(lang, several ? first : focus, count);
+  // One month's grid (or the one week's), named by the title with this id.
+  const gridOf = (of: Day, labelledBy: string) => (
+    <table
+      className="calendar-grid"
+      role="grid"
+      aria-labelledby={ labelledBy }
+      onKeyDown={ (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(focus); return; }
+        const next = dayForKey(e.key, e.shiftKey, focus, firstDay);
+        if (!next) return;
+        e.preventDefault();
+        go(next, true, turnsMonths(e.key));
+      } }
+    >
+      <thead>
+        <tr>
+          { weekdays(lang, firstDay).map((w) => <th key={ w.long } scope="col" abbr={ w.long }>{ w.short }</th>) }
+        </tr>
+      </thead>
+      <tbody>
+        { weeksOf(of, drawn, firstDay).map((week, i) => (
+          <tr key={ i }>
+            { week.map((day, k) => {
+              if (!day) return <td key={ `blank-${k}` } />;
+              const ymd = toYmd(day);
+              const mark = marks[ymd];
+              const shown = mark && mark.count > 0 ? mark : undefined;
+              return (
+                <td
+                  key={ ymd }
+                  role="gridcell"
+                  data-day={ ymd }
+                  data-tone={ shown?.tone === 'danger' ? 'danger' : undefined }
+                  tabIndex={ sameDay(day, focus) ? 0 : -1 }
+                  aria-label={ dayLabel(lang, day, shown ? (shown.label ?? String(shown.count)) : undefined) }
+                  aria-selected={ sameDay(day, chosen) ? true : undefined }
+                  aria-current={ sameDay(day, now) ? 'date' : undefined }
+                  onClick={ () => { go(day, true); choose(day); } }
+                >
+                  <span className="calendar-cell" aria-hidden="true">
+                    <span className="calendar-day">{ formatDay(lang, { day: 'numeric' }, day) }</span>
+                    { shown ? <Badge className="calendar-count" count={ shown.count } tone={ shown.tone === 'danger' ? 'danger' : 'neutral' } /> : null }
+                  </span>
+                </td>
+              );
+            }) }
           </tr>
-        </thead>
-        <tbody>
-          { weeksOf(focus, drawn, firstDay).map((week, i) => (
-            <tr key={ i }>
-              { week.map((day, k) => {
-                if (!day) return <td key={ `blank-${k}` } />;
-                const ymd = toYmd(day);
-                const mark = marks[ymd];
-                const shown = mark && mark.count > 0 ? mark : undefined;
-                return (
-                  <td
-                    key={ ymd }
-                    role="gridcell"
-                    data-day={ ymd }
-                    data-tone={ shown?.tone === 'danger' ? 'danger' : undefined }
-                    tabIndex={ sameDay(day, focus) ? 0 : -1 }
-                    aria-label={ dayLabel(lang, day, shown ? (shown.label ?? String(shown.count)) : undefined) }
-                    aria-selected={ sameDay(day, chosen) ? true : undefined }
-                    aria-current={ sameDay(day, now) ? 'date' : undefined }
-                    onClick={ () => { go(day, true); choose(day); } }
-                  >
-                    <span className="calendar-cell" aria-hidden="true">
-                      <span className="calendar-day">{ formatDay(lang, { day: 'numeric' }, day) }</span>
-                      { shown ? <Badge className="calendar-count" count={ shown.count } tone={ shown.tone === 'danger' ? 'danger' : 'neutral' } /> : null }
-                    </span>
-                  </td>
-                );
-              }) }
-            </tr>
+        )) }
+      </tbody>
+    </table>
+  );
+
+  return (
+    <div
+      ref={ box }
+      className={ classNames(className, 'calendar', CONSTANT.CLASS_PREFIX) }
+      id={ rootId }
+      data-view={ drawn }
+      // Several months are a group named by the months it shows; one month is named by its grid, as before.
+      { ...(several ? { 'data-months': count, role: 'group', 'aria-labelledby': titleId } : null) }
+      { ...restProps }
+    >
+      <div className="calendar-head">
+        <span className="calendar-title" id={ titleId } aria-live="polite">{ label }</span>
+        { headerExtra }
+        <Button type="ghost" tone="muted" size="small" icon="chevron-left" aria-label={ `Previous ${unit}` } data-step="-1" onClick={ () => go(stepFrom(focus, drawn, -1), false, drawn === 'month') } />
+        <Button type="ghost" tone="muted" size="small" icon="chevron-right" aria-label={ `Next ${unit}` } data-step="1" onClick={ () => go(stepFrom(focus, drawn, 1), false, drawn === 'month') } />
+      </div>
+      { several ? (
+        // Each month under its own name, in equal columns that wrap (Calendar.scss).
+        <div className="calendar-months">
+          { several.map((of, i) => (
+            <div className="calendar-month" key={ toYmd(of).slice(0, 7) } data-month={ toYmd(of).slice(0, 7) }>
+              <div className="calendar-month-title" id={ `${titleId}-${i}` }>{ formatDay(lang, { month: 'long', year: 'numeric' }, of) }</div>
+              { gridOf(of, `${titleId}-${i}`) }
+            </div>
           )) }
-        </tbody>
-      </table>
+        </div>
+      ) : gridOf(focus, titleId) }
       { legend ? (
         // The key: each mark as the grid draws it, then its word. Hidden from a screen reader:
         // each day already says its marks ("today", "2 runs due, 1 overdue", selected).

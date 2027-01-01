@@ -140,7 +140,7 @@ export type { DateFieldProps } from './components/DateField/DateField';
 export { default as TimeField } from './components/TimeField/TimeField';
 export type { TimeFieldProps } from './components/TimeField/TimeField';
 export { default as Calendar } from './components/Calendar/Calendar';
-export type { CalendarProps, CalendarMark, CalendarView, CalendarLegend } from './components/Calendar/Calendar';
+export type { CalendarProps, CalendarMark, CalendarView, CalendarMonths, CalendarLegend } from './components/Calendar/Calendar';
 export { default as Heatmap } from './components/Heatmap/Heatmap';
 export type { HeatmapProps, HeatmapMark, HeatmapLegend } from './components/Heatmap/Heatmap';
 export { default as ColumnChart } from './components/ColumnChart/ColumnChart';

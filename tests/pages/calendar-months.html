@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar: two or three months · stress</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+<style>body { margin: 0; padding: 16px; }</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+  // ?react: the React Calendar (the repo's own React), else the Respawn one. ?months=1|2|3 (3), ?width= the box's
+  // width in px (1040), ?view=auto|month|week (auto). It opens on January 2027, the day on the 31st, today the 15th,
+  // a count on 10 February. window.turned: each onMonthChange; window.chosen: each onChange.
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('react')) document.write('<script src="/vendor/react/react.production.min.js"><\/script><script src="/vendor/react-dom/react-dom.production.min.js"><\/script><script>window.react = window.React; window["react-dom"] = window.ReactDOM;<\/script><script src="/dist/index.js"><\/script>');
+  else document.write('<script src="/dist/respawn.js"><\/script>');
+</script>
+<script>
+  const app = document.getElementById('app');
+  app.style.width = `${Number(Q.get('width') || 1040)}px`;
+  window.turned = [];
+  window.chosen = [];
+  const props = {
+    months: Number(Q.get('months') || 3),
+    view: Q.get('view') || 'auto',
+    month: '2027-01-31',
+    today: '2027-01-15',
+    locale: 'en-US',
+    marks: { '2027-02-10': { count: 2, label: '2 runs due' } },
+    onMonthChange: (month) => window.turned.push(month),
+    onChange: (day) => window.chosen.push(day),
+  };
+  if (window.React) ReactDOM.render(React.createElement(ui.Calendar, props), app);
+  else app.append(nurvusRespawn.Calendar(props));
+
+  // What is on the page now: the names, the months' boxes, the days that take Tab, where the keyboard is.
+  window.read = () => {
+    const root = document.querySelector('.calendar');
+    const box = (el) => { const r = el.getBoundingClientRect(); return { left: Math.round(r.left), top: Math.round(r.top), width: Math.round(r.width) }; };
+    const days = [...root.querySelectorAll('[data-day]')].map((td) => td.dataset.day);
+    const label = root.getAttribute('aria-labelledby');
+    return {
+      view: root.dataset.view,
+      title: root.querySelector('.calendar-title').textContent,
+      role: root.getAttribute('role'),
+      name: label ? document.getElementById(label).textContent : null,
+      names: [...root.querySelectorAll('.calendar-month-title')].map((el) => el.textContent),
+      months: [...root.querySelectorAll('.calendar-month')].map(box),
+      grids: [...root.querySelectorAll('.calendar-grid')].map((grid) => ({ ...box(grid), name: document.getElementById(grid.getAttribute('aria-labelledby')).textContent })),
+      day: root.querySelector('td[data-day]') ? Math.round(root.querySelector('td[data-day]').getBoundingClientRect().height) : 0,
+      days: days.length,
+      twice: days.length - new Set(days).size,
+      stops: [...root.querySelectorAll('[role="gridcell"][tabindex="0"]')].map((td) => td.dataset.day),
+      focus: document.activeElement && document.activeElement.dataset ? (document.activeElement.dataset.day || document.activeElement.dataset.step || null) : null,
+      selected: [...root.querySelectorAll('[aria-selected="true"]')].map((td) => td.dataset.day),
+      today: [...root.querySelectorAll('[aria-current="date"]')].map((td) => td.dataset.day),
+      counts: [...root.querySelectorAll('.calendar-count')].map((el) => el.closest('td').dataset.day),
+      buttons: [...root.querySelectorAll('.calendar-head [data-step]')].map((b) => b.getAttribute('aria-label')),
+      box: box(root),
+      page: document.documentElement.scrollWidth,
+      window: window.innerWidth,
+      turned: window.turned.slice(),
+      chosen: window.chosen.slice(),
+    };
+  };
+</script>
+</body>
+</html>

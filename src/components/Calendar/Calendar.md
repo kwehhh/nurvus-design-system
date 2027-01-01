@@ -92,6 +92,67 @@ import { Calendar } from '@nurvus/ui';
 </div>
 ```
 
+### Two or Three Months
+`months` draws two or three months side by side, for seeing this month with the next: the month it opens on first, then the next one or two (1, one month, if you leave it out).
+
+- **One name and one pair of buttons for them all.** The header names the months on show ("December 2026 – January 2027", the range as the reader's language writes it) and keeps `headerExtra` and the two buttons, in the place they have with one month. Each month has its own name over its own grid. The buttons stay together at the top whether the months sit in a row or have wrapped into a column, which a button at each end of the row would not.
+- **Equal columns that wrap.** The months share the width, 24 between them. A column is never narrower than a month's seven days of 44 (309): where the next month would not fit it goes onto the next line, so two months need 642 and three 975, and a phone has them in a column. The stylesheet does it, nothing is measured. Narrower than 309 the calendar draws the week, as it does with one month, and a week is one week whatever `months` is.
+- **Every day once.** A month's grid draws only its own days (the boxes before its 1st and after its last are blank, as with one month), so no day is on show twice, and there is one tab stop for all the months: the focused day.
+- **The arrows walk through them.** An arrow, Home or End moves the day from one month on show into the next and nothing else moves. Past the first or the last month on show, the months move by one, as one month does.
+- **Page Up, Page Down and the buttons turn them.** Every month moves on or back by one (with Shift, Page Up and Down by a year), and the focused day goes with them, so it stays in the column it was in.
+- **Choosing a day moves nothing.** A click on a day in the second or third month chooses it where it is; the months only move when they are turned, or when the day leaves them.
+- **Marks, today and the chosen day** are drawn in whichever month they fall. `onMonthChange` is called with the first month on show, when it changes.
+```jsx
+import React from 'react';
+import { Calendar, SegmentedControl } from '@nurvus/ui';
+
+const marks = {
+  '2026-12-08': { count: 2, label: '2 runs due' },
+  '2026-12-22': { count: 1, label: '1 run due' },
+  '2027-01-05': { count: 3, label: '3 runs due' },
+  '2027-01-19': { count: 1, label: '1 run due' },
+  '2027-02-02': { count: 2, label: '2 runs due' },
+};
+
+const Months = () => {
+  const [months, setMonths] = React.useState('2');
+  return (
+    <Calendar
+      months={ Number(months) }
+      month="2026-12"
+      today="2026-12-08"
+      marks={ marks }
+      legend={ { count: 'Due' } }
+      headerExtra={ (
+        <SegmentedControl
+          size="small"
+          label="Months on show"
+          value={ months }
+          onChange={ setMonths }
+          options={ [{ value: '1', label: '1' }, { value: '2', label: '2' }, { value: '3', label: '3' }] }
+        />
+      ) }
+    />
+  );
+};
+<Months />
+```
+
+```js respawn
+import { Calendar } from '@nurvus/ui/respawn';
+
+const marks = {
+  '2026-12-08': { count: 2, label: '2 runs due' },
+  '2026-12-22': { count: 1, label: '1 run due' },
+  '2027-01-05': { count: 3, label: '3 runs due' },
+  '2027-01-19': { count: 1, label: '1 run due' },
+  '2027-02-02': { count: 2, label: '2 runs due' },
+};
+
+// December 2026 to February 2027: the calendar keeps the focused day, the chosen one and the first month on show itself.
+document.getElementById('app').append(Calendar({ months: 3, month: '2026-12', today: '2026-12-08', marks, legend: { count: 'Due' } }));
+```
+
 ### Rules
 - **A switch of views goes in the header** (`headerExtra`), between the month's name and the two buttons: what changes the view belongs beside what steps it, not on a row of its own. The name keeps the room that is left, on one line.
 - **A box for each day.** Hairlines in `--nv-border` round every day, blank ones too, so the month reads as a grid and each count sits in its own box.

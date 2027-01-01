@@ -122,3 +122,66 @@ export const dayLabel = (locale: string, day: Day, mark?: string) => {
   const name = formatDay(locale, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }, day);
   return mark ? `${name}, ${mark}` : name;
 };
+
+// Several months side by side (`months`: 2 or 3). The view is its first month; the focused day is always in one of
+// the months on show.
+
+/** How many months the calendar draws side by side. */
+export type CalendarMonths = 1 | 2 | 3;
+
+/** `months` as it is drawn: 2 or 3, and 1 for anything else. */
+export const monthsOf = (months: number | null | undefined): CalendarMonths => (months === 2 || months === 3 ? months : 1);
+
+/** Between two months side by side, and between two rows of them once they wrap: 24, a spacing step. */
+export const MONTHS_GAP = 24;
+
+/** The first of a day's month. */
+export const firstOf = (x: Day): Day => ({ y: x.y, m: x.m, d: 1 });
+
+/** How many months on from `a`'s month `b`'s is: 0 in the same month, negative before it. */
+export const monthsBetween = (a: Day, b: Day) => (b.y - a.y) * 12 + b.m - a.m;
+
+/** The months on show, as the first of each: `start`'s month, then the next one or two. */
+export const monthsFrom = (start: Day, months: number): Day[] => Array.from({ length: months }, (_, i) => plusMonths(firstOf(start), i));
+
+/** Whether a day is in one of the months on show. */
+export const monthShown = (start: Day, months: number, day: Day) => {
+  const k = monthsBetween(start, day);
+  return k >= 0 && k < months;
+};
+
+/**
+ * The first month to show once the focused day is `day`: the same one while the day is in a month on show; else the
+ * view moves only as far as it must, so the day's month is the first (a day before them) or the last (a day after).
+ * An arrow past the last day on show so moves the view one month, as it does with one month.
+ */
+export const viewStartFor = (start: Day, months: number, day: Day): Day => {
+  const k = monthsBetween(start, day);
+  if (k < 0) return firstOf(day);
+  return k >= months ? plusMonths(firstOf(day), 1 - months) : firstOf(start);
+};
+
+/**
+ * The first month to show after the focused day went from `from` to `to`. `turn` (the two buttons, Page Up and Down):
+ * the months turn with the day, as many as it moved, so it stays in the column it was in. Otherwise (an arrow, Home,
+ * End, a click) the view stays wherever the day is still on show: viewStartFor.
+ */
+export const viewAfter = (start: Day, months: number, from: Day, to: Day, turn: boolean): Day => (
+  viewStartFor(turn ? plusMonths(firstOf(start), monthsBetween(from, to)) : start, months, to)
+);
+
+/** The keys that turn the months (with the two buttons): Page Up and Page Down. */
+export const turnsMonths = (key: string) => key === 'PageUp' || key === 'PageDown';
+
+/**
+ * The months on show, named in the reader's language: "December 2026" for one; for several the range as the language
+ * writes it ("January – March 2027", "December 2026 – February 2027"), from Intl's own formatRange. An engine without
+ * it gets the first and the last name with a dash between.
+ */
+export function monthsLabel(locale: string, start: Day, months: number): string {
+  const format = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }) as Intl.DateTimeFormat & { formatRange?: (from: Date, to: Date) => string };
+  const first = utc(firstOf(start));
+  if (months <= 1) return format.format(first);
+  const last = utc(plusMonths(firstOf(start), months - 1));
+  return typeof format.formatRange === 'function' ? format.formatRange(first, last) : `${format.format(first)} – ${format.format(last)}`;
+}
