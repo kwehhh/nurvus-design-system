@@ -313,7 +313,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   let radMost = NODE_MAP.dot / 2;
   let opening: '' | 'ball' | 'open' = '';
   let openMs = 0;
-  // How long the ball has turned, in ms: it starts when its dots have come in.
+  // How long the ball has turned, in ms: from when it is first shown, its dots coming in as it turns.
   let turnedMs = 0;
   // The app's full cards: which rows, each one's size, and what was last told to the wrapper.
   let domRows: number[] = [];
@@ -921,10 +921,10 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const ballBy = opening ? ballLook.dots : null;
     let mostLinks = 0;
     if (ballBy) for (let i = 0; i < n; i += 1) mostLinks = Math.max(mostLinks, layout.degree[i]);
-    // The ball turns while it sits and opens, unless it is asked to hold still: from when its dots have come in, so it
-    // is first seen still, then turning.
+    // The ball turns from when it is first shown, unless it is asked to hold still: its dots come in on a ball that is
+    // already turning, so the reveal and the turn are one motion.
     const turned = ballLook.turn ? turnedMs / 1000 : 0;
-    // How far each dot has come in on the ball (they come one after another, before it turns): whole once the reveal is over.
+    // How far each dot has come in on the ball (they come one after another, as it turns): whole once the reveal is over.
     const revealing = !!opening && openMs < timing.reveal;
     const shown = (i: number) => (revealing ? nodeMapReveal(i, n, openMs, props.unravel) : 1);
     const front = (i: number) => (ballLook.depth ? (nodeMapBall(i, n, turned).z + 1) / 2 : 1);
@@ -1547,7 +1547,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       else {
         seconds += ms / 1000;
         // The ball's dots come in, then it sits for its hold, the sums running meanwhile: a map that needs longer for
-        // its sums opens as soon as they are done. It turns from when its dots are in (turnedMs), not before.
+        // its sums opens as soon as they are done. It turns all the while (turnedMs), from its first frame.
         const timing = nodeMapUnravelTiming(props.unravel);
         const was = openMs;
         if (opening === 'ball') { openMs = Math.min(openMs + ms, timing.reveal + timing.hold); if (layout.done && width > 0) opening = 'open'; }

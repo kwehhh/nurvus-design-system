@@ -132,6 +132,7 @@ export const NODE_MAP = {
   unravelReveal: metrics.unravel.reveal,
   unravelRevealEach: metrics.unravel.revealEach,
   unravelRevealFrom: metrics.unravel.revealFrom,
+  unravelTurnFrom: metrics.unravel.turnFrom,
   unravelDots: metrics.unravel.dots as readonly number[],
   fitPads: metrics.fitPads as readonly number[],
   controlsInsets: metrics.controlsInsets as readonly number[],
@@ -1334,7 +1335,7 @@ export function nodeMapBall(index: number, count: number, seconds: number = 0): 
 }
 
 /**
- * The ball: its timing in ms (over how long its dots come in, how long it then sits and turns, over how long the nodes
+ * The ball: its timing in ms (over how long its dots come in as it turns, how long it then goes on turning, over how long the nodes
  * leave it one after another, how long each travels), and its look. `when`: "fresh" (if left out) plays it only for a
  * map that places every node itself; "always" plays it each time the map is shown, saved places or not (the nodes
  * travel to their saved places). `size`: its width as a share of the map's shorter side (a third if left out).
@@ -1374,15 +1375,15 @@ export function nodeMapUnravelTiming(given?: NodeMapUnravelTiming | boolean | 'a
   return { reveal: pick(own.reveal, u.reveal), hold: pick(own.hold, u.hold), stagger: pick(own.stagger, u.stagger), travel: Math.max(1, pick(own.travel, u.travel)) };
 }
 
-/** How long the ball is there before every node is in its place, in ms, from when it is first shown: 3,500 (its dots come in, it sits and turns, the nodes leave in turn, the last one travels). */
+/** How long the ball is there before every node is in its place, in ms, from when it is first shown: 3,500 (its dots come in as it turns, it goes on turning, the nodes leave in turn, the last one travels). */
 export const nodeMapUnravelMs = (timing?: NodeMapUnravelTiming | boolean | 'always' | null): number => { const t = nodeMapUnravelTiming(timing); return t.reveal + t.hold + t.stagger + t.travel; };
 
 /**
  * How far the dot of node `index` of `count` has come in on the ball, `ms` after the ball was first shown: 0 not
  * there yet, 1 whole. The dots come in one after another along the ball's line, from its top to its bottom, the last
  * one whole when the reveal (NODE_MAP.unravelReveal, 500 ms) is over; each takes NODE_MAP.unravelRevealEach (0.4) of
- * that time and slows into its place (an ease out). Only then does the ball turn. A reveal of 0: every dot is whole
- * at once.
+ * that time and slows into its place (an ease out). The ball turns meanwhile (nodeMapBallTurned). A reveal of 0: every
+ * dot is whole at once.
  */
 export function nodeMapReveal(index: number, count: number, ms: number, timing?: NodeMapUnravelTiming | boolean | 'always' | null): number {
   const reveal = nodeMapUnravelTiming(timing).reveal;
@@ -1398,13 +1399,16 @@ export function nodeMapReveal(index: number, count: number, ms: number, timing?:
 /** How big a dot is drawn as it comes in on the ball, as a share of its size there: from NODE_MAP.unravelRevealFrom (0.4) to whole, with `shown` (nodeMapReveal). */
 export const nodeMapRevealSize = (shown: number): number => metrics.unravel.revealFrom + (1 - metrics.unravel.revealFrom) * Math.min(1, Math.max(0, shown));
 
-/** How long the ball has turned, in ms, `ms` after it was first shown: not at all while its dots come in, then with the clock. */
-export const nodeMapBallTurned = (ms: number, timing?: NodeMapUnravelTiming | boolean | 'always' | null): number => Math.max(0, ms - nodeMapUnravelTiming(timing).reveal);
+/**
+ * How long the ball has turned, in ms, `ms` after it was first shown: with the clock from NODE_MAP.unravelTurnFrom (0),
+ * so it is already turning while its dots come in and the two are one motion, not a reveal, a stop and then a turn.
+ */
+export const nodeMapBallTurned = (ms: number, _timing?: NodeMapUnravelTiming | boolean | 'always' | null): number => Math.max(0, ms - metrics.unravel.turnFrom);
 
 /**
  * How far node `index` of `count` has come from the ball to its place, `ms` after the ball was first shown: 0 on the
- * ball, 1 in its place. The ball's dots come in over NODE_MAP.unravelReveal (500 ms) and it sits, turning, for
- * NODE_MAP.unravelHold (1,500 ms); then the nodes leave in their order along
+ * ball, 1 in its place. The ball's dots come in over NODE_MAP.unravelReveal (500 ms), the ball turning as they do, and
+ * it goes on turning for NODE_MAP.unravelHold (1,500 ms); then the nodes leave in their order along
  * its line, the last NODE_MAP.unravelStagger (600 ms) after the first, and each travels for NODE_MAP.unravelTravel
  * (900 ms). It starts and ends at rest and its speed changes without a step (the fifth-power ease, 6t⁵ − 15t⁴ + 10t³),
  * so a node neither jumps off the ball nor snaps into its place.

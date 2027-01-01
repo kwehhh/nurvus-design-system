@@ -739,11 +739,17 @@ test('nodeMapReveal: the ball\'s dots come in one after another over 500 ms, eac
   assert.equal(nodeMapRevealSize(0), NODE_MAP.unravelRevealFrom);
   assert.equal(nodeMapRevealSize(1), 1);
   assert.ok(nodeMapRevealSize(0.5) > nodeMapRevealSize(0.25));
-  // The ball holds still while its dots come in, and turns with the clock after.
+  // The ball turns with the clock from when it is first shown: it is turning while its dots come in (one motion, not
+  // a reveal, a stop and a turn), whatever the reveal's length.
+  assert.equal(NODE_MAP.unravelTurnFrom, 0);
   assert.equal(nodeMapBallTurned(0), 0);
-  assert.equal(nodeMapBallTurned(500), 0);
-  assert.equal(nodeMapBallTurned(1500), 1000);
+  assert.equal(nodeMapBallTurned(250), 250);
+  assert.equal(nodeMapBallTurned(500), 500);
+  assert.equal(nodeMapBallTurned(1500), 1500);
   assert.equal(nodeMapBallTurned(300, { reveal: 0 }), 300);
+  assert.equal(nodeMapBallTurned(300, { reveal: 2000 }), 300);
+  // And all are in their places as soon as before: 3.5 s.
+  assert.equal(nodeMapUnravelMs(), 3500);
   // No node leaves the ball before the last dot is whole.
   for (let i = 0; i < 50; i += 1) assert.equal(nodeMapUnravel(i, 50, NODE_MAP.unravelReveal), 0);
 });

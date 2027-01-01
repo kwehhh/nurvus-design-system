@@ -1957,16 +1957,17 @@ test('controlsAlign "center": the bar is in the middle of the map\'s foot, 8 fro
 });
 
 for (const dot of [16, 24, 32]) {
-  test(`the ball's dots come in, then it turns, then they leave; with unravel.dot ${dot} every dot on it is ${dot} at the front`, async ({ page, isMobile }, info) => {
+  test(`the ball's dots come in as it turns, then they leave; with unravel.dot ${dot} every dot on it is ${dot} at the front`, async ({ page, isMobile }, info) => {
     if (!isMobile) await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`/pages/node-map.html?defaults=1&count=60&height=708&dot=${dot}&hold=1500`);
     await page.waitForFunction(() => typeof window.read === 'function' && window.read().drawn > 0 && window.read().ball);
-    // Coming in: the first dot is ahead of the last, and the ball has not turned.
+    // Coming in: the first dot is ahead of the last, and the ball is already turning (one motion, not two).
     const early = (await read(page)).ball;
     expect(early[5], 'read while its dots come in').toBeLessThan(500);
     expect(early[2], 'the first dot is ahead of the last').toBeGreaterThanOrEqual(early[3]);
     expect(early[3]).toBeLessThan(1);
-    expect(early[4], 'the ball holds still while its dots come in').toBe(0);
+    expect(early[4], 'the ball turns while its dots come in').toBeGreaterThan(0);
+    expect(Math.abs(early[4] * 1000 - early[5]), 'it has turned for as long as it has been shown').toBeLessThan(1);
     // In: every dot whole, the biggest (the front one) the size asked for and the back ones 0.7 of it; now it turns.
     await page.waitForFunction(() => { const b = window.read().ball; return b && b[5] > 700; });
     const whole = (await read(page)).ball;
@@ -1974,11 +1975,12 @@ for (const dot of [16, 24, 32]) {
     expect(whole[0], `the front dot is ${dot}`).toBeGreaterThan(dot * 0.97);
     expect(whole[0]).toBeLessThanOrEqual(dot + 0.01);
     expect(whole[1], 'the back one 0.7 of it').toBeGreaterThanOrEqual(dot * 0.7 - 0.01);
-    expect(whole[4], 'and the ball turns').toBeGreaterThan(0);
+    expect(whole[4], 'and the ball has gone on turning').toBeGreaterThan(early[4]);
+    expect(Math.abs(whole[4] * 1000 - whole[5]), 'with the clock, from its first frame').toBeLessThan(1);
     expect((await read(page)).unravel).toBe(true);
     await page.waitForFunction(() => !window.read().unravel, null, { timeout: 30_000 });
     expect((await read(page)).ball, 'open: no ball').toBe(null);
-    note(info, 'measured', `unravel.dot ${dot}: while coming in the first dot ${early[2].toFixed(2)}, the last ${early[3].toFixed(2)}, turned ${early[4]}; whole: front ${whole[0].toFixed(1)}, back ${whole[1].toFixed(1)}`);
+    note(info, 'measured', `unravel.dot ${dot}: while coming in (${Math.round(early[5])} ms) the first dot ${early[2].toFixed(2)}, the last ${early[3].toFixed(2)}, turned ${early[4].toFixed(3)} s; whole (${Math.round(whole[5])} ms, turned ${whole[4].toFixed(3)} s): front ${whole[0].toFixed(1)}, back ${whole[1].toFixed(1)}`);
   });
 }
 

@@ -90,7 +90,8 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   press draws none, and the live line names the node, its island and what Enter does; a full card that is active and
   selected has one ring, on its edge; the bar is one width at every percent; chevrons between the steps of where the
   map is; the stage, the canvas and the cards' layer are 0 px in from the map's box; `fitPadding` 32, 48 and 64 at the
-  first view, Fit, an island's Fit and the 0 key; `controlsAlign="center"`; the ball's dots come in before it turns,
+  first view, Fit, an island's Fit and the 0 key; `controlsAlign="center"`; the ball's dots come in as it turns (round eleven: it
+  has turned for as long as it has been shown, from its first frame),
   at 16, 24 and 32 with `unravel.dot`; a theme changed by an attribute, a class or an inline token draws the canvas
   in the new colours with the view where it was; and, with the React part and an app's full cards, dragging the slider
   across its range renders each card when it comes and not at every frame. Its twin is the page rendering the map at
