@@ -1,0 +1,130 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+// Sizes: from metrics.json (the one copy), through tools/build-tokens.js.
+@import "../../styles/metrics.scss";
+
+// One line, 32 tall (a small Button's height, so it sits beside a SegmentedControl or a small Button). Each step is a
+// box with its words 8 in from each side; between two boxes a chevron in a box 16 wide and nothing else, so one step's
+// words are 32 from the next's. Earlier steps are muted words with a ghost Button's wash under the pointer; the last,
+// where you are, is the text colour and answers nothing. The first box hangs out by its 8, so its words start on the
+// content's line.
+.#{$cls-prefix}.breadcrumb {
+  display: block;
+  min-width: 0;
+
+  .breadcrumb-list {
+    display: flex;
+    align-items: center;
+    height: $breadcrumb-height;
+    margin: 0;
+    margin-inline-start: calc(-1 * #{$breadcrumb-pad-x});
+    padding: 0;
+    list-style: none;
+  }
+
+  .breadcrumb-item {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-width: 0;
+
+    &[hidden] { display: none; }
+  }
+
+  // The chevron between two steps: for the eye only. Right to left it points the other way.
+  .breadcrumb-sep {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: $breadcrumb-sep-box;
+    height: $breadcrumb-sep-box;
+    color: var(--nv-text-muted);
+
+    svg { width: $breadcrumb-sep-icon; height: $breadcrumb-sep-icon; }
+  }
+
+  &:dir(rtl) .breadcrumb-sep svg { transform: scaleX(-1); }
+
+  .breadcrumb-step {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: calc(#{$breadcrumb-label-max} + 2 * #{$breadcrumb-pad-x});
+    height: $breadcrumb-height;
+    padding: 0 $breadcrumb-pad-x;
+    border: 0;
+    border-radius: corner($breadcrumb-radius);
+    background-color: transparent;
+    color: var(--nv-text-muted);
+    font: inherit;
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover { background-color: color-mix(in srgb, var(--nv-text) 8%, transparent); }
+    &:active { background-color: color-mix(in srgb, var(--nv-text) 14%, transparent); }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+
+    // On a touch screen a step answers a press 44 tall.
+    @media (pointer: coarse) {
+      &::before {
+        content: "";
+        position: absolute;
+        inset: calc((#{$breadcrumb-height} - #{$breadcrumb-finger-target}) / 2) 0;
+      }
+    }
+  }
+
+  // Where you are: the text colour, and nothing to press.
+  .breadcrumb-step[aria-current] {
+    color: var(--nv-text);
+    cursor: default;
+
+    &:hover,
+    &:active { background-color: transparent; }
+    &::before { content: none; }
+  }
+
+  // A long name is cut on its one line; the whole of it is then the step's tooltip.
+  .breadcrumb-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // The tooltip's own box does not stop a step from narrowing.
+  .breadcrumb-item > .#{$cls-prefix}.tooltip { min-width: 0; max-width: 100%; }
+
+  // More: the steps folded away, in a menu, behind a ghost button as tall and as padded as a step. No chevron of its
+  // own: the row's chevrons are the separators.
+  .breadcrumb-more {
+    .dropdown-trigger {
+      gap: 0;
+      min-width: 0;
+      height: $breadcrumb-height;
+      padding: 0 $breadcrumb-pad-x;
+      border-radius: corner($breadcrumb-radius);
+      color: var(--nv-text-muted);
+    }
+
+    .dropdown-chevron { display: none; }
+  }
+
+  // Still too narrow with every middle step in More: the first step and the current one give up width too.
+  &[data-tight] {
+    .breadcrumb-list { max-width: calc(100% + #{$breadcrumb-pad-x}); }
+    .breadcrumb-item[data-keep] { flex: 0 1 auto; min-width: $breadcrumb-tight-min; }
+  }
+}
+
+// Less motion: the wash does not fade.
+@media (prefers-reduced-motion: reduce) {
+  .#{$cls-prefix}.breadcrumb .breadcrumb-step { transition: none; }
+}

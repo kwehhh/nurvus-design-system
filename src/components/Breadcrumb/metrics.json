@@ -1,0 +1,11 @@
+{
+  "about": "Breadcrumb's sizes, in px: the one copy. tools/build-tokens.js writes them into src/styles/metrics.scss for Breadcrumb.scss; React Native copies the file by machine (native/build.mjs). height: the row and each step are 32 tall, a small Button's height, so a Breadcrumb sits on one line with a SegmentedControl or a small Button. padX: a step's words keep 8 each side inside its box (things that work together); the first step's box hangs out by that 8, so its words start on the content's line, as a flush ghost Button's. radius: the box's corners, 8. sepBox: between two steps, a chevron in a box 16 wide with nothing else between the boxes, so one step's words are 32 from the next's (8, 16, 8). sepIcon: the chevron is drawn 12. labelMax: a step's words are cut with an ellipsis past 240 wide, and the whole label is then its tooltip: one long name does not push the others out. tightMin: when the row is still too narrow with every middle step folded into More, the first step and the current one give up width too, down to 48 each. fingerTarget: on a touch screen a step answers a press 44 tall.",
+  "height": 32,
+  "padX": 8,
+  "radius": 8,
+  "sepBox": 16,
+  "sepIcon": 12,
+  "labelMax": 240,
+  "tightMin": 48,
+  "fingerTarget": 44
+}
