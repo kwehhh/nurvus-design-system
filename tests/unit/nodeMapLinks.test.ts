@@ -2,8 +2,10 @@
 // a side at a time (fitPadding). Sums only: what the stage draws and hears from them is in tests/stress.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
-  NODE_MAP, nodeMapFitPad, nodeMapFitPads, nodeMapFitTight, nodeMapHandles, nodeMapHandleAt, nodeMapLinked, nodeMapCanLink, nodeMapLinkFar, nodeMapLinksOf, nodeMapNextLink,
+  NODE_MAP, nodeMapFitPad, nodeMapFitPads, nodeMapFitTight, nodeMapHandles, nodeMapHandleAt, nodeMapHandleHit, nodeMapLinkChanges, nodeMapLinkName, nodeMapLinkReveal, nodeMapHandlePulse, nodeMapHintsFit, nodeMapLayout, nodeMapSettle, nodeMapIslands, nodeMapLinked, nodeMapCanLink, nodeMapLinkFar, nodeMapLinksOf, nodeMapNextLink,
   nodeMapLinkKey, nodeMapKey, nodeMapMove, nodeMapLinkSaid, nodeMapLinkKeys, nodeMapHints,
 } from '../../src/nodeMap';
 import type { NodeMapLinkSaid } from '../../src/nodeMap';
@@ -11,37 +13,135 @@ import type { NodeMapLinkSaid } from '../../src/nodeMap';
 const SPACING = [4, 8, 12, 16, 24, 32, 48];
 const LINKS = [{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }, { from: 'a', to: 'd' }, { from: 'e', to: 'e' }];
 
-test('the link handles\' numbers are on the scale: 8 drawn, 12 under the pointer, 12 out, a 24 target; a link answers within 8 (12 under a finger); the button is 24 with a cross of 8', () => {
-  [NODE_MAP.handle, NODE_MAP.handleOver, NODE_MAP.handleOut, NODE_MAP.handleReach, NODE_MAP.linkReach, NODE_MAP.linkReachTouch, NODE_MAP.unlink, NODE_MAP.unlinkIcon].forEach((length) => assert.ok(SPACING.includes(length), `${length}`));
+test('the link handles\' numbers: 8 drawn, 12 under the pointer, its middle on the node\'s edge, a 24 target off the node and 12 on it; a link answers within 8 (12 under a finger); the button is 24 with a cross of 8', () => {
+  [NODE_MAP.handle, NODE_MAP.handleOver, NODE_MAP.handleReach, NODE_MAP.linkReach, NODE_MAP.linkReachTouch, NODE_MAP.unlink, NODE_MAP.unlinkIcon, NODE_MAP.tipClear, NODE_MAP.glow].forEach((length) => assert.ok(SPACING.includes(length), `${length}`));
   assert.equal(NODE_MAP.handle, 8);
-  assert.ok(2 * NODE_MAP.handleReach >= 24, 'a finger target of 24 at the least');
+  assert.equal(NODE_MAP.handleOut, 0, 'a handle\'s middle is on its node\'s edge: half on the node, half off');
+  assert.ok(2 * NODE_MAP.handleReach >= 24, 'a target of 24 at the least');
   assert.ok(NODE_MAP.unlink >= 24);
-  // The target reaches back to the node's edge and no further: the pointer crosses from the node to the handle without a gap.
-  assert.equal(NODE_MAP.handleOut - NODE_MAP.handleReach, 0);
-  // Clear of the keyboard's ring, which ends ringOut + ring out from the edge.
-  assert.ok(NODE_MAP.handleOut - NODE_MAP.handleOver / 2 >= NODE_MAP.ringOut + NODE_MAP.ring);
+  // On the node itself a handle answers only where it is drawn under the pointer, so the node keeps its own middle.
+  assert.equal(NODE_MAP.handleInner, NODE_MAP.handleOver / 2);
+  // A node's tooltip begins a handle's reach further out, so it is clear of the top handle's whole target.
+  assert.ok(NODE_MAP.tipClear >= NODE_MAP.handleOut + NODE_MAP.handleReach);
   assert.equal(NODE_MAP.linkGrow, 2);
+  assert.equal(NODE_MAP.linkGrowOver, 1);
+  assert.ok(NODE_MAP.linkGrowOver < NODE_MAP.linkGrow, 'under the pointer a link is a smaller step than chosen');
 });
 
-test('nodeMapHandles: one at the middle of each side, 12 out from the edge; two for a dot, four for a card', () => {
+test('nodeMapHandles: one at the middle of each side, its middle on the edge; two for a dot, four for a card', () => {
   const card = nodeMapHandles(100, 50, 40, 12);
-  assert.deepEqual(card, [{ side: 'left', x: 48, y: 50 }, { side: 'right', x: 152, y: 50 }, { side: 'top', x: 100, y: 26 }, { side: 'bottom', x: 100, y: 74 }]);
+  assert.deepEqual(card, [{ side: 'left', x: 60, y: 50 }, { side: 'right', x: 140, y: 50 }, { side: 'top', x: 100, y: 38 }, { side: 'bottom', x: 100, y: 62 }]);
   const dot = nodeMapHandles(100, 50, 12, 12, 2);
   assert.deepEqual(dot.map((handle) => handle.side), ['left', 'right']);
-  assert.deepEqual(dot.map((handle) => handle.x), [76, 124]);
+  assert.deepEqual(dot.map((handle) => handle.x), [88, 112]);
 });
 
 test('nodeMapHandleAt: a press within 12 of a handle\'s middle means it, the nearest first', () => {
   const handles = nodeMapHandles(100, 50, 40, 12);
-  assert.equal(nodeMapHandleAt(handles, 152, 50), 1);
-  assert.equal(nodeMapHandleAt(handles, 152 + 12, 50), 1);
-  assert.equal(nodeMapHandleAt(handles, 152 + 12.5, 50), -1);
+  assert.equal(nodeMapHandleAt(handles, 140, 50), 1);
+  assert.equal(nodeMapHandleAt(handles, 140 + 12, 50), 1);
+  assert.equal(nodeMapHandleAt(handles, 140 + 12.5, 50), -1);
   assert.equal(nodeMapHandleAt(handles, 100, 30), 2);
-  assert.equal(nodeMapHandleAt(handles, 100, 50), -1, 'the node\'s own middle is no handle');
   assert.equal(nodeMapHandleAt([], 0, 0), -1);
-  assert.equal(nodeMapHandleAt(handles, 150, 50, 4), 1);
-  assert.equal(nodeMapHandleAt(handles, 146, 50, 4), -1);
+  assert.equal(nodeMapHandleAt(handles, 138, 50, 4), 1);
+  assert.equal(nodeMapHandleAt(handles, 134, 50, 4), -1);
 });
+
+test('nodeMapHandleHit: off the node a handle answers within 12, on the node only within 6, so a small card\'s middle is the card\'s', () => {
+  // A small card 80 by 24 at (100, 50): its top handle is at (100, 38), its bottom one at (100, 62).
+  const node = { x: 100, y: 50, halfW: 40, halfH: 12 };
+  const handles = nodeMapHandles(node.x, node.y, node.halfW, node.halfH);
+  assert.equal(nodeMapHandleHit(handles, 100, 30, node), 2, '8 over the card: the top handle');
+  assert.equal(nodeMapHandleHit(handles, 100, 26.5, node), 2, '11.5 over the card');
+  assert.equal(nodeMapHandleHit(handles, 100, 25, node), -1, '13 over the card: past its reach');
+  assert.equal(nodeMapHandleHit(handles, 100, 43, node), 2, 'on the card, 5 from the handle\'s middle');
+  assert.equal(nodeMapHandleHit(handles, 100, 45, node), -1, 'on the card, 7 from it: the card\'s');
+  assert.equal(nodeMapHandleHit(handles, 100, 50, node), -1, 'the card\'s middle');
+  assert.equal(nodeMapHandleHit(handles, 100, 55, node), -1);
+  assert.equal(nodeMapHandleHit(handles, 100, 57, node), 3, 'the bottom handle');
+  assert.equal(nodeMapHandleHit(handles, 150, 50, node), 1, 'off the card at its end: the right handle');
+  assert.equal(nodeMapHandleHit(handles, 133, 50, node), -1, 'on the card, 7 from the right handle');
+  // A dot, whose edge is the round of its wash, 12 from its middle.
+  const dot = { x: 0, y: 0, halfW: 12, halfH: 12, round: true };
+  const two = nodeMapHandles(0, 0, 12, 12, 2);
+  assert.equal(nodeMapHandleHit(two, 20, 0, dot), 1);
+  assert.equal(nodeMapHandleHit(two, 7, 0, dot), 1, 'on the wash, 5 from the handle');
+  assert.equal(nodeMapHandleHit(two, 4, 0, dot), -1, 'on the wash, 8 from it: the dot\'s');
+  assert.equal(nodeMapHandleHit(two, 10, 9, dot), 1, 'off the round at its corner: within 12');
+});
+
+test('nodeMapLinkChanges: what is new and what is gone, whichever end a link was drawn from', () => {
+  const was = [{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }, { from: 'e', to: 'e' }];
+  assert.deepEqual(nodeMapLinkChanges(was, was), { added: [], removed: [] });
+  assert.deepEqual(nodeMapLinkChanges(was, [{ from: 'b', to: 'a' }, { from: 'b', to: 'c' }]), { added: [], removed: [] }, 'the same link drawn from its other end is the same link');
+  assert.deepEqual(nodeMapLinkChanges(was, [{ from: 'a', to: 'b' }]), { added: [], removed: [{ from: 'b', to: 'c' }] });
+  assert.deepEqual(nodeMapLinkChanges(was, [...was, { from: 'c', to: 'd' }, { from: 'd', to: 'c' }]), { added: [{ from: 'c', to: 'd' }], removed: [] }, 'given twice, new once');
+  assert.deepEqual(nodeMapLinkChanges([], [{ from: 'x', to: 'x' }]), { added: [], removed: [] }, 'a node to itself is no link');
+  assert.equal(nodeMapLinkName('a', 'b'), nodeMapLinkName('b', 'a'));
+  assert.notEqual(nodeMapLinkName('a', 'b'), nodeMapLinkName('a', 'c'));
+});
+
+test('nodeMapLinkReveal: a new link is drawn from its first node, from nothing to whole, and is at rest at both ends', () => {
+  assert.deepEqual(nodeMapLinkReveal(0), { length: 0, alpha: 0 });
+  assert.deepEqual(nodeMapLinkReveal(1), { length: 1, alpha: 1 });
+  assert.deepEqual(nodeMapLinkReveal(-1), { length: 0, alpha: 0 });
+  assert.deepEqual(nodeMapLinkReveal(2), { length: 1, alpha: 1 });
+  assert.equal(nodeMapLinkReveal(0.5).length, 0.5);
+  let before = -1;
+  for (let k = 0; k <= 1.0001; k += 0.05) { const way = nodeMapLinkReveal(k); assert.ok(way.length >= before, 'it never goes back'); assert.ok(way.alpha >= 0 && way.alpha <= 1); before = way.length; }
+  assert.ok(NODE_MAP.linkRevealMs > NODE_MAP.linkFadeMs, 'it comes in slower than it goes');
+});
+
+test('nodeMapHandlePulse: a ring that grows 6 from the handle and fades, then rests until the next beat', () => {
+  assert.deepEqual(nodeMapHandlePulse(0), { out: 0, alpha: 0.6 });
+  const mid = nodeMapHandlePulse(NODE_MAP.handlePulseMs * 0.3);
+  assert.ok(mid.out > 0 && mid.out < NODE_MAP.handlePulse && mid.alpha > 0 && mid.alpha < 0.6);
+  const rest = nodeMapHandlePulse(NODE_MAP.handlePulseMs * 0.8);
+  assert.equal(rest.alpha, 0, 'a rest between two beats');
+  assert.equal(rest.out, NODE_MAP.handlePulse);
+  assert.deepEqual(nodeMapHandlePulse(NODE_MAP.handlePulseMs), nodeMapHandlePulse(0), 'it comes round');
+});
+
+test('nodeMapHintsFit: the hints that fit one line, left out from the end; what closes the row always has its room', () => {
+  const widths = [60, 80, 60, 70];
+  assert.equal(nodeMapHintsFit(widths, 12, 1000), 4);
+  assert.equal(nodeMapHintsFit(widths, 12, 60 + 12 + 80 + 12 + 60 + 12 + 70), 4, 'exactly');
+  assert.equal(nodeMapHintsFit(widths, 12, 60 + 12 + 80 + 12 + 60 + 12 + 69), 3);
+  assert.equal(nodeMapHintsFit(widths, 12, 306, 24), 3, 'the close button takes 24 and a gap');
+  assert.equal(nodeMapHintsFit(widths, 12, 306 + 36, 24), 4);
+  assert.equal(nodeMapHintsFit(widths, 12, 100, 24), 1);
+  assert.equal(nodeMapHintsFit(widths, 12, 10), 1, 'the first always stays');
+  assert.equal(nodeMapHintsFit([], 12, 100), 0);
+});
+
+test('the layout: nodes with no link rest as one group beside the linked ones, not in a ring round them', () => {
+  const nodes = ['a', 'b', 'c', 'd'].map((id) => ({ id }));
+  for (let i = 0; i < 8; i += 1) nodes.push({ id: `loose${i}` });
+  const layout = nodeMapSettle(nodeMapLayout(nodes, [{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }, { from: 'a', to: 'd' }]));
+  const far = (i: number, j: number) => Math.hypot(layout.x[i] - layout.x[j], layout.y[i] - layout.y[j]);
+  const linked = [0, 1, 2, 3];
+  const loose = [4, 5, 6, 7, 8, 9, 10, 11];
+  loose.forEach((i) => assert.equal(layout.degree[i], 0));
+  // Each is still by itself as the islands go: it takes no name.
+  assert.equal(nodeMapIslands(layout.island, layout.degree, nodes.length).length, 1);
+  // One group: its middle is outside the linked nodes, and every loose node is nearer that middle than the linked ones' middle.
+  const mid = (rows: number[]) => ({ x: rows.reduce((sum, i) => sum + layout.x[i], 0) / rows.length, y: rows.reduce((sum, i) => sum + layout.y[i], 0) / rows.length });
+  const a = mid(linked);
+  const b = mid(loose);
+  loose.forEach((i) => assert.ok(Math.hypot(layout.x[i] - b.x, layout.y[i] - b.y) < Math.hypot(layout.x[i] - a.x, layout.y[i] - a.y), `loose ${i} is on its group's side`));
+  // None on another, and none among the linked nodes.
+  let least = Infinity;
+  loose.forEach((i) => loose.forEach((j) => { if (i < j) least = Math.min(least, far(i, j)); }));
+  assert.ok(least > 24, `two loose nodes are ${least.toFixed(1)} apart at the nearest`);
+  let gap = Infinity;
+  loose.forEach((i) => linked.forEach((j) => { gap = Math.min(gap, far(i, j)); }));
+  assert.ok(gap > NODE_MAP.spacing, `a loose node is ${gap.toFixed(1)} from a linked one at the nearest`);
+  // They do not fly off: the whole is no wider than a map of that many linked nodes would be.
+  let wide = 0;
+  for (let i = 0; i < nodes.length; i += 1) for (let j = i + 1; j < nodes.length; j += 1) wide = Math.max(wide, far(i, j));
+  assert.ok(wide < 12 * NODE_MAP.spacing, `the map is ${wide.toFixed(0)} across`);
+});
+
 
 test('nodeMapLinked and nodeMapCanLink: a link joins its two nodes whichever way it was drawn; a node is not linked to itself, nor two nodes twice', () => {
   assert.equal(nodeMapLinked(LINKS, 'a', 'b'), true);
@@ -161,4 +261,21 @@ test('Fit with a padding a side: what is drawn keeps that much at each side and 
   assert.ok(Math.abs(top.top - 72) < 0.5 && Math.abs(top.bottom - 16) < 0.5, `top ${top.top}, bottom ${top.bottom}`);
   const side = fit({ left: 48, right: 32 }, 400, 800);
   assert.ok(Math.abs(side.left - 48) < 0.5 && Math.abs(side.right - 32) < 0.5, `left ${side.left}, right ${side.right}`);
+});
+
+test('a link\'s three states are three steps in every theme: at rest the strong border, under the pointer the muted text, pressed the text', async () => {
+  const root = [process.cwd(), path.resolve(__dirname, '../../..'), path.resolve(__dirname, '../..')].find((dir) => fs.existsSync(path.join(dir, 'tools/contrast.mjs'))) as string;
+  const { contrast } = await (new Function('p', 'return import(p)'))(`file://${path.join(root, 'tools/contrast.mjs')}`);
+  const dir = path.join(root, 'src/themes');
+  const themes = fs.readdirSync(dir).filter((f) => f.endsWith('.json') && !['roles.json', 'look.json'].includes(f)).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+  assert.ok(themes.length >= 9);
+  themes.forEach((theme) => {
+    const c = theme.colors;
+    const rest = contrast(c['border-strong'], c.bg);
+    const over = contrast(c['text-muted'], c.bg);
+    const down = contrast(c.text, c.bg);
+    assert.ok(rest >= 3, `${theme.id}: at rest ${rest.toFixed(2)}`);
+    assert.ok(over > rest, `${theme.id}: under the pointer ${over.toFixed(2)} is a step up from ${rest.toFixed(2)}`);
+    assert.ok(down > over, `${theme.id}: pressed ${down.toFixed(2)} is a step up from ${over.toFixed(2)}`);
+  });
 });

@@ -232,11 +232,17 @@ $node-map-ring-out-picked: 0;
 $node-map-step-icon: 1rem;
 $node-map-handle: 0.5rem;
 $node-map-handle-over: 0.75rem;
-$node-map-handle-out: 0.75rem;
+$node-map-handle-out: 0;
+$node-map-handle-inner: 0.375rem;
+$node-map-handle-pulse: 0.375rem;
 $node-map-handle-reach: 0.75rem;
 $node-map-link-reach: 0.5rem;
 $node-map-link-reach-touch: 0.75rem;
 $node-map-link-grow: 0.125rem;
+$node-map-link-grow-over: 0.0625rem;
+$node-map-glow: 1rem;
+$node-map-glow-out: 0.25rem;
+$node-map-tip-clear: 0.75rem;
 $node-map-unlink: 1.5rem;
 $node-map-unlink-icon: 0.5rem;
 

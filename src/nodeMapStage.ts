@@ -17,7 +17,7 @@ import {
   nodeMapStepZoom, nodeMapPinch, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles, nodeMapLevel, nodeMapStepOut,
   nodeMapClusterStep, nodeMapClusterCell, nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapDotSize, nodeMapBall,
   nodeMapBallSize, nodeMapBallDot, nodeMapBallDotBy, nodeMapBallTurned, nodeMapReveal, nodeMapRevealSize, nodeMapEase, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapUnravelLook, nodeMapFitTight, nodeMapIslands, nodeMapIsland, nodeMapNeighbours,
-  nodeMapFitPads, nodeMapHandles, nodeMapHandleAt, nodeMapCanLink, nodeMapLinkFar, nodeMapLinkKey, nodeMapNextLink,
+  nodeMapFitPads, nodeMapHandles, nodeMapHandleHit, nodeMapCanLink, nodeMapLinkFar, nodeMapLinkKey, nodeMapNextLink, nodeMapLinkName, nodeMapLinkChanges, nodeMapLinkReveal, nodeMapHandlePulse,
 } from './nodeMap';
 import type { NodeMapInsets, NodeMapGlide, NodeMapRect, NodeMapBox, NodeMapClusters, NodeMapDotSizes, NodeMapLayout, NodeMapUnravelTiming, NodeMapLink, NodeMapNode, NodeMapPlaces, NodeMapView, NodeMapFitPadding, NodeMapHandle, NodeMapLinkSaid } from './nodeMap';
 import { easeOut, pinchOf, wheelScale } from './imageViewer';
@@ -64,6 +64,8 @@ export interface NodeMapStageProps {
   onLink?: (from: string, to: string) => void;
   /** Given: a link can be chosen (a press on it, or Shift L) and the person can ask for it to be removed (the button at its middle, Delete or Backspace), with its two ids as the app gave them. The map changes nothing. */
   onUnlink?: (from: string, to: string) => void;
+  /** The nodes (their ids) that carry a soft aura behind them, in the accent: it comes and goes over NODE_MAP.glowFadeMs. Nothing is laid out and nothing moves. None if left out. */
+  glow?: string[] | null;
   /** What has happened to a link made or taken away by hand, for the live line. */
   onLinkSay?: (said: NodeMapLinkSaid) => void;
   /** How far the key hints and the bar are from the map's edge, in px. The stylesheet places them; the stage is told so that a view at rest on Fit is fitted again when it changes. */
@@ -144,8 +146,13 @@ export interface NodeMapStageProps {
   hintsAlign?: 'start' | 'end';
 }
 
-/** What a tooltip is for: the node, how many nodes the body it is in holds (1: itself), whether its title is drawn cut short, by what it was reached, and its box on the stage. */
-export interface NodeMapTip { id: string; node: NodeMapNode; together: number; cut: boolean; by: 'pointer' | 'key'; x: number; y: number; width: number; height: number }
+/**
+ * What a tooltip is for: the node, how many nodes the body it is in holds (1: itself), whether its title is drawn cut
+ * short, by what it was reached, and its box on the stage. `handle`: it is for one of the node's link handles (the side
+ * it is on), and the box is the handle's: the tooltip then names the handle, not the node. The box of a node that
+ * carries link handles reaches NODE_MAP.tipClear over it, so the tooltip is clear of its top handle.
+ */
+export interface NodeMapTip { id: string; node: NodeMapNode; together: number; cut: boolean; by: 'pointer' | 'key'; x: number; y: number; width: number; height: number; handle?: NodeMapHandle['side'] }
 
 export interface NodeMapStage {
   /** New props: the map is laid out again only when its nodes or links have changed, and then only new nodes move. */
@@ -187,10 +194,14 @@ const OWN = 'a[href], button, input, select, textarea, label, summary, [contente
  * Draws a NodeMap on `canvas` inside `stage` (the element that takes the pointer and the keys) and keeps it drawn.
  * `anchor`, an empty element inside the stage, is kept on the node the keyboard is on or whose Panel is open, so a
  * Panel can be placed beside it (src/float.ts) and a test can find a node. `layer`, beside the stage and over it,
- * holds the app's full cards (elements with data-node, made by the wrapper): the stage puts each on its node.
+ * holds the app's full cards (elements with data-node, made by the wrapper): the stage puts each on its node. `over`,
+ * a second canvas over that layer, is where the link handles of a full card are drawn: they lie on the card's edge,
+ * half on the card, and the first canvas is under the cards. It takes no pointer and is clear at every other time.
  */
-export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anchor: HTMLElement | null, first: NodeMapStageProps, layer: HTMLElement | null = null): NodeMapStage {
+export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anchor: HTMLElement | null, first: NodeMapStageProps, layer: HTMLElement | null = null, over: HTMLCanvasElement | null = null): NodeMapStage {
   const ctx = canvas.getContext('2d');
+  const overCtx = over ? over.getContext('2d') : null;
+  let overDrawn = false;
   // `given` is what the app handed over; `props` is what the map works on: the same, or with only the nodes in focus.
   let given = first;
   let props = first;
@@ -359,6 +370,26 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   let unlinkAt: { x: number; y: number } | null = null;
   let unlinkOver = false;
   let unlinkDown = false;
+  // The link a press began on (it is drawn pressed until the press ends).
+  let linkDown = -1;
+  // Each node's row by its id, and each link row's name (the same whichever end it was drawn from).
+  let rowOf = new Map<string, number>();
+  let linkNames: string[] = [];
+  // Links that have just appeared (by name: how far each is drawn in, 0 to 1) and links that have just been taken
+  // away (their two nodes, where those were in the map's own measure, how they were drawn, and how far gone, 0 to 1).
+  const linkFresh = new Map<string, number>();
+  let linkGhosts: { from: string; to: string; ax: number; ay: number; bx: number; by: number; look: number; k: number }[] = [];
+  // The nodes that glow (glow), by id: how far each one's aura has come in, 0 to 1.
+  const glowK = new Map<string, number>();
+  let glowWant = new Set<string>();
+  // The handle under the pointer: since when, and how far it has grown to its size there, 0 to 1.
+  let handleSince = 0;
+  let handleK = 0;
+  // The tooltip is for this handle of its node (-1: for the node).
+  let tipHandle = -1;
+  // A zoom has just stepped out of a group: the rest of that turn of the wheel or drag of the slider is not a zoom.
+  let steppedOut: { at: number; held: boolean } | null = null;
+  let pointerHeld = false;
   const still = reducedQuery();
   const reduced = () => !!still && still.matches;
 
@@ -660,10 +691,20 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     if (!placesChanged && made) givenPlaces = props.places;
     const focusId = focus >= 0 && focus < n ? layout.ids[focus] : null;
     let fresh = false;
+    // A view at rest on Fit whose map has lost nodes or changed links, and gained none: it stays where it is.
+    let fitKept = false;
     if (sig !== made || placesChanged) {
       const known: NodeMapPlaces = { ...(made ? layout.places() : {}), ...(placesChanged && props.places ? props.places : {}) };
-      // Exact places for what is drawn now, so a rebuild moves nothing by a tenth of a px.
-      if (made) for (let i = 0; i < n; i += 1) if (!(placesChanged && props.places && props.places[layout.ids[i]])) known[layout.ids[i]] = { x: layout.x[i], y: layout.y[i] };
+      // Exact places for what is drawn now, so a rebuild moves nothing by a tenth of a px: a place handed in that is
+      // where its node already is (places are told to a tenth) is that node's own place, not a new one.
+      if (made) for (let i = 0; i < n; i += 1) {
+        const given_ = placesChanged && props.places ? props.places[layout.ids[i]] : undefined;
+        if (!given_ || (Math.abs(given_.x - layout.x[i]) <= 0.051 && Math.abs(given_.y - layout.y[i]) <= 0.051)) known[layout.ids[i]] = { x: layout.x[i], y: layout.y[i] };
+      }
+      // What each node that stays carries over to the map made again, by its id: how far it is to the app's full card
+      // and that card's size, where the pointer has pushed it, and whether it is the one under the pointer, pressed
+      // or selected. A map whose links change, or that a node leaves, is then the same picture but for that.
+      const old = made ? { ids: layout.ids, n, domK, dom, ox, oy, hover, pressed, handleOn, picked, rows: domRows, live: domLive, size: new Map(domSize), els: new Set(domEl) } : null;
       givenPlaces = props.places;
       made = sig;
       picked = new Set();
@@ -700,6 +741,37 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       handleOver = -1;
       handleOn = -1;
       linkOver = -1;
+      linkDown = -1;
+      rowOf = new Map();
+      for (let i = 0; i < n; i += 1) rowOf.set(layout.ids[i], i);
+      let stayed = 0;
+      if (old) {
+        const to = (i: number): number => { const row = i >= 0 && i < old.n ? rowOf.get(old.ids[i]) : undefined; return row === undefined ? -1 : row; };
+        for (let i = 0; i < old.n; i += 1) {
+          const j = to(i);
+          if (j < 0) continue;
+          stayed += 1;
+          domK[j] = old.domK[i];
+          dom[j] = old.dom[i];
+          ox[j] = old.ox[i];
+          oy[j] = old.oy[i];
+          if (ox[j] !== 0 || oy[j] !== 0) { away = true; pushed = true; }
+          const box = old.size.get(i);
+          if (box) domSize.set(j, box);
+          if (old.els.has(i)) domEl.add(j);
+        }
+        const rows = (list: number[]) => list.map(to).filter((j) => j >= 0).sort((a, b) => a - b);
+        domRows = rows(old.rows);
+        domLive = rows(old.live);
+        hover = to(old.hover);
+        pressed = to(old.pressed);
+        handleOn = to(old.handleOn);
+        // The map's own selection stays on the nodes that stay; the app is told when one of them has left.
+        if (!kept_() && old.picked.size) {
+          picked = new Set(rows([...old.picked]));
+          if (picked.size !== old.picked.size) props.onSelect?.([...picked].map((i) => layout.ids[i]));
+        }
+      }
       focus = focusId === null ? -1 : layout.ids.indexOf(focusId);
       fresh = true;
       if (!layout.done) {
@@ -720,7 +792,10 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       chipOver = -1;
       chipDown = -1;
       say('data-unravel', String(opening !== ''));
-      fitNew = fitted && width > 0;
+      // Fit is found again for a map that is new or has new nodes: they must be seen. One that only lost nodes or
+      // changed its links keeps its view (below), so nothing but what left is seen to change.
+      fitNew = fitted && width > 0 && (!old || stayed < n || refocusing || !!opening);
+      fitKept = fitted && width > 0 && !fitNew;
     }
     order = nodeMapTitleOrder(layout.degree, n, (i) => !!props.nodes[i].current);
     radMost = NODE_MAP.dot / 2;
@@ -730,6 +805,13 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     }
     // Fit, once the dots have their sizes and the titles their order: a map given its places is fitted here and not again.
     if (fitNew) { view = fitView(); fitScale = view.scale; }
+    // What is left would be drawn a good deal bigger (most of the map has gone, as a search leaves it): the view
+    // eases to its Fit. Otherwise it stays, and is still taken to rest on Fit.
+    if (fitKept) {
+      const to = fitView();
+      fitScale = to.scale;
+      if (to.scale > view.scale * 1.25) { moved(to, true, NODE_MAP.focusFadeMs); fitted = true; }
+    }
     if (kept_()) syncPicked();
     // Dots of one colour are one path: the rows by colour, the faded ones apart.
     const by = new Map<string, { color: string; faded: boolean; rows: number[] }>();
@@ -747,6 +829,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       const faded = props.nodes[layout.from[l]].faded || props.nodes[layout.to[l]].faded;
       linkLooks[l] = (link && link.style === 'dashed' ? 1 : 0) + (faded ? 2 : 0);
     }
+    linkNames = [];
+    for (let l = 0; l < layout.from.length; l += 1) linkNames.push(nodeMapLinkName(layout.ids[layout.from[l]], layout.ids[layout.to[l]]));
     // The chosen link, found again among the links there are now: gone when the app has taken it away.
     linkSel = -1;
     if (linkIds && props.onUnlink) for (let l = 0; l < layout.from.length && linkSel < 0; l += 1) { const link = props.links[layout.linkOf[l]]; if (link && link.from === linkIds.from && link.to === linkIds.to) linkSel = l; }
@@ -778,6 +862,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     if (firstSize && tall() && n > 0 && layout.placing === n && layout.pass === 0) { made = ''; givenPlaces = undefined; build(); }
     canvas.width = Math.max(1, Math.round(w * r));
     canvas.height = Math.max(1, Math.round(h * r));
+    if (over) { over.width = canvas.width; over.height = canvas.height; overDrawn = false; }
     if (fitted) {
       view = fitView(); fitScale = view.scale; tween = null; zoomTo = null;
       // A new size is a new Fit: the bodies are found for it at once, with nothing to ease from.
@@ -1035,7 +1120,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   /** The handle at a spot of the stage: its place among the handles drawn, when the spot is nearer its middle than its node's. -1: none. */
   function handleAt(x: number, y: number): number {
     if (!handles || linking) return -1;
-    const k = nodeMapHandleAt(handles.list, x, y);
+    // A handle lies on its node's edge: off the node it answers within its reach, on the node only where it is drawn.
+    const edge = edgeOf(handles.i);
+    const k = nodeMapHandleHit(handles.list, x, y, { x: sx[handles.i], y: sy[handles.i], halfW: edge.w, halfH: edge.h, round: !edge.card });
     if (k < 0) return -1;
     const h = handles.list[k];
     return Math.hypot(h.x - x, h.y - y) <= Math.hypot(sx[handles.i] - x, sy[handles.i] - y) ? k : -1;
@@ -1114,6 +1201,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   function draw(): void {
     dirty = false;
     if (!ctx || !width || !height) return;
+    const ctx_ = ctx;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
     // With less motion asked for, nothing is drawn until it is settled: one still picture.
@@ -1202,6 +1290,36 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const on = (i: number) => sx[i] > -OFF && sx[i] < width + OFF && sy[i] > -OFF && sy[i] < height + OFF;
     const many = (i: number) => !!bodies && bodies.size[bodies.of[i]] > 1;
 
+    // The aura behind the nodes that glow (glow): under the links and the nodes, in the accent, NODE_MAP.glow out
+    // from a shape NODE_MAP.glowOut wider than each one's own (its dot, its small card, the app's full card, the body it is in), by how far it
+    // has come in. A blur round the shape, so it has no edge of its own; nothing is laid out for it.
+    if (glowK.size && !opening) {
+      const done = new Set<number>();
+      ctx.save();
+      ctx.shadowColor = colors.accent;
+      ctx.shadowBlur = NODE_MAP.glow * ratio;
+      ctx.fillStyle = colors.accent;
+      glowK.forEach((gk, id) => {
+        const i = rowOf.get(id);
+        if (i === undefined || i >= n || !on(i) || gk <= 0) return;
+        const key = many(i) && bodies ? -1 - bodies.of[i] : i;
+        if (done.has(key)) return;
+        done.add(key);
+        ctx.globalAlpha = NODE_MAP.glowAlpha * inOut(gk);
+        ctx.beginPath();
+        const out = NODE_MAP.glowOut;
+        if (many(i)) ctx.arc(sx[i], sy[i], nodeMapClusterSize(together(i)) / 2 + out, 0, TAU);
+        else {
+          const full = dom[i] && fullOn(i) > 0.5 ? domSize.get(i) : undefined;
+          if (full && full.w > 0 && full.h > 0) rounded(sx[i] - full.w / 2 - out, sy[i] - full.h / 2 - out, full.w + 2 * out, full.h + 2 * out, NODE_MAP.fullRadius + out);
+          else if (cardMix > 0.5 && (titledCard[i] || i === hover || (focusShown && i === focus))) { const [left, top, w, h] = cardBox(i); rounded(left - out, top - out, w + 2 * out, h + 2 * out, NODE_MAP.cardRadius + out); }
+          else ctx.arc(sx[i], sy[i], Math.max(rad[i], NODE_MAP.dot / 2) + out, 0, TAU);
+        }
+        ctx.fill();
+      });
+      ctx.restore();
+      ctx.globalAlpha = 1;
+    }
     // Links: every link of one look in one path. A link inside one body has no length and is not drawn.
     ctx.lineWidth = nodeMapLinkWidth(props.linkWidth);
     ctx.strokeStyle = colors.line;
@@ -1210,6 +1328,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       ctx.beginPath();
       for (let l = 0; l < linkLooks.length; l += 1) {
         if (linkLooks[l] !== lookAt) continue;
+        // One that is being drawn in is drawn by itself, below.
+        if (linkFresh.size && linkFresh.has(linkNames[l])) continue;
         const a = layout.from[l];
         const b = layout.to[l];
         if (k >= 1 && bodies && bodies.of[a] === bodies.of[b]) continue;
@@ -1228,21 +1348,58 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     }
     ctx.setLineDash([]);
     ctx.globalAlpha = 1;
-    // The link the pointer is on (in the text colour) and the chosen one (in the accent), each drawn again NODE_MAP.linkGrow wider.
+    // A link that has just appeared is drawn in from its first node, and one just taken away fades where it was.
+    if ((linkFresh.size || linkGhosts.length) && openK >= 1) {
+      const one = (x0: number, y0: number, x1: number, y1: number, look: number, alpha: number) => {
+        if (alpha <= 0) return;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.setLineDash(look & 1 ? [NODE_MAP.dash, NODE_MAP.dashGap] : []);
+        ctx.lineCap = look & 1 ? 'round' : 'butt';
+        ctx.globalAlpha = (look & 2 ? NODE_MAP.fadedAlpha : 1) * alpha;
+        ctx.stroke();
+      };
+      if (linkFresh.size) for (let l = 0; l < linkLooks.length; l += 1) {
+        const fk = linkFresh.get(linkNames[l]);
+        if (fk === undefined) continue;
+        const a = layout.from[l];
+        const b = layout.to[l];
+        if (bodies && bodies.of[a] === bodies.of[b]) continue;
+        const way = nodeMapLinkReveal(fk);
+        one(sx[a], sy[a], sx[a] + (sx[b] - sx[a]) * way.length, sy[a] + (sy[b] - sy[a]) * way.length, linkLooks[l], way.alpha);
+      }
+      linkGhosts.forEach((ghost) => {
+        const a = rowOf.get(ghost.from);
+        const b = rowOf.get(ghost.to);
+        // Where its nodes are now; one that has left the map keeps the place it had.
+        const x0 = a !== undefined && a < n ? sx[a] : ghost.ax * view.scale + view.x;
+        const y0 = a !== undefined && a < n ? sy[a] : ghost.ay * view.scale + view.y;
+        const x1 = b !== undefined && b < n ? sx[b] : ghost.bx * view.scale + view.x;
+        const y1 = b !== undefined && b < n ? sy[b] : ghost.by * view.scale + view.y;
+        one(x0, y0, x1, y1, ghost.look, 1 - inOut(ghost.k));
+      });
+      ctx.setLineDash([]);
+      ctx.lineCap = 'butt';
+      ctx.globalAlpha = 1;
+    }
+    // The link the pointer is on and the chosen one, each drawn again a little wider. Under the pointer: the muted
+    // text colour, NODE_MAP.linkGrowOver wider, a step up from a link at rest (the strong border colour); pressed:
+    // the text colour; chosen: the accent, NODE_MAP.linkGrow wider.
     if (props.onUnlink && openK >= 1 && (linkOver >= 0 || linkSel >= 0)) {
-      const strong = (l: number, color: string) => {
+      const strong = (l: number, color: string, grow: number) => {
         if (l < 0 || l >= layout.from.length) return;
         ctx.beginPath();
         ctx.moveTo(sx[layout.from[l]], sy[layout.from[l]]);
         ctx.lineTo(sx[layout.to[l]], sy[layout.to[l]]);
         ctx.setLineDash(linkLooks[l] & 1 ? [NODE_MAP.dash, NODE_MAP.dashGap] : []);
         ctx.lineCap = 'round';
-        ctx.lineWidth = nodeMapLinkWidth(props.linkWidth) + NODE_MAP.linkGrow;
+        ctx.lineWidth = nodeMapLinkWidth(props.linkWidth) + grow;
         ctx.strokeStyle = color;
         ctx.stroke();
       };
-      if (linkOver !== linkSel) strong(linkOver, colors.text);
-      strong(linkSel, colors.accent);
+      if (linkOver !== linkSel) strong(linkOver, linkDown === linkOver ? colors.text : colors.muted, NODE_MAP.linkGrowOver);
+      strong(linkSel, colors.accent, NODE_MAP.linkGrow);
       ctx.setLineDash([]);
       ctx.lineCap = 'butt';
     }
@@ -1250,9 +1407,16 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     // pointer, or to the middle of the node that would take it.
     if (linking && linking.from < n) {
       const end = linking.to >= 0 && linking.to < n ? { x: sx[linking.to], y: sy[linking.to] } : linking.by === 'pointer' ? { x: linking.x, y: linking.y } : null;
+      // Pulled from a handle, the line starts at that handle; begun with the keys, at the node's middle.
+      let from = { x: sx[linking.from], y: sy[linking.from] };
+      if (linking.by === 'pointer' && linking.side >= 0) {
+        const edge = edgeOf(linking.from);
+        const pulled = nodeMapHandles(from.x, from.y, edge.w, edge.h, edge.card ? 4 : 2)[linking.side];
+        if (pulled) from = { x: pulled.x, y: pulled.y };
+      }
       if (end) {
         ctx.beginPath();
-        ctx.moveTo(sx[linking.from], sy[linking.from]);
+        ctx.moveTo(from.x, from.y);
         ctx.lineTo(end.x, end.y);
         ctx.setLineDash([NODE_MAP.dash, NODE_MAP.dashGap]);
         ctx.lineCap = 'round';
@@ -1662,16 +1826,39 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     // The link handles: a round 8 at the middle of the node's sides, 12 across under the pointer and while it is dragged.
     const carries = handleNode();
     handles = null;
+    if (overCtx && overDrawn) { overCtx.setTransform(ratio, 0, 0, ratio, 0, 0); overCtx.clearRect(0, 0, width, height); overDrawn = false; }
     if (carries >= 0 && on(carries)) {
       const edge = edgeOf(carries);
       handles = { i: carries, list: nodeMapHandles(sx[carries], sy[carries], edge.w, edge.h, edge.card ? 4 : 2) };
+      // An app's full card is an element over this canvas: its handles are drawn on the canvas over the cards.
+      const onCard = !!overCtx && !!dom[carries] && fullMix > 0.5;
+      const ctx = onCard && overCtx ? overCtx : ctx_;
+      if (onCard) { ctx.setTransform(ratio, 0, 0, ratio, 0, 0); overDrawn = true; }
       handles.list.forEach((handle, at) => {
-        const held = linking ? at === linking.side : at === handleOver;
+        // Pulled: its link is being drawn (pressed, and until the link ends). Over: the pointer is on it.
+        const pulled = !!linking && at === linking.side;
+        const over = !linking && at === handleOver;
+        const grown = pulled ? 1 : over ? inOut(handleK) : 0;
+        // Under the pointer a ring grows out of it and fades, so it reads as the thing to pull.
+        if (over && !reduced()) {
+          const beat = nodeMapHandlePulse(now() - handleSince);
+          if (beat.alpha > 0 && now() - handleSince < NODE_MAP.handlePulseMs * 1.6) {
+            ctx.beginPath();
+            ctx.arc(handle.x, handle.y, NODE_MAP.handleOver / 2 + beat.out, 0, TAU);
+            ctx.globalAlpha = beat.alpha;
+            ctx.lineWidth = NODE_MAP.ring;
+            ctx.strokeStyle = colors.accent;
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+        }
         ctx.beginPath();
-        ctx.arc(handle.x, handle.y, (held ? NODE_MAP.handleOver : NODE_MAP.handle) / 2, 0, TAU);
+        ctx.arc(handle.x, handle.y, (NODE_MAP.handle + (NODE_MAP.handleOver - NODE_MAP.handle) * grown) / 2, 0, TAU);
         ctx.fillStyle = colors.accent;
         ctx.fill();
-        // The page's colour round it, so it stands off a link or a title that runs under it.
+        // Pressed, and while its link is pulled: the text colour laid over it.
+        if (pulled) { ctx.fillStyle = colors.text; ctx.globalAlpha = NODE_MAP.handlePress; ctx.fill(); ctx.globalAlpha = 1; }
+        // The page's colour round it, so it stands off the node's edge, a link or a title that runs under it.
         ctx.lineWidth = NODE_MAP.borderWidth;
         ctx.strokeStyle = colors.bg;
         ctx.stroke();
@@ -1712,6 +1899,12 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       handlesOn: handles ? layout.ids[handles.i] : null,
       handles: handles ? handles.list.map((handle) => [handle.side, handle.x, handle.y]) : [],
       handleOver,
+      handlesOver: overDrawn,
+      handleLook: handles && handleOver >= 0 ? [NODE_MAP.handle + (NODE_MAP.handleOver - NODE_MAP.handle) * inOut(handleK), nodeMapHandlePulse(now() - handleSince).out] : null,
+      down: linkDown >= 0 && idsOf(linkDown) ? [idsOf(linkDown).from, idsOf(linkDown).to] : null,
+      fresh: [...linkFresh.entries()].map(([name, fk]) => [name.split('\u0001')[0], name.split('\u0001')[1], fk]),
+      ghosts: linkGhosts.map((ghost) => [ghost.from, ghost.to, ghost.k]),
+      glow: [...glowK.entries()],
       linking: linking ? { from: layout.ids[linking.from], by: linking.by, to: linking.to >= 0 ? layout.ids[linking.to] : null } : null,
       over: linkOver >= 0 && idsOf(linkOver) ? [idsOf(linkOver).from, idsOf(linkOver).to] : null,
       picked: linkIds ? [linkIds.from, linkIds.to] : null,
@@ -1939,13 +2132,45 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       pushed = any;
       away = off;
     }
+    // Links on their way in and out, the auras, and the handle under the pointer.
+    const step_ = (over: number) => (reduced() ? 1 : (ms || 16) / over);
+    let linksMoving = false;
+    if (linkFresh.size) {
+      linkFresh.forEach((fk, name) => { const next = fk + step_(NODE_MAP.linkRevealMs); if (next >= 1) linkFresh.delete(name); else linkFresh.set(name, next); });
+      linksMoving = linkFresh.size > 0;
+      dirty = true;
+    }
+    if (linkGhosts.length) {
+      linkGhosts.forEach((ghost) => { ghost.k += step_(NODE_MAP.linkFadeMs); });
+      linkGhosts = linkGhosts.filter((ghost) => ghost.k < 1);
+      linksMoving = linksMoving || linkGhosts.length > 0;
+      dirty = true;
+    }
+    let glowing = false;
+    if (glowK.size) {
+      glowK.forEach((gk, id) => {
+        const to = glowWant.has(id) ? 1 : 0;
+        if (gk === to) return;
+        const next = to > gk ? Math.min(1, gk + step_(NODE_MAP.glowFadeMs)) : Math.max(0, gk - step_(NODE_MAP.glowFadeMs));
+        if (next <= 0 && to === 0) glowK.delete(id); else glowK.set(id, next);
+        if (next !== to) glowing = true;
+        dirty = true;
+      });
+    }
+    // The handle under the pointer grows to its size there, and its ring beats twice; then it is still.
+    let handling = false;
+    if (handleOver >= 0 && handles && !linking) {
+      if (handleK < 1) { handleK = Math.min(1, handleK + step_(NODE_MAP.handleOverMs)); dirty = true; }
+      handling = !reduced() && now() - handleSince < NODE_MAP.handlePulseMs * 1.6;
+      if (handling) dirty = true;
+    }
     const marking = marked.length > 0;
     if (marking) dirty = true;
     if (dirty) draw();
     tipCheck();
     // openOn "arrive": the node has come to the middle (the picture above has it there), so it opens now.
     if (arriving && !tween) { const a = arriving; arriving = null; if (a.i < n) fire(a.i, a.by, true); }
-    const more = marking || leaving || !!pendingOpen || (!!beneath && beneathK < 1) || (!layout.done && width > 0) || between !== 0 || !!tween || !!zoomTo || moving || pushed || fading || growing || cameK < 1 || bodyK < 1 || !!opening;
+    const more = linksMoving || glowing || handling || marking || leaving || !!pendingOpen || (!!beneath && beneathK < 1) || (!layout.done && width > 0) || between !== 0 || !!tween || !!zoomTo || moving || pushed || fading || growing || cameK < 1 || bodyK < 1 || !!opening;
     say('data-running', String(more || asked));
     ticking = false;
     if (more || asked) frame = requestAnimationFrame(tick); else last = 0;
@@ -1991,11 +2216,15 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   }
 
   /** The node a tooltip is wanted for now, and by what: the one the pointer rests on, else the one the keys are on. None while the map is dragged, zoomed or glides, opens from its ball, or the node is the app's full card (which says its own). */
-  function tipWant(): { i: number; by: 'pointer' | 'key' } | null {
-    if (!props.onTip || drag || pinch || tween || zoomTo || opening || band || !layout.done || linking || handleOver >= 0 || unlinkOver) return null;
+  function tipWant(): { i: number; by: 'pointer' | 'key'; handle?: number } | null {
+    if (!props.onTip || drag || pinch || tween || zoomTo || opening || band || !layout.done || linking || unlinkOver) return null;
+    // The pointer has gone onto a handle's tooltip: it stays.
+    if (tipHeld && tipShown && tipHandle >= 0 && tipFor >= 0 && tipFor < n) return { i: tipFor, by: 'pointer', handle: tipHandle };
+    // On a link handle: the tooltip is the handle's, and says what it is for.
+    if (handleOver >= 0) return pointerAt && handles && handleOver < handles.list.length ? { i: handles.i, by: 'pointer', handle: handleOver } : null;
     const ok = (i: number) => i >= 0 && i < n && !(fullOn(i) > 0);
     // The pointer has gone onto the tooltip: it stays, for the node it was for.
-    if (tipHeld && tipShown && ok(tipFor)) return { i: tipFor, by: 'pointer' };
+    if (tipHeld && tipShown && tipHandle < 0 && ok(tipFor)) return { i: tipFor, by: 'pointer' };
     if (pointerAt && ok(hover) && chipOver < 0 && !pillOver) return { i: hover, by: 'pointer' };
     if (focusShown && ok(focus) && document.activeElement === stage) return { i: focus, by: 'key' };
     return null;
@@ -2004,30 +2233,39 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   function tipCheck(): void {
     if (!props.onTip) return;
     const want = tipWant();
-    const to = want && want.i !== tipQuiet ? want.i : -1;
+    const ofHandle = want && want.handle !== undefined ? want.handle : -1;
+    const to = want && (ofHandle >= 0 || want.i !== tipQuiet) ? want.i : -1;
     if (!want) tipQuiet = -1;
     const send = () => {
       const i = tipFor;
       if (i < 0 || i >= n) return;
       const size = together(i);
       let box: [number, number, number, number];
-      if (size > 1) { const r = nodeMapClusterSize(size) / 2; box = [sx[i] - r, sy[i] - r, 2 * r, 2 * r]; }
+      const grip = tipHandle >= 0 && handles && handles.i === i ? handles.list[tipHandle] : undefined;
+      if (tipHandle >= 0 && !grip) return;
+      // A handle's: the whole of what answers a press on it, so the tooltip is never on the handle's own target.
+      if (grip) box = [grip.x - NODE_MAP.handleReach, grip.y - NODE_MAP.handleReach, 2 * NODE_MAP.handleReach, 2 * NODE_MAP.handleReach];
+      else if (size > 1) { const r = nodeMapClusterSize(size) / 2; box = [sx[i] - r, sy[i] - r, 2 * r, 2 * r]; }
       else if (asCard(i) && cardMix > 0.5) box = cardBox(i);
       else { const r = rad[i] + NODE_MAP.ringOut; box = [sx[i] - r, sy[i] - r, 2 * r, 2 * r]; }
+      // A card that carries link handles has one on its top edge: the tooltip begins a handle's reach further up, so
+      // it never lies on that handle nor on the pointer's way to it.
+      if (!grip && handles && handles.i === i && handles.list.length > 2) { box[1] -= NODE_MAP.tipClear; box[3] += NODE_MAP.tipClear; }
       const node = props.nodes[i];
-      const said = `${i}|${box.map((v) => Math.round(v)).join(',')}|${size}`;
+      const said = `${i}|${box.map((v) => Math.round(v)).join(',')}|${size}|${tipHandle}`;
       if (said === tipSaid) return;
       tipSaid = said;
       tipShown = true;
-      props.onTip?.({ id: layout.ids[i], node, together: size, cut: titleOf(node.title).text !== node.title, by: want ? want.by : 'pointer', x: Math.round(box[0]), y: Math.round(box[1]), width: Math.round(box[2]), height: Math.round(box[3]) });
+      props.onTip?.({ id: layout.ids[i], node, together: size, cut: titleOf(node.title).text !== node.title, by: want ? want.by : 'pointer', x: Math.round(box[0]), y: Math.round(box[1]), width: Math.round(box[2]), height: Math.round(box[3]), ...(grip ? { handle: grip.side } : null) });
     };
-    if (to !== tipFor) {
+    if (to !== tipFor || ofHandle !== tipHandle) {
       if (tipTimer) { clearTimeout(tipTimer); tipTimer = 0; }
       if (tipShown) { tipShown = false; tipSaid = ''; props.onTip(null); }
       tipFor = to;
+      tipHandle = to >= 0 ? ofHandle : -1;
       if (to >= 0 && want) {
         if (want.by === 'key') send();
-        else tipTimer = setTimeout(() => { tipTimer = 0; if (!dead && tipFor === to && tipWant()) send(); }, NODE_MAP.tipDelayMs) as unknown as number;
+        else tipTimer = setTimeout(() => { tipTimer = 0; const still_ = tipWant(); if (!dead && tipFor === to && still_ && (still_.handle === undefined ? -1 : still_.handle) === tipHandle) send(); }, NODE_MAP.tipDelayMs) as unknown as number;
       }
     } else if (tipShown) send();
   }
@@ -2207,9 +2445,21 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
    */
   function zoomAsked(scale: number, x: number, y: number): boolean {
     const from = tween ? tween.to : view;
+    // A zoom has just stepped out of a group: what is left of that turn of the wheel, or that drag of the slider, is
+    // not a zoom of the group it came out to. Taken as one, it would stop the way out part of the way and zoom back
+    // in from there. It is over once the pointer is let go, NODE_MAP.focusOutQuietMs have gone with no zoom asked
+    // for, and the view has come to rest.
+    if (steppedOut) {
+      const quiet = now() - steppedOut.at;
+      // (Held: the same press that stepped out. A slider held at its end asks for nothing while the pointer goes on,
+      // so no time ends it; a release the page never heard of is ended by the next press, or by the window losing focus.)
+      if ((steppedOut.held && pointerHeld) || quiet < NODE_MAP.focusOutQuietMs || tween || leaving) { steppedOut.at = now(); return true; }
+      steppedOut = null;
+    }
     if (isNarrow) {
       if (leaving || !props.onFocus || !(scale < from.scale) || !(scale < fitScale * NODE_MAP.focusOut)) return false;
       back();
+      steppedOut = { at: now(), held: pointerHeld };
       return true;
     }
     if (!props.enterOnZoom || !props.onFocus || narrowLater || !layout.done || !(from.scale < NODE_MAP.levelCards) || !(scale >= NODE_MAP.levelCards)) return false;
@@ -2349,6 +2599,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       drag = { x: at.x, y: at.y, from: view, moved: false, touch: event.pointerType === 'touch' };
       zoomTo = null;
       const under = chipDown >= 0 || pillDown || unlinkDown ? -1 : hit(at.x, at.y, drag.touch ? NODE_MAP.reachTouch : NODE_MAP.reach);
+      // A press on a link, where no node is: it is drawn pressed until the press ends.
+      linkDown = chipDown >= 0 || pillDown || unlinkDown || under >= 0 ? -1 : linkAt(at.x, at.y, drag.touch ? NODE_MAP.linkReachTouch : NODE_MAP.linkReach);
+      if (linkDown >= 0) { linkOver = linkDown; dirty = true; }
       // A box, with a mouse only (a finger has no key to hold, and moves the map): with Shift ("shift"), or from an
       // empty spot with Space not held ("drag"). Shift, ⌘ or Ctrl adds to what is selected ("shift": ⌘ or Ctrl).
       if (mouse && event.button === 0 && ((select === 'shift' && event.shiftKey) || (select === 'drag' && under < 0 && !spaceHeld))) {
@@ -2386,7 +2639,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       if (drag) {
         const dx = at.x - drag.x;
         const dy = at.y - drag.y;
-        if (!drag.moved && Math.hypot(dx, dy) > (drag.touch ? NODE_MAP.dragStartTouch : NODE_MAP.dragStart)) { drag.moved = true; press(-1); say(drag.box ? 'data-selecting' : 'data-dragging', 'true'); props.onMove?.('view'); }
+        if (!drag.moved && Math.hypot(dx, dy) > (drag.touch ? NODE_MAP.dragStartTouch : NODE_MAP.dragStart)) { drag.moved = true; press(-1); if (linkDown >= 0) { linkDown = -1; linkOver = -1; } say(drag.box ? 'data-selecting' : 'data-dragging', 'true'); props.onMove?.('view'); }
         if (drag.moved && drag.box) {
           band = { x0: drag.x, y0: drag.y, x1: at.x, y1: at.y };
           const left = Math.min(drag.x, at.x); const right = Math.max(drag.x, at.x); const top = Math.min(drag.y, at.y); const bottom = Math.max(drag.y, at.y);
@@ -2404,7 +2657,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     // A link handle of the node the pointer was on, or the button on the chosen link: the pointer is on that, and the node keeps its handles.
     const handle = handleAt(at.x, at.y);
     const button = handle < 0 && onUnlinkAt(at.x, at.y);
-    if (handle !== handleOver || button !== unlinkOver) { handleOver = handle; unlinkOver = button; dirty = true; say('data-handle', String(handle >= 0)); }
+    if (handle !== handleOver || button !== unlinkOver) { if (handle !== handleOver) { handleSince = now(); handleK = 0; } handleOver = handle; unlinkOver = button; dirty = true; say('data-handle', String(handle >= 0)); }
     if (handle >= 0 || button) {
       if (linkOver >= 0) linkOver = -1;
       if (button && hover !== -1) hover = -1;
@@ -2473,6 +2726,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const was = drag;
     drag = null;
     press(-1);
+    if (linkDown >= 0) { linkDown = -1; if (event.pointerType === 'touch') linkOver = -1; dirty = true; }
     say('data-dragging', 'false');
     say('data-selecting', 'false');
     if (band) { band = null; dirty = true; }
@@ -2723,6 +2977,14 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   const again = () => { look(); wake(); };
   const seen = () => { wake(); };
 
+  // Whether a pointer is held anywhere on the page: the bar's slider is not the stage's, and a drag of it is one turn.
+  const onAnyDown = () => { pointerHeld = true; if (steppedOut) steppedOut.held = false; };
+  // (Let go: what the slider says as it is let go, a last change at the value it was left on, is still that drag's.)
+  const onAnyUp = () => { pointerHeld = false; if (steppedOut && steppedOut.held) { steppedOut.held = false; steppedOut.at = now(); } };
+  document.addEventListener('pointerdown', onAnyDown, true);
+  document.addEventListener('pointerup', onAnyUp, true);
+  document.addEventListener('pointercancel', onAnyUp, true);
+  window.addEventListener('blur', onAnyUp);
   const takers: HTMLElement[] = layer ? [stage, layer] : [stage];
   takers.forEach((el) => {
     el.addEventListener('pointerdown', onDown);
@@ -2785,6 +3047,32 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       const fitChanged = next.maxZoom !== props.maxZoom || next.fitMax !== props.fitMax || JSON.stringify(next.fitPadding ?? null) !== JSON.stringify(props.fitPadding ?? null) || next.controlsInset !== props.controlsInset || !!next.islandLabels !== !!props.islandLabels || !!next.hints !== !!props.hints || next.hintsAlign !== props.hintsAlign;
       const again = next.unravelKey !== given.unravelKey;
       if (!next.dragSelect && picked.size && !Array.isArray(next.selected)) picked = new Set();
+      // The links that are new are drawn in, and the ones taken away fade where they were: whoever changed them (a
+      // handle, the keys, the app's own button). Not on a map that has drawn nothing yet or is opening from its
+      // ball, not with less motion asked for, and not for a whole new set of links.
+      if (next.links !== given.links && drawn > 0 && !opening && !reduced() && width > 0) {
+        const change = nodeMapLinkChanges(given.links, next.links);
+        if (change.added.length + change.removed.length <= NODE_MAP.linkMost) {
+          const ids = new Set(next.nodes.map((node) => node.id));
+          change.added.forEach((link) => { if (rowOf.has(link.from) && rowOf.has(link.to)) linkFresh.set(nodeMapLinkName(link.from, link.to), 0); });
+          change.removed.forEach((link) => {
+            const a = rowOf.get(link.from);
+            const b = rowOf.get(link.to);
+            linkFresh.delete(nodeMapLinkName(link.from, link.to));
+            // Only a link that was drawn: both its nodes on the map, and not inside one body.
+            if (a === undefined || b === undefined || a >= n || b >= n || (bodies && bodies.of[a] === bodies.of[b])) return;
+            const faded = props.nodes[a].faded || props.nodes[b].faded;
+            linkGhosts.push({ from: ids.has(link.from) ? link.from : '', to: ids.has(link.to) ? link.to : '', ax: ax[a], ay: ay[a], bx: ax[b], by: ay[b], look: ((link as NodeMapLink).style === 'dashed' ? 1 : 0) + (faded ? 2 : 0), k: 0 });
+          });
+        }
+      }
+      const glowNext = new Set(next.glow || []);
+      if (glowNext.size !== glowWant.size || [...glowNext].some((id) => !glowWant.has(id))) {
+        glowWant = glowNext;
+        glowWant.forEach((id) => { if (!glowK.has(id)) glowK.set(id, reduced() ? 1 : 0); });
+        if (reduced()) glowK.forEach((_, id) => { if (!glowWant.has(id)) glowK.delete(id); });
+      }
+      const given_ = given;
       given = next;
       // Only some nodes shown, or every node again: the map is made for those, each where it was, and the view goes to them (or back).
       const wants = working(next) !== null;
@@ -2803,7 +3091,17 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
         isNarrow = true;
         leaving = false;
         const changed = signature(props.nodes, props.links) !== before;
-        if (changed) {
+        // The same group as before, but for links that changed or nodes the app no longer has: not another look, so
+        // the view and the way back out stay as they are, and the others do not fade out a second time.
+        const has = new Set(next.nodes.map((node) => node.id));
+        const same = !!were && props.nodes.every((node) => were.has(node.id)) && [...were].every((id) => !has.has(id) || props.nodes.some((node) => node.id === id)) && (given_.focus || []).length > 0;
+        if (changed && same) {
+          const faded = beneathK;
+          captureBeneath(new Set(next.focus), were);
+          beneathK = faded;
+          if (outer) outer = outer.filter((id) => has.has(id));
+          givenPlaces = undefined;
+        } else if (changed) {
           // A narrower look from inside a wider one (an island's node and what it links to): one step back is the wider.
           outer = were && props.nodes.length < were.size && props.nodes.every((node) => were.has(node.id)) ? [...were] : null;
           captureBeneath(new Set(next.focus), were);
@@ -2818,7 +3116,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
         build();
         refocusing = false;
         // Entered by a zoom: the view stays where the zoom has it, and Fit is the island's from now.
-        if (changed && stay) fitScale = fitView().scale;
+        if (changed && (stay || same)) { fitScale = fitView().scale; if (same) fitted = kept; }
         else if (changed) ease(fitView(), true); else fitted = kept;
       } else if (isNarrow) {
         narrowLater = false;
@@ -2930,6 +3228,10 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       });
       document.removeEventListener('keydown', onLinkEscape, true);
       document.removeEventListener('pointerdown', onLinkAway, true);
+      document.removeEventListener('pointerdown', onAnyDown, true);
+      document.removeEventListener('pointerup', onAnyUp, true);
+      document.removeEventListener('pointercancel', onAnyUp, true);
+      window.removeEventListener('blur', onAnyUp);
       stage.removeEventListener('keydown', onKey);
       stage.removeEventListener('keyup', onKeyUp);
       stage.removeEventListener('focus', onFocus);

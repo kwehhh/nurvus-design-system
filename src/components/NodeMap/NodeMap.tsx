@@ -15,6 +15,7 @@ import type { NodeMapGlide, NodeMapHint, NodeMapSaidAt, NodeMapFitPadding, NodeM
 import type { NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces } from '../../nodeMap';
 import { nodeMapStage } from '../../nodeMapStage';
 import type { NodeMapNodeStyle, NodeMapStage, NodeMapStageProps, NodeMapTip } from '../../nodeMapStage';
+import { nodeMapHintsRow } from '../../nodeMapHintsRow';
 import './NodeMap.scss';
 
 export type { NodeMapNode, NodeMapLink, NodeMapPlaces, NodeMapPlace, NodeMapMotionName } from '../../nodeMap';
@@ -53,11 +54,15 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   linkWidth?: number;
   /** What Fit keeps between the outermost thing drawn and the map's edge, in px: the first view, Fit, an island's Fit and the 0 key. 16 if you leave it out; 32, 48 and 64 are the next steps of the spacing scale, for a map that should sit further in from its box. Never more than a quarter of the map's shorter side. Or a number a side, `{ top: 72, bottom: 72 }`, for a map with your own controls laid over an edge (a row of buttons at its top, a bar at its foot): Fit keeps everything drawn, an island's name too, that far from that edge and 16 from a side you leave out; a side is never more than a quarter of the map along it. */
   fitPadding?: NodeMapFitPadding;
-  /** Links made by hand. The node under the pointer, the one the keys are on and a lone selected one carry small round handles at the middle of their sides (a dot: left and right; a card: all four), 8 across with a 24 target. A drag from a handle draws a dashed line in the accent to the pointer, the node it would join is ringed, and letting go on that node calls `onLink`; on an empty spot, on the node it started from or on one already linked to it, or with Escape, nothing is called. The map does not move and no node moves while it is dragged. A drag is never the only way: a press on a handle, then a press on the other node; or from the keyboard, L on the node the keys are on, the arrow keys to the other node, Enter. Off if you leave it out. */
+  /** Links made by hand. The node under the pointer, the one the keys are on and a lone selected one carry small round handles on the middle of their sides, half on the node and half off (a dot: left and right; a card: all four), 8 across, 12 under the pointer, with a 24 target off the node. The line starts at the handle, and the handle says what it is for in a tooltip (`linkHandleLabel`). A drag from a handle draws a dashed line in the accent to the pointer, the node it would join is ringed, and letting go on that node calls `onLink`; on an empty spot, on the node it started from or on one already linked to it, or with Escape, nothing is called. The map does not move and no node moves while it is dragged. A drag is never the only way: a press on a handle, then a press on the other node; or from the keyboard, L on the node the keys are on, the arrow keys to the other node, Enter. Off if you leave it out. */
   linkHandles?: boolean;
+  /** What a link handle's tooltip says while the pointer rests on it. "Drag to Link" if you leave it out. */
+  linkHandleLabel?: string;
+  /** The nodes (their ids) that carry a soft aura behind them, in the accent, whatever they are drawn as (a dot, a small card, your full card, the body they are in): to show which nodes something on your page is about, while the pointer is on it. It eases in and out over 160 ms (at once when less motion is asked for); nothing is laid out and nothing moves. None if you leave it out. */
+  glowIds?: string[] | null;
   /** Called with the two ids when the person asks for a link, from the node it was drawn from to the one it ended on. The map does not change `links`: hand it the new ones. */
   onLink?: (fromId: string, toId: string) => void;
-  /** Given, a link can be chosen and removed by hand: it answers the pointer within 8 of its line (12 under a finger) and is drawn wider under it; a press chooses it and shows a round button at its middle, and that button, Delete or Backspace calls this with the link's two ids as you gave them. From the keyboard, Shift L chooses the links of the node the keys are on, one after the other. The map does not change `links`: hand it the new ones. */
+  /** Given, a link can be chosen and removed by hand: it answers the pointer within 8 of its line (12 under a finger) and is drawn 1 wider in the muted text colour under it (pressed, in the text colour); a press chooses it (2 wider, in the accent) and shows a round button at its middle, and that button, Delete or Backspace calls this with the link's two ids as you gave them. From the keyboard, Shift L chooses the links of the node the keys are on, one after the other. The map does not change `links`: hand it the new ones. */
   onUnlink?: (fromId: string, toId: string) => void;
   /** What a screen reader hears as a link is made or removed by hand: it is given what happened (`what`: "from", "to", "linked", "same", "already", "cancelled", "picked", "unlinked", "none"), the two nodes' names, and for a link the keys chose which of its node's links it is (`at` of `count`). In English if you leave it out (`nodeMapLinkSaid`). */
   linkLabel?: (said: NodeMapLinkSaid) => string;
@@ -71,7 +76,7 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   selectedIds?: string[];
   /** A line for a node's tooltip, under its whole title when the map draws it cut short: "3 links · edited today". The tooltip shows when the pointer rests on a node or the keys are on it; a body's says how many it holds. Nothing: no line. */
   nodeTip?: (node: NodeMapNode) => string | undefined;
-  /** A row of key hints in the map's top corner: what a drag, the wheel and the keys do with the props it has. `true` for the map's own list (in English: `nodeMapHints` gives it), or your own list. Not on a touch screen, nor on a map under 480 wide. Fit leaves it clear. */
+  /** A row of key hints in the map's top corner: what a drag, the wheel and the keys do with the props it has. `true` for the map's own list (in English: `nodeMapHints` gives it), or your own list. Always one line: hints that do not fit are left out from the end, and the button that closes the row stays. Not on a touch screen, nor on a map under 480 wide. Fit leaves it clear. */
   hints?: boolean | NodeMapHint[];
   /** With `hints`, the row has a button that closes it: called when it is pressed. Keep the answer and pass `hints={ false }`. */
   onHintsDismiss?: () => void;
@@ -269,6 +274,8 @@ export default function NodeMap({
   linkWidth,
   fitPadding,
   linkHandles = false,
+  linkHandleLabel = 'Drag to Link',
+  glowIds,
   onLink,
   onUnlink,
   linkLabel = nodeMapLinkSaid,
@@ -331,6 +338,7 @@ export default function NodeMap({
   const anchorEl = React.useRef<HTMLSpanElement>(null);
   const panelEl = React.useRef<HTMLDivElement>(null);
   const cardsEl = React.useRef<HTMLDivElement>(null);
+  const overEl = React.useRef<HTMLCanvasElement>(null);
   const stage = React.useRef<NodeMapStage | null>(null);
   const made = React.useRef('');
   if (!made.current) made.current = newFieldId('node-map');
@@ -371,7 +379,7 @@ export default function NodeMap({
   }, []);
 
   const stageProps: NodeMapStageProps = {
-    nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, maxZoom, linkWidth, fitPadding, controlsInset, dragSelect, openOn, unravel, unravelKey, focus: only ? shown : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held, selected: selectedIds, hints: !!hints, hintsAlign, linkHandles,
+    nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, maxZoom, linkWidth, fitPadding, controlsInset, dragSelect, openOn, unravel, unravelKey, focus: only ? shown : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held, selected: selectedIds, hints: !!hints, hintsAlign, linkHandles, glow: glowIds,
     // Links by hand: the app is told what was asked for, and the live line says what happened.
     onLink: (from, to) => latest.current.onLink?.(from, to),
     onUnlink: onUnlink ? (from, to) => latest.current.onUnlink?.(from, to) : undefined,
@@ -396,7 +404,7 @@ export default function NodeMap({
   // The stage: made when there is a canvas (there are nodes), told of every change after.
   React.useLayoutEffect(() => {
     if (!has || !stageEl.current || !canvasEl.current) return undefined;
-    const made = nodeMapStage(stageEl.current, canvasEl.current, anchorEl.current, stageProps, cardsEl.current);
+    const made = nodeMapStage(stageEl.current, canvasEl.current, anchorEl.current, stageProps, cardsEl.current, overEl.current);
     stage.current = made;
     return () => { made.destroy(); stage.current = null; setSettling(false); setCards({ ids: [], active: null }); };
   }, [has]);
@@ -418,7 +426,7 @@ export default function NodeMap({
     pickedSaid.current = pickedCount;
   }, [pickedCount]);
   // The tooltip: a Tooltip's own bubble, placed by the one placer over the node's box and bound by the window alone.
-  const tipSays = tip ? (tip.together > 1 ? [clusterLabel(tip.together)] : [tip.cut ? tip.node.title : '', nodeTip ? nodeTip(tip.node) || '' : ''].filter(Boolean)) : [];
+  const tipSays = tip ? (tip.handle ? [linkHandleLabel] : tip.together > 1 ? [clusterLabel(tip.together)] : [tip.cut ? tip.node.title : '', nodeTip ? nodeTip(tip.node) || '' : ''].filter(Boolean)) : [];
   if (tipSays.length) tipLines.current = tipSays;
   const tipOpen = tipSays.length > 0;
   React.useLayoutEffect(() => {
@@ -427,6 +435,16 @@ export default function NodeMap({
     placeFloat(tipEl.current, bubbleEl.current, rules);
     return followFloat(tipEl.current, bubbleEl.current, rules);
   }, [tipOpen, tip && tip.x, tip && tip.y, tip && tip.width, tip && tip.height, tipSays.join('\n')]);
+  // The row of key hints stays on one line: the hints that do not fit are left out from its end (nodeMapHintsRow).
+  const hintsEl = React.useRef<HTMLUListElement>(null);
+  const hintsRoomEl = React.useRef<HTMLSpanElement>(null);
+  const hintsList = hints ? (hints === true ? nodeMapHints({ dragSelect, wheelNeedsKey, linkHandles, unlink: !!onUnlink }) : hints) : null;
+  const hintsKey = hintsList ? `${JSON.stringify(hintsList)}|${onHintsDismiss ? 1 : 0}|${hintsAlign}` : '';
+  React.useLayoutEffect(() => {
+    if (!hintsKey || !hintsEl.current) return undefined;
+    const row = nodeMapHintsRow(hintsEl.current, hintsRoomEl.current);
+    return row.destroy;
+  }, [hintsKey, has]);
   // The wheel's hint goes after a moment.
   React.useEffect(() => {
     if (!hint) return undefined;
@@ -503,6 +521,7 @@ export default function NodeMap({
           <div ref={ cardsEl } className="node-map-cards">
             { cardEls }
           </div>
+          <canvas ref={ overEl } className="node-map-over" aria-hidden="true" />
           <p id={ `${made.current}-keys` } className="node-map-keys">{ keysLabel !== undefined ? keysLabel : [KEYS, nodeMapLinkKeys({ linkHandles, unlink: !!onUnlink })].filter(Boolean).join(' ') }</p>
           <p className="node-map-live" aria-live="polite">{ live }</p>
           <p className="node-map-hint" aria-hidden="true" hidden={ !hint }>{ wheelHintLabel }</p>
@@ -514,20 +533,22 @@ export default function NodeMap({
             data-fixed="true"
             data-placement="top"
             data-align="center"
+            data-for={ tip && tip.handle ? 'handle' : undefined }
             style={ tip ? { left: tip.x, top: tip.y, width: tip.width, height: tip.height } : undefined }
           >
             <span ref={ bubbleEl } className="tooltip-bubble" role="tooltip" onPointerEnter={ () => stage.current?.tipHold(true) } onPointerLeave={ () => stage.current?.tipHold(false) }>
               <span className="tooltip-text">{ tipLines.current.map((line, at) => <span key={ at } className="node-map-tip-line">{ line }</span>) }</span>
             </span>
           </span>
-          { hints ? (
-            <ul className="node-map-hints" aria-label={ hintsLabel }>
-              { (hints === true ? nodeMapHints({ dragSelect, wheelNeedsKey, linkHandles, unlink: !!onUnlink }) : hints).map((each, at) => (
+          { hintsList ? (
+            <ul ref={ hintsEl } className="node-map-hints" aria-label={ hintsLabel }>
+              { hintsList.map((each, at) => (
                 <li key={ at } className="node-map-hints-item"><Kbd keys={ each.keys } /><span className="node-map-hints-label">{ each.label }</span></li>
               )) }
-              { onHintsDismiss ? <li className="node-map-hints-item"><Button htmlType="button" type="ghost" tone="muted" size="small" icon="close" aria-label={ hintsDismissLabel } onClick={ onHintsDismiss } /></li> : null }
+              { onHintsDismiss ? <li className="node-map-hints-item" data-keep="true"><Button htmlType="button" type="ghost" tone="muted" size="small" icon="close" aria-label={ hintsDismissLabel } onClick={ onHintsDismiss } /></li> : null }
             </ul>
           ) : null }
+          { hintsList ? <span ref={ hintsRoomEl } className="node-map-hints" data-room="true" aria-hidden="true" /> : null }
           <div className="node-map-settling" hidden={ !settling }><Loader size={ 24 } label={ settlingLabel } /></div>
           <div className="node-map-controls">
             { trail ? <Button htmlType="button" type="ghost" size="small" hidden={ !only } onClick={ () => toFocus(null, 'all') }>{ showAllLabel }</Button> : null }

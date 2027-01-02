@@ -120,6 +120,20 @@
     // One that is selected carries data-selected, and renderNode is told (`selected`): the app's card marks itself,
     // as it does in the app's own list. The map draws no mark of its own on it.
   }
+  // A second canvas over the full cards: the link handles of a full card are drawn on it, because they lie on the
+  // card's edge, half on the card, and the map's own canvas is under the cards. It takes no pointer (the stage and
+  // the cards under it do) and is clear whenever no full card carries handles. Under the map's hints and its bar,
+  // which come after it.
+  .node-map-over {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+  }
   // The keyboard's ring, the one thing the map draws round a full card: outside it, 2 out, with the card's corner
   // (--node-map-card-radius, when the app's card has another), only while the keys are on the map (data-keys, which
   // the stage sets itself: true when the focus comes by the keyboard or a key the map answers is pressed, false at a
@@ -168,14 +182,16 @@
   }
 
   // The row of key hints: in the map's top corner at the end of the line (hintsAlign "end", as it comes), away from
-  // the Loader at the start; the bar's own look, wrapping where the map is narrow, its rows kept to that end. Not
-  // where there is no keyboard or mouse to use them with, nor on a map too narrow for the bar's slider.
+  // the Loader at the start; the bar's own look. Always one line: a row that wrapped put its close button on a line
+  // of its own, under the page's own bar, so the hints that do not fit the room are left out from its end (data-cut,
+  // set by src/nodeMapHintsRow.ts) and the close button stays. Not where there is no keyboard or mouse to use them
+  // with, nor on a map too narrow for the bar's slider.
   .node-map-hints {
     position: absolute;
     inset-block-start: var(--node-map-inset);
     inset-inline-end: var(--node-map-inset);
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: flex-end;
     gap: $--space--4 $--space--12;
@@ -199,8 +215,27 @@
     gap: $--space--4;
     min-height: 1.5rem;
     white-space: nowrap;
+
+    &[data-cut] { display: none; }
   }
-  .node-map-stage[data-narrow="true"] ~ .node-map-hints { display: none; }
+  // The room the row may take: an empty element with the row's own place and its own most width (an app's rule for
+  // the row's max-width is its rule too), as wide as that whatever the row holds. Only measured, never seen.
+  .node-map-hints[data-room] {
+    display: block;
+    width: 100%;
+    height: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+
+    @media (hover: none), (pointer: coarse) { display: none; }
+  }
+  // (The room stays when the row does not: it is watched for its size, and one that went with the row would change
+  // size inside the stage's own size watcher, which a browser reports as an error.)
+  .node-map-stage[data-narrow="true"] ~ .node-map-hints:not([data-room]) { display: none; }
   // hintsAlign "start": the row at the start of the map's top, and the Loader at the end, so the two never share a corner.
   &[data-hints="start"] {
     .node-map-hints {

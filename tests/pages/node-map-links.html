@@ -21,6 +21,10 @@
   // ?handles=0 (no linkHandles), ?unlink=0 (no onUnlink), ?style=dot|card|auto (dot), ?full=1 (renderNode),
   // ?pointer= (0.5), ?hints=1, ?control=1 (focusControl), ?drag=shift (dragSelect), ?names=1 (islandLabels),
   // ?height= (420), ?pad= (fitPadding as a number) or ?padtop=, ?padright=, ?padbottom=, ?padleft= (a number a side).
+  // ?loose=N: N more notes with no link and no place given (the map places them); ?free=1: no place given to any.
+  // ?dismiss=1: the hint row has its close button; ?width=: the map's box is that wide; ?maxzoom=; ?enter=1: the
+  // islands can be gone into (their names, F) and the page keeps which is shown; ?tip=1: every note has a tooltip line.
+  // window.setGlow(ids): glowIds. window.setLinks(list): the app's links. window.setWidth(px): the box's width.
   // window.calls: each onLink and onUnlink as it came. window.read(): what the stage says and what is drawn.
   const Q = new URLSearchParams(location.search);
   if (Q.has('react')) document.write('<script src="/vendor/react/react.production.min.js"><\/script><script src="/vendor/react-dom/react-dom.production.min.js"><\/script><script>window.react = window.React; window["react-dom"] = window.ReactDOM;<\/script><script src="/dist/index.js"><\/script>');
@@ -31,7 +35,12 @@
   const app = document.getElementById('app');
   const num = (name, or) => (Q.get(name) === null ? or : Number(Q.get(name)));
   const nodes = [['a', 'Alder'], ['b', 'Birch'], ['c', 'Cedar'], ['d', 'Dogwood'], ['e', 'Elm'], ['f', 'Fir']].map(([id, title], i) => ({ id, title, current: false, color: ['#FFD02D', '#008CFF', '#00BF6E', undefined][i % 4] }));
-  const places = { a: { x: -150, y: -60 }, b: { x: 0, y: -60 }, c: { x: 150, y: -60 }, d: { x: -150, y: 60 }, e: { x: 0, y: 60 }, f: { x: 150, y: 60 } };
+  for (let i = 0; i < num('loose', 0); i += 1) nodes.push({ id: `loose${i}`, title: ['Gum', 'Hazel', 'Ivy', 'Juniper', 'Kapok', 'Larch', 'Maple', 'Nutmeg', 'Oak', 'Pine', 'Quince', 'Rowan'][i % 12] + (i >= 12 ? ` ${i}` : '') });
+  let glow = null;
+  let focus;
+  if (Q.get('width')) app.style.width = `${Q.get('width')}px`;
+  const placesAll = { a: { x: -150, y: -60 }, b: { x: 0, y: -60 }, c: { x: 150, y: -60 }, d: { x: -150, y: 60 }, e: { x: 0, y: 60 }, f: { x: 150, y: 60 } };
+  const places = Q.get('free') ? undefined : placesAll;
   let links = [{ from: 'a', to: 'b' }, { from: 'b', to: 'c', style: 'dashed' }, { from: 'a', to: 'd' }];
   window.calls = [];
   const pad = {};
@@ -51,6 +60,12 @@
     };
     if (Q.get('unlink') !== '0') out.onUnlink = (from, to) => { window.calls.push(['unlink', from, to]); if (!Q.get('hold')) { links = links.filter((link) => !(link.from === from && link.to === to)); render(); } };
     if (Q.get('hints')) out.hints = true;
+    if (Q.get('dismiss')) out.onHintsDismiss = () => { window.calls.push(['dismiss']); };
+    out.glowIds = glow;
+    if (Q.get('maxzoom')) out.maxZoom = num('maxzoom', 4);
+    if (Q.get('handlelabel')) out.linkHandleLabel = Q.get('handlelabel');
+    if (Q.get('tip')) out.nodeTip = (node) => `${node.title} note`;
+    if (Q.get('enter')) { out.focus = focus; out.onFocusChange = (ids, why) => { window.calls.push(['focus', ids ? ids.join(',') : null, why]); focus = ids; render(); }; }
     if (Q.get('control')) out.focusControl = true;
     if (Q.get('drag')) out.dragSelect = Q.get('drag');
     if (Q.get('names')) out.islandLabels = true;
@@ -70,6 +85,9 @@
     else { map = nurvusRespawn.NodeMap(props()); app.append(map); }
   }
   render();
+  window.setGlow = (ids) => { glow = ids; render(); };
+  window.setLinks = (list) => { links = list; render(); };
+  window.setWidth = (px) => { app.style.width = px ? `${px}px` : ''; };
   window.setPad = (value) => { Object.keys(pad).forEach((side) => delete pad[side]); Object.assign(pad, value); render(); };
 
   window.read = () => {
@@ -98,7 +116,11 @@
       stage: [box.left, box.top, box.width, box.height],
       live: root.querySelector('.node-map-live').textContent,
       keys: root.querySelector('.node-map-keys').textContent,
-      hints: [...root.querySelectorAll('.node-map-hints-item')].map((li) => li.textContent.trim()),
+      hints: [...root.querySelectorAll('.node-map-hints-item')].filter((li) => !li.hasAttribute('data-keep')).map((li) => li.textContent.trim()),
+      hintsShown: [...root.querySelectorAll('.node-map-hints-item')].filter((li) => li.getClientRects().length > 0).map((li) => (li.hasAttribute('data-keep') ? 'close' : li.textContent.trim())),
+      hintsBox: (() => { const row = root.querySelector('ul.node-map-hints'); if (!row) return null; const r = row.getBoundingClientRect(); const tops = [...row.children].filter((li) => li.getClientRects().length > 0).map((li) => Math.round(li.getBoundingClientRect().top + li.getBoundingClientRect().height / 2)); return { left: r.left - box.left, right: r.right - box.left, height: r.height, lines: new Set(tops).size }; })(),
+      tip: (() => { const tip = root.querySelector('.node-map-tip'); const bubble = tip.querySelector('.tooltip-bubble'); const r = bubble.getBoundingClientRect(); return { open: tip.getAttribute('data-open') === 'true', of: tip.getAttribute('data-for'), text: bubble.textContent, left: r.left - box.left, top: r.top - box.top, right: r.right - box.left, bottom: r.bottom - box.top, takes: getComputedStyle(bubble).pointerEvents }; })(),
+      nodes: Number(stage.getAttribute('data-nodes')),
       given: links.map((link) => `${link.from}-${link.to}`),
       calls: window.calls.slice(),
       cards: [...root.querySelectorAll('.node-map-card')].map((card) => card.dataset.node),

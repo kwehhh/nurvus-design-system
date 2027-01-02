@@ -34,8 +34,12 @@ export interface NodeMapProps {
   fitMax?: number;
   /** What Fit keeps between the outermost thing drawn and the map's edge, in px (`nodeMapFitPad`). 16 if you leave it out; 32, 48 and 64 are the next steps of the spacing scale. Or a number a side, `{ top: 72, bottom: 72 }` (`nodeMapFitPads`), for a map with the app's own controls laid over an edge; a side left out keeps 16. */
   fitPadding?: NodeMapFitPadding;
-  /** Links made by hand: the node being used carries round handles at the middle of its sides (`nodeMapHandles`: 8 across, a 24 target, 12 out from its edge), and a drag from one to another node asks for a link. Nothing moves while it is dragged. Off if you leave it out. */
+  /** Links made by hand: the node being used carries round handles at the middle of its sides (`nodeMapHandles`: 8 across, its middle on the node's edge, a 24 target off the node and 12 on it, `nodeMapHandleHit`), and a drag from one to another node asks for a link. Nothing moves while it is dragged. Off if you leave it out. */
   linkHandles?: boolean;
+  /** What a handle is called where it can be said (the web's tooltip on a handle under the pointer). A phone has no pointer to rest on one: it is the handle's accessible name there. "Drag to Link" if you leave it out. */
+  linkHandleLabel?: string;
+  /** The nodes (their ids) that carry a soft aura behind them, in the accent: the notes linked to the one a person is looking at, say. NODE_MAP.glow of blur round a shape NODE_MAP.glowOut wider than the node's own, at NODE_MAP.glowAlpha, easing in and out over NODE_MAP.glowFadeMs (at once with less motion). Nothing is laid out for it and no node moves. */
+  glowIds?: string[] | null;
   /** Called with the two ids when the person asks for a link (never a node and itself, nor two that are linked: `nodeMapCanLink`). The map does not change `links`: hand it the new ones. */
   onLink?: (fromId: string, toId: string) => void;
   /** Given, a link can be chosen by a press within 12 of its line (`nodeMapLinkFar`, NODE_MAP.linkReachTouch) and removed with the round button at its middle: called with the link's two ids as you gave them. The map does not change `links`. */

@@ -80,7 +80,7 @@ test('left out, nothing changes: no handle on a node, no link answers the pointe
 });
 
 for (const [name, kind] of KINDS) {
-  test(`${name}: a dot under the pointer has two handles, a small card four; each is 8 across, 12 out from the node's edge, in the accent, and 12 under the pointer`, async ({ page, isMobile }, info) => {
+  test(`${name}: a dot under the pointer has two handles, a small card four; each is 8 across, its middle on the node's edge, in the accent, and 12 under the pointer`, async ({ page, isMobile }, info) => {
     test.skip(isMobile, 'a mouse');
     let at = await open(page, `${kind}pointer=0`);
     await page.mouse.move(...spotOf(at, 'e'));
@@ -91,14 +91,13 @@ for (const [name, kind] of KINDS) {
     expect(ly).toBeCloseTo(at.spots.e[1], 1);
     expect((lx + rx) / 2, 'either side of the dot\'s middle').toBeCloseTo(at.spots.e[0], 1);
     // The handle's ink: how wide it is drawn, along its middle.
-    const wide = (x, y) => page.evaluate(([hx, hy]) => { let n = 0; for (let dx = -10; dx <= 10; dx += 0.5) if (window.inkAt(hx + dx, hy)[3] > 40) n += 0.5; return n; }, [x, y]);
+    // (In the handle's own colour: it lies on the edge of the wash under the dot, which is ink too.)
+    const wide = (x, y) => page.evaluate(([hx, hy]) => { const own = window.inkAt(hx, hy); let n = 0; for (let dx = -10; dx <= 10; dx += 0.5) { const c = window.inkAt(hx + dx, hy); if (c[3] > 200 && Math.abs(c[0] - own[0]) + Math.abs(c[1] - own[1]) + Math.abs(c[2] - own[2]) < 60) n += 0.5; } return n; }, [x, y]);
     const atRest = await wide(rx, ly);
-    expect(atRest, 'a handle is 8 across, and a hairline of the page round it').toBeGreaterThanOrEqual(7.5);
-    expect(atRest).toBeLessThanOrEqual(10);
-    // A dot's edge is its wash's, 12 from its middle.
-    expect(rx - at.spots.e[0], 'its middle is 12 out from the edge of the dot\'s wash').toBeCloseTo(12 + 12, 1);
-    const clear = await page.evaluate(([x, y]) => window.inkAt(x, y), [at.spots.e[0] + 16, ly]);
-    expect(clear[3], 'nothing is drawn between the wash and the handle').toBe(0);
+    expect(atRest, 'a handle is 8 across, less the hairline of the page round it').toBeGreaterThanOrEqual(5.5);
+    expect(atRest).toBeLessThanOrEqual(9);
+    // A dot's edge is its wash's, 12 from its middle: the handle's middle is on it, half on the wash and half off.
+    expect(rx - at.spots.e[0], 'its middle is on the edge of the dot\'s wash').toBeCloseTo(12, 1);
     // Every px of the way from the dot to its handle: the handles stay, so they can be reached.
     for (let dx = 1; dx <= rx - at.spots.e[0]; dx += 1) {
       await page.mouse.move(...on(at, at.spots.e[0] + dx, ly));
@@ -109,8 +108,8 @@ for (const [name, kind] of KINDS) {
     at = await rest(page);
     expect(at.handlesOn, 'on its handle the node keeps its handles').toBe('e');
     const under = await wide(rx, ly);
-    expect(under, 'under the pointer it is 12').toBeGreaterThanOrEqual(11.5);
-    expect(under).toBeLessThanOrEqual(14);
+    expect(under, 'under the pointer it is 12').toBeGreaterThanOrEqual(9.5);
+    expect(under).toBeLessThanOrEqual(13);
     // A small card.
     at = await open(page, `${kind}pointer=0&style=card`);
     await page.mouse.move(...spotOf(at, 'e'));
@@ -118,9 +117,9 @@ for (const [name, kind] of KINDS) {
     at = await rest(page);
     expect(at.links.handles.map((h) => h[0]), 'a card: every side').toEqual(['left', 'right', 'top', 'bottom']);
     const top = at.links.handles[2]; const bottom = at.links.handles[3];
-    expect(at.spots.e[1] - top[2], 'a card is 24 tall: 12 to its edge and 12 out').toBeCloseTo(24, 1);
-    expect(bottom[2] - at.spots.e[1]).toBeCloseTo(24, 1);
-    note(info, 'measured', `${name}: a dot's handles ${(rx - at.spots.e[0]).toFixed(1)} from its middle, drawn ${atRest} wide at rest and ${under} under the pointer; a card's top and bottom handles 24 from its middle`);
+    expect(at.spots.e[1] - top[2], 'a card is 24 tall: 12 to its edge, and the handle\'s middle is on it').toBeCloseTo(12, 1);
+    expect(bottom[2] - at.spots.e[1]).toBeCloseTo(12, 1);
+    note(info, 'measured', `${name}: a dot's handles ${(rx - at.spots.e[0]).toFixed(1)} from its middle, drawn ${atRest} wide at rest and ${under} under the pointer; a card's top and bottom handles 12 from its middle, on its edge`);
   });
 
   test(`${name}: a drag from a handle to another node draws a line to the pointer, marks the node it is over, and calls onLink once; the map does not move, and no node moves`, async ({ page, isMobile }, info) => {
@@ -274,7 +273,7 @@ for (const [name, kind] of KINDS) {
     expect(at.keys).toContain('Shift L chooses one of its links');
   });
 
-  test(`${name}: a link answers the pointer within 8 of its line and is drawn wider; a press chooses it and shows a button at its middle, which calls onUnlink`, async ({ page, isMobile }, info) => {
+  test(`${name}: a link answers the pointer within 8 of its line and is drawn 1 wider; a press chooses it and shows a button at its middle, which calls onUnlink`, async ({ page, isMobile }, info) => {
     test.skip(isMobile, 'a mouse');
     let at = await open(page, `${kind}pointer=0`);
     const mid = [(at.spots.a[0] + at.spots.b[0]) / 2, at.spots.a[1]];
@@ -288,8 +287,8 @@ for (const [name, kind] of KINDS) {
     at = await rest(page);
     expect(at.links.over).toEqual(['a', 'b']);
     const wide = await thick();
-    expect(wide - thin, 'under the pointer it is 2 wider').toBeGreaterThanOrEqual(1.5);
-    expect(wide - thin).toBeLessThanOrEqual(3);
+    expect(wide - thin, 'under the pointer it is 1 wider').toBeGreaterThanOrEqual(0.5);
+    expect(wide - thin).toBeLessThanOrEqual(2);
     await page.mouse.click(...on(at, mid[0] - 30, mid[1] + 7));
     await page.waitForFunction(() => !!window.read().links.picked);
     at = await rest(page);
@@ -418,7 +417,7 @@ test('the key hints name the link keys, and the Focus control stands past the ha
   expect(row[1]).toBeGreaterThanOrEqual(7.5);
 });
 
-test('the app\'s full cards: four handles 12 out from the card\'s edge, and a drag from one card\'s handle to another card links them', async ({ page, isMobile }, info) => {
+test('the app\'s full cards: four handles with their middles on the card\'s edge, drawn over the card, and a drag from one card\'s handle to another card links them', async ({ page, isMobile }, info) => {
   test.skip(isMobile, 'the + button takes it to the full cards at a desk\'s width');
   let at = await open(page, 'full=1&style=auto&pointer=0&height=700');
   for (let i = 0; i < 6; i += 1) { await page.locator('.node-map-controls button[aria-label="Zoom In"]').click(); await rest(page); }
@@ -433,10 +432,11 @@ test('the app\'s full cards: four handles 12 out from the card\'s edge, and a dr
   const card = await page.evaluate((id) => { const r = document.querySelector(`.node-map-card[data-node="${id}"]`).getBoundingClientRect(); const s = document.querySelector('.node-map-stage').getBoundingClientRect(); return [r.left - s.left, r.top - s.top, r.right - s.left, r.bottom - s.top]; }, from);
   const h = Object.fromEntries(at.links.handles.map((each) => [each[0], each]));
   expect(Object.keys(h)).toEqual(['left', 'right', 'top', 'bottom']);
-  expect(card[0] - h.left[1], 'left').toBeCloseTo(12, 0);
-  expect(h.right[1] - card[2], 'right').toBeCloseTo(12, 0);
-  expect(card[1] - h.top[2], 'top').toBeCloseTo(12, 0);
-  expect(h.bottom[2] - card[3], 'bottom').toBeCloseTo(12, 0);
+  expect(card[0] - h.left[1], 'left').toBeCloseTo(0, 0);
+  expect(h.right[1] - card[2], 'right').toBeCloseTo(0, 0);
+  expect(card[1] - h.top[2], 'top').toBeCloseTo(0, 0);
+  expect(h.bottom[2] - card[3], 'bottom').toBeCloseTo(0, 0);
+  expect(at.links.handlesOver, 'they are drawn on the canvas over the cards, so the card does not cover half of each').toBe(true);
   const side = at.spots[to][1] > at.spots[from][1] ? 'bottom' : at.spots[to][0] > at.spots[from][0] ? 'right' : 'left';
   await page.mouse.move(...handleOf(at, side), { steps: 5 });
   await page.waitForFunction(() => window.read().handle === 'true');

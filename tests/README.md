@@ -36,15 +36,34 @@ The measurements go in the report beside each test (`longest: frame … ms, time
 
 ## What is covered
 
+- `stress/node-map-link-states.spec.mjs` (page `node-map-links.html`, Respawn and React): what a link and a handle
+  show, and what a change of links leaves alone. A link's ink read from the canvas at rest (the strong border), under
+  the pointer (the muted text colour, 1 wider), under a press (the text colour) and chosen (the accent). A handle under
+  the pointer grows to 12, its tooltip says "Drag to Link" (or `linkHandleLabel`) and begins outside the handle's
+  target, the map comes to rest with the pointer on it, a press darkens it, and the line pulled from it starts at the
+  handle and not at the card's middle; with reduced motion it is 12 at once. A link the app adds is seen part way
+  drawn, one it takes away is seen fading, no node moves, and with reduced motion both are at once. A link taken
+  away among full cards: the cards are the same elements with the same boxes and opacity in 40 frames after it, and
+  the zoom stays; among dots, no pixel away from the link changes by more than a quarter of the range in 30 frames.
+  `glowIds`: alpha just outside a lit dot, small card and full card, in the accent, none at a node not named, the
+  places, the zoom and the box Fit uses unchanged, and gone again when the ids are. A group inside a group: one slow
+  drag of the zoom slider steps out once, the zoom then goes one way to the outer group's Fit and stays while held, and
+  a second drag steps out to every node; 14 wheel events 30 ms apart step out once. A card's tooltip with handles ends
+  clear of the top handle's target, the pointer has the handle all the way up from the card, and without handles the
+  tooltip is 12 nearer. The row of keys is one line from 1440 down to 480 of map, the hints left are the first ones in
+  order, the close button stays, all come back with the room, and the page logs no error. Ten nodes with no link
+  beside four linked ones: each nearer its own group's middle, none on another, all on the stage, one island name, and
+  a loose node carries four handles.
 - `stress/node-map-links.spec.mjs` (page `node-map-links.html`: the Respawn NodeMap, with `?react` the React one; six
   notes at places the page gives, and the page as the app that keeps the links): links by hand. Left out, nothing
   changes. A dot under the pointer has two handles and a small card four, each 8 across in the accent (12 under the
-  pointer), 12 out from the node's edge, read from the canvas; an app's full card has four, 12 out from its box. A
+  pointer), its middle on the node's edge, read from the canvas; an app's full card has four, on its box's edge and
+  drawn over the card. A
   drag from a handle draws a line to the pointer, marks the node it is over, and calls `onLink` once, while the
   zoom, every node's place and the handles stay where they were; let go on an empty spot, on the node it started
   from, on one already linked, or after Escape, nothing is called. With the keys: L, the arrows, Enter, and what is
   read out at each step; Shift L through a node's links, Delete and Backspace. A link answers within 8 of its line
-  and not at 10, is drawn 2 wider under the pointer, and its button is at its middle. An app that answers neither
+  and not at 10, is drawn 1 wider under the pointer, and its button is at its middle. An app that answers neither
   call keeps its links. A finger (pointer events of a finger, sent to the stage): the node last pressed carries the
   handles and a drag from 10 off a handle's middle links. `fitPadding` with a number a side: the gap at each side of
   what is drawn after Fit (an island's name included) for `{ top: 72, bottom: 72 }`, `{ top: 72 }`,

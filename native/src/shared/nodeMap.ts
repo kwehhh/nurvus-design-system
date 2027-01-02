@@ -149,11 +149,26 @@ export const NODE_MAP = {
   controlsTrail: metrics.controls.trail,
   handle: metrics.handle,
   handleOut: metrics.handleOut,
+  handleInner: metrics.handleInner,
+  handlePulse: metrics.handlePulse,
+  handlePulseMs: metrics.handles.pulseMs,
+  handleOverMs: metrics.handles.overMs,
+  handlePress: metrics.looks.handlePress,
   handleOver: metrics.handleOver,
   handleReach: metrics.handleReach,
   linkReach: metrics.linkReach,
   linkReachTouch: metrics.linkReachTouch,
   linkGrow: metrics.linkGrow,
+  linkGrowOver: metrics.linkGrowOver,
+  linkRevealMs: metrics.links.revealMs,
+  linkFadeMs: metrics.links.fadeMs,
+  linkMost: metrics.links.most,
+  glow: metrics.glow,
+  glowOut: metrics.glowOut,
+  glowAlpha: metrics.looks.glowAlpha,
+  glowFadeMs: metrics.glowMs.fade,
+  tipClear: metrics.tipClear,
+  focusOutQuietMs: metrics.focus.outQuietMs,
   unlink: metrics.unlink,
   unlinkIcon: metrics.unlinkIcon,
 } as const;
@@ -329,6 +344,14 @@ export function nodeMapLayout(nodes: readonly { id: string }[], links: readonly 
   for (let l = 0; l < count; l += 1) { const a = root(from[l]); const b = root(to[l]); if (a !== b) island[a < b ? b : a] = a < b ? a : b; }
   for (let i = 0; i < n; i += 1) island[i] = root(i);
   const islands = metrics.layout.islands;
+  // The nodes with no link at all are one loose group for the layout: they push each other as the nodes of one
+  // island do and are drawn to the group's own middle, so they come to rest as one tidy group beside the islands.
+  // Each an island of its own, they pushed each other as hard as whole islands do, and stood in a wide ring round
+  // the linked nodes, which that ring pressed together. (`island` still says each is by itself: it takes no name.)
+  const group = new Int32Array(n);
+  let loose = 0;
+  for (let i = 0; i < n; i += 1) { group[i] = degree[i] === 0 ? -1 : island[i]; if (degree[i] === 0) loose += 1; }
+  const gather = loose > 1 && loose < n ? metrics.layout.loose : 0;
 
   // The sums are done in a measure where across is squeezed by `aspect` (u = x / aspect), so a plain round layout
   // comes out wider than tall: a title is wider than tall, and nodes side by side need more room than nodes stacked.
@@ -487,7 +510,7 @@ export function nodeMapLayout(nodes: readonly { id: string }[], links: readonly 
               // k² / d apart, at the strength metrics.json gives (layout.repel), fading to nothing at the reach, so a
               // node leaving a square is not let go with a jolt.
               // Nodes of two islands push each other harder (layout.islands), so groups with no link between them stand apart.
-              const push = (kk / d2) * (1 - d2 / reach2) * repel * (island[i] === island[j] ? 1 : islands);
+              const push = (kk / d2) * (1 - d2 / reach2) * repel * (group[i] === group[j] ? 1 : islands);
               fu += a * push;
               fv += b * push;
               du[j] -= a * push;
@@ -504,6 +527,22 @@ export function nodeMapLayout(nodes: readonly { id: string }[], links: readonly 
     for (let i = 0; i < n; i += 1) {
       du[i] -= (u[i] - mu) * gravity;
       dv[i] -= (v[i] - mv) * gravity;
+    }
+    // The nodes with no link are drawn to the middle of their own group (layout.loose times a link's pull), so they stay one group.
+    if (gather > 0) {
+      let lu = 0;
+      let lv = 0;
+      for (let i = 0; i < n; i += 1) if (group[i] === -1) { lu += u[i]; lv += v[i]; }
+      lu /= loose;
+      lv /= loose;
+      for (let i = 0; i < n; i += 1) {
+        if (group[i] !== -1 || !free[i]) continue;
+        const au = u[i] - lu;
+        const av = v[i] - lv;
+        const pull = (Math.sqrt(au * au + av * av) / k) * gather;
+        du[i] -= au * pull;
+        dv[i] -= av * pull;
+      }
     }
     // Linked nodes pull together: d² / k, which is the push's k² / d when they are `spacing` apart.
     for (let l = 0; l < count; l += 1) {
@@ -1527,9 +1566,9 @@ export function nodeMapHints(options: { dragSelect?: false | 'shift' | 'drag'; w
 export interface NodeMapHandle { side: 'left' | 'right' | 'top' | 'bottom'; x: number; y: number }
 /**
  * The link handles of a node whose middle is at (x, y) and whose edges are `halfW` and `halfH` from it (a dot: its
- * radius both ways): one at the middle of each side, its own middle NODE_MAP.handleOut (12) out from the edge, so it
- * is clear of the keyboard's ring and covers nothing of the node. `sides` 2: left and right only, for a dot, whose
- * title is under it; 4: every side, for a card.
+ * radius both ways): one at the middle of each side, its own middle NODE_MAP.handleOut (0) out from the edge: on the
+ * edge itself, half on the node and half off, so it reads as a part of the node. `sides` 2: left and right only, for
+ * a dot, whose title is under it; 4: every side, for a card.
  */
 export function nodeMapHandles(x: number, y: number, halfW: number, halfH: number, sides: 2 | 4 = 4): NodeMapHandle[] {
   const out = metrics.handleOut;
@@ -1546,6 +1585,80 @@ export function nodeMapHandleAt(handles: readonly { x: number; y: number }[], px
     if (d2 <= least) { least = d2; best = at; }
   });
   return best;
+}
+/**
+ * The handle a press at (px, py) means on a node whose handles lie on its edge: the nearest within `reach` (12) of
+ * its middle where the press is off the node, and only within `inner` (NODE_MAP.handleInner, 6: what is drawn under
+ * the pointer) where the press is on the node itself, so a press on the node near its edge is still the node's. The
+ * node's middle is (x, y), its edges `halfW` and `halfH` from it; `round`: a dot, whose edge is a round `halfW`
+ * from its middle. Its place in `handles`, or -1.
+ */
+export function nodeMapHandleHit(handles: readonly { x: number; y: number }[], px: number, py: number, node: { x: number; y: number; halfW: number; halfH: number; round?: boolean }, reach: number = metrics.handleReach, inner: number = metrics.handleInner): number {
+  const on = node.round ? Math.hypot(px - node.x, py - node.y) <= node.halfW : Math.abs(px - node.x) <= node.halfW && Math.abs(py - node.y) <= node.halfH;
+  return nodeMapHandleAt(handles, px, py, on ? Math.min(reach, inner) : reach);
+}
+/** One link's name among the links, whichever end it was drawn from: what tells a link that is new from one that was there. */
+export const nodeMapLinkName = (from: string, to: string): string => (from < to ? `${from}\u0001${to}` : `${to}\u0001${from}`);
+/**
+ * What has changed between two lists of links: the ones that are new (`added`, as they are in `next`) and the ones
+ * that are gone (`removed`, as they were in `was`). A link is the same link whichever end it was drawn from and
+ * however it is drawn; one from a node to itself is never counted. The map draws a new one in and fades a removed one
+ * away (NODE_MAP.linkRevealMs, linkFadeMs).
+ */
+export function nodeMapLinkChanges<T extends { from: string; to: string }>(was: readonly T[], next: readonly T[]): { added: T[]; removed: T[] } {
+  const before = new Set<string>();
+  was.forEach((link) => { if (link.from !== link.to) before.add(nodeMapLinkName(link.from, link.to)); });
+  const after = new Set<string>();
+  const added: T[] = [];
+  next.forEach((link) => {
+    if (link.from === link.to) return;
+    const name = nodeMapLinkName(link.from, link.to);
+    if (!before.has(name) && !after.has(name)) added.push(link);
+    after.add(name);
+  });
+  const gone = new Set<string>();
+  const removed: T[] = [];
+  was.forEach((link) => {
+    if (link.from === link.to) return;
+    const name = nodeMapLinkName(link.from, link.to);
+    if (!after.has(name) && !gone.has(name)) { removed.push(link); gone.add(name); }
+  });
+  return { added, removed };
+}
+/**
+ * How far a link that is being drawn in has come, for `k` from 0 (not at all) to 1 (whole): how much of its length
+ * is drawn from its first node, and how strongly. It starts and ends at rest.
+ */
+export function nodeMapLinkReveal(k: number): { length: number; alpha: number } {
+  const t = k <= 0 ? 0 : k >= 1 ? 1 : k;
+  const eased = t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2;
+  return { length: eased, alpha: Math.min(1, t * 2) };
+}
+/**
+ * The ring round a link handle the pointer is on: how far out from the handle it is and how strongly it is drawn,
+ * `ms` after the pointer came to it. It grows NODE_MAP.handlePulse (6) and fades, once every handlePulseMs (1,200 ms).
+ */
+export function nodeMapHandlePulse(ms: number): { out: number; alpha: number } {
+  const t = ((ms % metrics.handles.pulseMs) + metrics.handles.pulseMs) % metrics.handles.pulseMs / metrics.handles.pulseMs;
+  // Out over the first 0.6 of the beat, then nothing until the next: a beat and a rest.
+  const k = Math.min(1, t / 0.6);
+  return { out: metrics.handlePulse * (1 - (1 - k) ** 2), alpha: k >= 1 ? 0 : 0.6 * (1 - k) };
+}
+/**
+ * How many of the key hints fit on one line: the row never wraps. `widths`: each hint's own width, in order; `gap`:
+ * what is between two; `room`: the row's own width inside its padding; `kept`: the width of what always stays at
+ * its end (the button that closes the row; 0 with none). Hints are left out from the end; the first always stays.
+ */
+export function nodeMapHintsFit(widths: readonly number[], gap: number, room: number, kept: number = 0): number {
+  let used = kept > 0 ? kept : 0;
+  let count = 0;
+  for (let i = 0; i < widths.length; i += 1) {
+    const next = used + widths[i] + (used > 0 ? gap : 0);
+    if (next > room + 0.5 && count > 0) break;
+    used = next;
+    count += 1;
+  }
+  return count;
 }
 /** True when a link joins `a` and `b`, whichever end it was drawn from. */
 export function nodeMapLinked(links: readonly { from: string; to: string }[], a: string, b: string): boolean {

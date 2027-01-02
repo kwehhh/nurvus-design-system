@@ -858,9 +858,9 @@ test('nodeMapApart: boxes in the order given, each kept only when it is clear of
 });
 
 test('nodeMapLayout: groups with no link between them stand apart as islands, the same every time', () => {
-  // 3 in a row, a group of 12, a group of 5 and two with no link: 22 nodes.
+  // 3 in a row, a group of 12, a group of 5 and two with no link (one loose group for the layout): 22 nodes.
   const nodes = Array.from({ length: 22 }, (_, i) => ({ id: `n${i}` }));
-  const groups = [[0, 1, 2], [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], [15, 16, 17, 18, 19], [20], [21]];
+  const groups = [[0, 1, 2], [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], [15, 16, 17, 18, 19], [20, 21]];
   const pairs = [[0, 1], [0, 2], [3, 4], [3, 5], [3, 6], [4, 7], [4, 8], [5, 9], [6, 10], [6, 11], [8, 12], [9, 13], [11, 14], [7, 12], [10, 13], [15, 16], [15, 17], [16, 18], [17, 19]];
   const links = pairs.map(([a, b]) => ({ from: `n${a}`, to: `n${b}` }));
   const done = nodeMapSettle(nodeMapLayout(nodes, links));
