@@ -59,6 +59,7 @@ export const COMPONENT_A11Y = {
       '2.5.8': 'Every size is at least 24 by 24 pixels (mini is 24 tall). On a touch screen medium and small reach 44 tall to the finger, past what is drawn.',
       '4.1.2': 'A real button: screen readers say its text and "button", and "dimmed" when disabled. With href it is a real link instead, and they say "link".',
     },
+    note: 'A button that is an icon alone needs both: an aria-label, which names it for a screen reader, and a Tooltip with the same words, which names it for everyone else, under the pointer and on keyboard focus. NURVUS\'s own icon-only Buttons are read by a test (tests/unit/iconOnlyTooltip.test.ts); the ones still without a tooltip are listed as known gaps on their own pages.',
   },
   Avatar: {
     meets: {
@@ -223,6 +224,7 @@ export const COMPONENT_A11Y = {
       '2.5.8': 'Dismiss is a small button, 32 square, and Try now a small button 32 tall: over the 24 a pointer target needs.',
       '4.1.3': 'A status says "Uploading Kitchen, before, 3 pictures." when it starts and when the next one does, Uploaded and the same name when it is done and Couldn\'t upload and the name, with the note, when it failed, not at every percent. It is on the page empty first and filled a moment later, the same node throughout.',
     },
+    gaps: ['Its Dismiss is an icon alone, named for a screen reader and with no tooltip yet. NURVUS asks every button that is an icon alone to show its name in a tooltip (Components › Button).'],
     note: 'It takes no pointer and no focus but a failed card\'s buttons: Dismiss (given onDismiss) and Try now (given onRetry). Any other card reports. Stop belongs on the page. UploadCard and DownloadCard are this card with their own defaults.',
   },
   DownloadCard: {
@@ -244,13 +246,13 @@ export const COMPONENT_A11Y = {
       '1.4.1': 'The current node has a ring as well as its colour, a dashed link is dashed, and a node\'s colour is the app\'s extra, never its only sign.',
       '1.4.3': 'A title is the theme\'s text on the page, with the page\'s colour round its letters, and on a card tinted 20% with the node\'s colour: 4.5 to 1 in every theme, checked by tools/contrast.mjs.',
       '1.4.11': 'A link, a dot\'s ring, a body\'s edge and a full card\'s edge are the theme\'s strong border, 3 to 1 on the page in every theme, so the smallest dot (4 across, a node with no link) is seen by its ring whatever its own colour; the keyboard\'s ring is the accent. A full card under the pointer has no edge added: the keyboard\'s ring alone marks the active card. The wash under the pointer is an extra: the pointer cursor and the title that appears say the same.',
-      '1.4.13': 'A node\'s tooltip: Esc hides it without moving the keys off the node, and it stays hidden until the pointer or the keys go to another node; the pointer can move onto it; it stays until the pointer or the keys leave the node. It holds the node\'s whole title, which the live line has read, and a line the app adds. A link handle\'s tooltip ("Drag to Link") is the same, and begins outside all that answers a press on the handle; what it says is in the map\'s own description of its keys.',
+      '1.4.13': 'A node\'s tooltip: Esc hides it without moving the keys off the node, and it stays hidden until the pointer or the keys go to another node; the pointer can move onto it; it stays until the pointer or the keys leave the node. It holds the node\'s whole title, which the live line has read, and a line the app adds. A link handle\'s tooltip ("Drag to Link") is the same, and begins outside all that answers a press on the handle; what it says is in the map\'s own description of its keys. The round button on a chosen link is an icon alone, so it has a tooltip with its name ("Remove Link", or unlinkLabel): while the pointer rests on it, and at once when the link was chosen with the keys.',
       '2.1.1': 'One Tab stop: the arrow keys move a ring to the nearest node that way (a body of several nodes is one stop), Enter or Space opens it, plus and minus zoom, 0 fits, F shows only that node with what it links to and Shift F its island, Escape steps back out a level (inside an island: to its Fit, then out). The zoom slider is a range input the arrow keys move. Enter on a body opens it where it is and puts the ring on its lead node; Escape then goes back to the view it was opened from. Pause, the zoom and Fit are buttons. With openOn "arrive" Enter brings the node to the middle and then opens it; with "second" Enter opens it at once. A box that selects (dragSelect) is drawn with a mouse only and has no keys, so an app that uses it gives the same choice in its list. Among the full cards the arrows choose the active card, and Tab then goes into its own controls. Links by hand (linkHandles, onUnlink) have their keys: L starts a link from the node the ring is on, the arrows choose the other node, Enter links them and Escape cancels; Shift L chooses that node\'s links one after the other, and Delete or Backspace asks for the chosen one to be removed. A link is never drawn by a drag alone: those keys do it, and so does a press on a handle followed by a press on the other node.',
       '2.2.2': 'As it comes nothing moves by itself. A map given a drift has a Pause button, and the drift stops while the tab is hidden or the map is off the screen. The ball a fresh map opens from happens once and is over in three and a half seconds.',
-      '2.3.3': 'With prefers-reduced-motion nothing drifts, nothing eases and nothing moves into place: no ball, no push from the pointer, a zoom lands at once, a pressed node that openOn would bring closer opens at once, and the map is drawn once, settled.',
+      '2.3.3': 'With prefers-reduced-motion nothing drifts, nothing eases and nothing moves into place: no ball, no push from the pointer, a zoom lands at once, a pressed node that openOn would bring closer opens at once, and the map is drawn once, settled. A node a new link brings in is there at once, and the dashes of linkHoverLook "dashes" are drawn and do not travel.',
       '2.4.3': 'A Panel opened with Enter takes the focus to its first control; Escape closes it and hands the focus back to the map, on the same node. The full cards are in the page in the nodes\' own order, and every one but the active card is inert: after the map, Tab meets the active card\'s controls and then the map\'s buttons. Escape inside a card hands the keys back to the map, on that card\'s node.',
-      '2.4.7': 'The node, body or full card the keyboard is on has NURVUS\'s ring, 2 wide and 2 out, and is brought into view (a full card to the middle). Tab puts the keyboard on a node at once, so the focus is always shown on the thing it is on; the map itself has no ring, and a press with a pointer draws none.',
-      '2.5.8': 'A press counts within 22 of a dot\'s or a body\'s middle under a finger, a 44 target, and within 12 with a mouse, a 24 one, however small the dot is drawn (4 at the least); the buttons are 32. A link handle is drawn 8 across and answers within 12 of its middle, a 24 target, and the button that removes a chosen link is 24.',
+      '2.4.7': 'The node, body or full card the keyboard is on has NURVUS\'s ring, 2 wide and 2 out, and is brought into view (a full card to the middle). Tab puts the keyboard on a node at once, so the focus is always shown on the thing it is on; the map itself has no ring, and a press with a pointer draws none. A link chosen with the keys has the same ring round its Remove Link button.',
+      '2.5.8': 'A press counts within 22 of a dot\'s or a body\'s middle under a finger, a 44 target, and within 12 with a mouse, a 24 one, however small the dot is drawn (4 at the least); the buttons are 32. A link handle is drawn 8 across and answers within 12 of its middle, a 24 target, and the button that removes a chosen link is 24. A dot\'s title is part of its target: a press on the name is a press on the node.',
       '4.1.2': 'The node the keyboard is on is read through a live line (its label, or its title; for a body, what clusterLabel gives, "12 notes"; its island while every island is shown; and, when the keyboard has just come to the map, what Enter does there); the Panel is a dialog named by its node, and a full card is a group named by its node, outside the picture.',
       '4.1.3': 'Moving from node to node is said without moving the focus (aria-live="polite"), and so is how many nodes are selected, whether a box, a press with Shift held or the app\'s own Select All changed it. Each step of a link made or removed by hand is said the same way: where it starts, the node it would join or why that node can\'t take it, that it was made, cancelled or removed.',
     },
@@ -281,6 +283,7 @@ export const COMPONENT_A11Y = {
       '2.5.8': 'Each card is 160 wide and never under 44 tall; the arrows and a card\'s own button are 32, and that button takes a finger\'s press 44 across.',
       '4.1.2': 'Each card is a button named by its words, or by its own label; the open one has aria-current, one that can\'t be opened aria-disabled, and Delete is said with aria-keyshortcuts. A card\'s own button is beside the card\'s, never inside it, named with its card ("Remove, Packing list"); a menu\'s button says it opens a menu and whether it is open.',
     },
+    gaps: ['A card\'s menu button is an icon alone, named for a screen reader and with no tooltip yet (the arrows and a card\'s one action have theirs). NURVUS asks every button that is an icon alone to show its name in a tooltip (Components › Button).'],
     note: 'The arrow keys are an extra for the keyboard: a screen reader that takes them for itself still reaches, reads and opens every card. Give a way to remove that needs no keyboard too. The arrows slide the row at once with prefers-reduced-motion.',
   },
   ColorSwatch: {
@@ -328,6 +331,7 @@ export const COMPONENT_A11Y = {
       '2.5.8': 'A day is a seventh of the width and 52 tall; wherever the calendar draws the month by itself, a day is at least 44 wide (narrower, it draws the week). The month buttons are 32.',
       '4.1.2': 'Each day is a gridcell named with its date and what falls on it; the chosen one is selected, today is current.',
     },
+    gaps: ['Its Previous and Next buttons are icons alone, each named for a screen reader and with no tooltip yet. NURVUS asks every button that is an icon alone to show its name in a tooltip (Components › Button).'],
   },
   Heatmap: {
     meets: {
@@ -414,6 +418,7 @@ export const COMPONENT_A11Y = {
       '2.4.3': 'Opening moves focus into it, Tab stays inside, and closing gives focus back to the button that opened it. When what it holds is swapped (contentKey), focus goes to the sheet, which says the new title, or stays on a field the app focused in the new content; what is leaving is out of reach.',
       '2.5.7': 'A swipe down is one way to close it, never the only one: a press on the dimmed page above it, Esc, or a button in it does the same.',
     },
+    gaps: ['Its Close is an icon alone, named for a screen reader and with no tooltip yet. NURVUS asks every button that is an icon alone to show its name in a tooltip (Components › Button).'],
     note: 'Shut, it is hidden (visibility), so nothing in it takes focus or a click.',
   },
   Modal: {
@@ -425,6 +430,7 @@ export const COMPONENT_A11Y = {
       '2.3.3': 'It fades, without growing or moving, when the system asks for less motion: with openFrom too, nothing grows out of the thing pressed, and content swapped in it (contentKey) is there at once, with no slide.',
       '2.4.3': 'Opening moves focus into it, Tab stays inside, and closing gives focus back to the button that opened it. When what it holds is swapped (contentKey), focus goes to the modal, which says the new title, or stays on a field the app focused in the new content; what is leaving is out of reach.',
     },
+    gaps: ['Its Close is an icon alone, named for a screen reader ("Close") and with no tooltip yet. NURVUS asks every button that is an icon alone to show its name in a tooltip (Components › Button).'],
     note: 'Shut, it is hidden (visibility), so nothing in it takes focus or a click; while it fades away, clicks pass through to the page.',
   },
   FullPageModal: {
@@ -479,6 +485,7 @@ export const COMPONENT_A11Y = {
       '2.5.7': 'Nothing needs a drag: a click zooms in where it was (so any part can be reached), − + and Fit step the zoom, and the keys do the same.',
       '4.1.2': 'role="dialog" with aria-modal and a name; every icon button is named; the zoom level is an <output> read when it changes; an action names its key in aria-keyshortcuts.',
     },
+    gaps: ['Its Zoom out, Zoom in, Keys, Close, Previous photo and Next photo buttons are icons alone, each named for a screen reader and with no tooltip yet. NURVUS asks every button that is an icon alone to show its name in a tooltip (Components › Button).'],
     note: 'The aside is a complementary landmark named "About this photo". All Photos is a group of buttons, each named by the photo\'s alt text, the one that was shown marked aria-current and, for the eye, ringed in the accent with the word "Current" (drawn only); keyboard focus is a ring in the text color further out (2.4.7), so the two are never mistaken for each other. It opens with focus on that one, and Esc goes back to the photo. With openFrom, the viewer fades in as its picture grows from the one pressed, and goes back as it closes: 0.3s and 0.2s, a fade alone with prefers-reduced-motion (2.3.3); the copy that flies, and the copy of the viewer that fades out, are hidden from screen readers and take no focus or press. For a photo that can\'t be shown the zoom is put away: its buttons are disabled and its keys do nothing.',
   },
   Island: {
