@@ -101,12 +101,14 @@ $card-strip-arrow-room: $card-strip-arrow + $card-strip-arrow-gap;
     min-width: 0;
     max-width: 100%;
     margin: 0;
+    // The smallest size the scale has (hint: 12 on a line of 16), muted: it is a count beside the cards, read at a
+    // glance and never the thing looked for, so it is a step under the cards' own titles (14) and does not vie with them.
     color: var(--nv-text-muted);
-    font-size: var(--nv-type-caption-size);
-    font-weight: var(--nv-type-caption-weight);
+    font-size: var(--nv-type-hint-size);
+    font-weight: var(--nv-type-hint-weight);
     font-variant-numeric: tabular-nums;
-    letter-spacing: var(--nv-type-caption-tracking);
-    line-height: var(--nv-type-caption-line);
+    letter-spacing: var(--nv-type-hint-tracking);
+    line-height: var(--nv-type-hint-line);
     text-align: end;
     overflow-wrap: anywhere;
   }

@@ -552,7 +552,7 @@ for (const [twin, react] of TWINS) {
 
   test(`position, ${twin}: the caption is as wide at every place of one figure, a figure more is added at its start, and it is a muted caption a screen reader is not told`, async ({ page }, info) => {
     let at = await open(page, `count=20&position=1${react}`, 700);
-    expect(at.positionLook).toEqual({ size: '14px', line: '20px', figures: 'tabular-nums', hidden: 'true', muted: true, live: 0, moves: '0s none' });
+    expect(at.positionLook).toEqual({ size: '12px', line: '16px', figures: 'tabular-nums', hidden: 'true', muted: true, live: 0, moves: '0s none' });
     await page.locator('.card-strip-card').first().focus();
     const widths = [at.positionWidth];
     const ends = [at.positionBox[2]];
@@ -584,7 +584,7 @@ for (const [twin, react] of TWINS) {
         expect(at.page, why).toBeLessThanOrEqual(at.window);
         const [left, top, right, bottom] = at.positionBox;
         const end = rtl ? left : right;
-        expect(bottom - top, `${why}: one line of 20`).toBe(20);
+        expect(bottom - top, `${why}: one line of 16`).toBe(16);
         expect([at.rootBox[0], at.rootBox[1], at.rootBox[2]], `${why}: the strip's own box starts where it did`).toEqual([bare.rootBox[0], bare.rootBox[1], bare.rootBox[2]]);
         if (at.pinned === 'under') {
           // On the control's own line, 8 under the cards: at its end, and centred on the control.
@@ -596,7 +596,7 @@ for (const [twin, react] of TWINS) {
         } else {
           expect(top - at.boxes.cards[0][3], `${why}: 8 under the cards`).toBe(8);
           expect(end, `${why}: at the cards' end edge`).toBe(rtl ? at.boxes.view[0] : at.boxes.view[2]);
-          expect(at.rootBox[3] - bare.rootBox[3], `${why}: the strip is 28 taller (8 and a line of 20)`).toBe(28);
+          expect(at.rootBox[3] - bare.rootBox[3], `${why}: the strip is 24 taller (8 and a line of 16)`).toBe(24);
           if (!at.pinned) expect(end, `${why}: which is the strip's`).toBe(rtl ? at.rootBox[0] : at.rootBox[2]);
           else expect(Math.round(((rtl ? end - at.boxes.pin[2] : at.boxes.pin[0] - end)) * 100) / 100, `${why}: 8 before the control that stays`).toBe(8);
         }
@@ -632,7 +632,7 @@ for (const [twin, react] of TWINS) {
       const at = await open(page, `${query}&position=1&words=own${react}`, 320);
       expect(at.position).toBe('Linked note 1, which is one of the 20 notes that are linked to the note that is open now');
       expect(at.boxes).toEqual(bare.boxes);
-      expect(at.positionBox[3] - at.positionBox[1], 'more than one line').toBeGreaterThan(20);
+      expect(at.positionBox[3] - at.positionBox[1], 'more than one line').toBeGreaterThan(16);
       expect(at.positionBox[0]).toBeGreaterThanOrEqual(at.rootBox[0]);
       expect(at.positionBox[2]).toBeLessThanOrEqual(at.rootBox[2]);
       expect(at.page).toBeLessThanOrEqual(at.window);

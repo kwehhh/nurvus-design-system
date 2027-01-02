@@ -192,6 +192,8 @@ export default function CardStrip({
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
   const caption = typeStyle('caption', width, fonts);
+  // Where the person is ("3 of 8"): the smallest size the scale has (hint, 12 on 16), as the web's.
+  const hint = typeStyle('hint', width, fonts);
   const pad = cardStripPad(bleed);
   const inside = width >= wideFrom ? paddingWide : padding;
   const round = corner(radius, look);
@@ -363,7 +365,7 @@ export default function CardStrip({
           importantForAccessibility="no-hide-descendants"
           style={ [{ alignItems: 'flex-end', minWidth: 0 }, place === 'under' ? { flexGrow: 1, flexShrink: 1, flexBasis: 0 } : { flexBasis: '100%' }, place === 'beside' ? { paddingEnd: pinnedWidth + pinnedGap } : null] }
         >
-          <RNText aria-hidden accessibilityElementsHidden importantForAccessibility="no" style={ [caption, { color: colors['text-muted'], fontVariant: ['tabular-nums'] }] }>{ positionLabel(here, count) }</RNText>
+          <RNText aria-hidden accessibilityElementsHidden importantForAccessibility="no" style={ [hint, { color: colors['text-muted'], fontVariant: ['tabular-nums'] }] }>{ positionLabel(here, count) }</RNText>
         </View>
       ) : null }
       { menu && shown && shown.actions && cardStripControl(shown) === 'menu' ? (

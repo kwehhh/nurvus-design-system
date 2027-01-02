@@ -81,7 +81,7 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   20" at rest and "20 of 20" at the end, left to right and right to left, never back a card on the way; it follows
   the keyboard's focus and goes back to the slide when the focus leaves; `onPosition` with no caption, never the same
   pair twice running, never with no cards; the caption as wide at every place of one figure, its end edge still at
-  "10 of 20", 14 on a line of 20 in the muted colour, hidden from a screen reader; every card, arrow and `pinned`
+  "10 of 20", 12 on a line of 16 in the muted colour, hidden from a screen reader; every card, arrow and `pinned`
   control where it is without it at 320, 700 and 1440, with `bleed`, `after` and `pinned` beside and under; the
   app's own long words on more lines with the page no wider; 200 cards walked end to end with the caption on, the
   Respawn strip's own code never held up over 50 ms (the React strip's time is noted).
