@@ -67,7 +67,7 @@
   &[data-spacing="16"] { margin: $--space--16 0; }
 
   // variant="dashed": a lighter break.
-  &[data-variant="dashed"]:not([data-label]):not([data-collapsible]):not([data-end]) { @include divider-dashes; }
+  &[data-variant="dashed"]:not([data-label]):not([data-collapsible]):not([data-end]):not([data-center]) { @include divider-dashes; }
 
   // label: the words at the start and the rule running on after them.
   &[data-label] {
@@ -130,6 +130,76 @@
   &[data-collapsible] {
     height: auto;
     border-top: 0;
+  }
+
+  // center: something set into the middle of the line. The row is three columns: the start (the words, or the button
+  // that folds, then a piece of rule), the middle, and the end (a piece of rule, then the end control). The two sides
+  // share what room the middle leaves and are as wide as each other while what they hold lets them be, so the middle
+  // is at the row's own middle; neither is ever narrower than what it holds, so the middle is never over the words or
+  // the end control. The middle is as wide as what it holds and, when the row is too narrow for that, as wide as is
+  // left: the words in it are then cut with an ellipsis. Nothing wraps under the line.
+  &[data-center] {
+    height: auto;
+    border-top: 0;
+  }
+
+  .divider-row {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+    align-items: center;
+    column-gap: $divider-center-gap;
+    color: var(--nv-text-muted);
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+    font-weight: 500;
+  }
+
+  .divider-side {
+    display: flex;
+    align-items: center;
+    gap: $divider-label-gap;
+    min-width: 0;
+
+    &[data-toggle] { gap: $divider-toggle-gap; }
+    &[data-side="end"] { gap: $divider-end-gap; }
+    // At the row's start the words stay on the content's line: the button's box hangs out by its padding.
+    &[data-side="start"] > .divider-toggle { margin-inline-start: calc(-1 * #{map-get(map-get($button-sizes, "small"), padding-x)}); }
+    > .divider-end { order: 0; }
+  }
+
+  // A piece of rule in a row with a middle: it takes what room its side has, down to none.
+  .divider-rule {
+    flex: 1;
+    min-width: 0;
+    border-top: 1px solid var(--nv-border);
+  }
+
+  &[data-variant="dashed"] .divider-rule { @include divider-dashes; }
+
+  // As tall as the line's 20, centring what it holds: a 32 ghost box hangs 6 over the line above and below, as the end
+  // control and the fold button do, and the row is no taller. Words (a span, or a string, which is put in one) shrink
+  // and are cut with an ellipsis; a control keeps its size.
+  .divider-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $--space--4;
+    min-width: 0;
+    height: var(--nv-type-caption-line);
+    white-space: nowrap;
+
+    > * { flex: none; }
+
+    > span,
+    > strong,
+    > em,
+    > p {
+      flex: 0 1 auto;
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
 
   .divider-line { @include divider-labelled; }

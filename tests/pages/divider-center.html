@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divider · center · something set into the middle of the line</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+</head>
+<body>
+<div id="app" style="max-width: 520px; padding: 16px"></div>
+<script>
+  // ?react: the React Divider (the repo's own React; ?react18 React 18), else the Respawn one. ?dir=rtl: right to left.
+  // ?width=N: the page's box is N wide. Every case is a Divider in a [data-case] box: what the start holds (label:
+  // the words with an icon and a count; none: no label) x variant (solid, dashed) x collapsible or not x whether it has
+  // an end control x what the middle is (stepper: a button, words in a span, a button; words: a string; long: a
+  // stepper whose words are long). window.pressed: the name of every control pressed.
+  const Q = new URLSearchParams(location.search);
+  const V = Q.has('react18') ? '-18' : '';
+  if (Q.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
+  if (Q.has('react') || Q.has('react18')) document.write('<script src="/vendor/react' + V + '/react.production.min.js"><\/script><script src="/vendor/react-dom' + V + '/react-dom.production.min.js"><\/script><script>window.react = window.React; window["react-dom"] = window.ReactDOM;<\/script><script src="/dist/index.js"><\/script>');
+  else document.write('<script src="/dist/respawn.js"><\/script>');
+</script>
+<script>
+  window.pressed = [];
+  const app = document.getElementById('app');
+  if (Q.get('width')) { app.style.maxWidth = 'none'; app.style.width = Q.get('width') + 'px'; app.style.boxSizing = 'content-box'; }
+  const CASES = [];
+  for (const start of ['label', 'none']) for (const variant of ['solid', 'dashed']) for (const collapsible of [true, false]) for (const end of [true, false]) for (const center of ['stepper', 'words', 'long']) {
+    if (start === 'none' && (collapsible || end)) continue;
+    CASES.push({ key: [start, variant, collapsible ? 'folds' : 'plain', end ? 'end' : 'bare', center].join('-'), start, variant, collapsible, end, center });
+  }
+  const LONG = '1 of 8 linked with "Kitchen plan for the house on the hill, first draft"';
+  const base = (c) => ({ variant: c.variant, spacing: 16, ...(c.start === 'label' ? { label: 'Linked Notes', icon: 'link', trailing: '8' } : null), ...(c.collapsible ? { collapsible: true } : null) });
+  const press = (name) => () => window.pressed.push(name);
+  if (window.React) {
+    const h = React.createElement; const N = window.ui;
+    const arrow = (c, way) => h(N.Button, { key: way, type: 'ghost', tone: 'muted', size: 'small', icon: way === 'back' ? 'chevron-left' : 'chevron-right', 'aria-label': way === 'back' ? 'Previous Note' : 'Next Note', onClick: press(c.key + ' ' + way) });
+    const center = (c) => c.center === 'words' ? 'or' : [arrow(c, 'back'), h('span', { key: 'words' }, c.center === 'long' ? LONG : '1 of 8'), arrow(c, 'next')];
+    const end = (c) => c.end ? h(N.Button, { type: 'ghost', tone: 'muted', size: 'small', icon: 'add', 'aria-label': 'Link a Note', onClick: press(c.key + ' end') }) : undefined;
+    const Page = () => h('div', null, CASES.map((c) => h('div', { key: c.key, 'data-case': c.key },
+      h(N.Divider, { ...base(c), center: center(c), end: end(c) }, c.collapsible ? h('p', { style: { margin: 0 } }, 'By the lake') : undefined))));
+    if (ReactDOM.createRoot) ReactDOM.createRoot(app).render(h(Page)); else ReactDOM.render(h(Page), app);
+  } else {
+    const r = nurvusRespawn;
+    const arrow = (c, way) => r.Button({ type: 'ghost', tone: 'muted', size: 'small', icon: way === 'back' ? 'chevron-left' : 'chevron-right', 'aria-label': way === 'back' ? 'Previous Note' : 'Next Note', onClick: press(c.key + ' ' + way) });
+    const center = (c) => c.center === 'words' ? 'or' : [arrow(c, 'back'), r.spawn({ tag: 'span', children: c.center === 'long' ? LONG : '1 of 8' }), arrow(c, 'next')];
+    const end = (c) => c.end ? r.Button({ type: 'ghost', tone: 'muted', size: 'small', icon: 'add', 'aria-label': 'Link a Note', onClick: press(c.key + ' end') }) : undefined;
+    for (const c of CASES) {
+      const box = r.spawn({ 'data-case': c.key });
+      box.append(r.Divider({ ...base(c), center: center(c), end: end(c), children: c.collapsible ? r.spawn({ tag: 'p', style: { margin: '0' }, children: 'By the lake' }) : undefined }));
+      app.append(box);
+    }
+  }
+</script>
+</body>
+</html>

@@ -54,6 +54,14 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   order, the close button stays, all come back with the room, and the page logs no error. Ten nodes with no link
   beside four linked ones: each nearer its own group's middle, none on another, all on the stage, one island name, and
   a loose node carries four handles.
+- `stress/divider-center.spec.mjs` (page `divider-center.html`: Respawn, React and React 18; with and without a label,
+  solid and dashed, folding or plain, with and without an end; a stepper, a string, and a stepper with long words;
+  left to right and right to left): with room the middle is within half a pixel of the row's middle, the rule ends 8
+  before it and begins 8 after it, both pieces are hairlines (dashes on both or neither) on the row's middle line, a 32
+  button hangs over a row that stays 20 tall, and neither the middle nor the end is inside the separator. From 520
+  down to 260 wide: one line at every width, the middle never nearer than 8 to what the label's side or the end holds,
+  a control keeps its 32, and the long words are cut from 420 down. Its controls and the end are pressed by
+  themselves, come after the fold button in the tab order and stay while the section is folded.
 - `stress/node-map-links.spec.mjs` (page `node-map-links.html`: the Respawn NodeMap, with `?react` the React one; six
   notes at places the page gives, and the page as the app that keeps the links): links by hand. Left out, nothing
   changes. A dot under the pointer has two handles and a small card four, each 8 across in the accent (12 under the

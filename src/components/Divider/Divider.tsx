@@ -45,6 +45,15 @@ export interface DividerProps extends Omit<React.HTMLAttributes<HTMLElement>, 'o
    */
   end?: React.ReactNode;
   /**
+   * Something small set into the middle of the line, the rule on both sides of it and 8 from it: a stepper ("1 of 8"),
+   * a Tag, a short text Button. It is at the middle of the whole row while the label and the end leave it the room;
+   * when they do not, it moves over and never covers them. On a narrow row the words in it (a string, or a span)
+   * are cut with an ellipsis; it never wraps under the line. With or without a label, an end, a fold (it stays while
+   * the section is folded) and dashes. A control of its own: it names itself, and is not part of the separator's name.
+   * With it the label is at the start (labelAlign is for a line with nothing in its middle).
+   */
+  center?: React.ReactNode;
+  /**
    * With a label, the label is a button with a chevron that folds what the Divider holds (its children) under the line,
    * and opens it again: a section a person can put away. Screen readers hear a button named by the label, expanded or
    * collapsed; folded, what it held is out of the keyboard's reach.
@@ -78,6 +87,7 @@ export default function Divider({
   icon,
   trailing,
   end,
+  center,
   collapsible = false,
   open,
   defaultOpen = true,
@@ -106,6 +116,59 @@ export default function Divider({
   const picture = icon ? <span className="divider-icon" aria-hidden="true" data-own={ typeof icon === 'string' ? undefined : '' }>{ typeof icon === 'string' ? <Icon name={ icon } /> : icon }</span> : null;
   const after = trailing === undefined || trailing === null || trailing === false || trailing === '' ? null : <span className="divider-trailing">{ trailing }</span>;
   const last = end === undefined || end === null || end === false || end === '' ? null : <span className="divider-end">{ end }</span>;
+  const middle = center === undefined || center === null || center === false || center === '' ? null : center;
+  // center: the row is three parts. The start (the words, or the button that folds, and a piece of rule), what is set
+  // into the middle, and the end (a piece of rule and the end control). The two sides are as wide as each other while
+  // what they hold lets them be, so the middle is the row's own middle. The words are the separator's name, and what
+  // is in the middle and at the end stand beside the separator: what a separator holds is not read.
+  if (middle !== null) {
+    const folds = !!label && collapsible;
+    const row = (
+      <div className="divider-row">
+        { folds ? (
+          <div className="divider-side" data-side="start" data-toggle="">
+            <button
+              type="button"
+              className="divider-toggle"
+              id={ `${dividerId}-toggle` }
+              aria-expanded={ shown }
+              aria-controls={ `${dividerId}-content` }
+              onClick={ () => { if (open === undefined) setOwn(!shown); onToggle?.(!shown); } }
+            >
+              { picture }
+              <span className="divider-label">{ label }</span>
+              { after }
+              <span className="divider-chevron" aria-hidden="true" />
+            </button>
+            <span className="divider-rule" aria-hidden="true" />
+          </div>
+        ) : (
+          <div className="divider-side" data-side="start" role="separator" aria-label={ label || undefined }>
+            { label ? picture : null }
+            { label ? <span className="divider-label" aria-hidden="true">{ label }</span> : null }
+            { label ? after : null }
+            <span className="divider-rule" aria-hidden="true" />
+          </div>
+        ) }
+        <div className="divider-center">{ typeof middle === 'string' || typeof middle === 'number' ? <span>{ middle }</span> : middle }</div>
+        <div className="divider-side" data-side="end">
+          <span className="divider-rule" aria-hidden="true" />
+          { label ? last : null }
+        </div>
+      </div>
+    );
+    if (folds) {
+      return (
+        <div id={ id } className={ cls } data-spacing={ spacing } data-variant={ dashed } data-center="" data-collapsible="" data-open={ shown } data-moving={ moving ? '' : undefined } { ...restProps }>
+          { row }
+          <div className="divider-content" id={ `${dividerId}-content` } role="group" aria-labelledby={ `${dividerId}-toggle` }>
+            <div className="divider-fold"><div className="divider-inner">{ children }</div></div>
+          </div>
+        </div>
+      );
+    }
+    return <div id={ id } className={ cls } data-spacing={ spacing } data-variant={ dashed } data-center="" { ...restProps }>{ row }</div>;
+  }
   if (label && collapsible) {
     return (
       <div id={ id } className={ cls } data-spacing={ spacing } data-variant={ dashed } data-collapsible="" data-open={ shown } data-moving={ moving ? '' : undefined } { ...restProps }>

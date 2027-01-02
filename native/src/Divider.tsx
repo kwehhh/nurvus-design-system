@@ -45,6 +45,13 @@ export interface DividerProps extends Omit<ViewProps, 'children'> {
    */
   end?: React.ReactNode;
   /**
+   * Something small set into the middle of the line, the rule on both sides of it and 8 from it (dividerMetrics.json,
+   * centerGap): a stepper, a Tag, a short text Button. Never over the label or the end; words in it (a string) are cut
+   * with an ellipsis on a narrow row, and it never wraps. With or without a label, an end, a fold and dashes; with it
+   * the label is at the start. A control of its own. As @nurvus/ui's.
+   */
+  center?: React.ReactNode;
+  /**
    * With a label, the label is a button with a chevron that folds what the Divider holds (its children) under the line,
    * and opens it again: a section a person can put away. Screen readers hear a button named by the label, expanded or
    * collapsed; folded, what it held is off the screen and out of their path.
@@ -109,6 +116,7 @@ export default function Divider({
   icon,
   trailing,
   end,
+  center,
   collapsible = false,
   open,
   defaultOpen = true,
@@ -128,6 +136,18 @@ export default function Divider({
   const dashed = variant === 'dashed';
   // Dashes are drawn from the words' colour at 80% (dividerMetrics.json, dashInk), a hairline in the border colour.
   const ruleInk = dashed ? seeThrough(colors['text-muted'], metrics.dashInk / 100) : colors.border;
+  // center: what is set into the middle of the line, as tall as the line's 20 and centring what it holds (a 32 box
+  // hangs 6 over the line, as the end control's). Words given as a string are a muted caption on one line, cut with an
+  // ellipsis when the row is too narrow for them.
+  const middle = center === undefined || center === null || center === false || center === '' ? null : (
+    <View testID="nurvus-divider-center" style={ { flexShrink: 1, minWidth: 0, height: LINE, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, overflow: 'visible' } }>
+      { typeof center === 'string' || typeof center === 'number'
+        ? <RNText numberOfLines={ 1 } style={ [typeStyle('caption', 0, fonts), face('sans', '500', fonts), { color: colors['text-muted'], flexShrink: 1 }] }>{ center }</RNText>
+        : center }
+    </View>
+  );
+  // A side of a row with a middle: it grows into the room there is and is never narrower than what it holds.
+  const side = (gap: number): ViewStyle => ({ flexGrow: 1, flexShrink: 0, flexBasis: 'auto', flexDirection: 'row', alignItems: 'center', gap });
   if (label) {
     const rule = <Rule dashed={ dashed } color={ ruleInk } />;
     const before = labelAlign === 'center' ? rule : labelAlign === 'inset' ? <Rule dashed={ dashed } color={ ruleInk } width={ metrics.inset } /> : null;
@@ -149,47 +169,81 @@ export default function Divider({
     const last = end === undefined || end === null || end === false || end === '' ? null : (
       <View testID="nurvus-divider-end" style={ { flexShrink: 0, height: LINE, alignItems: 'center', justifyContent: 'center', overflow: 'visible' } }>{ end }</View>
     );
+    // The button is a small ghost Button's box (32 tall, 12 at the sides, corners 10), drawn over the line's 20; it
+    // answers a press 44 tall, reaching into the room above and below. The rule stops 8 from the box.
+    const small = buttonMetrics.sizes.small;
+    const reach = (metrics.fingerTarget - small.height) / 2;
+    const atStart = labelAlign === 'start' || middle !== null;
+    const toggle = collapsible ? (
+      <Pressable
+        testID="nurvus-divider-toggle"
+        role="button"
+        aria-expanded={ shown }
+        aria-controls={ Platform.OS === 'web' ? contentId : undefined }
+        hitSlop={ { top: reach, bottom: reach } }
+        onPress={ () => { if (open === undefined) setOwn(!shown); onToggle?.(!shown); } }
+        onFocus={ () => setFocused(true) }
+        onBlur={ () => setFocused(false) }
+        onHoverIn={ () => setHovered(true) }
+        onHoverOut={ () => setHovered(false) }
+        style={ ({ pressed }) => [
+          {
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: metrics.chevronGap,
+            flexShrink: 0,
+            height: small.height,
+            marginVertical: (LINE - small.height) / 2,
+            marginStart: atStart ? -small.paddingX : 0,
+            paddingHorizontal: small.paddingX,
+            borderRadius: corner(small.radius, look),
+            backgroundColor: pressed ? seeThrough(colors.text, 0.14) : hovered ? seeThrough(colors.text, 0.08) : 'transparent',
+          },
+          byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
+        ] }
+      >
+        { picture }
+        { words }
+        { after }
+        <Wings open={ shown } color={ ink } style={ { width: metrics.chevronBox, height: metrics.chevronBox } } />
+      </Pressable>
+    ) : null;
+    // center: the start (the words or the button that folds, then a piece of rule), what is set into the middle, and
+    // the end (a piece of rule, then the end control). The two sides share the room the middle leaves, so it is at
+    // the middle of that room; a side is never narrower than what it holds, so the middle is never over it.
+    if (middle !== null) {
+      const row = (
+        <View style={ { flexDirection: 'row', alignItems: 'center', gap: metrics.centerGap } }>
+          { collapsible ? (
+            <View style={ side(metrics.toggleGap) }>{ toggle }{ rule }</View>
+          ) : (
+            <View accessible role="separator" aria-label={ label } style={ side(metrics.labelGap) }>
+              { picture ? <View style={ { marginEnd: metrics.iconGap - metrics.labelGap } }>{ picture }</View> : null }
+              { words }
+              { after ? <View style={ { marginStart: metrics.trailingGap - metrics.labelGap } }>{ after }</View> : null }
+              { rule }
+            </View>
+          ) }
+          { middle }
+          <View style={ side(metrics.endGap) }>{ rule }{ last }</View>
+        </View>
+      );
+      if (!collapsible) return <View testID="nurvus-divider" style={ [{ alignSelf: 'stretch', marginVertical: room }, style] } { ...restProps }>{ row }</View>;
+      return (
+        <View testID="nurvus-divider" style={ [{ alignSelf: 'stretch', marginVertical: room }, style] } { ...restProps }>
+          { row }
+          <Collapse open={ shown } easing={ FOLD_EASE } nativeID={ contentId } role="group" aria-label={ label }>
+            <View style={ { paddingTop: metrics.contentAbove } }>{ children }</View>
+          </Collapse>
+        </View>
+      );
+    }
     if (collapsible) {
-      // The button is a small ghost Button's box (32 tall, 12 at the sides, corners 10), drawn over the line's 20; it
-      // answers a press 44 tall, reaching into the room above and below. The rule stops 8 from the box.
-      const small = buttonMetrics.sizes.small;
-      const reach = (metrics.fingerTarget - small.height) / 2;
       return (
         <View testID="nurvus-divider" style={ [{ alignSelf: 'stretch', marginVertical: room }, style] } { ...restProps }>
           <View style={ { flexDirection: 'row', alignItems: 'center', gap: metrics.toggleGap } }>
             { before }
-            <Pressable
-              testID="nurvus-divider-toggle"
-              role="button"
-              aria-expanded={ shown }
-              aria-controls={ Platform.OS === 'web' ? contentId : undefined }
-              hitSlop={ { top: reach, bottom: reach } }
-              onPress={ () => { if (open === undefined) setOwn(!shown); onToggle?.(!shown); } }
-              onFocus={ () => setFocused(true) }
-              onBlur={ () => setFocused(false) }
-              onHoverIn={ () => setHovered(true) }
-              onHoverOut={ () => setHovered(false) }
-              style={ ({ pressed }) => [
-                {
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: metrics.chevronGap,
-                  flexShrink: 0,
-                  height: small.height,
-                  marginVertical: (LINE - small.height) / 2,
-                  marginStart: labelAlign === 'start' ? -small.paddingX : 0,
-                  paddingHorizontal: small.paddingX,
-                  borderRadius: corner(small.radius, look),
-                  backgroundColor: pressed ? seeThrough(colors.text, 0.14) : hovered ? seeThrough(colors.text, 0.08) : 'transparent',
-                },
-                byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
-              ] }
-            >
-              { picture }
-              { words }
-              { after }
-              <Wings open={ shown } color={ ink } style={ { width: metrics.chevronBox, height: metrics.chevronBox } } />
-            </Pressable>
+            { toggle }
             { rule }
             { last }
           </View>
@@ -229,6 +283,16 @@ export default function Divider({
         { words }
         { after ? <View style={ { marginStart: metrics.trailingGap - metrics.labelGap } }>{ after }</View> : null }
         { rule }
+      </View>
+    );
+  }
+  if (middle !== null) {
+    const piece = <Rule dashed={ dashed } color={ ruleInk } />;
+    return (
+      <View testID="nurvus-divider" style={ [{ alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', gap: metrics.centerGap, marginVertical: room }, style] } { ...restProps }>
+        <View accessible role="separator" style={ side(0) }>{ piece }</View>
+        { middle }
+        <View style={ side(0) }>{ piece }</View>
       </View>
     );
   }

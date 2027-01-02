@@ -23,6 +23,13 @@ export interface DividerProps extends Omit<ElementProps, 'children'> {
   trailing?: Child;
   /** With a label, one small control at the row's end, after the rule and 8 from it (an icon-alone ghost Button, a Tag, a short text Button): a control of its own, after the fold button in the tab order, shown while folded. */
   end?: Child;
+  /**
+   * Something small set into the middle of the line, the rule on both sides of it and 8 from it (a stepper, a Tag, a
+   * short text Button): at the middle of the whole row while the label and the end leave it the room, never over
+   * them; words in it (a string, or a span) are cut with an ellipsis on a narrow row, and it never wraps. With or
+   * without a label, an end, a fold and dashes; with it the label is at the start.
+   */
+  center?: Child;
   /** With a label, the label is a button with a chevron that folds what the Divider holds (children) under the line. */
   collapsible?: boolean;
   /** With collapsible, whether the section shows, when you hold it: update({ open }) folds it in place. */
@@ -47,13 +54,24 @@ export default function Divider(props: DividerProps = {}): NurvusElement<HTMLEle
   let own: boolean | undefined;
   let last: { el: HTMLElement; props: DividerProps; set: (shown: boolean) => void } | null = null;
   return updatable((all: DividerProps) => {
-    const { spacing = 32, label, labelAlign = 'start', variant = 'solid', icon, trailing, end, collapsible = false, open, defaultOpen = true, onToggle, children, className, id, ...rest } = all;
+    const { spacing = 32, label, labelAlign = 'start', variant = 'solid', icon, trailing, end, center, collapsible = false, open, defaultOpen = true, onToggle, children, className, id, ...rest } = all;
     const cls = classNames(className as string | undefined, 'divider', CONSTANT.CLASS_PREFIX);
     const dashed = variant === 'dashed' ? 'dashed' : undefined;
     const picture = () => (icon ? { tag: 'span', className: 'divider-icon', 'aria-hidden': 'true', 'data-own': typeof icon === 'string' ? undefined : '', children: typeof icon === 'string' ? Icon({ name: icon }) : icon } : null);
     const after = () => (trailing === undefined || trailing === null || trailing === false || trailing === '' ? null : { tag: 'span', className: 'divider-trailing', children: trailing });
     const tail = () => (end === undefined || end === null || end === false || end === '' ? null : { tag: 'span', className: 'divider-end', children: end });
     const align = labelAlign === 'start' ? '' : labelAlign;
+    const middle = center === undefined || center === null || center === false || center === '' ? null : center;
+    const rule = () => ({ tag: 'span', className: 'divider-rule', 'aria-hidden': 'true' });
+    // center: the row is three parts (the start and a piece of rule, the middle, a piece of rule and the end), as the React Divider's.
+    const centred = (start: Child) => ({
+      className: 'divider-row',
+      children: [
+        start,
+        { className: 'divider-center', children: typeof middle === 'string' || typeof middle === 'number' ? { tag: 'span', children: middle } : middle },
+        { className: 'divider-side', 'data-side': 'end', children: [rule(), label ? tail() : null] },
+      ],
+    });
     if (label && collapsible) {
       if (own === undefined) own = defaultOpen;
       const shown = open ?? own;
@@ -86,8 +104,11 @@ export default function Divider(props: DividerProps = {}): NurvusElement<HTMLEle
         'data-open': String(shown),
         ...rest,
         tag: 'div',
+        'data-center': middle !== null ? '' : undefined,
         children: [
-          { className: 'divider-line', 'data-label': align, children: [toggle, tail()] },
+          middle !== null
+            ? centred({ className: 'divider-side', 'data-side': 'start', 'data-toggle': '', children: [toggle, rule()] })
+            : { className: 'divider-line', 'data-label': align, children: [toggle, tail()] },
           {
             className: 'divider-content',
             id: `${rootId}-content`,
@@ -119,6 +140,24 @@ export default function Divider(props: DividerProps = {}): NurvusElement<HTMLEle
       return el;
     }
     last = null;
+    if (middle !== null) {
+      return spawn<HTMLElement>({
+        className: cls,
+        id,
+        'data-spacing': spacing,
+        'data-variant': dashed,
+        'data-center': '',
+        ...rest,
+        tag: 'div',
+        children: centred({
+          className: 'divider-side',
+          'data-side': 'start',
+          role: 'separator',
+          'aria-label': label || undefined,
+          children: label ? [picture(), { tag: 'span', className: 'divider-label', 'aria-hidden': 'true', children: label }, after(), rule()] : [rule()],
+        }),
+      });
+    }
     // With an end the separator is the row's first part and the control stands beside it (a separator's own children are not read).
     if (label && tail()) {
       return spawn<HTMLElement>({

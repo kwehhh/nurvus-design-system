@@ -199,6 +199,65 @@ const panel = Panel({ style: { maxWidth: '420px' }, children: [
 document.getElementById('app').append(panel);
 ```
 
+### Something in the Middle
+`center` sets one small thing into the middle of the line, the rule on both sides of it and 8 from it: a stepper through what the section holds ("1 of 8"), a [Tag](#/Components/Tag), a short text Button. It is for what goes with the whole section and is neither its name nor an action on it. It is at the middle of the whole row while the label and the end leave it the room; when they do not, it moves over, and it is never over them. On a narrow row the words in it (a string, or a `span`) are cut with an ellipsis and its controls keep their size; it never wraps under the line. It works with or without a label, with `trailing`, `end`, dashes and a fold, and stays while the section is folded. It is a control of its own beside the separator, as `end` is, so it names itself. With it the label is at the start: `labelAlign` is for a line with nothing in its middle.
+```jsx
+import { Button, Divider, Layout, Panel, Text } from '@nurvus/ui';
+
+function Example() {
+  const [at, setAt] = React.useState(0);
+  const count = 8;
+  return (
+    <Panel style={ { maxWidth: 520 } }>
+      <Text variant="body">Book the train before the 12th. Window seats.</Text>
+      <Divider
+        spacing={ 16 }
+        variant="dashed"
+        label="Linked Notes"
+        icon="link"
+        trailing={ count }
+        collapsible
+        center={ <>
+          <Button type="ghost" tone="muted" size="small" icon="chevron-left" aria-label="Previous Note" onClick={ () => setAt((at + count - 1) % count) } />
+          <span>{ at + 1 } of { count }</span>
+          <Button type="ghost" tone="muted" size="small" icon="chevron-right" aria-label="Next Note" onClick={ () => setAt((at + 1) % count) } />
+        </> }
+        end={ <Button type="ghost" tone="muted" size="small" icon="add" aria-label="Link a Note" /> }
+      >
+        <Text tone="muted">Note { at + 1 }</Text>
+      </Divider>
+    </Panel>
+  );
+}
+
+<Example />
+```
+```js respawn
+import { Button, Divider, Panel, Text } from '@nurvus/ui/respawn';
+
+const count = 8;
+let at = 0;
+const words = document.createElement('span');
+const note = Text({ tone: 'muted', children: 'Note 1' });
+const say = () => { words.textContent = (at + 1) + ' of ' + count; note.textContent = 'Note ' + (at + 1); };
+say();
+const step = (by) => { at = (at + count + by) % count; say(); };
+const panel = Panel({ style: { maxWidth: '520px' }, children: [
+  Text({ variant: 'body', children: 'Book the train before the 12th. Window seats.' }),
+  Divider({
+    spacing: 16, variant: 'dashed', label: 'Linked Notes', icon: 'link', trailing: String(count), collapsible: true,
+    center: [
+      Button({ type: 'ghost', tone: 'muted', size: 'small', icon: 'chevron-left', 'aria-label': 'Previous Note', onClick: () => step(-1) }),
+      words,
+      Button({ type: 'ghost', tone: 'muted', size: 'small', icon: 'chevron-right', 'aria-label': 'Next Note', onClick: () => step(1) }),
+    ],
+    end: Button({ type: 'ghost', tone: 'muted', size: 'small', icon: 'add', 'aria-label': 'Link a Note' }),
+    children: note,
+  }),
+] });
+document.getElementById('app').append(panel);
+```
+
 ### Holding It Open Yourself
 `open` with `onToggle` when the app keeps the state, to remember it between visits or to fold several from one place. `onToggle` is called with the new state.
 ```jsx

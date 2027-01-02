@@ -17,7 +17,7 @@
    ]
   },
   "4": {
-   "uses": 78,
+   "uses": 79,
    "parts": [
     "Anchor",
     "Badge",
@@ -27,6 +27,7 @@
     "Checkbox",
     "ColorSwatch",
     "ColumnChart",
+    "Divider",
     "Dropdown",
     "Heatmap",
     "HistoryList",
