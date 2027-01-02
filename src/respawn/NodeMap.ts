@@ -61,6 +61,10 @@ export interface NodeMapProps extends ElementProps {
   linkHandles?: boolean;
   /** What a link handle's tooltip says while the pointer rests on it. "Drag to Link" if you leave it out. */
   linkHandleLabel?: string;
+  /** The name of the round button that removes the chosen link, shown in its tooltip while the pointer rests on it, and at once when the link was chosen with the keys. "Remove Link" if you leave it out. */
+  unlinkLabel?: string;
+  /** How the link the pointer is on is drawn, on a map where links can be chosen (`onUnlink`). "solid" (the default): whole, 1 wider, in the muted text colour. "dashes": the same colour and width as dashes, 4 drawn and 4 not, that travel from its first node to its second, one dash and gap every 480 ms, so the link pointed at is told from its neighbours by its motion as well; with less motion asked for the dashes are drawn and do not travel. The chosen link stays whole, in the accent. */
+  linkHoverLook?: 'solid' | 'dashes';
   /** The nodes (their ids) that carry a soft aura behind them, in the accent, whatever they are drawn as (a dot, a small card, your full card, the body they are in): to show which nodes something on your page is about, while the pointer is on it. It eases in and out over 160 ms (at once when less motion is asked for); nothing is laid out and nothing moves. None if you leave it out. */
   glowIds?: string[] | null;
   /** Called with the two ids when the person asks for a link, from the node it was drawn from to the one it ended on. The map does not change `links`: hand it the new ones. */
@@ -91,12 +95,16 @@ export interface NodeMapProps extends ElementProps {
   hintsAlign?: 'start' | 'end';
   /** When a pressed node opens. "press" (the default): at once. "arrive": the map first brings it to the middle, one level closer, over 280 ms, and opens it when it is there (at once when less motion is asked for). "second": the first press only brings it there, and a second press on it, or Enter, opens it. */
   openOn?: 'press' | 'arrive' | 'second';
+  /** A node that is opened is brought to the middle of what shows: the room inside `fitPadding`, at the zoom the map is at, over 280 ms (at once when less motion is asked for). It opens at once and the view follows; a Panel stays on its node. With `openOn` "arrive" or "second" the node is brought there before it opens, one level closer, with or without this. Off if you leave it out. */
+  centerOnOpen?: boolean;
   /** A map that places its own nodes opens from a ball of them, once (its dots come in over 0.5 s as it turns, it turns 1.5 s more, all there after 3.5 s). On if you leave it out; `{ reveal, hold, stagger, travel }` (ms) gives your own timing, and `{ dot: 24 }` makes every dot on the ball that wide (16, 24 and 32 keep to the spacing scale). `{ dot: { from: 4, to: 64 } }` sizes each dot by its node's links instead, by the root as `sizeByLinks` does: `from` with none, `to` for the most linked node on the map (or at `links` links), the smaller dots drawn over the bigger; a `to` over about a quarter of the ball's width crowds it. */
   unravel?: boolean | 'always' | NodeMapUnravelTiming;
   /** The ball plays again each time this changes (the map's tab shown again). Nothing with less motion asked for. */
   unravelKey?: string | number;
   /** Show only these nodes (their ids) and the links among them; null shows every node. Left out, the map keeps this itself. */
   focus?: string[] | null;
+  /** Change it (a number you add to) to ease the view to Fit for what is shown, whether `focus` has changed or not: for a control of your own that shows a group, pressed again while that group is already the one shown. The map's own ways of asking for a group (an island's name, the Focus control, F) do this by themselves. */
+  focusKey?: string | number;
   /** Called when the person asks for only some nodes ("island", "node"), or for every node again (null, "all"). */
   onFocusChange?: (ids: string[] | null, why: 'island' | 'node' | 'all' | 'zoom') => void;
   /** A press (or Enter) on a node while every island is shown goes into its island first: the others fade away and the view fits the island. "open": the node then opens as `openOn` says. "island": it only goes in, and the next press opens. Left out, a press opens as before, and an island is entered only by its name, the keys or your own `focus`. Inside, zooming out a notch past the island's Fit, Escape, or the bar's Show All goes back out. */
@@ -111,6 +119,8 @@ export interface NodeMapProps extends ElementProps {
   islandLabels?: boolean;
   /** An island's name, from its hub and how many nodes it holds. "Trip ideas + 2" if left out. */
   islandLabel?: (hub: NodeMapNode, count: number) => string;
+  /** A name for the nodes with no link, drawn over that group as an island's name is over its island ("Unlinked"); a press on it shows only them, as a press on an island's name shows only that island, and Shift F on one of them does the same. Shown while every node is shown and at least one node has a link. It needs no `islandLabels`. None if you leave it out. */
+  looseLabel?: string;
   /** The node under the pointer, and the one the keys are on, carries a small control that shows only it and what it links to. */
   focusControl?: boolean;
   /** That control's word. "Focus" if left out. */
@@ -225,13 +235,13 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     if (!tipEl) return;
     untip();
     untip = () => {};
-    const lines = tip ? (tip.handle ? [now.linkHandleLabel || 'Drag to Link'] : tip.together > 1 ? [(now.clusterLabel || TOGETHER)(tip.together)] : [tip.cut ? tip.node.title : '', now.nodeTip ? now.nodeTip(tip.node) || '' : ''].filter(Boolean)) : [];
+    const lines = tip ? (tip.unlink ? [now.unlinkLabel || 'Remove Link'] : tip.handle ? [now.linkHandleLabel || 'Drag to Link'] : tip.together > 1 ? [(now.clusterLabel || TOGETHER)(tip.together)] : [tip.cut ? tip.node.title : '', now.nodeTip ? now.nodeTip(tip.node) || '' : ''].filter(Boolean)) : [];
     if (tip) { tipEl.style.left = `${tip.x}px`; tipEl.style.top = `${tip.y}px`; tipEl.style.width = `${tip.width}px`; tipEl.style.height = `${tip.height}px`; }
     // Its words stay while it leaves.
     if (lines.length) tipText.replaceChildren(...lines.map((line) => spawn<HTMLSpanElement>({ tag: 'span', className: 'node-map-tip-line', children: line })));
     tipEl.setAttribute('data-open', String(lines.length > 0));
     // A handle's tooltip lets the pointer through (NodeMap.scss); it is told while it shows, and as it leaves.
-    if (tip) { if (tip.handle) tipEl.setAttribute('data-for', 'handle'); else tipEl.removeAttribute('data-for'); }
+    if (tip) { if (tip.unlink) tipEl.setAttribute('data-for', 'unlink'); else if (tip.handle) tipEl.setAttribute('data-for', 'handle'); else tipEl.removeAttribute('data-for'); }
     if (!lines.length) return;
     const rules = { ...FLOATS.tooltip, side: 'top' as const, align: 'center' as const, fixed: true };
     placeFloat(tipEl, bubbleEl, rules);
@@ -324,7 +334,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     } = now;
     const shown = shownNow();
     return {
-      nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, maxZoom, linkWidth, fitPadding, controlsInset, dragSelect, selected: now.selectedIds, hints: !!now.hints, hintsAlign: now.hintsAlign || NODE_MAP.hintsAlign, onTip: showTip, linkHandles: !!now.linkHandles, glow: now.glowIds,
+      nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, maxZoom, linkWidth, fitPadding, controlsInset, dragSelect, selected: now.selectedIds, hints: !!now.hints, hintsAlign: now.hintsAlign || NODE_MAP.hintsAlign, onTip: showTip, linkHandles: !!now.linkHandles, glow: now.glowIds, linkHover: now.linkHoverLook || 'solid', looseLabel: now.looseLabel, focusKey: now.focusKey, centerOnOpen: !!now.centerOnOpen,
       // Links by hand: the app is told what was asked for, and the live line says what happened.
       onLink: (from, to) => now.onLink?.(from, to),
       onUnlink: now.onUnlink ? (from, to) => now.onUnlink?.(from, to) : undefined,
@@ -396,7 +406,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     if (!trail) showAll.remove(); else if (!showAll.isConnected && bar) bar.prepend(showAll);
     if (root) { if (trail) root.removeAttribute('data-trail'); else root.setAttribute('data-trail', 'false'); }
     // Where that is: the island a step back from a node (a button), and the name of what is shown.
-    const where = shown.only && trail ? nodeMapWhere(now.nodes || [], now.links || [], shown.ids, now.islandLabel) : null;
+    const where = shown.only && trail ? nodeMapWhere(now.nodes || [], now.links || [], shown.ids, now.islandLabel, now.looseLabel) : null;
     backIds = where ? where.island : null;
     const backName = where && where.island ? where.islandName : '';
     if (said.back !== backName) { said.back = backName; backTo = backTo.update({ children: backName }); }
@@ -421,12 +431,12 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     const {
       nodes = [], links, label = '', nodeStyle, drift, pointer, places, onPlacesChange, onOpen, panel, empty, height, wheelNeedsKey, seed,
       clusters, clusterOpen, clusterMark, clusterSteps, fitMax, maxZoom, linkWidth, fitPadding, controlsInset, dragSelect, onSelection, selectedLabel, selectedIds, nodeTip, hints = false, onHintsDismiss, hintsLabel = 'Keys', hintsDismissLabel = 'Hide Key Hints', hintsAlign = NODE_MAP.hintsAlign, controlsAlign = NODE_MAP.controlsAlign, trail, openOn, clusterLabel, unravel, unravelKey, focus, onFocusChange, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, showAllLabel = 'Show All', focusLabel, keysOnLabel, zoomSlider: withSlider = true, zoomLabel = 'Zoom', surface = 'none', sizeByLinks, renderNode,
-      fitLabel = 'Fit', zoomInLabel = 'Zoom In', zoomOutLabel = 'Zoom Out', pauseLabel = 'Pause', playLabel, settlingLabel = 'Arranging', keysLabel = keysNow(), linkHandles = false, onLink, onUnlink, linkLabel, linkHandleLabel, glowIds,
+      fitLabel = 'Fit', zoomInLabel = 'Zoom In', zoomOutLabel = 'Zoom Out', pauseLabel = 'Pause', playLabel, settlingLabel = 'Arranging', keysLabel = keysNow(), linkHandles = false, onLink, onUnlink, linkLabel, linkHandleLabel, glowIds, unlinkLabel, linkHoverLook, looseLabel, focusKey, centerOnOpen,
       wheelHintLabel = 'Hold Alt and scroll to zoom',
       className, style, ...rest
     } = next;
     // The trail is changed in place (dress), so it is not part of what the shell is made from; the stage is told of links by hand.
-    void trail; void onLink; void linkLabel; void linkHandleLabel; void glowIds;
+    void trail; void onLink; void linkLabel; void linkHandleLabel; void glowIds; void unlinkLabel; void linkHoverLook; void looseLabel; void focusKey; void centerOnOpen;
     const has = nodes.length > 0;
     const hintItems: NodeMapHint[] | null = hints ? (hints === true ? nodeMapHints({ dragSelect, wheelNeedsKey, linkHandles, unlink: !!onUnlink }) : hints) : null;
     // A selection the app keeps: said when it changes (its own Select All too). Not the first time.
@@ -488,7 +498,7 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
       'aria-label': hintsLabel,
       children: [
         ...hintItems.map((each) => spawn({ tag: 'li', className: 'node-map-hints-item', children: [Kbd({ keys: each.keys }), spawn({ tag: 'span', className: 'node-map-hints-label', children: each.label })] })),
-        onHintsDismiss ? spawn({ tag: 'li', className: 'node-map-hints-item', 'data-keep': 'true', children: Button({ htmlType: 'button', type: 'ghost', tone: 'muted', size: 'small', icon: 'close', 'aria-label': hintsDismissLabel, onClick: () => now.onHintsDismiss?.() }) }) : null,
+        onHintsDismiss ? spawn({ tag: 'li', className: 'node-map-hints-item', 'data-keep': 'true', children: Tooltip({ id: `${made}-hide`, content: hintsDismissLabel, placement: 'bottom', children: Button({ htmlType: 'button', type: 'ghost', tone: 'muted', size: 'small', icon: 'close', 'aria-label': hintsDismissLabel, onClick: () => now.onHintsDismiss?.() }) }) }) : null,
       ].filter(Boolean) as Child[],
     }) : null;
     // The room the row may take, measured so the row stays on one line (nodeMapHintsRow).

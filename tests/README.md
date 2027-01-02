@@ -46,14 +46,38 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   away among full cards: the cards are the same elements with the same boxes and opacity in 40 frames after it, and
   the zoom stays; among dots, no pixel away from the link changes by more than a quarter of the range in 30 frames.
   `glowIds`: alpha just outside a lit dot, small card and full card, in the accent, none at a node not named, the
-  places, the zoom and the box Fit uses unchanged, and gone again when the ids are. A group inside a group: one slow
-  drag of the zoom slider steps out once, the zoom then goes one way to the outer group's Fit and stays while held, and
-  a second drag steps out to every node; 14 wheel events 30 ms apart step out once. A card's tooltip with handles ends
+  places, the zoom and the box Fit uses unchanged, and gone again when the ids are. A group inside a group: a slow
+  drag of the zoom slider to its low end, a px at a time, never zooms back in, keeps the thumb within 1.5 px of the
+  pointer, takes no more than a tenth of the zoom in a px, asks for each step out once (under that group's Fit and
+  not far under its line), and holds still while held; dragged back it only zooms in and asks for nothing, and stays
+  where it is let go. The minus button steps out once and rests on the outer Fit. 24 wheel events 30 ms apart only
+  zoom out, past the line, each step out asked once. A card's tooltip with handles ends
   clear of the top handle's target, the pointer has the handle all the way up from the card, and without handles the
   tooltip is 12 nearer. The row of keys is one line from 1440 down to 480 of map, the hints left are the first ones in
   order, the close button stays, all come back with the room, and the page logs no error. Ten nodes with no link
   beside four linked ones: each nearer its own group's middle, none on another, all on the stage, one island name, and
   a loose node carries four handles.
+- `stress/node-map-press-and-join.spec.mjs` (page `node-map-links.html`, Respawn and React): the button on a chosen
+  link in four themes (its fill read from the canvas at rest, under the pointer and pressed, each different; its cross
+  8 then 9.2; its tooltip "Remove Link" clear of it; the link removed), and chosen with the keys (the tooltip at once,
+  `unlinkLabel`, the accent ring 15 from its middle). A box drawn with Shift: a dot whose middle is 2 outside it, a
+  small card's end, two cards' near ends and a full card's corner are selected; a box clear of a dot selects none. A
+  far node linked to an island: its link ends no longer than 1.5 times the island's longest, it is seen on its way in
+  5 frames or more with no step over a third of the way, 7 other nodes keep their places, `onPlacesChange` is called
+  once with where it came to rest, and a node already near stays. Two islands, with reduced motion: both nodes of the
+  smaller move by the same, at once. `centerOnOpen` with no padding and with a padding a side: the pressed node opens
+  on the press and rests within 1 px of the middle of the room Fit uses, at the same zoom, by the pointer and by Enter;
+  without it nothing moves; with `enter` "open" the one move ends with the node at the middle. A dot's title: the
+  pointer on the name has the node, the wash is the same under the name and round the dot, it darkens pressed, a press
+  opens the node, and a spot beside the name is nothing. `linkHoverLook` "dashes": about half of the link under the
+  pointer is drawn, in the muted text colour, its offset changes and the map draws while it does; it stops off the
+  link; the chosen link does not travel; with reduced motion the offset stays 0 and the map rests. `looseLabel`: one
+  name over the six nodes with no link, a press asks for them as an island and the bar says the name; with
+  `islandLabels` both. A group asked for again: the same `focus` moves nothing, `focusKey` and Shift F each ease back
+  to the group's Fit. The button that closes the key hints shows its tooltip under the pointer and on keyboard focus.
+- `unit/iconOnlyTooltip.test.ts`: reads src/components for every `<Button icon ... />` with no words and says which are
+  not inside a `<Tooltip>`; the ones still without are listed there by file, so a new one fails and a fixed one must be
+  taken off the list. React sources and NURVUS's own Button only.
 - `stress/divider-center.spec.mjs` (page `divider-center.html`: Respawn, React and React 18; with and without a label,
   solid and dashed, folding or plain, with and without an end; a stepper, a string, and a stepper with long words;
   left to right and right to left): with room the middle is within half a pixel of the row's middle, the rule ends 8

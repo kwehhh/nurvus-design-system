@@ -136,7 +136,7 @@ export { PHONE, isPhone, phoneSpace, pageFrame } from '../phone';
 export { PICK_LIST, pickListOrder, pickListShown } from '../pickList';
 export { pickListStops, pickListKey } from '../pickListKeys';
 export { CARD_STRIP, cardStripStep, cardStripMove, cardStripStops, cardStripControl, cardStripPinned, cardStripPage, cardStripPad } from '../cardStrip';
-export { NODE_MAP, NODE_MAP_MOTION, nodeMapFitPads, nodeMapLinked, nodeMapCanLink, nodeMapLinkChanges, nodeMapLinkSaid, nodeMapLinkKeys, nodeMapHints, nodeMapCardIn, nodeMapGrow, nodeMapLayout, nodeMapSettle, nodeMapDegrees, nodeMapIsland, nodeMapNeighbours, nodeMapDepth, nodeMapWhere } from '../nodeMap';
+export { NODE_MAP, NODE_MAP_MOTION, nodeMapFitPads, nodeMapLinked, nodeMapCanLink, nodeMapMiddle, nodeMapLoose, nodeMapLinkMarch, nodeMapBoxTouches, nodeMapTitleBox, nodeMapPullIn, nodeMapLinkLong, nodeMapLinkChanges, nodeMapLinkSaid, nodeMapLinkKeys, nodeMapHints, nodeMapCardIn, nodeMapGrow, nodeMapLayout, nodeMapSettle, nodeMapDegrees, nodeMapIsland, nodeMapNeighbours, nodeMapDepth, nodeMapWhere } from '../nodeMap';
 export type { NodeMapLayout, NodeMapLayoutOptions } from '../nodeMap';
 export { floatUp, floatUpStep, FLOAT_UP } from '../floatUp';
 export type { FloatUpOptions } from '../floatUp';

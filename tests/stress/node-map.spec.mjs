@@ -827,8 +827,11 @@ test('a drag is the map\'s: it moves the map and says so to the page; with dragS
   expect(after.x).toBe(before.x);
   const picked = await page.evaluate(() => window.selected);
   expect(picked.length, 'the nodes in the box').toBeGreaterThan(0);
-  // Exactly those whose places are in the box.
-  const inside = await page.evaluate(([a, b]) => { const s = document.querySelector('.node-map-stage'); const r = s.getBoundingClientRect(); return Array.from({ length: 60 }, (_, i) => `n${i}`).filter((id) => { const p = s.nodeMapSpot(id); const x = p[0] + r.left; const y = p[1] + r.top; return x >= a.x && x <= b.x && y >= a.y && y <= b.y; }); }, [corner, far]);
+  // Exactly those the box touches: any part of a node's drawn shape in it (a round by its round), not its middle alone.
+  const inside = await page.evaluate(([a, b]) => { const s = document.querySelector('.node-map-stage'); const r = s.getBoundingClientRect(); return Array.from({ length: 60 }, (_, i) => `n${i}`).filter((id) => { const p = s.nodeMapSpot(id); const [halfW, halfH, round] = s.nodeMapShape(id); const x = p[0] + r.left; const y = p[1] + r.top; const dx = Math.max(a.x - x, 0, x - b.x); const dy = Math.max(a.y - y, 0, y - b.y); return round ? Math.hypot(dx, dy) <= halfW : dx <= halfW && dy <= halfH; }); }, [corner, far]);
+  // And every node whose middle is in the box is one of them.
+  const middles = await page.evaluate(([a, b]) => { const s = document.querySelector('.node-map-stage'); const r = s.getBoundingClientRect(); return Array.from({ length: 60 }, (_, i) => `n${i}`).filter((id) => { const p = s.nodeMapSpot(id); const x = p[0] + r.left; const y = p[1] + r.top; return x >= a.x && x <= b.x && y >= a.y && y <= b.y; }); }, [corner, far]);
+  middles.forEach((id) => expect(picked, `${id}, whose middle is in the box`).toContain(id));
   expect([...picked].sort()).toEqual([...inside].sort());
   expect((await read(page)).live, 'said to a screen reader').toBe(`${picked.length} selected`);
   // Escape lets go of them, before it does anything else.

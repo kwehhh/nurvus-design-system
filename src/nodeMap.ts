@@ -169,6 +169,11 @@ export const NODE_MAP = {
   focusOutQuietMs: metrics.focus.outQuietMs,
   unlink: metrics.unlink,
   unlinkIcon: metrics.unlinkIcon,
+  unlinkOverIcon: metrics.unlinkIcon * metrics.looks.unlinkGrow,
+  titlePad: metrics.titlePad,
+  linkMarchMs: metrics.links.marchMs,
+  linkPullMs: metrics.links.pullMs,
+  linkPullMost: metrics.links.pullMost,
 } as const;
 
 /**
@@ -274,6 +279,8 @@ export interface NodeMapLayout {
   degree: Int32Array;
   /** Which island each node is on: the row of the island's first node. Nodes with a path of links between them are one island. */
   island: Int32Array;
+  /** How much further apart nodes stand across than down in this layout (NODE_MAP's layout.aspect, or the one given). */
+  aspect: number;
   /** How many nodes had no place and are being placed. 0: nothing to settle. */
   placing: number;
   /** The passes run so far, and the most there will be. */
@@ -419,7 +426,7 @@ export function nodeMapLayout(nodes: readonly { id: string }[], links: readonly 
   const warm = placing === n ? 2 * k : k;
 
   const layout: NodeMapLayout = {
-    ids, x, y, from, to, linkOf: Int32Array.from(origin), degree, island, placing,
+    ids, x, y, from, to, linkOf: Int32Array.from(origin), degree, island, aspect, placing,
     pass: 0,
     passes: placing ? most : 0,
     done: !placing || most === 0,
@@ -655,6 +662,16 @@ export function nodeMapFitPads(given?: NodeMapFitPadding | null, width: number =
   return { left: side(given.left, width), right: side(given.right, width), top: side(given.top, height), bottom: side(given.bottom, height) };
 }
 
+/**
+ * The middle of the room Fit uses: the map's box less what `fitPadding` keeps at each side (nodeMapFitPads). Where
+ * the map brings a node it opens, so a node is at the middle of what shows and not under an app's own controls laid
+ * over an edge. With the same padding at every side it is the box's own middle.
+ */
+export function nodeMapMiddle(width: number, height: number, given?: NodeMapFitPadding | null): { x: number; y: number } {
+  const keep = nodeMapFitPads(given, width, height);
+  return { x: (keep.left + width - keep.right) / 2, y: (keep.top + height - keep.bottom) / 2 };
+}
+
 /** The room a node takes round its middle, in px on the screen: its dot and its title under it, or its card. */
 export function nodeMapRoom(card: boolean = false): { left: number; right: number; top: number; bottom: number } {
   if (card) {
@@ -872,9 +889,16 @@ export function nodeMapDepth(links: readonly { from: string; to: string }[], foc
 export function nodeMapWhere(
   nodes: readonly NodeMapNode[], links: readonly { from: string; to: string }[], focus: readonly string[] | null | undefined,
   label?: (hub: NodeMapNode, count: number) => string,
+  loose?: string | null,
 ): { depth: 'global' | 'island' | 'node'; name: string; island: string[] | null; islandName: string } {
   const depth = nodeMapDepth(links, focus);
   if (depth === 'global' || !focus) return { depth: 'global', name: '', island: null, islandName: '' };
+  // The nodes with no link, all of them and nothing else, under the name the app gives that group (`looseLabel`).
+  if (loose && focus.length > 1) {
+    const all = nodeMapLoose(nodes, links);
+    const shown = new Set(focus);
+    if (all.length === shown.size && all.every((id) => shown.has(id))) return { depth: 'island', name: loose, island: null, islandName: '' };
+  }
   const by = new Map(nodes.map((node) => [node.id, node] as const));
   const count = new Map<string, number>();
   links.forEach((link) => { if (link.from === link.to) return; count.set(link.from, (count.get(link.from) || 0) + 1); count.set(link.to, (count.get(link.to) || 0) + 1); });
@@ -933,6 +957,14 @@ export function nodeMapIsland(links: readonly { from: string; to: string }[], id
   const out = [id];
   for (let at = 0; at < out.length; at += 1) (next.get(out[at]) || []).forEach((other) => { if (!seen.has(other)) { seen.add(other); out.push(other); } });
   return out;
+}
+
+/** The ids of the nodes with no link at all, in the order given: the loose group, which `looseLabel` names. */
+export function nodeMapLoose(nodes: readonly { id: string }[], links: readonly { from: string; to: string }[]): string[] {
+  const there = new Set(nodes.map((node) => node.id));
+  const linked = new Set<string>();
+  links.forEach((link) => { if (link.from !== link.to && there.has(link.from) && there.has(link.to)) { linked.add(link.from); linked.add(link.to); } });
+  return nodes.filter((node) => !linked.has(node.id)).map((node) => node.id);
 }
 
 /** `id` and the ids of the nodes linked straight to it, itself first. */
@@ -1641,6 +1673,158 @@ export function nodeMapHandlePulse(ms: number): { out: number; alpha: number } {
   // Out over the first 0.6 of the beat, then nothing until the next: a beat and a rest.
   const k = Math.min(1, t / 0.6);
   return { out: metrics.handlePulse * (1 - (1 - k) ** 2), alpha: k >= 1 ? 0 : 0.6 * (1 - k) };
+}
+/**
+ * How far along the link the pointer is on its dashes have travelled, `ms` after the pointer came to it: what to give
+ * a drawing as its dash offset (`linkHoverLook` "dashes"). They go from the link's first node to its second, one dash
+ * and one gap (NODE_MAP.dash, dashGap) every NODE_MAP.linkMarchMs (480 ms). With less motion asked for a map gives 0:
+ * the dashes are drawn and do not travel.
+ */
+export function nodeMapLinkMarch(ms: number): number {
+  const period = metrics.dash + metrics.dashGap;
+  const t = ms > 0 && Number.isFinite(ms) ? ms : 0;
+  return 0 - (((t / metrics.links.marchMs) * period) % period);
+}
+/**
+ * Whether a box drawn to select touches a node: any of the node's drawn shape inside the box counts, not its middle
+ * alone. The box is `left`, `top`, `right`, `bottom` on the screen; the node's middle is (x, y) and its edges are
+ * `halfW` and `halfH` from it (its small card, its full card); `round`: a dot or a body, a round `halfW` from its middle.
+ */
+export function nodeMapBoxTouches(box: { left: number; top: number; right: number; bottom: number }, x: number, y: number, halfW: number, halfH: number, round: boolean = false): boolean {
+  if (round) {
+    const nx = Math.min(Math.max(x, box.left), box.right);
+    const ny = Math.min(Math.max(y, box.top), box.bottom);
+    return (nx - x) ** 2 + (ny - y) ** 2 <= halfW * halfW;
+  }
+  return x + halfW >= box.left && x - halfW <= box.right && y + halfH >= box.top && y - halfH <= box.bottom;
+}
+/**
+ * The box of a dot's title on the screen, for the pointer: under the dot (NODE_MAP.titleGap from its edge), one line
+ * tall, and NODE_MAP.titlePad (4) wider than its words at each side. A press in it is a press on the node, and the
+ * wash under the pointer lies under it as it does under the dot. The dot's middle is (x, y) and its radius `radius`;
+ * `titleWidth` is how wide the words are drawn.
+ */
+export function nodeMapTitleBox(x: number, y: number, radius: number, titleWidth: number): { left: number; top: number; width: number; height: number } {
+  return { left: x - titleWidth / 2 - metrics.titlePad, top: y + radius + metrics.titleGap, width: titleWidth + 2 * metrics.titlePad, height: metrics.titleLine };
+}
+/**
+ * Whether a new link is too long to leave as it is: longer than every link the map had before it, and longer than one
+ * and a half times the length a link rests at (NODE_MAP.spacing). Only then is the group it joins brought in
+ * (nodeMapPullIn): a node that is already as near as the map's own links are long stays where the person put it.
+ * `ties`: the new links; `others`: the links there were, each as two rows. Lengths are in the layout's own measure
+ * (across divided by its `aspect`).
+ */
+export function nodeMapLinkLong(
+  x: ArrayLike<number>, y: ArrayLike<number>, ties: readonly (readonly [number, number])[], others: readonly (readonly [number, number])[],
+  options: { spacing?: number; aspect?: number } = {},
+): boolean {
+  const k = options.spacing && options.spacing > 0 ? options.spacing : metrics.layout.spacing;
+  const aspect = options.aspect && options.aspect > 0 ? options.aspect : metrics.layout.aspect;
+  const long = ([a, b]: readonly [number, number]) => Math.hypot((x[a] - x[b]) / aspect, y[a] - y[b]);
+  const most = others.reduce((far, link) => Math.max(far, long(link)), 1.5 * k);
+  return ties.some((tie) => long(tie) > most + 0.5);
+}
+/**
+ * Where a group of nodes goes when a new link joins it to the rest of the map: how far to move it, as one, so that
+ * link comes to rest about as long as the others. `rows` are the nodes that move (a node that had no link; or the
+ * smaller of two islands, whole, so its own shape stays); `ties` the new links, each as [a row that moves, the row
+ * it is linked to, which stays]. The group is first brought to two links' length from the node it is tied to, along
+ * the line it comes in on, then settled by the layout's own sums: every node that stays pushes it (nodes of another
+ * group NODE_MAP's layout.islands times as hard), the new link pulls it, and the slow pull to the middle holds. No
+ * other node moves. `x`, `y`: every node's place, in the map's own measure; `group`: which group each node is in
+ * once the link is there (a layout's `island`; a node with no link is by itself), so the map knows which push to use.
+ */
+export function nodeMapPullIn(
+  x: ArrayLike<number>, y: ArrayLike<number>, count: number, rows: readonly number[], ties: readonly (readonly [number, number])[],
+  options: { group?: ArrayLike<number>; degree?: ArrayLike<number>; spacing?: number; aspect?: number } = {},
+): { dx: number; dy: number } {
+  const k = options.spacing && options.spacing > 0 ? options.spacing : metrics.layout.spacing;
+  const aspect = options.aspect && options.aspect > 0 ? options.aspect : metrics.layout.aspect;
+  const moving = new Uint8Array(count);
+  rows.forEach((i) => { if (i >= 0 && i < count) moving[i] = 1; });
+  const held = ties.filter(([a, b]) => a >= 0 && a < count && b >= 0 && b < count && moving[a] && !moving[b]);
+  const mine = rows.filter((i) => i >= 0 && i < count);
+  if (!mine.length || !held.length) return { dx: 0, dy: 0 };
+  const u = (i: number) => x[i] / aspect;
+  const groupOf = (i: number) => (options.degree && options.degree[i] === 0 ? -1 - i : options.group ? options.group[i] : 0);
+  const reach = 2.5 * k;
+  const reach2 = reach * reach;
+  const kk = k * k;
+  // The nodes that stay, by the square of a grid they are in: a node that moves is only pushed by those near it.
+  const cells = new Map<number, number[]>();
+  const cellOf = (cu: number, cv: number) => (cu + 32768) * 65536 + (cv + 32768);
+  let mu = 0;
+  let mv = 0;
+  for (let j = 0; j < count; j += 1) {
+    mu += u(j); mv += y[j];
+    if (moving[j]) continue;
+    const key = cellOf(Math.floor(u(j) / reach), Math.floor(y[j] / reach));
+    const list = cells.get(key);
+    if (list) list.push(j); else cells.set(key, [j]);
+  }
+  mu /= count; mv /= count;
+  let ou = 0;
+  let ov = 0;
+  // From far away: straight to two links' length from the node it is tied to, on the line it comes in on.
+  {
+    const [a, b] = held[0];
+    const au = u(a) - u(b);
+    const av = y[a] - y[b];
+    const d = Math.sqrt(au * au + av * av);
+    if (d > 2 * k) { ou = -au * (1 - (2 * k) / d); ov = -av * (1 - (2 * k) / d); }
+  }
+  const passes = metrics.layout.passes;
+  for (let pass = 0; pass < passes; pass += 1) {
+    let fu = 0;
+    let fv = 0;
+    for (let m = 0; m < mine.length; m += 1) {
+      const i = mine[m];
+      const pu = u(i) + ou;
+      const pv = y[i] + ov;
+      const cu = Math.floor(pu / reach);
+      const cv = Math.floor(pv / reach);
+      const gi = groupOf(i);
+      for (let du = -1; du <= 1; du += 1) {
+        for (let dv = -1; dv <= 1; dv += 1) {
+          const list = cells.get(cellOf(cu + du, cv + dv));
+          if (!list) continue;
+          for (let at = 0; at < list.length; at += 1) {
+            const j = list[at];
+            let a = pu - u(j);
+            let b = pv - y[j];
+            let d2 = a * a + b * b;
+            if (d2 >= reach2) continue;
+            if (d2 < 0.01) { const turn = ((Math.min(i, j) * 73 + Math.max(i, j) * 37) % 360) * (Math.PI / 180); a = Math.cos(turn); b = Math.sin(turn); d2 = 1; }
+            const push = (kk / d2) * (1 - d2 / reach2) * metrics.layout.repel * (gi === groupOf(j) ? 1 : metrics.layout.islands);
+            fu += a * push;
+            fv += b * push;
+          }
+        }
+      }
+      fu -= (pu - mu) * metrics.layout.gravity;
+      fv -= (pv - mv) * metrics.layout.gravity;
+    }
+    for (let t = 0; t < held.length; t += 1) {
+      const [a, b] = held[t];
+      const au = u(a) + ou - u(b);
+      const av = y[a] + ov - y[b];
+      const d = Math.sqrt(au * au + av * av);
+      if (d < 0.01) continue;
+      fu -= au * (d / k);
+      fv -= av * (d / k);
+    }
+    fu /= mine.length;
+    fv /= mine.length;
+    const d = Math.sqrt(fu * fu + fv * fv);
+    if (d === 0) break;
+    const left = 1 - pass / passes;
+    const limit = k * left * left + 0.01 * k;
+    const step = d > limit ? limit / d : 1;
+    ou += fu * step;
+    ov += fv * step;
+    if (d * step < 0.01 * k && pass > 8) break;
+  }
+  return { dx: ou * aspect, dy: ov };
 }
 /**
  * How many of the key hints fit on one line: the row never wraps. `widths`: each hint's own width, in order; `gap`:

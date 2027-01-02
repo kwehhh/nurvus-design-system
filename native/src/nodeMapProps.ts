@@ -38,6 +38,10 @@ export interface NodeMapProps {
   linkHandles?: boolean;
   /** What a handle is called where it can be said (the web's tooltip on a handle under the pointer). A phone has no pointer to rest on one: it is the handle's accessible name there. "Drag to Link" if you leave it out. */
   linkHandleLabel?: string;
+  /** The name of the round button that removes the chosen link, shown in its tooltip while the pointer rests on it, and at once when the link was chosen with the keys. "Remove Link" if you leave it out. */
+  unlinkLabel?: string;
+  /** How the link the pointer is on is drawn, on a map where links can be chosen (`onUnlink`). "solid" (the default): whole, 1 wider, in the muted text colour. "dashes": the same colour and width as dashes, 4 drawn and 4 not, that travel from its first node to its second, one dash and gap every 480 ms, so the link pointed at is told from its neighbours by its motion as well; with less motion asked for the dashes are drawn and do not travel. The chosen link stays whole, in the accent. */
+  linkHoverLook?: 'solid' | 'dashes';
   /** The nodes (their ids) that carry a soft aura behind them, in the accent: the notes linked to the one a person is looking at, say. NODE_MAP.glow of blur round a shape NODE_MAP.glowOut wider than the node's own, at NODE_MAP.glowAlpha, easing in and out over NODE_MAP.glowFadeMs (at once with less motion). Nothing is laid out for it and no node moves. */
   glowIds?: string[] | null;
   /** Called with the two ids when the person asks for a link (never a node and itself, nor two that are linked: `nodeMapCanLink`). The map does not change `links`: hand it the new ones. */
@@ -66,6 +70,8 @@ export interface NodeMapProps {
   hintsDismissLabel?: string;
   /** Which top corner the hints are in: "end" (the default) or "start". */
   hintsAlign?: 'start' | 'end';
+  /** A node that is opened is brought to the middle of what shows: the room inside `fitPadding`, at the zoom the map is at, over 280 ms (at once when less motion is asked for). It opens at once and the view follows; a Panel stays on its node. With `openOn` "arrive" or "second" the node is brought there before it opens, one level closer, with or without this. Off if you leave it out. */
+  centerOnOpen?: boolean;
   /** When a pressed node opens. "press" (the default): at once. "arrive": the map first brings it to the middle, one level closer, over 280 ms, and opens it when it is there (at once when less motion is asked for). "second": the first press only brings it there, and a second press on it, or Enter, opens it. */
   openOn?: 'press' | 'arrive' | 'second';
   /** A map that places its own nodes opens from a ball of them, once. On if you leave it out; an object gives its timing in ms, and `dot` the size of every dot on the ball (a number) or of each by its node's links (`{ from: 4, to: 64 }`, `nodeMapBallDotBy`). */
@@ -84,6 +90,10 @@ export interface NodeMapProps {
   glide?: NodeMapGlide;
   /** What becomes of the other nodes while only some are shown: "hide" (the default), they fade away; "dim", they stay at a fifth of their strength, with no title, and cannot be pressed. */
   focusOthers?: 'hide' | 'dim';
+  /** A name for the nodes with no link, drawn over that group as an island's name is over its island ("Unlinked"); a press on it shows only them, as a press on an island's name shows only that island, and Shift F on one of them does the same. Shown while every node is shown and at least one node has a link. It needs no `islandLabels`. None if you leave it out. */
+  looseLabel?: string;
+  /** Change it (a number you add to) to ease the view to Fit for what is shown, whether `focus` has changed or not: for a control of your own that shows a group, pressed again while that group is already the one shown. The map's own ways of asking for a group (an island's name, the Focus control, F) do this by themselves. */
+  focusKey?: string | number;
   /** Each island of two nodes or more carries its name over it; a press on the name shows only that island. Off if you leave it out. */
   islandLabels?: boolean;
   /** An island's name, from its hub (the node with the most links) and how many nodes it holds. "Trip ideas + 2" if you leave it out. */

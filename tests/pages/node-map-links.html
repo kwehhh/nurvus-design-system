@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NodeMap: links made and taken away by hand, and Fit with a padding a side</title>
 <link rel="stylesheet" href="/dist/nurvus.css">
+<link rel="stylesheet" href="/dist/themes/all.css">
 <style>
   body { margin: 0; }
   .home { padding: 16px; }
@@ -24,9 +25,14 @@
   // ?loose=N: N more notes with no link and no place given (the map places them); ?free=1: no place given to any.
   // ?dismiss=1: the hint row has its close button; ?width=: the map's box is that wide; ?maxzoom=; ?enter=1: the
   // islands can be gone into (their names, F) and the page keeps which is shown; ?tip=1: every note has a tooltip line.
+  // ?hover=dashes (linkHoverLook), ?looselabel= (looseLabel), ?center=1 (centerOnOpen), ?enterprop= (enter), ?openon= (openOn),
+  // ?unlinklabel= (unlinkLabel), ?theme= (one of NURVUS's themes, on the page), ?far=1: the loose notes are given
+  // places far from the linked ones. window.setFocus(ids): the app's own `focus`; window.bumpFocusKey(): focusKey
+  // changes; window.placesTold: every onPlacesChange as it came; window.opened: every onOpen's id.
   // window.setGlow(ids): glowIds. window.setLinks(list): the app's links. window.setWidth(px): the box's width.
   // window.calls: each onLink and onUnlink as it came. window.read(): what the stage says and what is drawn.
   const Q = new URLSearchParams(location.search);
+  if (Q.get('theme')) document.documentElement.setAttribute('data-theme', Q.get('theme'));
   if (Q.has('react')) document.write('<script src="/vendor/react/react.production.min.js"><\/script><script src="/vendor/react-dom/react-dom.production.min.js"><\/script><script>window.react = window.React; window["react-dom"] = window.ReactDOM;<\/script><script src="/dist/index.js"><\/script>');
   else document.write('<script src="/dist/respawn.js"><\/script>');
 </script>
@@ -40,7 +46,11 @@
   let focus;
   if (Q.get('width')) app.style.width = `${Q.get('width')}px`;
   const placesAll = { a: { x: -150, y: -60 }, b: { x: 0, y: -60 }, c: { x: 150, y: -60 }, d: { x: -150, y: 60 }, e: { x: 0, y: 60 }, f: { x: 150, y: 60 } };
+  if (Q.get('far')) for (let i = 0; i < num('loose', 0); i += 1) placesAll[`loose${i}`] = { x: 700 + 60 * (i % 3), y: 300 + 60 * Math.floor(i / 3) };
   const places = Q.get('free') ? undefined : placesAll;
+  let focusKey = 0;
+  window.placesTold = [];
+  window.opened = [];
   let links = [{ from: 'a', to: 'b' }, { from: 'b', to: 'c', style: 'dashed' }, { from: 'a', to: 'd' }];
   window.calls = [];
   const pad = {};
@@ -59,6 +69,15 @@
       onLink: (from, to) => { window.calls.push(['link', from, to]); if (!Q.get('hold')) { links = [...links, { from, to }]; render(); } },
     };
     if (Q.get('unlink') !== '0') out.onUnlink = (from, to) => { window.calls.push(['unlink', from, to]); if (!Q.get('hold')) { links = links.filter((link) => !(link.from === from && link.to === to)); render(); } };
+    if (Q.get('hover')) out.linkHoverLook = Q.get('hover');
+    if (Q.get('looselabel')) out.looseLabel = Q.get('looselabel');
+    if (Q.get('center')) out.centerOnOpen = true;
+    if (Q.get('enterprop')) out.enter = Q.get('enterprop');
+    if (Q.get('openon')) out.openOn = Q.get('openon');
+    if (Q.get('unlinklabel')) out.unlinkLabel = Q.get('unlinklabel');
+    out.focusKey = focusKey;
+    out.onPlacesChange = (all) => { window.placesTold.push(all); };
+    out.onOpen = (id) => { window.opened.push(id); };
     if (Q.get('hints')) out.hints = true;
     if (Q.get('dismiss')) out.onHintsDismiss = () => { window.calls.push(['dismiss']); };
     out.glowIds = glow;
@@ -87,6 +106,8 @@
   render();
   window.setGlow = (ids) => { glow = ids; render(); };
   window.setLinks = (list) => { links = list; render(); };
+  window.setFocus = (ids) => { focus = ids; render(); };
+  window.bumpFocusKey = () => { focusKey += 1; render(); };
   window.setWidth = (px) => { app.style.width = px ? `${px}px` : ''; };
   window.setPad = (value) => { Object.keys(pad).forEach((side) => delete pad[side]); Object.assign(pad, value); render(); };
 
@@ -111,6 +132,12 @@
       links: stage.nodeMapLinks ? stage.nodeMapLinks() : null,
       spots: Object.fromEntries(nodes.map((node) => [node.id, at(node.id)])),
       control: stage.nodeMapControl ? stage.nodeMapControl() : null,
+      picked: stage.nodeMapPicked ? stage.nodeMapPicked() : [],
+      slider: (() => { const input = root.querySelector('.node-map-zoom input'); if (!input) return null; const r = (root.querySelector('.node-map-zoom .slider-track') || input).getBoundingClientRect(); const at = (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min)); return { value: Number(input.value), min: Number(input.min), max: Number(input.max), left: r.left, width: r.width, y: r.top + r.height / 2, x: r.left + r.width * at }; })(),
+      opened: window.opened.slice(),
+      bar: (root.querySelector('.node-map-controls') || { textContent: '' }).textContent,
+      hideTip: (() => { const b = root.querySelector('ul.node-map-hints .tooltip-bubble'); if (!b) return null; const st = getComputedStyle(b); return { text: b.textContent, shown: st.visibility !== 'hidden' && Number(st.opacity) > 0.5 }; })(),
+      placesTold: window.placesTold.length,
       drawnBox: stage.nodeMapDrawnBox ? stage.nodeMapDrawnBox() : null,
       names: stage.nodeMapNames ? stage.nodeMapNames() : [],
       stage: [box.left, box.top, box.width, box.height],

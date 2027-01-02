@@ -1,6 +1,6 @@
 // NodeMap: what a link and a link handle show under the pointer and under a press, links that come and go, a set of
-// nodes lit by the app (glowIds), a change of links that leaves every other thing as it was, stepping out of a group
-// inside a group with the zoom slider, the tooltip of a node that carries handles, the row of keys kept to one line,
+// nodes lit by the app (glowIds), a change of links that leaves every other thing as it was, zooming out of a group
+// inside a group with the slider, the wheel and the minus button, the tooltip of a node that carries handles, the row of keys kept to one line,
 // and where the nodes with no link rest. In every engine, Respawn and React.
 import { test, expect, note } from '../support/test.mjs';
 
@@ -283,13 +283,14 @@ for (const [name, kind] of KINDS) {
     expect(lit[3] - clear[3], `5 under the card's box the aura shows (${clear} to ${lit})`).toBeGreaterThan(8);
   });
 
-  test(`${name}: out of a group inside a group by the zoom slider: one drag steps out once and comes to rest on the outer group's Fit, and does not go back in`, async ({ page, isMobile }, info) => {
+  test(`${name}: the zoom slider out of a group inside a group: the thumb stays under the pointer, the zoom only goes out and by no more than the drag, each step out is asked once where its line is passed, and nothing moves by itself`, async ({ page, isMobile }, info) => {
     test.skip(isMobile, 'a mouse on the slider');
     let at = await open(page, `${kind}pointer=0&enter=1&maxzoom=8&height=600`);
     await ringOn(page, 'a');
     await page.keyboard.press('Shift+F');
     await page.waitForFunction(() => window.read().calls.length === 1);
     at = await rest(page);
+    const outerFit = at.zoom;
     await ringOn(page, 'd');
     await page.keyboard.press('f');
     await page.waitForFunction(() => window.read().calls.length === 2);
@@ -297,47 +298,90 @@ for (const [name, kind] of KINDS) {
     at = await rest(page);
     expect(at.calls.map((call) => call.slice(1))).toEqual([['a,b,d,c', 'island'], ['d,a', 'node']]);
     const inner = at.zoom;
-    // In, then out by the slider: a slow drag to its low end.
+    // In, then out by the slider: a slow drag to its low end, a px at a time, through the inner group's Fit, the
+    // line a notch under it, the outer group's Fit and its line.
     for (let i = 0; i < 3; i += 1) { await page.locator('.node-map-controls button[aria-label="Zoom In"]').click(); await rest(page); }
     at = await rest(page);
-    const track = await page.evaluate(() => { const slider = document.querySelector('.node-map-zoom'); const input = slider.querySelector('input'); const r = (slider.querySelector('.slider-track') || slider).getBoundingClientRect(); return { left: r.left, width: r.width, y: r.top + r.height / 2, at: (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min)) }; });
-    const x0 = track.left + track.width * track.at;
-    await page.mouse.move(x0, track.y);
+    const x0 = at.slider.x; const y = at.slider.y; const low = at.slider.left + 2;
+    await page.mouse.move(x0, y);
     await page.mouse.down();
-    const seen = [];
-    for (let x = x0; x >= track.left + 2; x -= 2) { await page.mouse.move(x, track.y); await page.waitForTimeout(16); const now = await read(page); seen.push([now.zoom, now.calls.length]); }
-    await page.waitForTimeout(400);
+    const out = [];
+    for (let x = x0; x >= low; x -= 1) { await page.mouse.move(x, y); await page.waitForTimeout(16); const now = await read(page); out.push([x, now.slider.x, now.zoom, now.calls.length]); }
+    // Held still: nothing moves by itself.
+    await page.waitForTimeout(500);
     const held = await read(page);
+    // (The last sample was read a frame after its move; the zoom it asked for is the one held.)
+    expect(held.zoom, 'held at the end of the drag the zoom has not gone back in').toBeLessThanOrEqual(out[out.length - 1][2]);
+    expect(held.zoom, 'nor on by more than the last px of the drag').toBeGreaterThanOrEqual(out[out.length - 1][2] * 0.9 - 1);
+    await page.waitForTimeout(300);
+    expect((await read(page)).zoom, 'and it stays there').toBe(held.zoom);
+    expect(Math.abs(held.slider.x - low), 'and the thumb is under the pointer').toBeLessThanOrEqual(1.5);
+    let off = 0; let most = 0;
+    for (let i = 0; i < out.length; i += 1) {
+      off = Math.max(off, Math.abs(out[i][1] - out[i][0]));
+      if (!i) continue;
+      expect(out[i][2], `px ${i} of the drag out: the zoom never goes back in (${out.map((each) => each[2]).join(' ')})`).toBeLessThanOrEqual(out[i - 1][2]);
+      most = Math.max(most, 1 - out[i][2] / out[i - 1][2]);
+    }
+    expect(off, 'the thumb is never more than 1.5 from the pointer').toBeLessThanOrEqual(1.5);
+    expect(most, 'a px of the drag is never more than a tenth of the zoom').toBeLessThanOrEqual(0.1);
+    // Each step out once, in order, each where its line is passed: a notch (80%) under that group's Fit.
+    const steps = held.calls.slice(2);
+    expect(steps.map((call) => call.slice(1)), 'out of the node\'s group, then out of its island').toEqual([['a,b,c,d', 'island'], [null, 'all']]);
+    // (A sample's zoom is the picture's, a frame or two behind what that px of the drag asked for: so it is under
+    // that group's Fit, which the drag went through with nothing asked, and not far under the line.)
+    const first = out.find((each) => each[3] >= 3); const second = out.find((each) => each[3] >= 4);
+    expect(first[2], `out of the inner group at ${first[2]}%: Fit was ${inner}%`).toBeLessThan(inner * 0.93);
+    expect(first[2]).toBeGreaterThanOrEqual(inner * 0.8 * 0.85);
+    expect(second[2], `out of the island at ${second[2]}%: its Fit was ${outerFit}%`).toBeLessThan(outerFit * 0.93);
+    expect(second[2]).toBeGreaterThanOrEqual(outerFit * 0.8 * 0.85);
+    // Back the other way through both Fits: the zoom only goes in, the thumb stays under the pointer, nothing is asked.
+    const back = [];
+    for (let x = low; x <= x0; x += 1) { await page.mouse.move(x, y); await page.waitForTimeout(16); const now = await read(page); back.push([x, now.slider.x, now.zoom, now.calls.length]); }
+    let offBack = 0; let mostBack = 0;
+    for (let i = 0; i < back.length; i += 1) {
+      offBack = Math.max(offBack, Math.abs(back[i][1] - back[i][0]));
+      if (!i) continue;
+      expect(back[i][2], `px ${i} of the drag back: the zoom never goes out (${back.map((each) => each[2]).join(' ')})`).toBeGreaterThanOrEqual(back[i - 1][2]);
+      mostBack = Math.max(mostBack, back[i][2] / back[i - 1][2] - 1);
+    }
+    expect(offBack).toBeLessThanOrEqual(1.5);
+    expect(mostBack).toBeLessThanOrEqual(0.12);
+    expect(back[back.length - 1][3], 'zooming back in asks for nothing').toBe(4);
+    await page.waitForTimeout(500);
+    const left = (await read(page)).zoom;
+    expect(left).toBeGreaterThanOrEqual(back[back.length - 1][2]);
     await page.mouse.up();
     await page.waitForTimeout(500);
     at = await rest(page);
-    const steps = at.calls.slice(2);
-    expect(steps.map((call) => call.slice(1)), 'one step out, to the group it was entered from').toEqual([['a,b,c,d', 'island']]);
-    const outZoom = at.zoom;
-    expect(held.zoom, 'held at the end of the drag it had not gone back in').toBeLessThanOrEqual(outZoom + 1);
-    // It rests on the outer group's Fit: Fit changes nothing.
-    await page.locator('.node-map-controls button', { hasText: 'Fit' }).click();
-    at = await rest(page);
-    expect(Math.abs(at.zoom - outZoom), `at rest ${outZoom}%, Fit ${at.zoom}%`).toBeLessThanOrEqual(1);
-    // After the step out the zoom goes one way, to that Fit, and stays: the rest of the drag is not taken as new zooms.
-    const after = seen.filter(([, calls]) => calls >= 3).map(([zoom]) => zoom);
-    const way = Math.sign(outZoom - after[0]);
-    for (let i = 1; i < after.length; i += 1) expect((after[i] - after[i - 1]) * way, `frame ${i} after the step out: ${after.join(' ')}`).toBeGreaterThanOrEqual(-1);
-    expect(after[after.length - 1], 'still held, it is on the outer Fit').toBe(outZoom);
-    // The slider is the outer group's again: a new drag out steps out once more, to every node.
-    const again = await page.evaluate(() => { const slider = document.querySelector('.node-map-zoom'); const input = slider.querySelector('input'); const r = (slider.querySelector('.slider-track') || slider).getBoundingClientRect(); return { left: r.left, width: r.width, y: r.top + r.height / 2, at: (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min)) }; });
-    const x1 = again.left + again.width * again.at;
-    await page.mouse.move(x1, again.y);
-    await page.mouse.down();
-    for (let x = x1; x >= again.left + 2; x -= 2) { await page.mouse.move(x, again.y); await page.waitForTimeout(16); }
-    await page.mouse.up();
-    await page.waitForTimeout(500);
-    at = await rest(page);
-    expect(at.calls.slice(3).map((call) => call.slice(1)), 'a second drag: out to every node').toEqual([[null, 'all']]);
-    note(info, 'measured', `${name}: in the inner group Fit was ${inner}%; one drag out stepped out once and rested at ${outZoom}% (the outer Fit); zooms seen after the step: ${after.slice(0, 12).join(' ')}`);
+    expect(at.zoom, 'let go, it stays where it was left').toBe(left);
+    expect(at.calls.length).toBe(4);
+    note(info, 'measured', `${name}: inner Fit ${inner}%, outer Fit ${outerFit}%; a drag of ${out.length} px out went ${out[0][2]}% to ${out[out.length - 1][2]}% without once going back in, the thumb at most ${off.toFixed(1)} px from the pointer, the biggest px ${(most * 100).toFixed(1)}% of the zoom; stepped out at ${first[2]}% and ${second[2]}%; back in to ${left}% with the thumb at most ${offBack.toFixed(1)} px off`);
   });
 
-  test(`${name}: the wheel out of a group inside a group steps out once a turn, not through both`, async ({ page, isMobile }, info) => {
+  test(`${name}: the minus button out of a group inside a group is one step at a time: it steps out and rests on the outer group's Fit`, async ({ page, isMobile }, info) => {
+    test.skip(isMobile, 'the bar\'s buttons at a desk\'s width');
+    let at = await open(page, `${kind}pointer=0&enter=1&maxzoom=8&height=600`);
+    await ringOn(page, 'a');
+    await page.keyboard.press('Shift+F');
+    await page.waitForFunction(() => window.read().calls.length === 1);
+    await page.waitForTimeout(600);
+    at = await rest(page);
+    const outerFit = at.zoom;
+    await ringOn(page, 'd');
+    await page.keyboard.press('f');
+    await page.waitForFunction(() => window.read().calls.length === 2);
+    await page.waitForTimeout(600);
+    at = await rest(page);
+    // Zoom Out until the app is asked: one step out, and the view eases to that group's Fit.
+    for (let i = 0; i < 6 && (await read(page)).calls.length < 3; i += 1) { await page.locator('.node-map-controls button[aria-label="Zoom Out"]').click(); await page.waitForTimeout(500); await rest(page); }
+    at = await rest(page);
+    expect(at.calls.slice(2).map((call) => call.slice(1))).toEqual([['a,b,c,d', 'island']]);
+    expect(at.zoom, 'at rest on the outer group\'s Fit').toBe(outerFit);
+    note(info, 'measured', `${name}: the minus button stepped out once and the view came to rest at ${at.zoom}% (the outer Fit ${outerFit}%)`);
+  });
+
+  test(`${name}: the wheel out of a group inside a group: the zoom only goes out, through each Fit without a stop or a step back, and each step out is asked once`, async ({ page, isMobile }, info) => {
     test.skip(isMobile, 'a wheel');
     let at = await open(page, `${kind}pointer=0&enter=1&maxzoom=8&height=600`);
     await ringOn(page, 'a');
@@ -349,13 +393,22 @@ for (const [name, kind] of KINDS) {
     await page.waitForFunction(() => window.read().calls.length === 2);
     await page.waitForTimeout(600);
     at = await rest(page);
+    const inner = at.zoom;
     await page.mouse.move(at.stage[0] + at.stage[2] / 2, at.stage[1] + at.stage[3] / 2);
-    // One turn of the wheel: many events close together.
-    for (let i = 0; i < 14; i += 1) { await page.mouse.wheel(0, 100); await page.waitForTimeout(30); }
-    await page.waitForTimeout(700);
+    // A long turn of the wheel: many events close together, then what follows them, frame by frame.
+    const seen = [at.zoom];
+    for (let i = 0; i < 24; i += 1) { await page.mouse.wheel(0, 100); await page.waitForTimeout(30); seen.push((await read(page)).zoom); }
+    for (let i = 0; i < 20; i += 1) { await page.waitForTimeout(40); seen.push((await read(page)).zoom); }
     at = await rest(page);
-    expect(at.calls.slice(2).map((call) => call.slice(1)), 'one turn, one step out').toEqual([['a,b,c,d', 'island']]);
-    note(info, 'measured', `${name}: 14 wheel events 30 ms apart stepped out once; at rest ${at.zoom}%`);
+    for (let i = 1; i < seen.length; i += 1) expect(seen[i], `sample ${i}: the zoom never goes back in (${seen.join(' ')})`).toBeLessThanOrEqual(seen[i - 1]);
+    expect(at.zoom).toBe(seen[seen.length - 1]);
+    // It did not stop on a Fit: it went on past the inner group's line.
+    expect(at.zoom).toBeLessThan(inner * 0.8);
+    const steps = at.calls.slice(2).map((call) => call.slice(1));
+    expect(steps[0], 'out of the node\'s group first').toEqual(['a,b,c,d', 'island']);
+    expect(steps.length, 'each step out once').toBeLessThanOrEqual(2);
+    if (steps.length === 2) expect(steps[1]).toEqual([null, 'all']);
+    note(info, 'measured', `${name}: 24 wheel events 30 ms apart from ${inner}% (the inner Fit): ${seen.filter((z, i) => !i || z !== seen[i - 1]).join(' ')}; asked ${steps.map((step) => step[1]).join(', ')}`);
   });
 
   test(`${name}: the tooltip of a card that carries handles begins clear of its top handle, and the pointer reaches that handle through it`, async ({ page, isMobile }, info) => {
